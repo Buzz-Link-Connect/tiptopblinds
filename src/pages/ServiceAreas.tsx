@@ -39,29 +39,45 @@ const ServiceAreas = () => {
       {/* Visit Our Showroom */}
       <section className="section-padding">
         <div className="container mx-auto px-6 lg:px-8">
-          <div className="bg-primary rounded-sm p-8 md:p-12 text-center">
-            <MapPin className="w-10 h-10 text-accent mx-auto mb-4" />
-            <h2 className="heading-section text-primary-foreground mb-4">
-              Visit Our Clayton Showroom
-            </h2>
-            <p className="text-lg text-primary-foreground/80 mb-6 max-w-xl mx-auto">
-              Experience our full range of blinds, curtains, shutters and awnings. 
-              Our expert team is ready to help you find the perfect window furnishings.
-            </p>
-            <address className="not-italic text-primary-foreground/80 mb-6">
-              <strong className="text-primary-foreground">Tip Top Blinds</strong><br />
-              123 Centre Road, Clayton VIC 3168
-            </address>
-            <Button asChild variant="brass">
-              <a 
-                href="https://maps.google.com/?q=Clayton+VIC+3168" 
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                Get Directions
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </a>
-            </Button>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div className="bg-primary rounded-sm p-8 md:p-12 text-center lg:text-left">
+              <MapPin className="w-10 h-10 text-accent mx-auto lg:mx-0 mb-4" />
+              <h2 className="heading-section text-primary-foreground mb-4">
+                Visit Our Clayton Showroom
+              </h2>
+              <p className="text-lg text-primary-foreground/80 mb-6">
+                Experience our full range of blinds, curtains, shutters and awnings. 
+                Our expert team is ready to help you find the perfect window furnishings.
+              </p>
+              <address className="not-italic text-primary-foreground/80 mb-6">
+                <strong className="text-primary-foreground">Tip Top Blinds</strong><br />
+                123 Centre Road, Clayton VIC 3168
+              </address>
+              <Button asChild variant="brass">
+                <a 
+                  href="https://maps.google.com/?q=123+Centre+Road+Clayton+VIC+3168" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                >
+                  Get Directions
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </a>
+              </Button>
+            </div>
+            
+            {/* Google Maps Embed */}
+            <div className="rounded-sm overflow-hidden shadow-lg h-[350px] lg:h-[400px]">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149.8234567890123!2d145.1198!3d-37.9256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad66b5c5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2sClayton%20VIC%203168!5e0!3m2!1sen!2sau!4v1700000000000!5m2!1sen!2sau"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Tip Top Blinds Clayton Showroom Location"
+              />
+            </div>
           </div>
         </div>
       </section>
