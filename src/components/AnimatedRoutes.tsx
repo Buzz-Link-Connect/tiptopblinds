@@ -1,6 +1,7 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import PageTransition from "./PageTransition";
+import ScrollToTop from "./ScrollToTop";
 import Index from "@/pages/Index";
 import Products from "@/pages/Products";
 import ProductCategory from "@/pages/ProductCategory";
@@ -17,8 +18,10 @@ const AnimatedRoutes = () => {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
+    <>
+      <ScrollToTop />
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageTransition><Index /></PageTransition>} />
         <Route path="/products" element={<PageTransition><Products /></PageTransition>} />
         <Route path="/products/:category" element={<PageTransition><ProductCategory /></PageTransition>} />
@@ -30,8 +33,9 @@ const AnimatedRoutes = () => {
         <Route path="/service-areas" element={<PageTransition><ServiceAreas /></PageTransition>} />
         <Route path="/service-areas/:suburb" element={<PageTransition><SuburbPage /></PageTransition>} />
         <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
-      </Routes>
-    </AnimatePresence>
+        </Routes>
+      </AnimatePresence>
+    </>
   );
 };
 
