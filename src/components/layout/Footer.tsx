@@ -1,0 +1,155 @@
+import { Link } from "react-router-dom";
+import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
+
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-primary text-primary-foreground">
+      <div className="container mx-auto px-6 lg:px-8 py-16 lg:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+          {/* Brand Column */}
+          <div className="lg:col-span-1">
+            <h3 className="font-serif text-2xl font-semibold mb-4">
+              Tip Top Blinds
+            </h3>
+            <p className="text-primary-foreground/70 text-sm leading-relaxed mb-6">
+              Premium window furnishings for exceptional Australian homes. 
+              Crafted with care, installed with precision.
+            </p>
+            <div className="flex space-x-4">
+              <a
+                href="#"
+                className="text-primary-foreground/60 hover:text-accent transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a
+                href="#"
+                className="text-primary-foreground/60 hover:text-accent transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a
+                href="#"
+                className="text-primary-foreground/60 hover:text-accent transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-sm font-semibold tracking-wider uppercase mb-6">
+              Quick Links
+            </h4>
+            <ul className="space-y-3">
+              {["About Us", "Our Products", "Gallery", "Testimonials", "Contact"].map(
+                (link) => (
+                  <li key={link}>
+                    <Link
+                      to={`/${link.toLowerCase().replace(" ", "-").replace("our-", "")}`}
+                      className="text-primary-foreground/70 text-sm hover:text-accent transition-colors"
+                    >
+                      {link}
+                    </Link>
+                  </li>
+                )
+              )}
+            </ul>
+          </div>
+
+          {/* Products */}
+          <div>
+            <h4 className="text-sm font-semibold tracking-wider uppercase mb-6">
+              Products
+            </h4>
+            <ul className="space-y-3">
+              {["Blinds", "Curtains", "Shutters", "Awnings", "Custom Solutions"].map(
+                (product) => (
+                  <li key={product}>
+                    <Link
+                      to={`/products/${product.toLowerCase().replace(" ", "-")}`}
+                      className="text-primary-foreground/70 text-sm hover:text-accent transition-colors"
+                    >
+                      {product}
+                    </Link>
+                  </li>
+                )
+              )}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="text-sm font-semibold tracking-wider uppercase mb-6">
+              Contact Us
+            </h4>
+            <ul className="space-y-4">
+              <li className="flex items-start space-x-3">
+                <Phone className="w-4 h-4 mt-1 text-accent" />
+                <div>
+                  <p className="text-sm text-primary-foreground/70">Call Us</p>
+                  <a
+                    href="tel:1300123456"
+                    className="text-sm font-medium hover:text-accent transition-colors"
+                  >
+                    1300 123 456
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-start space-x-3">
+                <Mail className="w-4 h-4 mt-1 text-accent" />
+                <div>
+                  <p className="text-sm text-primary-foreground/70">Email</p>
+                  <a
+                    href="mailto:info@tiptopblinds.com.au"
+                    className="text-sm font-medium hover:text-accent transition-colors"
+                  >
+                    info@tiptopblinds.com.au
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-start space-x-3">
+                <MapPin className="w-4 h-4 mt-1 text-accent" />
+                <div>
+                  <p className="text-sm text-primary-foreground/70">Servicing</p>
+                  <p className="text-sm font-medium">Sydney & Surrounds</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-16 pt-8 border-t border-primary-foreground/10">
+          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <p className="text-sm text-primary-foreground/60">
+              © {currentYear} Tip Top Blinds. All rights reserved.
+            </p>
+            <div className="flex space-x-6">
+              <Link
+                to="/privacy"
+                className="text-sm text-primary-foreground/60 hover:text-accent transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                to="/terms"
+                className="text-sm text-primary-foreground/60 hover:text-accent transition-colors"
+              >
+                Terms of Service
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

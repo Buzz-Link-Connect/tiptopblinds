@@ -1,0 +1,158 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Award, Users, Heart, Ruler } from "lucide-react";
+import Layout from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+
+const values = [
+  {
+    icon: Award,
+    title: "Quality First",
+    description: "We never compromise on materials or craftsmanship. Every product meets our exacting standards.",
+  },
+  {
+    icon: Users,
+    title: "Customer Focus",
+    description: "Your satisfaction is our priority. We listen, advise, and deliver beyond expectations.",
+  },
+  {
+    icon: Heart,
+    title: "Passion for Design",
+    description: "We love what we do. That passion shows in every window treatment we create.",
+  },
+  {
+    icon: Ruler,
+    title: "Precision & Care",
+    description: "From measurement to installation, we approach every step with meticulous attention.",
+  },
+];
+
+const About = () => {
+  return (
+    <Layout>
+      {/* Hero */}
+      <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="label-uppercase block mb-4">About Us</span>
+            <h1 className="heading-display text-foreground mb-6">
+              Crafting Beautiful Spaces Since 1998
+            </h1>
+            <p className="text-body-lg">
+              For over 25 years, Tip Top Blinds has been the trusted choice for 
+              discerning homeowners seeking premium window furnishings across Sydney 
+              and surrounding areas.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Story */}
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div>
+              <h2 className="heading-section text-foreground mb-6">
+                Our Story
+              </h2>
+              <div className="space-y-4 text-body">
+                <p>
+                  What began as a small family business has grown into one of Sydney's 
+                  most respected window furnishing specialists. Our journey started with 
+                  a simple belief: every home deserves beautiful, quality window treatments 
+                  that stand the test of time.
+                </p>
+                <p>
+                  Today, we continue that tradition with the same values that guided us 
+                  from the beginning—exceptional quality, honest advice, and a genuine 
+                  commitment to customer satisfaction.
+                </p>
+                <p>
+                  We've had the privilege of transforming thousands of Australian homes, 
+                  from harbour-side apartments to sprawling family residences. Each project, 
+                  regardless of size, receives our full attention and expertise.
+                </p>
+              </div>
+            </div>
+            <div className="bg-secondary p-8 lg:p-12 rounded-sm">
+              <div className="grid grid-cols-2 gap-8">
+                <div className="text-center">
+                  <span className="font-serif text-5xl font-medium text-accent block mb-2">25+</span>
+                  <span className="text-sm text-muted-foreground">Years of Experience</span>
+                </div>
+                <div className="text-center">
+                  <span className="font-serif text-5xl font-medium text-accent block mb-2">10K+</span>
+                  <span className="text-sm text-muted-foreground">Homes Transformed</span>
+                </div>
+                <div className="text-center">
+                  <span className="font-serif text-5xl font-medium text-accent block mb-2">50+</span>
+                  <span className="text-sm text-muted-foreground">Expert Team Members</span>
+                </div>
+                <div className="text-center">
+                  <span className="font-serif text-5xl font-medium text-accent block mb-2">100%</span>
+                  <span className="text-sm text-muted-foreground">Custom Solutions</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="section-padding bg-cream">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="label-uppercase block mb-4">Our Values</span>
+            <h2 className="heading-section text-foreground">
+              What Drives Us Every Day
+            </h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {values.map((value) => (
+              <div key={value.title} className="text-center">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent/10 mb-5">
+                  <value.icon className="w-6 h-6 text-accent" />
+                </div>
+                <h3 className="font-serif text-xl font-medium text-foreground mb-3">
+                  {value.title}
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  {value.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Commitment */}
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="heading-section text-foreground mb-6">
+              Our Commitment to You
+            </h2>
+            <p className="text-body-lg mb-8">
+              When you choose Tip Top Blinds, you're choosing more than just window 
+              furnishings. You're choosing a partner dedicated to enhancing your home 
+              with products that combine beauty, functionality, and lasting quality.
+            </p>
+            <div className="inline-flex flex-col sm:flex-row gap-4">
+              <Button asChild variant="premium" size="lg">
+                <Link to="/contact">
+                  Start Your Project
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+              <Button asChild variant="premiumOutline" size="lg">
+                <Link to="/gallery">View Our Work</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default About;
