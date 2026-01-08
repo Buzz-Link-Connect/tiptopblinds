@@ -1,38 +1,64 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 import heroImage from "@/assets/hero-living-room.jpg";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center">
+    <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Image */}
-      <div className="absolute inset-0">
+      <motion.div 
+        className="absolute inset-0"
+        initial={{ scale: 1.1 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+      >
         <img
           src={heroImage}
           alt="Elegant living room with premium window furnishings"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-transparent" />
-      </div>
+      </motion.div>
 
       {/* Content */}
       <div className="container relative z-10 mx-auto px-6 lg:px-8 pt-24">
         <div className="max-w-2xl">
-          <span className="label-uppercase inline-block mb-6 animate-fade-up">
+          <motion.span 
+            className="label-uppercase inline-block mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             Premium Window Furnishings
-          </span>
+          </motion.span>
           
-          <h1 className="heading-display text-foreground mb-6 animate-fade-up-delay-1">
+          <motion.h1 
+            className="heading-display text-foreground mb-6"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.4 }}
+          >
             Beautifully Crafted Window Furnishings for Exceptional Homes
-          </h1>
+          </motion.h1>
           
-          <p className="text-body-lg mb-10 max-w-xl animate-fade-up-delay-2">
+          <motion.p 
+            className="text-body-lg mb-10 max-w-xl"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.6 }}
+          >
             Transform your living spaces with bespoke blinds, curtains, shutters, 
             and awnings. Expertly measured, custom made, and professionally installed.
-          </p>
+          </motion.p>
 
-          <div className="flex flex-col sm:flex-row gap-4 animate-fade-up-delay-3">
+          <motion.div 
+            className="flex flex-col sm:flex-row gap-4"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.8 }}
+          >
             <Button asChild variant="premium" size="xl">
               <Link to="/contact">
                 Book a Free Measure & Quote
@@ -42,16 +68,28 @@ const HeroSection = () => {
             <Button asChild variant="premiumOutline" size="xl">
               <Link to="/products">Explore Our Range</Link>
             </Button>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <motion.div 
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, y: [0, 10, 0] }}
+        transition={{ 
+          opacity: { duration: 0.5, delay: 1.2 },
+          y: { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
+        }}
+      >
         <div className="w-6 h-10 border-2 border-foreground/30 rounded-full flex items-start justify-center p-2">
-          <div className="w-1 h-2 bg-foreground/50 rounded-full" />
+          <motion.div 
+            className="w-1 h-2 bg-foreground/50 rounded-full"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          />
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
