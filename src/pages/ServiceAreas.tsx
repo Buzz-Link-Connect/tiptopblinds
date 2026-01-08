@@ -51,11 +51,11 @@ const ServiceAreas = () => {
               </p>
               <address className="not-italic text-primary-foreground/80 mb-6">
                 <strong className="text-primary-foreground">Tip Top Blinds</strong><br />
-                123 Centre Road, Clayton VIC 3168
+                46-50 Buckland Street, Clayton VIC 3168
               </address>
               <Button asChild variant="brass">
                 <a 
-                  href="https://maps.google.com/?q=123+Centre+Road+Clayton+VIC+3168" 
+                  href="https://maps.google.com/?q=46-50+Buckland+Street+Clayton+VIC+3168" 
                   target="_blank" 
                   rel="noopener noreferrer"
                 >
@@ -68,7 +68,7 @@ const ServiceAreas = () => {
             {/* Google Maps Embed */}
             <div className="rounded-sm overflow-hidden shadow-lg h-[350px] lg:h-[400px]">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149.8234567890123!2d145.1198!3d-37.9256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad66b5c5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2sClayton%20VIC%203168!5e0!3m2!1sen!2sau!4v1700000000000!5m2!1sen!2sau"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149.5!2d145.1198!3d-37.9256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad66b5c5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2s46-50%20Buckland%20St%2C%20Clayton%20VIC%203168!5e0!3m2!1sen!2sau!4v1700000000000!5m2!1sen!2sau"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}

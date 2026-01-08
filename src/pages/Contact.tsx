@@ -248,7 +248,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Showroom</p>
-                      <p className="text-muted-foreground">123 Centre Road, Clayton VIC 3168</p>
+                      <p className="text-muted-foreground">46-50 Buckland Street, Clayton VIC 3168</p>
                       <p className="text-sm text-muted-foreground">Serving Melbourne's South East</p>
                     </div>
                   </div>
@@ -269,7 +269,7 @@ const Contact = () => {
               {/* Google Maps Embed */}
               <div className="mt-8 rounded-sm overflow-hidden shadow-lg h-[250px]">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149.8234567890123!2d145.1198!3d-37.9256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad66b5c5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2sClayton%20VIC%203168!5e0!3m2!1sen!2sau!4v1700000000000!5m2!1sen!2sau"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149.5!2d145.1198!3d-37.9256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad66b5c5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2s46-50%20Buckland%20St%2C%20Clayton%20VIC%203168!5e0!3m2!1sen!2sau!4v1700000000000!5m2!1sen!2sau"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
