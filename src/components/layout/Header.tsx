@@ -1,12 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { productCategories } from "@/data/products";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const location = useLocation();
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,13 +22,25 @@ const Header = () => {
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setActiveDropdown(null);
+    setMobileProductsOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setActiveDropdown(null);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const navLinks = [
     { name: "Home", path: "/" },
-    { name: "Products", path: "/products" },
     { name: "About", path: "/about" },
     { name: "Gallery", path: "/gallery" },
+    { name: "Service Areas", path: "/service-areas" },
     { name: "Testimonials", path: "/testimonials" },
     { name: "Contact", path: "/contact" },
   ];
@@ -47,8 +63,71 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
-            {navLinks.map((link) => (
+          <div className="hidden lg:flex items-center space-x-8" ref={dropdownRef}>
+            <Link
+              to="/"
+              className={`text-sm font-medium tracking-wide transition-colors duration-300 hover:text-accent ${
+                location.pathname === "/" ? "text-accent" : "text-foreground/80"
+              }`}
+            >
+              Home
+            </Link>
+            
+            {/* Products Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setActiveDropdown(activeDropdown === "products" ? null : "products")}
+                className={`flex items-center gap-1 text-sm font-medium tracking-wide transition-colors duration-300 hover:text-accent ${
+                  location.pathname.startsWith("/products") ? "text-accent" : "text-foreground/80"
+                }`}
+              >
+                Products
+                <ChevronDown className={`w-4 h-4 transition-transform ${activeDropdown === "products" ? "rotate-180" : ""}`} />
+              </button>
+              
+              {activeDropdown === "products" && (
+                <div className="absolute top-full left-0 mt-2 w-64 bg-background border border-border rounded-sm shadow-medium py-2 z-50">
+                  <Link
+                    to="/products"
+                    className="block px-4 py-2 text-sm text-foreground hover:bg-secondary hover:text-accent transition-colors"
+                  >
+                    All Products
+                  </Link>
+                  <div className="border-t border-border my-2" />
+                  {productCategories.map((category) => (
+                    <div key={category.slug} className="group">
+                      <Link
+                        to={`/products/${category.slug}`}
+                        className="block px-4 py-2 text-sm font-medium text-foreground hover:bg-secondary hover:text-accent transition-colors"
+                      >
+                        {category.name}
+                      </Link>
+                      <div className="pl-4">
+                        {category.subProducts.slice(0, 4).map((subProduct) => (
+                          <Link
+                            key={subProduct.slug}
+                            to={`/products/${category.slug}/${subProduct.slug}`}
+                            className="block px-4 py-1.5 text-xs text-muted-foreground hover:bg-secondary hover:text-accent transition-colors"
+                          >
+                            {subProduct.name}
+                          </Link>
+                        ))}
+                        {category.subProducts.length > 4 && (
+                          <Link
+                            to={`/products/${category.slug}`}
+                            className="block px-4 py-1.5 text-xs text-accent hover:bg-secondary transition-colors"
+                          >
+                            View all {category.name.toLowerCase()} →
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {navLinks.slice(1).map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
@@ -94,15 +173,57 @@ const Header = () => {
         {/* Mobile Menu */}
         <div
           className={`lg:hidden overflow-hidden transition-all duration-300 ${
-            isMobileMenuOpen ? "max-h-96 opacity-100 mt-4" : "max-h-0 opacity-0"
+            isMobileMenuOpen ? "max-h-[600px] opacity-100 mt-4" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="bg-background rounded-sm shadow-medium p-6 space-y-4">
-            {navLinks.map((link) => (
+          <div className="bg-background rounded-sm shadow-medium p-6 space-y-2">
+            <Link
+              to="/"
+              className={`block text-base font-medium transition-colors py-2 ${
+                location.pathname === "/" ? "text-accent" : "text-foreground/80"
+              }`}
+            >
+              Home
+            </Link>
+            
+            {/* Mobile Products Accordion */}
+            <div>
+              <button
+                onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
+                className={`flex items-center justify-between w-full text-base font-medium transition-colors py-2 ${
+                  location.pathname.startsWith("/products") ? "text-accent" : "text-foreground/80"
+                }`}
+              >
+                Products
+                <ChevronDown className={`w-4 h-4 transition-transform ${mobileProductsOpen ? "rotate-180" : ""}`} />
+              </button>
+              
+              {mobileProductsOpen && (
+                <div className="pl-4 space-y-1 mt-2">
+                  <Link
+                    to="/products"
+                    className="block text-sm text-muted-foreground hover:text-accent py-1"
+                  >
+                    All Products
+                  </Link>
+                  {productCategories.map((category) => (
+                    <Link
+                      key={category.slug}
+                      to={`/products/${category.slug}`}
+                      className="block text-sm text-muted-foreground hover:text-accent py-1"
+                    >
+                      {category.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {navLinks.slice(1).map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className={`block text-base font-medium transition-colors ${
+                className={`block text-base font-medium transition-colors py-2 ${
                   location.pathname === link.path
                     ? "text-accent"
                     : "text-foreground/80"
