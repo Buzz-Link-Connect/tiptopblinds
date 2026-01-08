@@ -2,7 +2,23 @@ import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { getProductBySlug, productCategories } from "@/data/products";
+import VideoPlaceholder from "@/components/VideoPlaceholder";
+import { getProductBySlug } from "@/data/products";
+
+// Product gallery images
+import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
+import venetianBlindsImg from "@/assets/products/venetian-blinds.jpg";
+import romanBlindsImg from "@/assets/products/roman-blinds.jpg";
+import sheerCurtainsImg from "@/assets/products/sheer-curtains.jpg";
+import plantationShuttersImg from "@/assets/products/plantation-shutters.jpg";
+import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg";
+
+const productGalleryImages: Record<string, string[]> = {
+  blinds: [rollerBlindsImg, venetianBlindsImg, romanBlindsImg],
+  curtains: [sheerCurtainsImg, romanBlindsImg, rollerBlindsImg],
+  shutters: [plantationShuttersImg, venetianBlindsImg, sheerCurtainsImg],
+  awnings: [foldingArmAwningImg, plantationShuttersImg, venetianBlindsImg],
+};
 
 const ProductCategory = () => {
   const { category } = useParams();
@@ -12,6 +28,8 @@ const ProductCategory = () => {
   if (!product) {
     return <Navigate to="/products" replace />;
   }
+
+  const galleryImages = productGalleryImages[category || ""] || [];
 
   return (
     <Layout>
@@ -65,6 +83,17 @@ const ProductCategory = () => {
                 ))}
               </ul>
 
+              {/* Video Placeholder */}
+              <div className="mb-12">
+                <h3 className="heading-subsection text-foreground mb-6">
+                  Why Choose Our {product.name}?
+                </h3>
+                <VideoPlaceholder 
+                  title={`Discover the Benefits of ${product.name}`}
+                  description={`Watch our video guide to learn about the features, styles, and customisation options available for our premium ${product.name.toLowerCase()}.`}
+                />
+              </div>
+
               <h3 className="heading-subsection text-foreground mb-6">
                 Explore Our {product.name} Range
               </h3>
@@ -86,36 +115,65 @@ const ProductCategory = () => {
 
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <div className="sticky top-32 bg-secondary p-8 rounded-sm">
-                <h4 className="font-serif text-xl font-medium text-foreground mb-4">
-                  Ideal For
-                </h4>
-                <ul className="space-y-3 mb-8">
-                  {product.idealFor.map((item) => (
-                    <li key={item} className="text-muted-foreground flex items-center">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent mr-3" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                
-                <div className="divider-brass mb-6" />
-                
-                <p className="text-sm text-muted-foreground mb-6">
-                  Ready to transform your space with our premium {product.name.toLowerCase()}?
-                </p>
-                
-                <Button asChild variant="brass" className="w-full">
-                  <Link to="/contact">
-                    Book Free Measure
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Link>
-                </Button>
+              <div className="sticky top-32 space-y-6">
+                {/* CTA Card */}
+                <div className="bg-secondary p-8 rounded-sm">
+                  <h4 className="font-serif text-xl font-medium text-foreground mb-4">
+                    Ideal For
+                  </h4>
+                  <ul className="space-y-3 mb-8">
+                    {product.idealFor.map((item) => (
+                      <li key={item} className="text-muted-foreground flex items-center">
+                        <span className="w-1.5 h-1.5 rounded-full bg-accent mr-3" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  
+                  <div className="divider-brass mb-6" />
+                  
+                  <p className="text-sm text-muted-foreground mb-6">
+                    Ready to transform your space with our premium {product.name.toLowerCase()}?
+                  </p>
+                  
+                  <Button asChild variant="brass" className="w-full">
+                    <Link to="/contact">
+                      Book Free Measure
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Link>
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Gallery Section */}
+      {galleryImages.length > 0 && (
+        <section className="section-padding bg-secondary">
+          <div className="container mx-auto px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <span className="label-uppercase block mb-4">Inspiration</span>
+              <h2 className="heading-section text-foreground">
+                {product.name} Gallery
+              </h2>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {galleryImages.map((image, index) => (
+                <div key={index} className="aspect-[4/3] overflow-hidden rounded-sm">
+                  <img
+                    src={image}
+                    alt={`${product.name} installation example ${index + 1}`}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="section-padding bg-primary">

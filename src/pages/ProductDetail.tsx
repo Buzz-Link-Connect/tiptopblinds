@@ -2,7 +2,48 @@ import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowRight, Check, ArrowLeft } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import VideoPlaceholder from "@/components/VideoPlaceholder";
 import { getProductBySlug, getSubProductBySlug } from "@/data/products";
+
+// Product images for detail pages
+import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
+import venetianBlindsImg from "@/assets/products/venetian-blinds.jpg";
+import romanBlindsImg from "@/assets/products/roman-blinds.jpg";
+import sheerCurtainsImg from "@/assets/products/sheer-curtains.jpg";
+import plantationShuttersImg from "@/assets/products/plantation-shutters.jpg";
+import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg";
+
+// Map sub-products to their specific images
+const subProductImages: Record<string, string> = {
+  // Blinds
+  "roller-blinds": rollerBlindsImg,
+  "venetian-blinds": venetianBlindsImg,
+  "vertical-blinds": rollerBlindsImg,
+  "roman-blinds": romanBlindsImg,
+  "honeycomb-blinds": rollerBlindsImg,
+  "panel-glide-blinds": rollerBlindsImg,
+  // Curtains
+  "sheer-curtains": sheerCurtainsImg,
+  "blockout-curtains": sheerCurtainsImg,
+  "s-fold-curtains": sheerCurtainsImg,
+  "pinch-pleat-curtains": sheerCurtainsImg,
+  "eyelet-curtains": sheerCurtainsImg,
+  "motorised-curtains": sheerCurtainsImg,
+  // Shutters
+  "basswood-shutters": plantationShuttersImg,
+  "pvc-shutters": plantationShuttersImg,
+  "aluminium-shutters": plantationShuttersImg,
+  "bifold-shutters": plantationShuttersImg,
+  "sliding-shutters": plantationShuttersImg,
+  "specialty-shape-shutters": plantationShuttersImg,
+  // Awnings
+  "folding-arm-awnings": foldingArmAwningImg,
+  "straight-drop-awnings": foldingArmAwningImg,
+  "pivot-arm-awnings": foldingArmAwningImg,
+  "motorised-awnings": foldingArmAwningImg,
+  "outdoor-blinds": foldingArmAwningImg,
+  "cafe-blinds": foldingArmAwningImg,
+};
 
 const ProductDetail = () => {
   const { category, product: productSlug } = useParams();
@@ -14,13 +55,15 @@ const ProductDetail = () => {
     return <Navigate to="/products" replace />;
   }
 
+  const productImage = subProductImages[subProduct.slug] || categoryData.image;
+
   return (
     <Layout>
       {/* Hero */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="absolute inset-0">
           <img
-            src={categoryData.image}
+            src={productImage}
             alt={subProduct.name}
             className="w-full h-full object-cover"
           />
@@ -55,6 +98,15 @@ const ProductDetail = () => {
               <p className="text-body-lg mb-8">
                 {subProduct.description}
               </p>
+
+              {/* Product Image */}
+              <div className="mb-12 rounded-sm overflow-hidden">
+                <img
+                  src={productImage}
+                  alt={subProduct.name}
+                  className="w-full aspect-video object-cover"
+                />
+              </div>
               
               <h3 className="heading-subsection text-foreground mb-6">
                 Features & Benefits
@@ -69,6 +121,17 @@ const ProductDetail = () => {
                   </li>
                 ))}
               </ul>
+
+              {/* Video Placeholder */}
+              <div className="mb-12">
+                <h3 className="heading-subsection text-foreground mb-6">
+                  See {subProduct.name} in Action
+                </h3>
+                <VideoPlaceholder 
+                  title={`${subProduct.name} Benefits Explained`}
+                  description={`Learn about the key features, installation process, and why ${subProduct.name.toLowerCase()} are perfect for your home.`}
+                />
+              </div>
 
               <h3 className="heading-subsection text-foreground mb-6">
                 Other {categoryData.name} Options
