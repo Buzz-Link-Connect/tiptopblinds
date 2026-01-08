@@ -1,0 +1,38 @@
+import { Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import PageTransition from "./PageTransition";
+import Index from "@/pages/Index";
+import Products from "@/pages/Products";
+import ProductCategory from "@/pages/ProductCategory";
+import ProductDetail from "@/pages/ProductDetail";
+import About from "@/pages/About";
+import Gallery from "@/pages/Gallery";
+import Testimonials from "@/pages/Testimonials";
+import Contact from "@/pages/Contact";
+import ServiceAreas from "@/pages/ServiceAreas";
+import SuburbPage from "@/pages/SuburbPage";
+import NotFound from "@/pages/NotFound";
+
+const AnimatedRoutes = () => {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<PageTransition><Index /></PageTransition>} />
+        <Route path="/products" element={<PageTransition><Products /></PageTransition>} />
+        <Route path="/products/:category" element={<PageTransition><ProductCategory /></PageTransition>} />
+        <Route path="/products/:category/:product" element={<PageTransition><ProductDetail /></PageTransition>} />
+        <Route path="/about" element={<PageTransition><About /></PageTransition>} />
+        <Route path="/gallery" element={<PageTransition><Gallery /></PageTransition>} />
+        <Route path="/testimonials" element={<PageTransition><Testimonials /></PageTransition>} />
+        <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
+        <Route path="/service-areas" element={<PageTransition><ServiceAreas /></PageTransition>} />
+        <Route path="/service-areas/:suburb" element={<PageTransition><SuburbPage /></PageTransition>} />
+        <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
+      </Routes>
+    </AnimatePresence>
+  );
+};
+
+export default AnimatedRoutes;
