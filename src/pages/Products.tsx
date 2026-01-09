@@ -1,10 +1,15 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Scale } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { productCategories } from "@/data/products";
+import LazyImage from "@/components/LazyImage";
+import ProductComparison from "@/components/ProductComparison";
 
 const Products = () => {
+  const [isCompareOpen, setIsCompareOpen] = useState(false);
+
   return (
     <Layout>
       {/* Hero */}
@@ -14,10 +19,18 @@ const Products = () => {
           <h1 className="heading-display text-foreground mb-6">
             Premium Window Furnishings
           </h1>
-          <p className="text-body-lg max-w-2xl mx-auto">
+          <p className="text-body-lg max-w-2xl mx-auto mb-8">
             Discover our curated collection of blinds, curtains, shutters, and awnings. 
             Each product is custom-made to perfection.
           </p>
+          <Button
+            onClick={() => setIsCompareOpen(true)}
+            variant="premiumOutline"
+            size="lg"
+          >
+            <Scale className="w-4 h-4 mr-2" />
+            Compare Products
+          </Button>
         </div>
       </section>
 
@@ -34,10 +47,11 @@ const Products = () => {
               >
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                   <Link to={`/products/${product.slug}`} className="block overflow-hidden rounded-sm">
-                    <img
+                    <LazyImage
                       src={product.image}
                       alt={product.name}
                       className="w-full aspect-[4/3] object-cover transition-transform duration-700 hover:scale-105"
+                      placeholderClassName="aspect-[4/3]"
                     />
                   </Link>
                 </div>
@@ -71,14 +85,30 @@ const Products = () => {
           <p className="text-body-lg mb-8 max-w-xl mx-auto">
             Our expert consultants will help you choose the perfect window furnishings for your home.
           </p>
-          <Button asChild variant="brass" size="xl">
-            <Link to="/contact">
-              Book Your Free Consultation
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              onClick={() => setIsCompareOpen(true)}
+              variant="premiumOutline"
+              size="xl"
+            >
+              <Scale className="w-5 h-5 mr-2" />
+              Compare Products
+            </Button>
+            <Button asChild variant="brass" size="xl">
+              <Link to="/contact">
+                Book Your Free Consultation
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
+
+      {/* Product Comparison Modal */}
+      <ProductComparison
+        isOpen={isCompareOpen}
+        onClose={() => setIsCompareOpen(false)}
+      />
     </Layout>
   );
 };
