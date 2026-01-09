@@ -1,5 +1,6 @@
 import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowRight, Check, MapPin, Phone } from "lucide-react";
+import { useEffect } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { getSuburbBySlug, getAllSuburbs } from "@/data/serviceAreas";
@@ -34,20 +35,220 @@ const SuburbProductPage = () => {
     }
   }
   
-  if (!suburb || !subProduct || !category) {
-    return <Navigate to="/service-areas" replace />;
-  }
-
   // Get related products from the same category (excluding current)
-  const relatedProducts = category.subProducts
-    .filter(sp => sp.slug !== productSlug)
-    .slice(0, 3);
+  const relatedProducts = suburb && subProduct && category 
+    ? category.subProducts.filter(sp => sp.slug !== productSlug).slice(0, 3)
+    : [];
 
   // Get nearby suburbs for internal linking
   const allSuburbs = getAllSuburbs();
-  const nearbySuburbs = allSuburbs
-    .filter(s => s.region === suburb.region && s.slug !== suburb.slug)
-    .slice(0, 4);
+  const nearbySuburbs = suburb 
+    ? allSuburbs.filter(s => s.region === suburb.region && s.slug !== suburb.slug).slice(0, 4)
+    : [];
+
+  // JSON-LD Structured Data
+  useEffect(() => {
+    if (!suburb || !subProduct || !category) return;
+
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        // LocalBusiness Schema
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://example.com/#business",
+          "name": "Premium Window Furnishings",
+          "description": `Premium ${subProduct.name} supplier and installer in ${suburb.name}, ${suburb.region}. Serving Melbourne's south-east with quality blinds, curtains, shutters and awnings.`,
+          "url": `https://example.com/service-areas/${suburb.slug}/${productSlug}`,
+          "telephone": "1300123456",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "123 Clayton Road",
+            "addressLocality": "Clayton",
+            "addressRegion": "VIC",
+            "postalCode": "3168",
+            "addressCountry": "AU"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": -37.9254,
+            "longitude": 145.1209
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": suburb.name,
+            "postalCode": suburb.postcode
+          },
+          "priceRange": "$$",
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "Saturday",
+              "opens": "09:00",
+              "closes": "13:00"
+            }
+          ]
+        },
+        // Service Schema
+        {
+          "@type": "Service",
+          "@id": `https://example.com/service-areas/${suburb.slug}/${productSlug}#service`,
+          "name": `${subProduct.name} in ${suburb.name}`,
+          "description": `Professional ${subProduct.name.toLowerCase()} supply and installation in ${suburb.name}, VIC ${suburb.postcode}. Free measure and quote available.`,
+          "provider": {
+            "@id": "https://example.com/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": suburb.name,
+            "postalCode": suburb.postcode,
+            "addressRegion": "VIC",
+            "addressCountry": "AU"
+          },
+          "serviceType": subProduct.name,
+          "category": category.name,
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": `${subProduct.name} Options`,
+            "itemListElement": subProduct.features.map((feature, index) => ({
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": feature
+              },
+              "position": index + 1
+            }))
+          }
+        },
+        // Product Schema
+        {
+          "@type": "Product",
+          "@id": `https://example.com/service-areas/${suburb.slug}/${productSlug}#product`,
+          "name": `${subProduct.name} - ${suburb.name}`,
+          "description": subProduct.description,
+          "category": category.name,
+          "brand": {
+            "@type": "Brand",
+            "name": "Premium Window Furnishings"
+          },
+          "offers": {
+            "@type": "Offer",
+            "availability": "https://schema.org/InStock",
+            "areaServed": {
+              "@type": "City",
+              "name": suburb.name
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "priceCurrency": "AUD"
+            }
+          }
+        },
+        // BreadcrumbList Schema
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://example.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://example.com/service-areas"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": suburb.name,
+              "item": `https://example.com/service-areas/${suburb.slug}`
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": subProduct.name,
+              "item": `https://example.com/service-areas/${suburb.slug}/${productSlug}`
+            }
+          ]
+        },
+        // FAQPage Schema
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": `Do you install ${subProduct.name.toLowerCase()} in ${suburb.name}?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `Yes, we provide professional ${subProduct.name.toLowerCase()} installation throughout ${suburb.name} and the wider ${suburb.region} area. We offer free in-home measure and quote services.`
+              }
+            },
+            {
+              "@type": "Question",
+              "name": `How much do ${subProduct.name.toLowerCase()} cost in ${suburb.name}?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `${subProduct.name} prices vary based on window size, fabric choice, and features. Contact us for a free, no-obligation quote tailored to your ${suburb.name} home.`
+              }
+            },
+            {
+              "@type": "Question",
+              "name": `What types of ${subProduct.name.toLowerCase()} do you offer?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `We offer a wide range of ${subProduct.name.toLowerCase()} with features including: ${subProduct.features.slice(0, 3).join(', ')}. All products are custom-made to your specifications.`
+              }
+            }
+          ]
+        }
+      ]
+    };
+
+    // Create and inject script
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'suburb-product-jsonld';
+    script.textContent = JSON.stringify(jsonLd);
+
+    // Remove existing script if present
+    const existingScript = document.getElementById('suburb-product-jsonld');
+    if (existingScript) {
+      existingScript.remove();
+    }
+
+    document.head.appendChild(script);
+
+    // Update meta tags
+    document.title = `${subProduct.name} in ${suburb.name} | Premium Window Furnishings`;
+    
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 
+        `Premium ${subProduct.name.toLowerCase()} for ${suburb.name} homes. Free measure & quote, professional installation, quality guaranteed. Serving ${suburb.region}.`
+      );
+    }
+
+    // Cleanup on unmount
+    return () => {
+      const scriptToRemove = document.getElementById('suburb-product-jsonld');
+      if (scriptToRemove) {
+        scriptToRemove.remove();
+      }
+    };
+  }, [suburb, subProduct, category, productSlug]);
+
+  if (!suburb || !subProduct || !category) {
+    return <Navigate to="/service-areas" replace />;
+  }
 
   return (
     <Layout>
