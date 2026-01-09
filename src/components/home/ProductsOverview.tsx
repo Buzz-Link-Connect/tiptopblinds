@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { motion, Variants } from "framer-motion";
+import LazyImage from "@/components/LazyImage";
 import blindsImage from "@/assets/blinds-living.jpg";
 import curtainsImage from "@/assets/curtains-dining.jpg";
 import shuttersImage from "@/assets/shutters-bedroom.jpg";
@@ -91,13 +92,18 @@ const ProductsOverview = () => {
                 to={`/products/${product.slug}`}
                 className="group relative aspect-[4/3] overflow-hidden rounded-sm block"
               >
-                <motion.img
-                  src={product.image}
-                  alt={product.name}
-                  className="w-full h-full object-cover"
+                <motion.div
+                  className="w-full h-full"
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.7 }}
-                />
+                >
+                  <LazyImage
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                    placeholderClassName="w-full h-full"
+                  />
+                </motion.div>
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent" />
                 
                 <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8">

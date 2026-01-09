@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import LazyImage from "@/components/LazyImage";
+import Lightbox from "@/components/Lightbox";
 import blindsImage from "@/assets/blinds-living.jpg";
 import curtainsImage from "@/assets/curtains-dining.jpg";
 import shuttersImage from "@/assets/shutters-bedroom.jpg";
@@ -73,12 +75,13 @@ const Gallery = () => {
               <button
                 key={index}
                 onClick={() => setSelectedImage(index)}
-                className="group relative aspect-[4/3] overflow-hidden rounded-sm"
+                className="group relative aspect-[4/3] overflow-hidden rounded-sm cursor-pointer"
               >
-                <img
+                <LazyImage
                   src={image.src}
                   alt={image.alt}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  placeholderClassName="w-full h-full"
                 />
                 <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors duration-300" />
                 <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
@@ -93,26 +96,12 @@ const Gallery = () => {
       </section>
 
       {/* Lightbox */}
-      {selectedImage !== null && (
-        <div 
-          className="fixed inset-0 z-50 bg-primary/95 flex items-center justify-center p-4"
-          onClick={() => setSelectedImage(null)}
-        >
-          <button
-            onClick={() => setSelectedImage(null)}
-            className="absolute top-6 right-6 text-primary-foreground hover:text-accent transition-colors"
-            aria-label="Close"
-          >
-            <X className="w-8 h-8" />
-          </button>
-          <img
-            src={filteredImages[selectedImage].src}
-            alt={filteredImages[selectedImage].alt}
-            className="max-w-full max-h-[80vh] object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
+      <Lightbox
+        images={filteredImages}
+        currentIndex={selectedImage}
+        onClose={() => setSelectedImage(null)}
+        onNavigate={(index) => setSelectedImage(index)}
+      />
 
       {/* CTA */}
       <section className="section-padding bg-primary">

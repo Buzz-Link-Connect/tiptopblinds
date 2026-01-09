@@ -3,6 +3,7 @@ import { ArrowRight, Calendar, Clock, User } from "lucide-react";
 import { useEffect } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import LazyImage from "@/components/LazyImage";
 import { blogPosts, getAllCategories } from "@/data/blogPosts";
 
 const Blog = () => {
@@ -57,11 +58,12 @@ const Blog = () => {
             to={`/blog/${featuredPost.slug}`}
             className="group grid grid-cols-1 lg:grid-cols-2 gap-8 bg-secondary rounded-sm overflow-hidden"
           >
-            <div className="aspect-video lg:aspect-auto bg-muted">
-              <img 
+            <div className="aspect-video lg:aspect-auto bg-muted overflow-hidden">
+              <LazyImage 
                 src={featuredPost.image} 
                 alt={featuredPost.title}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                placeholderClassName="w-full h-full"
               />
             </div>
             <div className="p-8 lg:p-12 flex flex-col justify-center">
@@ -126,10 +128,11 @@ const Blog = () => {
                 className="group bg-secondary rounded-sm overflow-hidden"
               >
                 <div className="aspect-video bg-muted overflow-hidden">
-                  <img 
+                  <LazyImage 
                     src={post.image} 
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    placeholderClassName="w-full h-full"
                   />
                 </div>
                 <div className="p-6">
