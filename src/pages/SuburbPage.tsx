@@ -81,10 +81,10 @@ const SuburbPage = () => {
                       <li key={sp.slug} className="flex items-center text-sm">
                         <Check className="w-4 h-4 text-accent mr-2 flex-shrink-0" />
                         <Link 
-                          to={`/products/${category.slug}/${sp.slug}`}
+                          to={`/service-areas/${suburb.slug}/${sp.slug}`}
                           className="text-foreground hover:text-accent transition-colors"
                         >
-                          {sp.name}
+                          {sp.name} in {suburb.name}
                         </Link>
                       </li>
                     ))}
