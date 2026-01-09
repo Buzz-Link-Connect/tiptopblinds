@@ -1,0 +1,179 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Calendar, Clock, User } from "lucide-react";
+import { useEffect } from "react";
+import Layout from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { blogPosts, getAllCategories } from "@/data/blogPosts";
+
+const Blog = () => {
+  useEffect(() => {
+    document.title = "Blog | Window Furnishing Tips & Guides | Tip Top Blinds";
+    
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 
+        'Expert tips, guides and inspiration for window furnishings. Learn about blinds, curtains, shutters and awnings from Melbourne\'s trusted specialists.'
+      );
+    }
+
+    // Update OG tags
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', 'Blog | Window Furnishing Tips & Guides | Tip Top Blinds');
+    }
+
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute('content', 'Expert tips, guides and inspiration for window furnishings.');
+    }
+  }, []);
+
+  const categories = getAllCategories();
+  const featuredPost = blogPosts[0];
+  const remainingPosts = blogPosts.slice(1);
+
+  return (
+    <Layout>
+      {/* Hero */}
+      <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="label-uppercase block mb-4">Our Blog</span>
+            <h1 className="heading-display text-foreground mb-6">
+              Window Furnishing Tips & Inspiration
+            </h1>
+            <p className="text-body-lg">
+              Expert advice, buying guides, and design inspiration to help you 
+              create beautiful spaces with the perfect window treatments.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Post */}
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8">
+          <Link 
+            to={`/blog/${featuredPost.slug}`}
+            className="group grid grid-cols-1 lg:grid-cols-2 gap-8 bg-secondary rounded-sm overflow-hidden"
+          >
+            <div className="aspect-video lg:aspect-auto bg-muted">
+              <img 
+                src={featuredPost.image} 
+                alt={featuredPost.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="p-8 lg:p-12 flex flex-col justify-center">
+              <span className="label-uppercase text-accent mb-4">{featuredPost.category}</span>
+              <h2 className="heading-section text-foreground mb-4 group-hover:text-accent transition-colors">
+                {featuredPost.title}
+              </h2>
+              <p className="text-body mb-6">
+                {featuredPost.excerpt}
+              </p>
+              <div className="flex items-center gap-6 text-sm text-muted-foreground mb-6">
+                <span className="flex items-center gap-2">
+                  <User className="w-4 h-4" />
+                  {featuredPost.author}
+                </span>
+                <span className="flex items-center gap-2">
+                  <Calendar className="w-4 h-4" />
+                  {new Date(featuredPost.publishedAt).toLocaleDateString('en-AU', { 
+                    day: 'numeric', 
+                    month: 'long', 
+                    year: 'numeric' 
+                  })}
+                </span>
+                <span className="flex items-center gap-2">
+                  <Clock className="w-4 h-4" />
+                  {featuredPost.readTime} min read
+                </span>
+              </div>
+              <span className="text-accent flex items-center">
+                Read Article
+                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="py-8">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="flex flex-wrap gap-3 justify-center">
+            <Button variant="premiumOutline" size="sm" className="bg-accent text-accent-foreground">
+              All Posts
+            </Button>
+            {categories.map((category) => (
+              <Button key={category} variant="premiumOutline" size="sm">
+                {category}
+              </Button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* All Posts */}
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {remainingPosts.map((post) => (
+              <Link 
+                key={post.slug}
+                to={`/blog/${post.slug}`}
+                className="group bg-secondary rounded-sm overflow-hidden"
+              >
+                <div className="aspect-video bg-muted overflow-hidden">
+                  <img 
+                    src={post.image} 
+                    alt={post.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-6">
+                  <span className="label-uppercase text-accent text-xs">{post.category}</span>
+                  <h3 className="font-serif text-lg font-medium text-foreground mt-2 mb-3 group-hover:text-accent transition-colors">
+                    {post.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+                    {post.excerpt}
+                  </p>
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span>{new Date(post.publishedAt).toLocaleDateString('en-AU', { 
+                      day: 'numeric', 
+                      month: 'short', 
+                      year: 'numeric' 
+                    })}</span>
+                    <span>{post.readTime} min read</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section-padding bg-primary">
+        <div className="container mx-auto px-6 lg:px-8 text-center">
+          <h2 className="heading-section text-primary-foreground mb-6">
+            Ready to Transform Your Windows?
+          </h2>
+          <p className="text-lg text-primary-foreground/80 mb-8 max-w-xl mx-auto">
+            Book a free consultation with our experts and bring your window furnishing ideas to life.
+          </p>
+          <Button asChild variant="brass" size="xl">
+            <Link to="/contact">
+              Book Free Consultation
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default Blog;
