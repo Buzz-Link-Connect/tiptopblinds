@@ -1,3 +1,9 @@
+import choosingBlindsImg from "@/assets/blog/choosing-blinds.jpg";
+import plantationShuttersImg from "@/assets/blog/plantation-shutters.jpg";
+import motorisedBlindsImg from "@/assets/blog/motorised-blinds.jpg";
+import curtainsVsBlindsImg from "@/assets/blog/curtains-vs-blinds.jpg";
+import outdoorBlindsImg from "@/assets/blog/outdoor-blinds.jpg";
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -67,7 +73,7 @@ Visit our Clayton showroom to see and touch our full range, or book a free in-ho
     updatedAt: "2024-12-15",
     category: "Buying Guides",
     tags: ["blinds", "buying guide", "home improvement", "interior design"],
-    image: "/placeholder.svg",
+    image: choosingBlindsImg,
     readTime: 5,
   },
   {
@@ -130,7 +136,7 @@ Book a free consultation to see our range and receive a tailored quote.
     updatedAt: "2024-12-10",
     category: "Product Insights",
     tags: ["shutters", "plantation shutters", "home value", "investment"],
-    image: "/placeholder.svg",
+    image: plantationShuttersImg,
     readTime: 6,
   },
   {
@@ -232,7 +238,7 @@ Contact us for a smart home assessment and personalised quote.
     updatedAt: "2024-12-05",
     category: "Technology",
     tags: ["motorised blinds", "smart home", "automation", "technology"],
-    image: "/placeholder.svg",
+    image: motorisedBlindsImg,
     readTime: 7,
   },
   {
@@ -339,7 +345,7 @@ Visit our showroom to see both options and get expert advice tailored to your ho
     updatedAt: "2024-11-28",
     category: "Buying Guides",
     tags: ["curtains", "blinds", "comparison", "interior design"],
-    image: "/placeholder.svg",
+    image: curtainsVsBlindsImg,
     readTime: 6,
   },
   {
@@ -474,7 +480,7 @@ Transform your outdoor area into the living space you've always wanted.
     updatedAt: "2024-11-20",
     category: "Outdoor Living",
     tags: ["outdoor blinds", "awnings", "alfresco", "outdoor living"],
-    image: "/placeholder.svg",
+    image: outdoorBlindsImg,
     readTime: 7,
   },
 ];
