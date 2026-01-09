@@ -1,5 +1,6 @@
 import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowRight, Check, MapPin, Phone } from "lucide-react";
+import { useEffect } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { getSuburbBySlug } from "@/data/serviceAreas";
@@ -9,6 +10,192 @@ const SuburbPage = () => {
   const { suburb: suburbSlug } = useParams();
   
   const suburb = suburbSlug ? getSuburbBySlug(suburbSlug) : undefined;
+
+  // JSON-LD Structured Data & Meta Tags
+  useEffect(() => {
+    if (!suburb) return;
+
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        // LocalBusiness Schema
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://tiptopblinds.com.au/#business",
+          "name": "Tip Top Blinds",
+          "description": `Premium window furnishings supplier and installer in ${suburb.name}, ${suburb.region}. Serving Melbourne's south-east with quality blinds, curtains, shutters and awnings.`,
+          "url": `https://tiptopblinds.com.au/service-areas/${suburb.slug}`,
+          "telephone": "1300123456",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "46-50 Buckland Street",
+            "addressLocality": "Clayton",
+            "addressRegion": "VIC",
+            "postalCode": "3168",
+            "addressCountry": "AU"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": -37.9254,
+            "longitude": 145.1209
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": suburb.name,
+            "postalCode": suburb.postcode
+          },
+          "priceRange": "$$",
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "Saturday",
+              "opens": "09:00",
+              "closes": "13:00"
+            }
+          ]
+        },
+        // Service Schema
+        {
+          "@type": "Service",
+          "@id": `https://tiptopblinds.com.au/service-areas/${suburb.slug}#service`,
+          "name": `Window Furnishings in ${suburb.name}`,
+          "description": `Professional window furnishings supply and installation in ${suburb.name}, VIC ${suburb.postcode}. Free measure and quote available for blinds, curtains, shutters and awnings.`,
+          "provider": {
+            "@id": "https://tiptopblinds.com.au/#business"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": suburb.name,
+            "postalCode": suburb.postcode,
+            "addressRegion": "VIC",
+            "addressCountry": "AU"
+          },
+          "serviceType": "Window Furnishings",
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Window Furnishing Products",
+            "itemListElement": productCategories.map((cat, index) => ({
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": `${cat.name} in ${suburb.name}`
+              },
+              "position": index + 1
+            }))
+          }
+        },
+        // BreadcrumbList Schema
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tiptopblinds.com.au/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas",
+              "item": "https://tiptopblinds.com.au/service-areas"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": suburb.name,
+              "item": `https://tiptopblinds.com.au/service-areas/${suburb.slug}`
+            }
+          ]
+        },
+        // FAQPage Schema
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": `Do you service ${suburb.name}?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `Yes, we provide professional window furnishings services throughout ${suburb.name} and the wider ${suburb.region} area. We offer free in-home measure and quote services.`
+              }
+            },
+            {
+              "@type": "Question",
+              "name": `What products are available in ${suburb.name}?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `We offer a full range of window furnishings in ${suburb.name} including blinds (roller, venetian, vertical, roman), curtains (sheer, blockout, S-fold), plantation shutters, and outdoor awnings.`
+              }
+            },
+            {
+              "@type": "Question",
+              "name": `How do I get a quote in ${suburb.name}?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `Simply contact us to book a free in-home consultation. Our experts will visit your ${suburb.name} home, take measurements, and provide a no-obligation quote tailored to your needs.`
+              }
+            }
+          ]
+        }
+      ]
+    };
+
+    // Create and inject script
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'suburb-jsonld';
+    script.textContent = JSON.stringify(jsonLd);
+
+    // Remove existing script if present
+    const existingScript = document.getElementById('suburb-jsonld');
+    if (existingScript) {
+      existingScript.remove();
+    }
+
+    document.head.appendChild(script);
+
+    // Update meta tags
+    document.title = `Window Furnishings ${suburb.name} | Blinds, Curtains & Shutters | Tip Top Blinds`;
+    
+    // Update meta description
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 
+        `Premium blinds, curtains, shutters & awnings in ${suburb.name}. Free measure & quote, professional installation. Serving ${suburb.region}. Call 1300 123 456.`
+      );
+    }
+
+    // Update OG tags
+    let ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', `Window Furnishings in ${suburb.name} | Tip Top Blinds`);
+    }
+
+    let ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute('content', `Premium blinds, curtains, shutters & awnings in ${suburb.name}. Free measure & quote, professional installation.`);
+    }
+
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.setAttribute('content', `https://tiptopblinds.com.au/service-areas/${suburb.slug}`);
+    }
+
+    // Cleanup on unmount
+    return () => {
+      const scriptToRemove = document.getElementById('suburb-jsonld');
+      if (scriptToRemove) {
+        scriptToRemove.remove();
+      }
+    };
+  }, [suburb]);
   
   if (!suburb) {
     return <Navigate to="/service-areas" replace />;
