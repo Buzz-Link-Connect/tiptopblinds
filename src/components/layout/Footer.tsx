@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -10,9 +11,13 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <h3 className="font-serif text-2xl font-semibold mb-4">
-              Tip Top Blinds
-            </h3>
+            <Link to="/" className="inline-block mb-4">
+              <img 
+                src={logo} 
+                alt="Tip Top Blinds" 
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
             <p className="text-primary-foreground/70 text-sm leading-relaxed mb-6">
               Premium window furnishings for exceptional Australian homes. 
               Crafted with care, installed with precision.
