@@ -9,6 +9,7 @@ const corsHeaders = {
 interface LeadData {
   name: string;
   email: string;
+  phone?: string;
   suburb?: string;
   sourcePage?: string;
 }
@@ -49,6 +50,7 @@ const handler = async (req: Request): Promise<Response> => {
     console.log("Sending lead to GoHighLevel:", {
       name: leadData.name,
       email: leadData.email,
+      phone: leadData.phone,
       suburb: leadData.suburb,
       source: leadData.sourcePage,
     });
@@ -65,6 +67,7 @@ const handler = async (req: Request): Promise<Response> => {
         lastName: leadData.name.split(" ").slice(1).join(" ") || "",
         name: leadData.name,
         email: leadData.email,
+        phone: leadData.phone || "",
         // Custom fields
         suburb: leadData.suburb || "",
         source: leadData.sourcePage || "",
