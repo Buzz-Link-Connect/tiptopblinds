@@ -68,7 +68,7 @@ Quality blinds are an investment in your home. Consider:
 
 Visit our Clayton showroom to see and touch our full range, or book a free in-home consultation where our experts will help you choose the perfect blinds for your home.
     `,
-    author: "Sarah Mitchell",
+    author: "The Tiptop Blinds Team",
     publishedAt: "2024-12-15",
     updatedAt: "2024-12-15",
     category: "Buying Guides",
@@ -131,7 +131,7 @@ For homeowners planning to stay in their property long-term, plantation shutters
 
 Book a free consultation to see our range and receive a tailored quote.
     `,
-    author: "Michael Chen",
+    author: "The Tiptop Blinds Team",
     publishedAt: "2024-12-10",
     updatedAt: "2024-12-10",
     category: "Product Insights",
@@ -233,7 +233,7 @@ Start with high-traffic areas or hard-to-reach windows to experience the benefit
 
 Contact us for a smart home assessment and personalised quote.
     `,
-    author: "David Thompson",
+    author: "The Tiptop Blinds Team",
     publishedAt: "2024-12-05",
     updatedAt: "2024-12-05",
     category: "Technology",
@@ -340,7 +340,7 @@ There's no universal "better" choice—it depends on your needs. Consider:
 
 Visit our showroom to see both options and get expert advice tailored to your home.
     `,
-    author: "Sarah Mitchell",
+    author: "The Tiptop Blinds Team",
     publishedAt: "2024-11-28",
     updatedAt: "2024-11-28",
     category: "Buying Guides",
@@ -475,7 +475,7 @@ Book a free site assessment where we'll:
 
 Transform your outdoor area into the living space you've always wanted.
     `,
-    author: "Michael Chen",
+    author: "The Tiptop Blinds Team",
     publishedAt: "2024-11-20",
     updatedAt: "2024-11-20",
     category: "Outdoor Living",
