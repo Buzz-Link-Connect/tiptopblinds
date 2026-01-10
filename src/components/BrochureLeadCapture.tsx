@@ -35,6 +35,12 @@ const leadSchema = z.object({
     .trim()
     .email({ message: "Please enter a valid email address" })
     .max(255, { message: "Email must be less than 255 characters" }),
+  phone: z
+    .string()
+    .trim()
+    .min(1, { message: "Phone number is required" })
+    .max(20, { message: "Phone number must be less than 20 characters" })
+    .regex(/^[\d\s\-+()]+$/, { message: "Please enter a valid phone number" }),
 });
 
 type LeadFormData = z.infer<typeof leadSchema>;
@@ -63,6 +69,7 @@ const BrochureLeadCapture = ({
     defaultValues: {
       name: "",
       email: "",
+      phone: "",
     },
   });
 
@@ -74,6 +81,7 @@ const BrochureLeadCapture = ({
       const { error } = await supabase.from("brochure_leads").insert({
         name: data.name,
         email: data.email,
+        phone: data.phone,
         suburb: suburb || null,
         source_page: sourcePage || window.location.pathname,
       });
@@ -88,6 +96,7 @@ const BrochureLeadCapture = ({
           body: {
             name: data.name,
             email: data.email,
+            phone: data.phone,
             suburb: suburb || null,
             sourcePage: sourcePage || window.location.pathname,
           },
@@ -179,6 +188,24 @@ const BrochureLeadCapture = ({
                     <Input
                       type="email"
                       placeholder="your@email.com"
+                      {...field}
+                      disabled={isSubmitting}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Phone</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="tel"
+                      placeholder="0412 345 678"
                       {...field}
                       disabled={isSubmitting}
                     />

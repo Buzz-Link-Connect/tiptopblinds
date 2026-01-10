@@ -20,6 +20,7 @@ export type Database = {
           email: string
           id: string
           name: string
+          phone: string | null
           source_page: string | null
           suburb: string | null
         }
@@ -28,6 +29,7 @@ export type Database = {
           email: string
           id?: string
           name: string
+          phone?: string | null
           source_page?: string | null
           suburb?: string | null
         }
@@ -36,6 +38,7 @@ export type Database = {
           email?: string
           id?: string
           name?: string
+          phone?: string | null
           source_page?: string | null
           suburb?: string | null
         }
