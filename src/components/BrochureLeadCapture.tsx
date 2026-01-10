@@ -1,0 +1,186 @@
+import { useState } from "react";
+import { Download } from "lucide-react";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+
+const leadSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, { message: "Name is required" })
+    .max(100, { message: "Name must be less than 100 characters" }),
+  email: z
+    .string()
+    .trim()
+    .email({ message: "Please enter a valid email address" })
+    .max(255, { message: "Email must be less than 255 characters" }),
+});
+
+type LeadFormData = z.infer<typeof leadSchema>;
+
+interface BrochureLeadCaptureProps {
+  suburb?: string;
+  sourcePage?: string;
+  variant?: "default" | "outline" | "premium" | "premiumOutline";
+  size?: "default" | "sm" | "lg" | "xl";
+  className?: string;
+}
+
+const BrochureLeadCapture = ({
+  suburb,
+  sourcePage,
+  variant = "outline",
+  size = "lg",
+  className,
+}: BrochureLeadCaptureProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const form = useForm<LeadFormData>({
+    resolver: zodResolver(leadSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+    },
+  });
+
+  const onSubmit = async (data: LeadFormData) => {
+    setIsSubmitting(true);
+
+    try {
+      const { error } = await supabase.from("brochure_leads").insert({
+        name: data.name,
+        email: data.email,
+        suburb: suburb || null,
+        source_page: sourcePage || window.location.pathname,
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      // Success - trigger download
+      toast({
+        title: "Thank you!",
+        description: "Your brochure download will start shortly.",
+      });
+
+      // Trigger the download
+      const link = document.createElement("a");
+      link.href = "/brochure.pdf";
+      link.download = "TipTop-Blinds-Brochure.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // Reset form and close dialog
+      form.reset();
+      setIsOpen(false);
+    } catch (error) {
+      console.error("Error saving lead:", error);
+      toast({
+        title: "Something went wrong",
+        description: "Please try again or contact us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button variant={variant} size={size} className={className}>
+          <Download className="w-4 h-4 mr-2" />
+          Download Brochure
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle className="font-serif text-2xl">
+            Get Your Free Brochure
+          </DialogTitle>
+          <DialogDescription>
+            Enter your details below and we'll send you our complete product
+            guide featuring our range of blinds, curtains, shutters and awnings.
+          </DialogDescription>
+        </DialogHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Name</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="Your name"
+                      {...field}
+                      disabled={isSubmitting}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="email"
+                      placeholder="your@email.com"
+                      {...field}
+                      disabled={isSubmitting}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button
+              type="submit"
+              variant="premium"
+              className="w-full"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Processing..." : "Download Brochure"}
+            </Button>
+            <p className="text-xs text-muted-foreground text-center">
+              We respect your privacy and will never share your information.
+            </p>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default BrochureLeadCapture;
