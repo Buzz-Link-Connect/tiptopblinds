@@ -14,7 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      brochure_leads: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string
+          source_page: string | null
+          suburb: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          source_page?: string | null
+          suburb?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          source_page?: string | null
+          suburb?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

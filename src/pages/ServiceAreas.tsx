@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPin, Phone, Download } from "lucide-react";
+import { ArrowRight, MapPin, Phone } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { serviceRegions } from "@/data/serviceAreas";
+import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 
 const ServiceAreas = () => {
   return (
@@ -32,12 +33,7 @@ const ServiceAreas = () => {
                 (03) 9548 7744
               </a>
             </Button>
-            <Button asChild variant="outline" size="lg">
-              <a href="/brochure.pdf" download>
-                <Download className="w-4 h-4 mr-2" />
-                Download Brochure
-              </a>
-            </Button>
+            <BrochureLeadCapture sourcePage="service-areas" />
           </div>
         </div>
       </section>
