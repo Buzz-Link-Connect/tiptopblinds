@@ -70,6 +70,7 @@ const BrochureLeadCapture = ({
     setIsSubmitting(true);
 
     try {
+      // Save to database
       const { error } = await supabase.from("brochure_leads").insert({
         name: data.name,
         email: data.email,
@@ -80,6 +81,27 @@ const BrochureLeadCapture = ({
       if (error) {
         throw error;
       }
+
+      // Send to GoHighLevel CRM (fire and forget - don't block download)
+      supabase.functions
+        .invoke("send-to-ghl", {
+          body: {
+            name: data.name,
+            email: data.email,
+            suburb: suburb || null,
+            sourcePage: sourcePage || window.location.pathname,
+          },
+        })
+        .then((response) => {
+          if (response.error) {
+            console.error("GHL sync error:", response.error);
+          } else {
+            console.log("Lead synced to GHL");
+          }
+        })
+        .catch((err) => {
+          console.error("GHL sync failed:", err);
+        });
 
       // Success - trigger download
       toast({
