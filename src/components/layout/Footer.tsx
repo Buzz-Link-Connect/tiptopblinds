@@ -100,10 +100,10 @@ const Footer = () => {
                 <div>
                   <p className="text-sm text-primary-foreground/70">Call Us</p>
                   <a
-                    href="tel:1300123456"
+                    href="tel:0395aborneeded"
                     className="text-sm font-medium hover:text-accent transition-colors"
                   >
-                    1300 123 456
+                    (03) 9548 7744
                   </a>
                 </div>
               </li>
@@ -122,8 +122,9 @@ const Footer = () => {
               <li className="flex items-start space-x-3">
                 <MapPin className="w-4 h-4 mt-1 text-accent" />
                 <div>
-                  <p className="text-sm text-primary-foreground/70">Servicing</p>
-                  <p className="text-sm font-medium">Sydney & Surrounds</p>
+                  <p className="text-sm text-primary-foreground/70">Showroom</p>
+                  <p className="text-sm font-medium">46-50 Buckland Street</p>
+                  <p className="text-sm font-medium">Clayton, VIC 3168</p>
                 </div>
               </li>
             </ul>
