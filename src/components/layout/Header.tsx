@@ -149,11 +149,11 @@ const Header = () => {
           {/* CTA Button */}
           <div className="hidden lg:flex items-center space-x-4">
             <a
-              href="tel:1300123456"
-              className="flex items-center space-x-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              href="tel:0395487744"
+              className="flex items-center space-x-2 text-sm font-semibold text-foreground hover:text-accent transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              <span>1300 123 456</span>
+              <Phone className="w-4 h-4 text-accent" />
+              <span>(03) 9548 7744</span>
             </a>
             <Button asChild variant="premium">
               <Link to="/contact">Book Free Measure</Link>
