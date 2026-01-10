@@ -1,5 +1,5 @@
 import { Link, useParams, Navigate } from "react-router-dom";
-import { ArrowRight, Check, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Check, MapPin, Phone, Download } from "lucide-react";
 import { useEffect } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -225,9 +225,15 @@ const SuburbPage = () => {
                 </Link>
               </Button>
               <Button asChild variant="premiumOutline" size="lg">
-                <a href="tel:1300123456">
+                <a href="tel:0395487744">
                   <Phone className="w-4 h-4 mr-2" />
-                  1300 123 456
+                  (03) 9548 7744
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <a href="/brochure.pdf" download>
+                  <Download className="w-4 h-4 mr-2" />
+                  Download Brochure
                 </a>
               </Button>
             </div>
