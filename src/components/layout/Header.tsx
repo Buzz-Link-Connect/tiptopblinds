@@ -62,7 +62,7 @@ const Header = () => {
             <img 
               src={logo} 
               alt="Tip Top Blinds" 
-              className="h-12 md:h-14 w-auto object-contain"
+              className="h-10 md:h-12 w-auto object-contain brightness-0"
             />
           </Link>
 
