@@ -62,17 +62,19 @@ const handler = async (req: Request): Promise<Response> => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        // Standard GHL contact fields
-        firstName: leadData.name.split(" ")[0],
-        lastName: leadData.name.split(" ").slice(1).join(" ") || "",
-        name: leadData.name,
+        // Standard GHL contact fields (use lowercase for better compatibility)
+        first_name: leadData.name.split(" ")[0],
+        last_name: leadData.name.split(" ").slice(1).join(" ") || "",
+        full_name: leadData.name,
         email: leadData.email,
         phone: leadData.phone || "",
         // Custom fields
-        suburb: leadData.suburb || "",
-        source: leadData.sourcePage || "",
-        leadSource: "Website Brochure Download",
-        timestamp: new Date().toISOString(),
+        customField: {
+          suburb: leadData.suburb || "",
+          source_page: leadData.sourcePage || "",
+          lead_source: "Website Brochure Download",
+        },
+        tags: ["Brochure Download", "Website Lead"],
       }),
     });
 
