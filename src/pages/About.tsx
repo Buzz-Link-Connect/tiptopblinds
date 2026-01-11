@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Award, Users, Heart, Ruler } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import CompanyTimeline from "@/components/about/CompanyTimeline";
 
 const values = [
   {
@@ -35,7 +36,7 @@ const About = () => {
           <div className="max-w-3xl">
             <span className="label-uppercase block mb-4">About Us</span>
             <h1 className="heading-display text-foreground mb-6">
-              Crafting Beautiful Spaces Since 1998
+              Crafting Beautiful Spaces Since 1956
             </h1>
             <p className="text-body-lg">
               For over 70 years, Tip Top Blinds has been the trusted choice for 
@@ -124,6 +125,9 @@ const About = () => {
           </div>
         </div>
       </section>
+
+      {/* Timeline */}
+      <CompanyTimeline />
 
       {/* Commitment */}
       <section className="section-padding">
