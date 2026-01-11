@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { X, Sun, ArrowRight } from "lucide-react";
+import { X, ArrowRight } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
+import awningsPromoImage from "@/assets/awnings-offer-promo.png";
 
 const leadSchema = z.object({
   name: z
@@ -123,7 +124,7 @@ const AwningsOfferPopup = () => {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="sm:max-w-lg p-0 overflow-hidden border-0 bg-transparent shadow-none">
+      <DialogContent className="sm:max-w-4xl p-0 overflow-hidden border-0 bg-transparent shadow-none">
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -141,115 +142,109 @@ const AwningsOfferPopup = () => {
                 <X className="w-5 h-5 text-foreground" />
               </button>
 
-              {/* Header with gradient */}
-              <div className="relative bg-gradient-to-br from-primary via-primary to-charcoal p-8 text-primary-foreground">
-                <div className="absolute top-4 left-4">
-                  <Sun className="w-10 h-10 text-accent opacity-80" />
+              <div className="grid md:grid-cols-2 gap-0">
+                {/* Image side */}
+                <div className="relative">
+                  <img 
+                    src={awningsPromoImage} 
+                    alt="Folding Arm Awnings - Up to $1000 Off" 
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <div className="text-center pt-6">
-                  <span className="inline-block px-3 py-1 bg-accent/20 text-accent-foreground text-xs font-medium uppercase tracking-wider rounded-full mb-3">
-                    Limited Time Offer
-                  </span>
-                  <DialogHeader>
-                    <DialogTitle className="font-serif text-3xl md:text-4xl text-primary-foreground mb-2">
-                      Folding Arm Awnings
-                    </DialogTitle>
-                  </DialogHeader>
-                  <div className="flex items-center justify-center gap-2 mt-2">
-                    <span className="text-lg opacity-80">Save up to</span>
-                    <span className="text-4xl md:text-5xl font-bold text-accent">
-                      $1,000
-                    </span>
-                  </div>
-                  <p className="mt-3 text-sm opacity-90">
-                    Transform your outdoor space with premium awnings
-                  </p>
-                </div>
-              </div>
 
-              {/* Form section */}
-              <div className="p-6 bg-card">
-                <p className="text-center text-muted-foreground text-sm mb-4">
-                  Get your free measure & quote today
-                </p>
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
-                    <FormField
-                      control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-sm">Name</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="Your name"
-                              {...field}
-                              disabled={isSubmitting}
-                              className="h-11"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-sm">Email</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="email"
-                              placeholder="your@email.com"
-                              {...field}
-                              disabled={isSubmitting}
-                              className="h-11"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-sm">Phone</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="tel"
-                              placeholder="0412 345 678"
-                              {...field}
-                              disabled={isSubmitting}
-                              className="h-11"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <Button
-                      type="submit"
-                      variant="premium"
-                      className="w-full h-12 text-base mt-2"
-                      disabled={isSubmitting}
-                    >
-                      {isSubmitting ? (
-                        "Processing..."
-                      ) : (
-                        <>
-                          Claim Your Discount
-                          <ArrowRight className="w-4 h-4 ml-2" />
-                        </>
-                      )}
-                    </Button>
-                    <p className="text-xs text-muted-foreground text-center pt-2">
-                      No obligation • Free measure & quote
+                {/* Form side */}
+                <div className="p-6 md:p-8 bg-card flex flex-col justify-center">
+                  <DialogHeader className="mb-4">
+                    <span className="inline-block px-3 py-1 bg-accent/20 text-accent-foreground text-xs font-medium uppercase tracking-wider rounded-full mb-3 w-fit">
+                      Limited Time Offer
+                    </span>
+                    <DialogTitle className="font-serif text-2xl md:text-3xl text-foreground mb-2">
+                      Claim Your Free Extras
+                    </DialogTitle>
+                    <p className="text-muted-foreground text-sm">
+                      Get a free measure & quote for Folding Arm Awnings
                     </p>
-                  </form>
-                </Form>
+                  </DialogHeader>
+
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Name</FormLabel>
+                            <FormControl>
+                              <Input
+                                placeholder="Your name"
+                                {...field}
+                                disabled={isSubmitting}
+                                className="h-11"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Email</FormLabel>
+                            <FormControl>
+                              <Input
+                                type="email"
+                                placeholder="your@email.com"
+                                {...field}
+                                disabled={isSubmitting}
+                                className="h-11"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-sm">Phone</FormLabel>
+                            <FormControl>
+                              <Input
+                                type="tel"
+                                placeholder="0412 345 678"
+                                {...field}
+                                disabled={isSubmitting}
+                                className="h-11"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button
+                        type="submit"
+                        variant="premium"
+                        className="w-full h-12 text-base mt-2"
+                        disabled={isSubmitting}
+                      >
+                        {isSubmitting ? (
+                          "Processing..."
+                        ) : (
+                          <>
+                            Claim Your Discount
+                            <ArrowRight className="w-4 h-4 ml-2" />
+                          </>
+                        )}
+                      </Button>
+                      <p className="text-xs text-muted-foreground text-center pt-2">
+                        No obligation • Free measure & quote
+                      </p>
+                    </form>
+                  </Form>
+                </div>
               </div>
             </motion.div>
           )}
