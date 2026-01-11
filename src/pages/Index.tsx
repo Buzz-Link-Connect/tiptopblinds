@@ -5,6 +5,8 @@ import ProductsOverview from "@/components/home/ProductsOverview";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import CTASection from "@/components/home/CTASection";
+import AwningsOfferPopup from "@/components/AwningsOfferPopup";
+import ExitIntentPopup from "@/components/ExitIntentPopup";
 
 const Index = () => {
   return (
@@ -15,6 +17,8 @@ const Index = () => {
       <WhyChooseUs />
       <TestimonialsSection />
       <CTASection />
+      <AwningsOfferPopup />
+      <ExitIntentPopup />
     </Layout>
   );
 };
