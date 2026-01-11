@@ -131,6 +131,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true }: AwningsOf
             phone: data.phone,
             suburb: null,
             sourcePage: "Awnings Offer Popup - $1000 Off",
+            formType: "awnings_offer",
           },
         })
         .catch(console.error);
