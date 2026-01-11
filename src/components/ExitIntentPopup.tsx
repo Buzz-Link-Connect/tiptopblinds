@@ -1,0 +1,278 @@
+import { useState, useEffect, useCallback } from "react";
+import { X, Gift, ArrowRight } from "lucide-react";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+import { motion, AnimatePresence } from "framer-motion";
+
+const leadSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, { message: "Name is required" })
+    .max(100, { message: "Name must be less than 100 characters" }),
+  email: z
+    .string()
+    .trim()
+    .email({ message: "Please enter a valid email address" })
+    .max(255, { message: "Email must be less than 255 characters" }),
+  phone: z
+    .string()
+    .trim()
+    .min(1, { message: "Phone number is required" })
+    .max(20, { message: "Phone number must be less than 20 characters" })
+    .regex(/^[\d\s\-+()]+$/, { message: "Please enter a valid phone number" }),
+});
+
+type LeadFormData = z.infer<typeof leadSchema>;
+
+const STORAGE_KEY = "exit_intent_popup_shown";
+
+const ExitIntentPopup = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const form = useForm<LeadFormData>({
+    resolver: zodResolver(leadSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+    },
+  });
+
+  const handleMouseLeave = useCallback((e: MouseEvent) => {
+    // Check if popup has been shown before
+    const hasBeenShown = localStorage.getItem(STORAGE_KEY);
+    if (hasBeenShown) return;
+
+    // Trigger only when mouse moves to the top of the page (exit intent)
+    if (e.clientY <= 10) {
+      setIsOpen(true);
+      localStorage.setItem(STORAGE_KEY, "true");
+    }
+  }, []);
+
+  useEffect(() => {
+    document.addEventListener("mouseleave", handleMouseLeave);
+    return () => document.removeEventListener("mouseleave", handleMouseLeave);
+  }, [handleMouseLeave]);
+
+  const onSubmit = async (data: LeadFormData) => {
+    setIsSubmitting(true);
+
+    try {
+      // Save to database
+      const { error } = await supabase.from("brochure_leads").insert({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        suburb: null,
+        source_page: "Exit Intent Popup",
+      });
+
+      if (error) throw error;
+
+      // Send to GoHighLevel CRM
+      supabase.functions
+        .invoke("send-to-ghl", {
+          body: {
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            suburb: null,
+            sourcePage: "Exit Intent Popup - Special Offer",
+          },
+        })
+        .catch(console.error);
+
+      toast({
+        title: "Thank you!",
+        description: "We'll be in touch shortly with your exclusive offer.",
+      });
+
+      form.reset();
+      setIsOpen(false);
+    } catch (error) {
+      console.error("Error saving lead:", error);
+      toast({
+        title: "Something went wrong",
+        description: "Please try again or contact us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogContent className="sm:max-w-lg p-0 overflow-hidden border-0 bg-transparent shadow-none">
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: -20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: -20 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="relative bg-card rounded-lg overflow-hidden shadow-2xl"
+            >
+              {/* Close button */}
+              <button
+                onClick={() => setIsOpen(false)}
+                className="absolute top-4 right-4 z-20 p-2 rounded-full bg-background/80 hover:bg-background transition-colors"
+              >
+                <X className="w-5 h-5 text-foreground" />
+              </button>
+
+              {/* Header */}
+              <div className="relative bg-gradient-to-br from-accent via-accent to-brass p-8 text-accent-foreground">
+                <div className="absolute top-4 left-4">
+                  <Gift className="w-10 h-10 text-primary opacity-80" />
+                </div>
+                <div className="text-center pt-6">
+                  <span className="inline-block px-3 py-1 bg-primary/20 text-primary text-xs font-medium uppercase tracking-wider rounded-full mb-3">
+                    Wait! Before You Go...
+                  </span>
+                  <DialogHeader>
+                    <DialogTitle className="font-serif text-3xl md:text-4xl text-foreground mb-2">
+                      Don't Miss Out!
+                    </DialogTitle>
+                  </DialogHeader>
+                  <p className="mt-3 text-foreground/80 text-lg">
+                    Get a <span className="font-bold text-primary">FREE consultation</span> and exclusive discounts on your window furnishings
+                  </p>
+                </div>
+              </div>
+
+              {/* Benefits */}
+              <div className="bg-muted/50 px-6 py-4">
+                <div className="flex flex-wrap justify-center gap-4 text-sm">
+                  <span className="flex items-center gap-1.5 text-foreground">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                    Free Measure & Quote
+                  </span>
+                  <span className="flex items-center gap-1.5 text-foreground">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                    Expert Installation
+                  </span>
+                  <span className="flex items-center gap-1.5 text-foreground">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                    5 Year Warranty
+                  </span>
+                </div>
+              </div>
+
+              {/* Form section */}
+              <div className="p-6 bg-card">
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Name</FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="Your name"
+                              {...field}
+                              disabled={isSubmitting}
+                              className="h-11"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Email</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="email"
+                              placeholder="your@email.com"
+                              {...field}
+                              disabled={isSubmitting}
+                              className="h-11"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="phone"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">Phone</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="tel"
+                              placeholder="0412 345 678"
+                              {...field}
+                              disabled={isSubmitting}
+                              className="h-11"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <Button
+                      type="submit"
+                      variant="premium"
+                      className="w-full h-12 text-base mt-2"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? (
+                        "Processing..."
+                      ) : (
+                        <>
+                          Get My Free Quote
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </>
+                      )}
+                    </Button>
+                    <button
+                      type="button"
+                      onClick={() => setIsOpen(false)}
+                      className="w-full text-sm text-muted-foreground hover:text-foreground transition-colors pt-2"
+                    >
+                      No thanks, I'll pay full price
+                    </button>
+                  </form>
+                </Form>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default ExitIntentPopup;
