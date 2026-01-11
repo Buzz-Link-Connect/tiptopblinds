@@ -19,8 +19,8 @@ const features = [
   },
   {
     icon: Award,
-    title: "25+ Years Experience",
-    description: "Trusted by thousands of Australian homeowners for over two decades.",
+    title: "70+ Years Experience",
+    description: "Trusted by thousands of Australian homeowners for over seven decades.",
   },
 ];
 

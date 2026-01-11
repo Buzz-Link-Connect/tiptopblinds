@@ -63,7 +63,7 @@ const WhyChooseUs = () => {
               Why Discerning Homeowners Choose Us
             </h2>
             <p className="text-body-lg mb-8">
-              For over 25 years, we've been transforming Australian homes with 
+              For over 70 years, we've been transforming Australian homes with 
               beautifully crafted window furnishings. Our commitment to quality, 
               service, and attention to detail sets us apart.
             </p>
@@ -113,7 +113,7 @@ const WhyChooseUs = () => {
             viewport={{ once: true, margin: "-100px" }}
           >
             {[
-              { value: "25+", label: "Years Experience" },
+              { value: "70+", label: "Years Experience" },
               { value: "10K+", label: "Happy Customers" },
               { value: "100%", label: "Custom Made" },
               { value: "5★", label: "Average Rating" },
