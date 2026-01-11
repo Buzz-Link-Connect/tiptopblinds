@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -6,12 +7,44 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-interface LeadData {
-  name: string;
-  email: string;
-  phone?: string;
-  suburb?: string;
-  sourcePage?: string;
+// Input validation schema with strict limits
+const LeadSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100, "Name too long"),
+  email: z.string().trim().email("Invalid email format").max(255, "Email too long"),
+  phone: z.string().trim().max(20, "Phone too long").regex(/^[\d\s\-+()]*$/, "Invalid phone format").optional().or(z.literal("")),
+  suburb: z.string().trim().max(100, "Suburb too long").optional().or(z.literal("")),
+  sourcePage: z.string().trim().max(500, "Source page too long").optional().or(z.literal("")),
+});
+
+// Simple in-memory rate limiting (resets on function cold start)
+const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+const RATE_LIMIT_MAX = 10; // Max requests per window
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute window
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const record = rateLimitMap.get(ip);
+
+  if (!record || now > record.resetTime) {
+    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+
+  if (record.count >= RATE_LIMIT_MAX) {
+    return true;
+  }
+
+  record.count++;
+  return false;
+}
+
+// Sanitize string to prevent injection
+function sanitizeString(input: string): string {
+  return input
+    .replace(/[<>]/g, "") // Remove angle brackets
+    .replace(/javascript:/gi, "") // Remove javascript: protocol
+    .replace(/on\w+=/gi, "") // Remove event handlers
+    .trim();
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -21,12 +54,28 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
+    // Rate limiting check
+    const clientIP = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || 
+                     req.headers.get("x-real-ip") || 
+                     "unknown";
+    
+    if (isRateLimited(clientIP)) {
+      console.warn(`Rate limit exceeded for IP: ${clientIP}`);
+      return new Response(
+        JSON.stringify({ error: "Too many requests. Please try again later." }),
+        {
+          status: 429,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
+    }
+
     const webhookUrl = Deno.env.get("GHL_WEBHOOK_URL");
     
     if (!webhookUrl) {
       console.error("GHL_WEBHOOK_URL not configured");
       return new Response(
-        JSON.stringify({ error: "Webhook not configured" }),
+        JSON.stringify({ error: "Service temporarily unavailable" }),
         {
           status: 500,
           headers: { "Content-Type": "application/json", ...corsHeaders },
@@ -34,12 +83,13 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    const leadData: LeadData = await req.json();
-
-    // Validate required fields
-    if (!leadData.name || !leadData.email) {
+    // Parse and validate request body
+    let rawData: unknown;
+    try {
+      rawData = await req.json();
+    } catch {
       return new Response(
-        JSON.stringify({ error: "Name and email are required" }),
+        JSON.stringify({ error: "Invalid request format" }),
         {
           status: 400,
           headers: { "Content-Type": "application/json", ...corsHeaders },
@@ -47,12 +97,36 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
+    // Validate with zod schema
+    const parseResult = LeadSchema.safeParse(rawData);
+    if (!parseResult.success) {
+      console.warn("Validation failed:", parseResult.error.flatten());
+      return new Response(
+        JSON.stringify({ error: "Invalid input. Please check your details and try again." }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
+    }
+
+    const leadData = parseResult.data;
+
+    // Sanitize all string inputs
+    const sanitizedData = {
+      name: sanitizeString(leadData.name),
+      email: sanitizeString(leadData.email),
+      phone: leadData.phone ? sanitizeString(leadData.phone) : "",
+      suburb: leadData.suburb ? sanitizeString(leadData.suburb) : "",
+      sourcePage: leadData.sourcePage ? sanitizeString(leadData.sourcePage) : "",
+    };
+
     console.log("Sending lead to GoHighLevel:", {
-      name: leadData.name,
-      email: leadData.email,
-      phone: leadData.phone,
-      suburb: leadData.suburb,
-      source: leadData.sourcePage,
+      name: sanitizedData.name,
+      email: sanitizedData.email,
+      hasPhone: !!sanitizedData.phone,
+      hasSuburb: !!sanitizedData.suburb,
+      source: sanitizedData.sourcePage,
     });
 
     // Send to GoHighLevel webhook
@@ -63,15 +137,15 @@ const handler = async (req: Request): Promise<Response> => {
       },
       body: JSON.stringify({
         // Standard GHL contact fields (use lowercase for better compatibility)
-        first_name: leadData.name.split(" ")[0],
-        last_name: leadData.name.split(" ").slice(1).join(" ") || "",
-        full_name: leadData.name,
-        email: leadData.email,
-        phone: leadData.phone || "",
+        first_name: sanitizedData.name.split(" ")[0],
+        last_name: sanitizedData.name.split(" ").slice(1).join(" ") || "",
+        full_name: sanitizedData.name,
+        email: sanitizedData.email,
+        phone: sanitizedData.phone,
         // Custom fields
         customField: {
-          suburb: leadData.suburb || "",
-          source_page: leadData.sourcePage || "",
+          suburb: sanitizedData.suburb,
+          source_page: sanitizedData.sourcePage,
           lead_source: "Website Brochure Download",
         },
         tags: ["Brochure Download", "Website Lead"],
@@ -80,9 +154,15 @@ const handler = async (req: Request): Promise<Response> => {
 
     if (!ghlResponse.ok) {
       const errorText = await ghlResponse.text();
-      console.error("GoHighLevel webhook error:", errorText);
+      // Log detailed error server-side only
+      console.error("GoHighLevel webhook error:", {
+        status: ghlResponse.status,
+        statusText: ghlResponse.statusText,
+        error: errorText,
+      });
+      // Return generic error to client
       return new Response(
-        JSON.stringify({ error: "Failed to send to CRM", details: errorText }),
+        JSON.stringify({ error: "Failed to process your request. Please try again or contact support." }),
         {
           status: 500,
           headers: { "Content-Type": "application/json", ...corsHeaders },
@@ -99,10 +179,12 @@ const handler = async (req: Request): Promise<Response> => {
         headers: { "Content-Type": "application/json", ...corsHeaders },
       }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
+    // Log detailed error server-side only
     console.error("Error in send-to-ghl function:", error);
+    // Return generic error to client
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: "An error occurred processing your request. Please try again." }),
       {
         status: 500,
         headers: { "Content-Type": "application/json", ...corsHeaders },
