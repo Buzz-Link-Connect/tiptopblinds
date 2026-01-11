@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { productCategories } from "@/data/products";
 import LazyImage from "@/components/LazyImage";
 import ProductComparison from "@/components/ProductComparison";
+import AwningsOfferPopup from "@/components/AwningsOfferPopup";
 
 const Products = () => {
   const [isCompareOpen, setIsCompareOpen] = useState(false);
@@ -109,6 +110,9 @@ const Products = () => {
         isOpen={isCompareOpen}
         onClose={() => setIsCompareOpen(false)}
       />
+
+      {/* Awnings Offer Popup */}
+      <AwningsOfferPopup triggerDelay={3000} />
     </Layout>
   );
 };
