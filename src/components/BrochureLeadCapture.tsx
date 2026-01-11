@@ -99,6 +99,7 @@ const BrochureLeadCapture = ({
             phone: data.phone,
             suburb: suburb || null,
             sourcePage: sourcePage || window.location.pathname,
+            formType: "brochure",
           },
         })
         .then((response) => {

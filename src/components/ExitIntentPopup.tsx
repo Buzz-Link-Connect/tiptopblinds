@@ -101,6 +101,7 @@ const ExitIntentPopup = () => {
             phone: data.phone,
             suburb: null,
             sourcePage: "Exit Intent Popup - Special Offer",
+            formType: "exit_intent",
           },
         })
         .catch(console.error);
