@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { X, ArrowRight } from "lucide-react";
+import { X, ArrowRight, Clock } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -47,9 +47,38 @@ type LeadFormData = z.infer<typeof leadSchema>;
 
 const STORAGE_KEY = "awnings_offer_popup_shown";
 
-const AwningsOfferPopup = () => {
+// Calculate end of current month for countdown
+const getEndOfMonth = () => {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+};
+
+const calculateTimeLeft = () => {
+  const endDate = getEndOfMonth();
+  const now = new Date();
+  const difference = endDate.getTime() - now.getTime();
+
+  if (difference <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
+
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / 1000 / 60) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
+  };
+};
+
+interface AwningsOfferPopupProps {
+  triggerDelay?: number; // Delay in ms, default 5000
+  showOnLoad?: boolean; // If false, won't auto-trigger (for pages where it should show immediately)
+}
+
+const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true }: AwningsOfferPopupProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
   const { toast } = useToast();
 
   const form = useForm<LeadFormData>({
@@ -61,19 +90,30 @@ const AwningsOfferPopup = () => {
     },
   });
 
+  // Countdown timer
   useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!showOnLoad) return;
+
     // Check if popup has been shown before
     const hasBeenShown = localStorage.getItem(STORAGE_KEY);
     if (hasBeenShown) return;
 
-    // Show popup after 5 seconds
+    // Show popup after delay
     const timer = setTimeout(() => {
       setIsOpen(true);
       localStorage.setItem(STORAGE_KEY, "true");
-    }, 5000);
+    }, triggerDelay);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [triggerDelay, showOnLoad]);
 
   const onSubmit = async (data: LeadFormData) => {
     setIsSubmitting(true);
@@ -166,6 +206,42 @@ const AwningsOfferPopup = () => {
                     </p>
                   </DialogHeader>
 
+                  {/* Countdown Timer */}
+                  <div className="bg-primary/10 rounded-lg p-4 mb-4">
+                    <div className="flex items-center justify-center gap-2 mb-2">
+                      <Clock className="w-4 h-4 text-primary" />
+                      <span className="text-xs font-medium uppercase tracking-wider text-primary">
+                        Offer Ends In
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-4 gap-2 text-center">
+                      <div className="bg-primary rounded-md p-2">
+                        <span className="block text-xl md:text-2xl font-bold text-primary-foreground">
+                          {timeLeft.days}
+                        </span>
+                        <span className="text-[10px] uppercase text-primary-foreground/80">Days</span>
+                      </div>
+                      <div className="bg-primary rounded-md p-2">
+                        <span className="block text-xl md:text-2xl font-bold text-primary-foreground">
+                          {timeLeft.hours.toString().padStart(2, '0')}
+                        </span>
+                        <span className="text-[10px] uppercase text-primary-foreground/80">Hours</span>
+                      </div>
+                      <div className="bg-primary rounded-md p-2">
+                        <span className="block text-xl md:text-2xl font-bold text-primary-foreground">
+                          {timeLeft.minutes.toString().padStart(2, '0')}
+                        </span>
+                        <span className="text-[10px] uppercase text-primary-foreground/80">Mins</span>
+                      </div>
+                      <div className="bg-primary rounded-md p-2">
+                        <span className="block text-xl md:text-2xl font-bold text-primary-foreground">
+                          {timeLeft.seconds.toString().padStart(2, '0')}
+                        </span>
+                        <span className="text-[10px] uppercase text-primary-foreground/80">Secs</span>
+                      </div>
+                    </div>
+                  </div>
+
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
                       <FormField
@@ -179,7 +255,7 @@ const AwningsOfferPopup = () => {
                                 placeholder="Your name"
                                 {...field}
                                 disabled={isSubmitting}
-                                className="h-11"
+                                className="h-10"
                               />
                             </FormControl>
                             <FormMessage />
@@ -198,7 +274,7 @@ const AwningsOfferPopup = () => {
                                 placeholder="your@email.com"
                                 {...field}
                                 disabled={isSubmitting}
-                                className="h-11"
+                                className="h-10"
                               />
                             </FormControl>
                             <FormMessage />
@@ -217,7 +293,7 @@ const AwningsOfferPopup = () => {
                                 placeholder="0412 345 678"
                                 {...field}
                                 disabled={isSubmitting}
-                                className="h-11"
+                                className="h-10"
                               />
                             </FormControl>
                             <FormMessage />
@@ -227,7 +303,7 @@ const AwningsOfferPopup = () => {
                       <Button
                         type="submit"
                         variant="premium"
-                        className="w-full h-12 text-base mt-2"
+                        className="w-full h-11 text-base mt-2"
                         disabled={isSubmitting}
                       >
                         {isSubmitting ? (
@@ -239,7 +315,7 @@ const AwningsOfferPopup = () => {
                           </>
                         )}
                       </Button>
-                      <p className="text-xs text-muted-foreground text-center pt-2">
+                      <p className="text-xs text-muted-foreground text-center pt-1">
                         No obligation • Free measure & quote
                       </p>
                     </form>
