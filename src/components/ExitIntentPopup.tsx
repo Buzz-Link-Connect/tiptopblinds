@@ -126,47 +126,48 @@ const ExitIntentPopup = () => {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="sm:max-w-lg p-0 overflow-hidden border-0 bg-transparent shadow-none">
+      <DialogContent className="max-w-[95vw] sm:max-w-lg max-h-[90vh] p-0 overflow-hidden border-0 bg-transparent shadow-none">
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: -20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: -20 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="relative bg-card rounded-lg overflow-hidden shadow-2xl"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="relative bg-card rounded-lg overflow-hidden shadow-2xl max-h-[85vh] overflow-y-auto"
             >
               {/* Close button */}
               <button
                 onClick={() => setIsOpen(false)}
-                className="absolute top-4 right-4 z-20 p-2 rounded-full bg-background/80 hover:bg-background transition-colors"
+                className="absolute top-2 right-2 z-20 p-2 rounded-full bg-background/80 hover:bg-background transition-colors"
+                aria-label="Close popup"
               >
                 <X className="w-5 h-5 text-foreground" />
               </button>
 
               {/* Header */}
-              <div className="relative bg-gradient-to-br from-accent via-accent to-brass p-8 text-accent-foreground">
-                <div className="absolute top-4 left-4">
-                  <Gift className="w-10 h-10 text-primary opacity-80" />
+              <div className="relative bg-gradient-to-br from-accent via-accent to-brass p-6 md:p-8 text-accent-foreground">
+                <div className="absolute top-3 left-3 md:top-4 md:left-4">
+                  <Gift className="w-8 h-8 md:w-10 md:h-10 text-primary opacity-80" />
                 </div>
-                <div className="text-center pt-6">
-                  <span className="inline-block px-3 py-1 bg-primary/20 text-primary text-xs font-medium uppercase tracking-wider rounded-full mb-3">
+                <div className="text-center pt-4 md:pt-6">
+                  <span className="inline-block px-3 py-1 bg-primary/20 text-primary text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 md:mb-3">
                     Wait! Before You Go...
                   </span>
                   <DialogHeader>
-                    <DialogTitle className="font-serif text-3xl md:text-4xl text-foreground mb-2">
+                    <DialogTitle className="font-serif text-2xl md:text-4xl text-foreground mb-2">
                       Don't Miss Out!
                     </DialogTitle>
                   </DialogHeader>
-                  <p className="mt-3 text-foreground/80 text-lg">
+                  <p className="mt-2 md:mt-3 text-foreground/80 text-base md:text-lg">
                     Get a <span className="font-bold text-primary">FREE consultation</span> and exclusive discounts on your window furnishings
                   </p>
                 </div>
               </div>
 
               {/* Benefits */}
-              <div className="bg-muted/50 px-6 py-4">
-                <div className="flex flex-wrap justify-center gap-4 text-sm">
+              <div className="bg-muted/50 px-4 md:px-6 py-3 md:py-4">
+                <div className="flex flex-wrap justify-center gap-2 md:gap-4 text-xs md:text-sm">
                   <span className="flex items-center gap-1.5 text-foreground">
                     <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                     Free Measure & Quote
@@ -183,21 +184,21 @@ const ExitIntentPopup = () => {
               </div>
 
               {/* Form section */}
-              <div className="p-6 bg-card">
+              <div className="p-5 md:p-6 bg-card">
                 <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2.5 md:space-y-3">
                     <FormField
                       control={form.control}
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm">Name</FormLabel>
+                          <FormLabel className="text-xs md:text-sm">Name</FormLabel>
                           <FormControl>
                             <Input
                               placeholder="Your name"
                               {...field}
                               disabled={isSubmitting}
-                              className="h-11"
+                              className="h-10 md:h-11"
                             />
                           </FormControl>
                           <FormMessage />
@@ -209,14 +210,14 @@ const ExitIntentPopup = () => {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm">Email</FormLabel>
+                          <FormLabel className="text-xs md:text-sm">Email</FormLabel>
                           <FormControl>
                             <Input
                               type="email"
                               placeholder="your@email.com"
                               {...field}
                               disabled={isSubmitting}
-                              className="h-11"
+                              className="h-10 md:h-11"
                             />
                           </FormControl>
                           <FormMessage />
@@ -228,14 +229,14 @@ const ExitIntentPopup = () => {
                       name="phone"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm">Phone</FormLabel>
+                          <FormLabel className="text-xs md:text-sm">Phone</FormLabel>
                           <FormControl>
                             <Input
                               type="tel"
                               placeholder="0412 345 678"
                               {...field}
                               disabled={isSubmitting}
-                              className="h-11"
+                              className="h-10 md:h-11"
                             />
                           </FormControl>
                           <FormMessage />
@@ -245,7 +246,7 @@ const ExitIntentPopup = () => {
                     <Button
                       type="submit"
                       variant="premium"
-                      className="w-full h-12 text-base mt-2"
+                      className="w-full h-11 md:h-12 text-sm md:text-base mt-1 md:mt-2"
                       disabled={isSubmitting}
                     >
                       {isSubmitting ? (
@@ -260,7 +261,7 @@ const ExitIntentPopup = () => {
                     <button
                       type="button"
                       onClick={() => setIsOpen(false)}
-                      className="w-full text-sm text-muted-foreground hover:text-foreground transition-colors pt-2"
+                      className="w-full text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors pt-1 md:pt-2"
                     >
                       No thanks, I'll pay full price
                     </button>

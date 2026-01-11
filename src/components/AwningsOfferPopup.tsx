@@ -162,27 +162,28 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true }: AwningsOf
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="sm:max-w-4xl p-0 overflow-hidden border-0 bg-transparent shadow-none">
+      <DialogContent className="max-w-[95vw] sm:max-w-4xl max-h-[90vh] p-0 overflow-hidden border-0 bg-transparent shadow-none">
         <AnimatePresence>
           {isOpen && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="relative bg-card rounded-lg overflow-hidden shadow-2xl"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="relative bg-card rounded-lg overflow-hidden shadow-2xl max-h-[85vh] overflow-y-auto"
             >
               {/* Close button */}
               <button
                 onClick={() => setIsOpen(false)}
-                className="absolute top-4 right-4 z-20 p-2 rounded-full bg-background/80 hover:bg-background transition-colors"
+                className="absolute top-2 right-2 z-20 p-2 rounded-full bg-background/80 hover:bg-background transition-colors"
+                aria-label="Close popup"
               >
                 <X className="w-5 h-5 text-foreground" />
               </button>
 
-              <div className="grid md:grid-cols-2 gap-0">
+              <div className="flex flex-col md:grid md:grid-cols-2 gap-0">
                 {/* Promotional content side */}
-                <div className="relative bg-gradient-to-br from-secondary via-card to-secondary p-8 md:p-10 flex flex-col justify-center">
+                <div className="relative bg-gradient-to-br from-secondary via-card to-secondary p-6 md:p-10 flex flex-col justify-center">
                   {/* Decorative stripes pattern */}
                   <div className="absolute top-0 right-0 w-24 h-24 opacity-10">
                     <div className="w-full h-full bg-repeating-linear-gradient" style={{
@@ -191,101 +192,101 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true }: AwningsOf
                   </div>
 
                   <div className="relative z-10">
-                    <span className="text-sm font-medium tracking-widest uppercase text-muted-foreground mb-2 block">
+                    <span className="text-xs md:text-sm font-medium tracking-widest uppercase text-muted-foreground mb-2 block">
                       Beat The Heat
                     </span>
                     
-                    <h3 className="font-serif text-lg text-muted-foreground mb-1">
+                    <h3 className="font-serif text-base md:text-lg text-muted-foreground mb-1">
                       Get Up To
                     </h3>
                     
                     <div className="mb-2">
-                      <span className="font-serif text-5xl md:text-6xl font-bold text-primary">
+                      <span className="font-serif text-4xl md:text-6xl font-bold text-primary">
                         $1,000
                       </span>
-                      <span className="font-serif text-3xl md:text-4xl font-bold text-primary ml-2">
+                      <span className="font-serif text-2xl md:text-4xl font-bold text-primary ml-2">
                         OFF
                       </span>
                     </div>
                     
-                    <h2 className="font-serif text-2xl md:text-3xl font-medium text-foreground mb-6">
+                    <h2 className="font-serif text-xl md:text-3xl font-medium text-foreground mb-4 md:mb-6">
                       Folding Arm Awnings
                     </h2>
 
-                    <div className="bg-background/60 rounded-lg p-5 mb-4">
-                      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-3">
+                    <div className="bg-background/60 rounded-lg p-4 md:p-5 mb-3 md:mb-4">
+                      <p className="text-[10px] md:text-xs font-medium uppercase tracking-wider text-muted-foreground mb-2 md:mb-3">
                         For a limited time, we are giving away:
                       </p>
-                      <ul className="space-y-2">
+                      <ul className="space-y-1.5 md:space-y-2">
                         {freeExtras.map((extra) => (
                           <li key={extra} className="flex items-center gap-2">
-                            <span className="flex-shrink-0 w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center">
-                              <Check className="w-3 h-3 text-accent" />
+                            <span className="flex-shrink-0 w-4 h-4 md:w-5 md:h-5 rounded-full bg-accent/20 flex items-center justify-center">
+                              <Check className="w-2.5 h-2.5 md:w-3 md:h-3 text-accent" />
                             </span>
-                            <span className="font-medium text-foreground">{extra}</span>
+                            <span className="font-medium text-sm md:text-base text-foreground">{extra}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <p className="text-xs text-muted-foreground text-center">
+                    <p className="text-[10px] md:text-xs text-muted-foreground text-center">
                       For all Folding Arm Awnings • Valued at up to $1,000
                     </p>
                   </div>
                 </div>
 
                 {/* Form side */}
-                <div className="p-6 md:p-8 bg-card flex flex-col justify-center">
-                  <DialogHeader className="mb-3">
-                    <span className="inline-block px-3 py-1 bg-accent/20 text-accent-foreground text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
+                <div className="p-5 md:p-8 bg-card flex flex-col justify-center">
+                  <DialogHeader className="mb-2 md:mb-3">
+                    <span className="inline-block px-3 py-1 bg-accent/20 text-accent-foreground text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
                       Limited Time Offer
                     </span>
-                    <DialogTitle className="font-serif text-xl md:text-2xl text-foreground mb-1">
+                    <DialogTitle className="font-serif text-lg md:text-2xl text-foreground mb-1">
                       Claim Your Free Extras
                     </DialogTitle>
-                    <p className="text-muted-foreground text-sm">
+                    <p className="text-muted-foreground text-xs md:text-sm">
                       Get a free measure & quote today
                     </p>
                   </DialogHeader>
 
                   {/* Countdown Timer */}
-                  <div className="bg-primary/10 rounded-lg p-3 mb-4">
-                    <div className="flex items-center justify-center gap-2 mb-2">
-                      <Clock className="w-3.5 h-3.5 text-primary" />
-                      <span className="text-[10px] font-medium uppercase tracking-wider text-primary">
+                  <div className="bg-primary/10 rounded-lg p-2.5 md:p-3 mb-3 md:mb-4">
+                    <div className="flex items-center justify-center gap-2 mb-1.5 md:mb-2">
+                      <Clock className="w-3 h-3 md:w-3.5 md:h-3.5 text-primary" />
+                      <span className="text-[9px] md:text-[10px] font-medium uppercase tracking-wider text-primary">
                         Offer Ends In
                       </span>
                     </div>
-                    <div className="grid grid-cols-4 gap-1.5 text-center">
-                      <div className="bg-primary rounded-md py-1.5 px-1">
-                        <span className="block text-lg font-bold text-primary-foreground">
+                    <div className="grid grid-cols-4 gap-1 md:gap-1.5 text-center">
+                      <div className="bg-primary rounded-md py-1 md:py-1.5 px-1">
+                        <span className="block text-sm md:text-lg font-bold text-primary-foreground">
                           {timeLeft.days}
                         </span>
-                        <span className="text-[9px] uppercase text-primary-foreground/80">Days</span>
+                        <span className="text-[8px] md:text-[9px] uppercase text-primary-foreground/80">Days</span>
                       </div>
-                      <div className="bg-primary rounded-md py-1.5 px-1">
-                        <span className="block text-lg font-bold text-primary-foreground">
+                      <div className="bg-primary rounded-md py-1 md:py-1.5 px-1">
+                        <span className="block text-sm md:text-lg font-bold text-primary-foreground">
                           {timeLeft.hours.toString().padStart(2, '0')}
                         </span>
-                        <span className="text-[9px] uppercase text-primary-foreground/80">Hours</span>
+                        <span className="text-[8px] md:text-[9px] uppercase text-primary-foreground/80">Hours</span>
                       </div>
-                      <div className="bg-primary rounded-md py-1.5 px-1">
-                        <span className="block text-lg font-bold text-primary-foreground">
+                      <div className="bg-primary rounded-md py-1 md:py-1.5 px-1">
+                        <span className="block text-sm md:text-lg font-bold text-primary-foreground">
                           {timeLeft.minutes.toString().padStart(2, '0')}
                         </span>
-                        <span className="text-[9px] uppercase text-primary-foreground/80">Mins</span>
+                        <span className="text-[8px] md:text-[9px] uppercase text-primary-foreground/80">Mins</span>
                       </div>
-                      <div className="bg-primary rounded-md py-1.5 px-1">
-                        <span className="block text-lg font-bold text-primary-foreground">
+                      <div className="bg-primary rounded-md py-1 md:py-1.5 px-1">
+                        <span className="block text-sm md:text-lg font-bold text-primary-foreground">
                           {timeLeft.seconds.toString().padStart(2, '0')}
                         </span>
-                        <span className="text-[9px] uppercase text-primary-foreground/80">Secs</span>
+                        <span className="text-[8px] md:text-[9px] uppercase text-primary-foreground/80">Secs</span>
                       </div>
                     </div>
                   </div>
 
                   <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2.5">
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2">
                       <FormField
                         control={form.control}
                         name="name"
@@ -357,9 +358,13 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true }: AwningsOf
                           </>
                         )}
                       </Button>
-                      <p className="text-[10px] text-muted-foreground text-center pt-1">
-                        No obligation • Free measure & quote
-                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setIsOpen(false)}
+                        className="w-full text-[10px] md:text-xs text-muted-foreground hover:text-foreground transition-colors pt-1"
+                      >
+                        No thanks, I'll continue browsing
+                      </button>
                     </form>
                   </Form>
                 </div>
