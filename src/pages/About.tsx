@@ -38,7 +38,7 @@ const About = () => {
               Crafting Beautiful Spaces Since 1998
             </h1>
             <p className="text-body-lg">
-              For over 25 years, Tip Top Blinds has been the trusted choice for 
+              For over 70 years, Tip Top Blinds has been the trusted choice for 
               discerning homeowners seeking premium window furnishings across Sydney 
               and surrounding areas.
             </p>
@@ -76,7 +76,7 @@ const About = () => {
             <div className="bg-secondary p-8 lg:p-12 rounded-sm">
               <div className="grid grid-cols-2 gap-8">
                 <div className="text-center">
-                  <span className="font-serif text-5xl font-medium text-accent block mb-2">25+</span>
+                  <span className="font-serif text-5xl font-medium text-accent block mb-2">70+</span>
                   <span className="text-sm text-muted-foreground">Years of Experience</span>
                 </div>
                 <div className="text-center">
