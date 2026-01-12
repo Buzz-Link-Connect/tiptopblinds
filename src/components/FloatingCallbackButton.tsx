@@ -8,16 +8,12 @@ const FloatingCallbackButton = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Show button after scrolling past the hero section (approx 500px)
-      setIsVisible(window.scrollY > 500);
-    };
+    // Show after a short delay for smooth page load
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+    }, 1500);
 
-    // Check initial scroll position
-    handleScroll();
-    
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

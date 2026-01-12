@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
+    <section className="relative min-h-[90vh] flex items-start pt-32 md:pt-36 overflow-hidden">
       {/* Background Video */}
       <div className="absolute inset-0 bg-background">
         <div className="absolute inset-0 overflow-hidden">
@@ -27,7 +27,7 @@ const HeroSection = () => {
       </div>
 
       {/* Content */}
-      <div className="container relative z-10 mx-auto px-6 lg:px-8 pt-24">
+      <div className="container relative z-10 mx-auto px-6 lg:px-8">
         <div className="max-w-2xl">
           <motion.span 
             className="label-uppercase inline-block mb-6"
