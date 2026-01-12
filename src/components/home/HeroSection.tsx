@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Shield, Award, Clock, Truck } from "lucide-react";
+import { ArrowRight, Shield, Award, Clock, Truck, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 
 const trustBadges = [
+  { icon: Star, text: "500+ 5-Star Reviews", highlight: true },
   { icon: Shield, text: "5 Year Warranty" },
   { icon: Award, text: "70+ Years Experience" },
   { icon: Truck, text: "Free Installation" },
@@ -91,9 +92,13 @@ const HeroSection = () => {
             {trustBadges.map((badge, index) => (
               <div 
                 key={index}
-                className="flex items-center gap-2 bg-background/60 backdrop-blur-sm border border-border/50 rounded-full px-4 py-2"
+                className={`flex items-center gap-2 backdrop-blur-sm border rounded-full px-4 py-2 ${
+                  badge.highlight 
+                    ? 'bg-primary/10 border-primary/30' 
+                    : 'bg-background/60 border-border/50'
+                }`}
               >
-                <badge.icon className="w-4 h-4 text-primary" />
+                <badge.icon className={`w-4 h-4 ${badge.highlight ? 'text-primary fill-primary' : 'text-primary'}`} />
                 <span className="text-sm font-medium text-foreground">{badge.text}</span>
               </div>
             ))}
