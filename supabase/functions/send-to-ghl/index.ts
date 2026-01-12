@@ -179,6 +179,8 @@ const handler = async (req: Request): Promise<Response> => {
         full_name: sanitizedData.name,
         email: sanitizedData.email,
         phone: sanitizedData.phone,
+        // Source field for GHL attribution
+        source: webhookConfig.leadSource,
         // Custom fields
         customField: {
           suburb: sanitizedData.suburb,
