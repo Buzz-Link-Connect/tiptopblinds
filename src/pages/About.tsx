@@ -126,6 +126,45 @@ const About = () => {
         </div>
       </section>
 
+      {/* Showroom Video */}
+      <section className="section-padding bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+              <span className="label-uppercase block mb-4">Visit Us</span>
+              <h2 className="heading-section text-foreground mb-6">
+                Explore Our Melbourne Showroom
+              </h2>
+              <p className="text-body mb-6">
+                Step inside our showroom and discover an extensive range of blinds, 
+                curtains, shutters, and awnings. Our expert team is ready to help you 
+                find the perfect window furnishings for your home.
+              </p>
+              <p className="text-body mb-8">
+                Experience our products firsthand, feel the quality of materials, and 
+                get personalised advice from our experienced consultants.
+              </p>
+              <Button asChild variant="premium" size="lg">
+                <Link to="/contact">
+                  Book a Showroom Visit
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
+            <div className="aspect-video rounded-sm overflow-hidden">
+              <iframe
+                src="https://www.youtube.com/embed/8Cy6mUUlt7k?rel=0&modestbranding=1"
+                title="Visit Melbourne's Best Blinds Showroom"
+                className="w-full h-full"
+                style={{ border: 'none' }}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Timeline */}
       <CompanyTimeline />
 
