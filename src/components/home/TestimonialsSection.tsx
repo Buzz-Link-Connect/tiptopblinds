@@ -1,27 +1,9 @@
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { getHomeTestimonials } from "@/data/testimonials";
 
-const testimonials = [
-  {
-    quote: "The team at Tip Top Blinds transformed our living spaces with beautiful shutters. The quality is exceptional and the installation was flawless. Highly recommend!",
-    author: "Sarah Mitchell",
-    location: "Mosman, NSW",
-    product: "Plantation Shutters",
-  },
-  {
-    quote: "Professional from start to finish. The consultant really understood our vision and helped us choose the perfect curtains. Our home has never looked better.",
-    author: "James & Lisa Chen",
-    location: "Double Bay, NSW",
-    product: "Custom Curtains",
-  },
-  {
-    quote: "Outstanding service and premium quality blinds. The whole process was seamless, from measurement to installation. Worth every penny.",
-    author: "Michael Thompson",
-    location: "Paddington, NSW",
-    product: "Roller Blinds",
-  },
-];
+const testimonials = getHomeTestimonials();
 
 const TestimonialsSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -71,7 +53,7 @@ const TestimonialsSection = () => {
             <Quote className="w-12 h-12 text-accent mx-auto mb-8 opacity-50" />
           </motion.div>
           
-          <div className="relative min-h-[250px] flex items-center justify-center">
+          <div className="relative min-h-[280px] flex items-center justify-center">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={currentIndex}
@@ -83,6 +65,13 @@ const TestimonialsSection = () => {
                 transition={{ duration: 0.5, ease: "easeInOut" }}
                 className="absolute"
               >
+                {/* Star Rating */}
+                <div className="flex justify-center gap-1 mb-6">
+                  {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 text-accent fill-accent" />
+                  ))}
+                </div>
+                
                 <p className="font-serif text-2xl md:text-3xl lg:text-4xl text-primary-foreground leading-relaxed mb-8">
                   "{testimonials[currentIndex].quote}"
                 </p>
