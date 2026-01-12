@@ -2,6 +2,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import BackToTop from "@/components/BackToTop";
 import FloatingBrochureButton from "@/components/FloatingBrochureButton";
+import FloatingCallbackButton from "@/components/FloatingCallbackButton";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -15,6 +16,7 @@ const Layout = ({ children }: LayoutProps) => {
       <Footer />
       <BackToTop />
       <FloatingBrochureButton />
+      <FloatingCallbackButton />
     </div>
   );
 };
