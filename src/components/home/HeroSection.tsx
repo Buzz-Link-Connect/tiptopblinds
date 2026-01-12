@@ -1,15 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Shield, Award, Clock, Truck, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-
-const trustBadges = [
-  { icon: Star, text: "500+ 5-Star Reviews", highlight: true, link: "/testimonials" },
-  { icon: Shield, text: "5 Year Warranty" },
-  { icon: Award, text: "70+ Years Experience" },
-  { icon: Truck, text: "Free Installation" },
-  { icon: Clock, text: "Australian Made" },
-];
 
 const HeroSection = () => {
   return (
@@ -80,44 +72,6 @@ const HeroSection = () => {
             <Button asChild variant="premiumOutline" size="xl">
               <Link to="/products">Explore Our Range</Link>
             </Button>
-          </motion.div>
-
-          {/* Trust Badges */}
-          <motion.div 
-            className="flex flex-wrap gap-4 md:gap-6 mt-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1 }}
-          >
-            {trustBadges.map((badge, index) => {
-              const BadgeContent = (
-                <>
-                  <motion.div
-                    animate={badge.highlight ? { scale: [1, 1.2, 1] } : {}}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <badge.icon className={`w-4 h-4 ${badge.highlight ? 'text-primary fill-primary' : 'text-primary'}`} />
-                  </motion.div>
-                  <span className="text-sm font-medium text-foreground">{badge.text}</span>
-                </>
-              );
-
-              const badgeClasses = `flex items-center gap-2 backdrop-blur-sm border rounded-full px-4 py-2 transition-all duration-300 ${
-                badge.highlight 
-                  ? 'bg-primary/10 border-primary/30 hover:bg-primary/20 hover:border-primary/50 cursor-pointer' 
-                  : 'bg-background/60 border-border/50'
-              }`;
-
-              return badge.link ? (
-                <Link key={index} to={badge.link} className={badgeClasses}>
-                  {BadgeContent}
-                </Link>
-              ) : (
-                <div key={index} className={badgeClasses}>
-                  {BadgeContent}
-                </div>
-              );
-            })}
           </motion.div>
         </div>
       </div>
