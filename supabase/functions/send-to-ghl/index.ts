@@ -46,29 +46,14 @@ const LeadSchema = z.object({
   message: z.string().trim().max(1000, "Message too long").optional().or(z.literal("")),
   sourcePage: z.string().trim().max(500, "Source page too long").optional().or(z.literal("")),
   formType: z.enum(["awnings_offer", "exit_intent", "brochure", "callback", "default"]).optional(),
+  // Honeypot fields - must be empty for legitimate submissions
+  website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
+  company: z.string().max(0, "Bot detected").optional().or(z.literal("")),
 });
 
-// Simple in-memory rate limiting (resets on function cold start)
-const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT_MAX = 10; // Max requests per window
-const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute window
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const record = rateLimitMap.get(ip);
-
-  if (!record || now > record.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-
-  if (record.count >= RATE_LIMIT_MAX) {
-    return true;
-  }
-
-  record.count++;
-  return false;
-}
+// Rate limiting constants
+const RATE_LIMIT_MAX = 10;
+const RATE_LIMIT_WINDOW_SECONDS = 60;
 
 // Sanitize string to prevent injection
 function sanitizeString(input: string): string {
@@ -79,20 +64,89 @@ function sanitizeString(input: string): string {
     .trim();
 }
 
+// Check rate limit using database (persists across cold starts)
+async function checkRateLimit(
+  supabaseUrl: string,
+  serviceKey: string,
+  ip: string,
+  endpoint: string
+): Promise<{ isLimited: boolean; currentCount: number }> {
+  try {
+    // Use fetch directly to call the RPC function to avoid TypeScript generic issues
+    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/check_rate_limit`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": serviceKey,
+        "Authorization": `Bearer ${serviceKey}`,
+      },
+      body: JSON.stringify({
+        p_ip_address: ip,
+        p_endpoint: endpoint,
+        p_max_requests: RATE_LIMIT_MAX,
+        p_window_seconds: RATE_LIMIT_WINDOW_SECONDS,
+      }),
+    });
+
+    if (!response.ok) {
+      console.error("Rate limit check error:", await response.text());
+      // Fail open - allow request if rate limit check fails
+      return { isLimited: false, currentCount: 0 };
+    }
+
+    const data = await response.json();
+    const result = data?.[0];
+    return {
+      isLimited: result?.is_limited ?? false,
+      currentCount: result?.current_count ?? 0,
+    };
+  } catch (err) {
+    console.error("Rate limit check exception:", err);
+    return { isLimited: false, currentCount: 0 };
+  }
+}
+
 const handler = async (req: Request): Promise<Response> => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Initialize Supabase client with service role for rate limiting
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+  if (!supabaseUrl || !supabaseServiceKey) {
+    console.error("Missing Supabase configuration");
+    return new Response(
+      JSON.stringify({ error: "Service temporarily unavailable" }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      }
+    );
+  }
+
   try {
-    // Rate limiting check
+    // Get client IP for rate limiting
     const clientIP = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || 
                      req.headers.get("x-real-ip") || 
                      "unknown";
     
-    if (isRateLimited(clientIP)) {
-      console.warn(`Rate limit exceeded for IP: ${clientIP}`);
+    // Database-backed rate limiting (persists across cold starts)
+    const { isLimited, currentCount } = await checkRateLimit(
+      supabaseUrl,
+      supabaseServiceKey,
+      clientIP,
+      "send-to-ghl"
+    );
+
+    if (isLimited) {
+      console.warn("Rate limit exceeded:", {
+        ip: clientIP.substring(0, 8) + "***", // Partial IP for debugging
+        count: currentCount,
+        endpoint: "send-to-ghl",
+      });
       return new Response(
         JSON.stringify({ error: "Too many requests. Please try again later." }),
         {
@@ -116,9 +170,25 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    // Validate with zod schema
+    // Validate with zod schema (includes honeypot field validation)
     const parseResult = LeadSchema.safeParse(rawData);
     if (!parseResult.success) {
+      // Check if honeypot fields were filled (bot detected)
+      const honeypotError = parseResult.error.errors.find(
+        (e) => e.path[0] === "website" || e.path[0] === "company"
+      );
+      if (honeypotError) {
+        console.warn("Bot detected via honeypot");
+        // Return success to avoid alerting bots
+        return new Response(
+          JSON.stringify({ success: true, message: "Lead received" }),
+          {
+            status: 200,
+            headers: { "Content-Type": "application/json", ...corsHeaders },
+          }
+        );
+      }
+
       console.warn("Validation failed:", parseResult.error.flatten());
       return new Response(
         JSON.stringify({ error: "Invalid input. Please check your details and try again." }),
@@ -130,6 +200,18 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const leadData = parseResult.data;
+
+    // Additional honeypot check - reject if fields have any content
+    if (leadData.website || leadData.company) {
+      console.warn("Bot detected via honeypot content");
+      return new Response(
+        JSON.stringify({ success: true, message: "Lead received" }),
+        {
+          status: 200,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
+    }
     
     // Get webhook config based on form type
     const formType = leadData.formType || "default";
@@ -138,7 +220,7 @@ const handler = async (req: Request): Promise<Response> => {
     // Try form-specific webhook first, fall back to default
     let webhookUrl = Deno.env.get(webhookConfig.envVar);
     if (!webhookUrl && formType !== "default") {
-      console.log(`No specific webhook for ${formType}, falling back to default`);
+      console.info(`No specific webhook for ${formType}, falling back to default`);
       webhookUrl = Deno.env.get("GHL_WEBHOOK_URL");
     }
     
@@ -163,15 +245,21 @@ const handler = async (req: Request): Promise<Response> => {
       sourcePage: leadData.sourcePage ? sanitizeString(leadData.sourcePage) : webhookConfig.leadSource,
     };
 
-    console.log("Sending lead to GoHighLevel:", {
+    // Generate a correlation ID for debugging (no PII in logs)
+    const leadId = crypto.randomUUID().substring(0, 8);
+
+    // Log without PII - only metadata for debugging
+    console.info("Processing lead:", {
+      leadId,
       formType,
-      name: sanitizedData.name,
+      hasName: !!sanitizedData.name,
       hasEmail: !!sanitizedData.email,
       hasPhone: !!sanitizedData.phone,
       hasSuburb: !!sanitizedData.suburb,
       hasMessage: !!sanitizedData.message,
       source: sanitizedData.sourcePage,
       webhookEnv: webhookConfig.envVar,
+      timestamp: new Date().toISOString(),
     });
 
     // Send to GoHighLevel webhook
@@ -203,11 +291,12 @@ const handler = async (req: Request): Promise<Response> => {
 
     if (!ghlResponse.ok) {
       const errorText = await ghlResponse.text();
-      // Log detailed error server-side only
+      // Log detailed error server-side only (no PII)
       console.error("GoHighLevel webhook error:", {
+        leadId,
         status: ghlResponse.status,
         statusText: ghlResponse.statusText,
-        error: errorText,
+        error: errorText.substring(0, 200), // Truncate error
         formType,
       });
       // Return generic error to client
@@ -220,7 +309,7 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    console.log(`Successfully sent ${formType} lead to GoHighLevel`);
+    console.info(`Successfully processed lead:`, { leadId, formType });
 
     return new Response(
       JSON.stringify({ success: true, message: "Lead sent to CRM", formType }),
