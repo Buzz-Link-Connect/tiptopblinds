@@ -102,6 +102,9 @@ const ExitIntentPopup = () => {
             suburb: null,
             sourcePage: "Exit Intent Popup - Special Offer",
             formType: "exit_intent",
+            // Honeypot fields
+            website: (document.getElementById("exit-website") as HTMLInputElement)?.value || "",
+            company: (document.getElementById("exit-company") as HTMLInputElement)?.value || "",
           },
         })
         .catch(console.error);
@@ -259,6 +262,11 @@ const ExitIntentPopup = () => {
                         </>
                       )}
                     </Button>
+                    {/* Honeypot fields - hidden from users, filled by bots */}
+                    <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
+                      <input type="text" id="exit-website" name="website" tabIndex={-1} autoComplete="off" />
+                      <input type="text" id="exit-company" name="company" tabIndex={-1} autoComplete="off" />
+                    </div>
                     <button
                       type="button"
                       onClick={() => setIsOpen(false)}

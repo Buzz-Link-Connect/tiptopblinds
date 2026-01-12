@@ -100,13 +100,14 @@ const BrochureLeadCapture = ({
             suburb: suburb || null,
             sourcePage: sourcePage || window.location.pathname,
             formType: "brochure",
+            // Honeypot fields - will be checked server-side
+            website: (document.getElementById("brochure-website") as HTMLInputElement)?.value || "",
+            company: (document.getElementById("brochure-company") as HTMLInputElement)?.value || "",
           },
         })
         .then((response) => {
           if (response.error) {
             console.error("GHL sync error:", response.error);
-          } else {
-            console.log("Lead synced to GHL");
           }
         })
         .catch((err) => {
@@ -223,6 +224,11 @@ const BrochureLeadCapture = ({
             >
               {isSubmitting ? "Processing..." : "Download Brochure"}
             </Button>
+            {/* Honeypot fields - hidden from users, filled by bots */}
+            <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
+              <input type="text" id="brochure-website" name="website" tabIndex={-1} autoComplete="off" />
+              <input type="text" id="brochure-company" name="company" tabIndex={-1} autoComplete="off" />
+            </div>
             <p className="text-xs text-muted-foreground text-center">
               We respect your privacy and will never share your information.
             </p>

@@ -132,6 +132,9 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true }: AwningsOf
             suburb: null,
             sourcePage: "Awnings Offer Popup - $1000 Off",
             formType: "awnings_offer",
+            // Honeypot fields
+            website: (document.getElementById("awnings-website") as HTMLInputElement)?.value || "",
+            company: (document.getElementById("awnings-company") as HTMLInputElement)?.value || "",
           },
         })
         .catch(console.error);
@@ -359,6 +362,11 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true }: AwningsOf
                           </>
                         )}
                       </Button>
+                      {/* Honeypot fields - hidden from users, filled by bots */}
+                      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
+                        <input type="text" id="awnings-website" name="website" tabIndex={-1} autoComplete="off" />
+                        <input type="text" id="awnings-company" name="company" tabIndex={-1} autoComplete="off" />
+                      </div>
                       <button
                         type="button"
                         onClick={() => setIsOpen(false)}

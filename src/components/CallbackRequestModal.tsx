@@ -77,6 +77,9 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
           message: formData.message.trim(),
           sourcePage: window.location.pathname,
           formType: "callback",
+          // Honeypot fields
+          website: (document.getElementById("callback-website") as HTMLInputElement)?.value || "",
+          company: (document.getElementById("callback-company") as HTMLInputElement)?.value || "",
         },
       });
 
@@ -214,6 +217,12 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
                   </>
                 )}
               </Button>
+
+              {/* Honeypot fields - hidden from users, filled by bots */}
+              <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
+                <input type="text" id="callback-website" name="website" tabIndex={-1} autoComplete="off" />
+                <input type="text" id="callback-company" name="company" tabIndex={-1} autoComplete="off" />
+              </div>
 
               <p className="text-xs text-center text-muted-foreground">
                 Or call us directly: <a href="tel:1300123456" className="text-primary hover:underline font-medium">1300 123 456</a>
