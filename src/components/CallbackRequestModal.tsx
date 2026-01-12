@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Phone, X, Check, Loader2 } from "lucide-react";
+import { Phone, Check, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Dialog,
@@ -26,7 +26,6 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    preferredTime: "",
     message: "",
   });
   const { toast } = useToast();
@@ -34,10 +33,21 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.name || !formData.phone) {
+    if (!formData.name.trim() || !formData.phone.trim()) {
       toast({
         title: "Required fields missing",
         description: "Please enter your name and phone number.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Basic phone validation
+    const phoneRegex = /^[\d\s\-+()]{8,20}$/;
+    if (!phoneRegex.test(formData.phone.trim())) {
+      toast({
+        title: "Invalid phone number",
+        description: "Please enter a valid phone number.",
         variant: "destructive",
       });
       return;
@@ -47,24 +57,41 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
 
     try {
       // Store the callback request in Supabase
-      const { error } = await supabase.from("brochure_leads").insert({
-        name: formData.name,
-        email: `callback-${Date.now()}@placeholder.com`, // Placeholder since email is required
-        phone: formData.phone,
+      const { error: dbError } = await supabase.from("brochure_leads").insert({
+        name: formData.name.trim(),
+        email: `callback-${Date.now()}@callback-request.internal`,
+        phone: formData.phone.trim(),
         source_page: `callback-request:${window.location.pathname}`,
-        suburb: formData.preferredTime ? `Preferred time: ${formData.preferredTime}` : null,
+        suburb: formData.message.trim() || null,
       });
 
-      if (error) throw error;
+      if (dbError) {
+        console.error("Database error:", dbError);
+      }
+
+      // Send to GHL webhook
+      const { error: ghlError } = await supabase.functions.invoke("send-to-ghl", {
+        body: {
+          name: formData.name.trim(),
+          phone: formData.phone.trim(),
+          message: formData.message.trim(),
+          sourcePage: window.location.pathname,
+          formType: "callback",
+        },
+      });
+
+      if (ghlError) {
+        console.error("GHL sync error:", ghlError);
+      }
 
       setIsSuccess(true);
       
       // Reset after showing success
       setTimeout(() => {
-        setFormData({ name: "", phone: "", preferredTime: "", message: "" });
+        setFormData({ name: "", phone: "", message: "" });
         setIsSuccess(false);
         onOpenChange(false);
-      }, 2000);
+      }, 2500);
     } catch (error) {
       console.error("Callback request error:", error);
       toast({
@@ -77,8 +104,17 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
     }
   };
 
+  const handleOpenChange = (newOpen: boolean) => {
+    if (!newOpen) {
+      // Reset state when closing
+      setFormData({ name: "", phone: "", message: "" });
+      setIsSuccess(false);
+    }
+    onOpenChange(newOpen);
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-xl font-display">
@@ -86,7 +122,7 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
             Request a Call Back
           </DialogTitle>
           <DialogDescription>
-            Leave your details and we'll call you back at a time that suits you.
+            Leave your details and we'll call you back shortly.
           </DialogDescription>
         </DialogHeader>
 
@@ -119,46 +155,45 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
               className="space-y-4"
             >
               <div className="space-y-2">
-                <Label htmlFor="callback-name">Your Name *</Label>
+                <Label htmlFor="callback-name">
+                  Your Name <span className="text-destructive">*</span>
+                </Label>
                 <Input
                   id="callback-name"
                   placeholder="John Smith"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  maxLength={100}
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="callback-phone">Phone Number *</Label>
+                <Label htmlFor="callback-phone">
+                  Phone Number <span className="text-destructive">*</span>
+                </Label>
                 <Input
                   id="callback-phone"
                   type="tel"
                   placeholder="0400 000 000"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  maxLength={20}
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="callback-time">Preferred Time (Optional)</Label>
-                <Input
-                  id="callback-time"
-                  placeholder="e.g., Weekday mornings, After 3pm"
-                  value={formData.preferredTime}
-                  onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="callback-message">Message (Optional)</Label>
+                <Label htmlFor="callback-message">
+                  Message <span className="text-muted-foreground text-sm">(Optional)</span>
+                </Label>
                 <Textarea
                   id="callback-message"
                   placeholder="Tell us briefly what you're looking for..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   rows={3}
+                  maxLength={500}
                 />
               </div>
 

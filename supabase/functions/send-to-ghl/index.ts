@@ -24,6 +24,11 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     tags: ["Brochure Download", "Website Lead"],
     leadSource: "Website Brochure Download",
   },
+  "callback": {
+    envVar: "GHL_WEBHOOK_CALLBACK",
+    tags: ["Callback Request", "Website Lead", "Hot Lead"],
+    leadSource: "Website Callback Request",
+  },
   // Fallback for legacy requests without formType
   "default": {
     envVar: "GHL_WEBHOOK_URL",
@@ -35,11 +40,12 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
 // Input validation schema with strict limits
 const LeadSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name too long"),
-  email: z.string().trim().email("Invalid email format").max(255, "Email too long"),
+  email: z.string().trim().email("Invalid email format").max(255, "Email too long").optional().or(z.literal("")),
   phone: z.string().trim().max(20, "Phone too long").regex(/^[\d\s\-+()]*$/, "Invalid phone format").optional().or(z.literal("")),
   suburb: z.string().trim().max(100, "Suburb too long").optional().or(z.literal("")),
+  message: z.string().trim().max(1000, "Message too long").optional().or(z.literal("")),
   sourcePage: z.string().trim().max(500, "Source page too long").optional().or(z.literal("")),
-  formType: z.enum(["awnings_offer", "exit_intent", "brochure", "default"]).optional(),
+  formType: z.enum(["awnings_offer", "exit_intent", "brochure", "callback", "default"]).optional(),
 });
 
 // Simple in-memory rate limiting (resets on function cold start)
@@ -150,18 +156,20 @@ const handler = async (req: Request): Promise<Response> => {
     // Sanitize all string inputs
     const sanitizedData = {
       name: sanitizeString(leadData.name),
-      email: sanitizeString(leadData.email),
+      email: leadData.email ? sanitizeString(leadData.email) : "",
       phone: leadData.phone ? sanitizeString(leadData.phone) : "",
       suburb: leadData.suburb ? sanitizeString(leadData.suburb) : "",
+      message: leadData.message ? sanitizeString(leadData.message) : "",
       sourcePage: leadData.sourcePage ? sanitizeString(leadData.sourcePage) : webhookConfig.leadSource,
     };
 
     console.log("Sending lead to GoHighLevel:", {
       formType,
       name: sanitizedData.name,
-      email: sanitizedData.email,
+      hasEmail: !!sanitizedData.email,
       hasPhone: !!sanitizedData.phone,
       hasSuburb: !!sanitizedData.suburb,
+      hasMessage: !!sanitizedData.message,
       source: sanitizedData.sourcePage,
       webhookEnv: webhookConfig.envVar,
     });
@@ -177,7 +185,7 @@ const handler = async (req: Request): Promise<Response> => {
         first_name: sanitizedData.name.split(" ")[0],
         last_name: sanitizedData.name.split(" ").slice(1).join(" ") || "",
         full_name: sanitizedData.name,
-        email: sanitizedData.email,
+        email: sanitizedData.email || undefined,
         phone: sanitizedData.phone,
         // Source field for GHL attribution
         source: webhookConfig.leadSource,
@@ -187,6 +195,7 @@ const handler = async (req: Request): Promise<Response> => {
           source_page: sanitizedData.sourcePage,
           lead_source: webhookConfig.leadSource,
           form_type: formType,
+          message: sanitizedData.message,
         },
         tags: webhookConfig.tags,
       }),
