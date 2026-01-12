@@ -51,11 +51,18 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Third-party integrations loaded async to reduce blocking and improve security -->
     <script 
       src="https://beta.leadconnectorhq.com/loader.js"  
       data-resources-url="https://beta.leadconnectorhq.com/chat-widget/loader.js" 
-      data-widget-id="68fb2e0abb21f104767757db">
+      data-widget-id="68fb2e0abb21f104767757db"
+      async
+      crossorigin="anonymous">
     </script>
-    <script src="https://link.tiptopblinds.co/js/form_embed.js"></script>
+    <script 
+      src="https://link.tiptopblinds.co/js/form_embed.js"
+      async
+      crossorigin="anonymous">
+    </script>
   </body>
 </html>
