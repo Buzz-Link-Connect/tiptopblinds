@@ -2,25 +2,21 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import heroImage from "@/assets/hero-living-room.jpg";
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Background Image */}
-      <motion.div 
-        className="absolute inset-0"
-        initial={{ scale: 1.1 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-      >
-        <img
-          src={heroImage}
-          alt="Elegant living room with premium window furnishings"
-          className="w-full h-full object-cover"
+      {/* Background Video */}
+      <div className="absolute inset-0">
+        <iframe
+          src="https://www.youtube.com/embed/YmUfvsrlLhs?autoplay=1&mute=1&loop=1&playlist=YmUfvsrlLhs&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+          title="Hero background video"
+          className="absolute w-[300%] h-[300%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+          style={{ border: 'none' }}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-transparent" />
-      </motion.div>
+      </div>
 
       {/* Content */}
       <div className="container relative z-10 mx-auto px-6 lg:px-8 pt-24">
