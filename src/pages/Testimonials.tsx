@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Star, Quote } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
 
 const testimonials = [
   {
@@ -100,6 +101,19 @@ const Testimonials = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Google Reviews Widget */}
+      <section className="section-padding bg-background">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="label-uppercase block mb-4">Verified Reviews</span>
+            <h2 className="heading-section text-foreground">
+              See What Google Says
+            </h2>
+          </div>
+          <GoogleReviewsWidget />
         </div>
       </section>
 
