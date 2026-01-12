@@ -225,7 +225,7 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
               </div>
 
               <p className="text-xs text-center text-muted-foreground">
-                Or call us directly: <a href="tel:1300123456" className="text-primary hover:underline font-medium">1300 123 456</a>
+                Or call us directly: <a href="tel:0395487744" className="text-primary hover:underline font-medium">(03) 9548 7744</a>
               </p>
             </motion.form>
           )}
