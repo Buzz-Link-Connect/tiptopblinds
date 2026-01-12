@@ -1,7 +1,14 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Shield, Award, Clock, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+
+const trustBadges = [
+  { icon: Shield, text: "5 Year Warranty" },
+  { icon: Award, text: "70+ Years Experience" },
+  { icon: Truck, text: "Free Installation" },
+  { icon: Clock, text: "Australian Made" },
+];
 
 const HeroSection = () => {
   return (
@@ -72,6 +79,24 @@ const HeroSection = () => {
             <Button asChild variant="premiumOutline" size="xl">
               <Link to="/products">Explore Our Range</Link>
             </Button>
+          </motion.div>
+
+          {/* Trust Badges */}
+          <motion.div 
+            className="flex flex-wrap gap-4 md:gap-6 mt-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1 }}
+          >
+            {trustBadges.map((badge, index) => (
+              <div 
+                key={index}
+                className="flex items-center gap-2 bg-background/60 backdrop-blur-sm border border-border/50 rounded-full px-4 py-2"
+              >
+                <badge.icon className="w-4 h-4 text-primary" />
+                <span className="text-sm font-medium text-foreground">{badge.text}</span>
+              </div>
+            ))}
           </motion.div>
         </div>
       </div>
