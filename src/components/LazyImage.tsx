@@ -12,6 +12,7 @@ interface LazyImageProps {
 const LazyImage = ({ src, alt, className, placeholderClassName, onClick }: LazyImageProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isInView, setIsInView] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const imgRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,7 +24,7 @@ const LazyImage = ({ src, alt, className, placeholderClassName, onClick }: LazyI
         }
       },
       {
-        rootMargin: "100px",
+        rootMargin: "200px",
         threshold: 0.01,
       }
     );
@@ -37,11 +38,11 @@ const LazyImage = ({ src, alt, className, placeholderClassName, onClick }: LazyI
 
   return (
     <div ref={imgRef} className={cn("relative overflow-hidden", placeholderClassName)} onClick={onClick}>
-      {/* Skeleton placeholder */}
+      {/* Elegant shimmer placeholder */}
       <div
         className={cn(
-          "absolute inset-0 bg-muted animate-pulse transition-opacity duration-500",
-          isLoaded ? "opacity-0" : "opacity-100"
+          "absolute inset-0 bg-gradient-to-r from-muted via-muted/50 to-muted bg-[length:200%_100%] transition-opacity duration-700 ease-out",
+          isLoaded || hasError ? "opacity-0 pointer-events-none" : "opacity-100 animate-shimmer"
         )}
       />
       
@@ -51,11 +52,12 @@ const LazyImage = ({ src, alt, className, placeholderClassName, onClick }: LazyI
           src={src}
           alt={alt}
           className={cn(
-            "transition-opacity duration-500",
-            isLoaded ? "opacity-100" : "opacity-0",
+            "transition-all duration-700 ease-out",
+            isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-[1.02]",
             className
           )}
           onLoad={() => setIsLoaded(true)}
+          onError={() => setHasError(true)}
           loading="lazy"
         />
       )}
