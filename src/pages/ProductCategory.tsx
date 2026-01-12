@@ -85,15 +85,28 @@ const ProductCategory = () => {
                 ))}
               </ul>
 
-              {/* Video Placeholder */}
+              {/* Video Section */}
               <div className="mb-12">
                 <h3 className="heading-subsection text-foreground mb-6">
                   Why Choose Our {product.name}?
                 </h3>
-                <VideoPlaceholder 
-                  title={`Discover the Benefits of ${product.name}`}
-                  description={`Watch our video guide to learn about the features, styles, and customisation options available for our premium ${product.name.toLowerCase()}.`}
-                />
+                {category === "blinds" ? (
+                  <div className="aspect-video rounded-sm overflow-hidden bg-secondary">
+                    <iframe
+                      src="https://www.youtube.com/embed/VZ5_Wbyod10?rel=0&modestbranding=1"
+                      title={`Discover the Best ${product.name} for Your Home`}
+                      className="w-full h-full"
+                      style={{ border: 'none' }}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                ) : (
+                  <VideoPlaceholder 
+                    title={`Discover the Benefits of ${product.name}`}
+                    description={`Watch our video guide to learn about the features, styles, and customisation options available for our premium ${product.name.toLowerCase()}.`}
+                  />
+                )}
               </div>
 
               <h3 className="heading-subsection text-foreground mb-6">
