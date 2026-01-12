@@ -1,16 +1,21 @@
 import { Link, useParams, Navigate } from "react-router-dom";
-import { ArrowRight, Check, MapPin, Phone } from "lucide-react";
-import { useEffect } from "react";
+import { ArrowRight, Check, MapPin, Phone, Star } from "lucide-react";
+import { useEffect, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { getSuburbBySlug } from "@/data/serviceAreas";
 import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
+import { getSuburbTestimonials } from "@/data/testimonials";
+import TestimonialCard from "@/components/TestimonialCard";
 
 const SuburbPage = () => {
   const { suburb: suburbSlug } = useParams();
   
   const suburb = suburbSlug ? getSuburbBySlug(suburbSlug) : undefined;
+  
+  // Memoize testimonials so they don't change on re-renders
+  const testimonials = useMemo(() => getSuburbTestimonials(), []);
 
   // JSON-LD Structured Data & Meta Tags
   useEffect(() => {
@@ -328,6 +333,30 @@ const SuburbPage = () => {
                   {item.description}
                 </p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Reviews */}
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <span className="label-uppercase block mb-4">Customer Reviews</span>
+            <h2 className="heading-section text-foreground mb-4">
+              Trusted by Melbourne Homeowners
+            </h2>
+            <div className="flex justify-center gap-1 mb-2">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-5 h-5 text-primary fill-primary" />
+              ))}
+            </div>
+            <p className="text-muted-foreground">Based on 500+ verified reviews</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((testimonial, index) => (
+              <TestimonialCard key={index} testimonial={testimonial} variant="compact" />
             ))}
           </div>
         </div>
