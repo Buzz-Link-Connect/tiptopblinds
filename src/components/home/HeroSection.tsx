@@ -7,15 +7,23 @@ const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Video */}
-      <div className="absolute inset-0">
-        <iframe
-          src="https://www.youtube.com/embed/YmUfvsrlLhs?autoplay=1&mute=1&loop=1&playlist=YmUfvsrlLhs&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
-          title="Hero background video"
-          className="absolute w-[300%] h-[300%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-          style={{ border: 'none' }}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-transparent" />
+      <div className="absolute inset-0 bg-background">
+        <div className="absolute inset-0 overflow-hidden">
+          <iframe
+            src="https://www.youtube.com/embed/YmUfvsrlLhs?autoplay=1&mute=1&loop=1&playlist=YmUfvsrlLhs&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&vq=hd1080&hd=1"
+            title="Hero background video"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto"
+            style={{ 
+              border: 'none',
+              aspectRatio: '16/9',
+              width: 'max(100%, 177.78vh)',
+              height: 'max(100%, 56.25vw)',
+            }}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          />
+        </div>
+        {/* Darker overlay for better text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/75 to-background/40" />
       </div>
 
       {/* Content */}
