@@ -1,4 +1,4 @@
-import Header from "./Header";
+import MegaMenuHeader from "./MegaMenuHeader";
 import Footer from "./Footer";
 import BackToTop from "@/components/BackToTop";
 import FloatingBrochureButton from "@/components/FloatingBrochureButton";
@@ -11,7 +11,7 @@ interface LayoutProps {
 const Layout = ({ children }: LayoutProps) => {
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      <MegaMenuHeader />
       <main className="flex-1">{children}</main>
       <Footer />
       <BackToTop />

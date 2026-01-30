@@ -1,0 +1,541 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Check, Play, MapPin, Clock, Award, Shield, Star, Truck, Upload } from "lucide-react";
+import Layout from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import TestimonialCard from "@/components/TestimonialCard";
+import { getFeaturedTestimonials } from "@/data/testimonials";
+
+// Premium animated section component with parallax
+const AnimatedSection = ({ 
+  children, 
+  className = "",
+  imageUrl,
+  imagePosition = "right",
+  overlayText = false,
+}: { 
+  children: React.ReactNode; 
+  className?: string;
+  imageUrl?: string;
+  imagePosition?: "left" | "right";
+  overlayText?: boolean;
+}) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+  
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1.1, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  
+  if (imageUrl && overlayText) {
+    return (
+      <motion.section 
+        ref={ref}
+        className={`relative overflow-hidden min-h-[70vh] flex items-center ${className}`}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
+        <motion.div 
+          className="absolute inset-0"
+          style={{ scale }}
+        >
+          <img 
+            src={imageUrl} 
+            alt="" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
+        </motion.div>
+        <div className="container relative z-10 mx-auto px-6 lg:px-8">
+          {children}
+        </div>
+      </motion.section>
+    );
+  }
+  
+  if (imageUrl) {
+    return (
+      <motion.section 
+        ref={ref}
+        className={`section-padding overflow-hidden ${className}`}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center ${imagePosition === "left" ? "lg:flex-row-reverse" : ""}`}>
+            {imagePosition === "left" && (
+              <motion.div 
+                className="relative overflow-hidden rounded-sm aspect-[4/3]"
+                style={{ y }}
+              >
+                <motion.img 
+                  src={imageUrl} 
+                  alt="" 
+                  className="w-full h-full object-cover"
+                  style={{ scale }}
+                />
+                <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <p className="text-xs text-muted-foreground">Sheer Curtains • Melbourne Project</p>
+                </div>
+              </motion.div>
+            )}
+            <div>
+              {children}
+            </div>
+            {imagePosition === "right" && (
+              <motion.div 
+                className="relative overflow-hidden rounded-sm aspect-[4/3]"
+                style={{ y }}
+              >
+                <motion.img 
+                  src={imageUrl} 
+                  alt="" 
+                  className="w-full h-full object-cover"
+                  style={{ scale }}
+                />
+                <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <p className="text-xs text-muted-foreground">Sheer Curtains • Melbourne Project</p>
+                </div>
+              </motion.div>
+            )}
+          </div>
+        </div>
+      </motion.section>
+    );
+  }
+  
+  return (
+    <motion.section 
+      ref={ref}
+      className={`section-padding ${className}`}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8 }}
+    >
+      <div className="container mx-auto px-6 lg:px-8">
+        {children}
+      </div>
+    </motion.section>
+  );
+};
+
+// Video embed component
+const VideoSection = ({ 
+  videoId, 
+  title,
+  className = "" 
+}: { 
+  videoId: string; 
+  title: string;
+  className?: string;
+}) => {
+  return (
+    <div className={`relative aspect-video rounded-sm overflow-hidden group ${className}`}>
+      <iframe
+        src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`}
+        title={title}
+        className="absolute inset-0 w-full h-full"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+      />
+    </div>
+  );
+};
+
+// Trust indicator badge
+const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ className?: string }>; text: string }) => (
+  <div className="flex items-center gap-2 text-primary-foreground/90">
+    <Icon className="w-5 h-5 text-accent" />
+    <span className="text-sm font-medium">{text}</span>
+  </div>
+);
+
+const SheerCurtainsPage = () => {
+  const testimonials = getFeaturedTestimonials("curtains");
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"]
+  });
+  
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  
+  return (
+    <Layout>
+      {/* Hero Section with Parallax Zoom */}
+      <section ref={heroRef} className="relative min-h-[90vh] flex items-center overflow-hidden">
+        <motion.div 
+          className="absolute inset-0"
+          style={{ scale: heroScale }}
+        >
+          {/* Placeholder - replace with actual hero image */}
+          <div className="w-full h-full bg-gradient-to-br from-stone-300 to-stone-400" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/40" />
+        </motion.div>
+        
+        <motion.div 
+          className="container relative z-10 mx-auto px-6 lg:px-8 pt-32"
+          style={{ opacity: heroOpacity }}
+        >
+          <div className="max-w-3xl">
+            <motion.span 
+              className="label-uppercase inline-block mb-4 text-accent"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Melbourne's Sheer Curtain Specialists
+            </motion.span>
+            
+            <motion.h1 
+              className="heading-display text-primary-foreground mb-6"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+            >
+              Sheer Curtains for <em className="italic">Beautiful</em> Melbourne Homes
+            </motion.h1>
+            
+            <motion.p 
+              className="text-xl text-primary-foreground/85 mb-8 max-w-2xl"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.6 }}
+            >
+              Transform your living spaces with custom-made sheer curtains. Expertly measured, 
+              crafted in our Clayton factory, and professionally installed with a 5-year warranty.
+            </motion.p>
+
+            <motion.div 
+              className="flex flex-col sm:flex-row gap-4 mb-10"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.8 }}
+            >
+              <Button asChild variant="brass" size="xl">
+                <Link to="/contact">
+                  Book a Free Measure & Quote
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Link>
+              </Button>
+              <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Link to="/contact">
+                  <MapPin className="w-5 h-5 mr-2" />
+                  Visit Clayton Showroom
+                </Link>
+              </Button>
+            </motion.div>
+            
+            {/* Trust Indicators */}
+            <motion.div 
+              className="flex flex-wrap gap-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 1 }}
+            >
+              <TrustBadge icon={Truck} text="Free Installation" />
+              <TrustBadge icon={Clock} text="70+ Years Experience" />
+              <TrustBadge icon={Shield} text="5 Year Warranty" />
+              <TrustBadge icon={Award} text="Australian Made" />
+            </motion.div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Video Gallery Carousel */}
+      <section className="section-padding-sm bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <span className="label-uppercase block mb-3">See Our Work</span>
+            <h2 className="heading-subsection text-foreground">Sheer Curtain Installations</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <VideoSection videoId="uyq1jJS0vvU" title="Transform Your Space with Beautiful Curtains" />
+            <VideoSection videoId="ioBiDX8-PDw" title="Stunning Curtains for Every Room" />
+            <VideoSection videoId="fQRKdxWM33Q" title="Curtain Styles to Suit Every Room" />
+          </div>
+        </div>
+      </section>
+
+      {/* White Sheer Curtains Section */}
+      <AnimatedSection 
+        imageUrl="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1200"
+        imagePosition="right"
+      >
+        <span className="label-uppercase block mb-4">Most Popular Choice</span>
+        <h2 className="heading-section text-foreground mb-6">
+          White Sheer Curtains for Timeless <em className="italic">Light and Style</em>
+        </h2>
+        <p className="text-body-lg mb-6">
+          White sheer curtains continue to be Melbourne's most sought-after window furnishing. 
+          Whether you're searching for white sheer curtains, white linen curtains, or the popular 
+          white S-fold curtains, shades of white remain the number one choice.
+        </p>
+        <p className="text-body mb-6">
+          For over five years, white curtains have dominated interiors for their ability to make 
+          a space feel brighter, bigger, cleaner and more open. Especially when installed wall-to-wall 
+          and ceiling-to-floor, white sheers enhance the sense of space without competing with your décor.
+        </p>
+        <div className="flex flex-wrap gap-4 mb-8">
+          <Button asChild variant="premium">
+            <Link to="/products/curtains/s-fold-curtains">
+              Explore S-Fold Curtains
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+          </Button>
+        </div>
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Upload className="w-4 h-4 text-accent" />
+          <span>Upload your plans for a free quote</span>
+        </div>
+      </AnimatedSection>
+
+      {/* Showroom CTA - Break up content */}
+      <AnimatedSection 
+        imageUrl="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200"
+        overlayText={true}
+        className=""
+      >
+        <div className="max-w-2xl">
+          <span className="label-uppercase block mb-4 text-accent">Visit Us</span>
+          <h2 className="heading-section text-primary-foreground mb-6">
+            Experience Our Fabrics at the Clayton Showroom
+          </h2>
+          <p className="text-lg text-primary-foreground/80 mb-8">
+            Touch and feel our extensive fabric library. Our design consultants are ready to 
+            help you choose the perfect sheer curtains for your home. See our motorised 8-metre 
+            S-fold display in action.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Button asChild variant="brass" size="lg">
+              <Link to="/contact">
+                <MapPin className="w-5 h-5 mr-2" />
+                Book Showroom Visit
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* Linen Sheer Curtains */}
+      <AnimatedSection 
+        imageUrl="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=1200"
+        imagePosition="left"
+      >
+        <span className="label-uppercase block mb-4">Natural Luxury</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Linen Sheer Curtains – A Natural Fibre Loved in <em className="italic">Melbourne Homes</em>
+        </h2>
+        <p className="text-body-lg mb-6">
+          In 2025, pure linen is the most sought-after fabric for sheer curtains across Melbourne, 
+          favoured by interior designers, architects, and homeowners building or renovating.
+        </p>
+        <p className="text-body mb-6">
+          Linen curtains are made from natural flax fibres, offering a raw, organic beauty that 
+          no synthetic fabric can replicate. The soft crinkle and relaxed drape of linen give it 
+          a unique, lived-in look that linen lovers really appreciate.
+        </p>
+        <ul className="space-y-3 mb-8">
+          {[
+            "Natural flax fibre with organic beauty",
+            "Soft crinkle and relaxed drape",
+            "Beautiful with all heading styles",
+            "James Dunlop Laconia Air, Warwick Linea Portofino available"
+          ].map((feature, i) => (
+            <li key={i} className="flex items-start gap-3">
+              <Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+              <span className="text-foreground">{feature}</span>
+            </li>
+          ))}
+        </ul>
+        <Button asChild variant="premiumOutline">
+          <Link to="/products/curtains">
+            View All Curtain Options
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* Second Video Section */}
+      <section className="section-padding bg-primary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <span className="label-uppercase block mb-4 text-accent">See the Difference</span>
+              <h2 className="heading-section text-primary-foreground mb-6">
+                Watch Our Curtain Transformations
+              </h2>
+              <p className="text-lg text-primary-foreground/80 mb-8">
+                See how our sheer curtains transform Melbourne homes. From modern apartments 
+                to heritage residences, discover the elegance of custom-made window furnishings.
+              </p>
+              <div className="flex items-center gap-6 text-primary-foreground/80">
+                <div className="text-center">
+                  <p className="text-3xl font-serif font-medium text-accent">500+</p>
+                  <p className="text-sm">Happy Customers</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-3xl font-serif font-medium text-accent">70+</p>
+                  <p className="text-sm">Years Experience</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-3xl font-serif font-medium text-accent">5</p>
+                  <p className="text-sm">Year Warranty</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <VideoSection videoId="rVfy5gXgwIA" title="Beautiful Curtains for Every Home" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Linen Blend Section */}
+      <AnimatedSection 
+        imageUrl="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200"
+        imagePosition="right"
+      >
+        <span className="label-uppercase block mb-4">Best Value</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Linen Blend Sheer Curtains – <em className="italic">Affordable Style</em>
+        </h2>
+        <p className="text-body-lg mb-6">
+          Linen blend fabrics are by far the most popular choice for sheer curtains at Tip Top Blinds, 
+          especially among Melbourne homeowners, designers, and architects looking to achieve a 
+          high-end, designer look at an affordable price.
+        </p>
+        <p className="text-body mb-6">
+          These fabrics offer the best of both worlds—the organic texture, natural crinkle, and 
+          sophistication of pure linen sheers, with added durability, stability, and a more 
+          accessible price point.
+        </p>
+        <div className="bg-secondary p-6 rounded-sm mb-8">
+          <p className="text-sm font-medium text-foreground mb-2">Featured in our Clayton Showroom:</p>
+          <p className="text-muted-foreground">
+            Zepel's Allusion cascading from cathedral-height ceiling with a deep 20cm hem, 
+            available in 20+ colours including Pearl, Sesame and Rattan.
+          </p>
+        </div>
+        <Button asChild variant="premium">
+          <Link to="/contact">
+            Get a Free Quote
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* Motorised Curtains */}
+      <AnimatedSection 
+        imageUrl="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1200"
+        imagePosition="left"
+      >
+        <span className="label-uppercase block mb-4">Smart Home Ready</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Motorised Sheer Curtains – Effortless Luxury for <em className="italic">Every Window</em>
+        </h2>
+        <p className="text-body-lg mb-6">
+          All our curtains—whether S-fold, wave fold, pencil pleat, or pinch pleat—can be motorised, 
+          transforming them into electric curtains offering ultimate convenience and luxury.
+        </p>
+        <ul className="space-y-3 mb-8">
+          {[
+            "Control with remote, app, or voice (Siri, Alexa, Google Home)",
+            "Timer and scheduling options for energy efficiency",
+            "Ideal for double-height windows and hard-to-reach areas",
+            "Battery and hardwired options available"
+          ].map((feature, i) => (
+            <li key={i} className="flex items-start gap-3">
+              <Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+              <span className="text-foreground">{feature}</span>
+            </li>
+          ))}
+        </ul>
+        <Button asChild variant="premium">
+          <Link to="/products/curtains/motorised-curtains">
+            Learn About Motorisation
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* Testimonials */}
+      <section className="section-padding bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <span className="label-uppercase block mb-4">Customer Reviews</span>
+            <h2 className="heading-section text-foreground mb-4">
+              What Our Customers Say
+            </h2>
+            <div className="flex justify-center gap-1 mb-2">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-5 h-5 text-primary fill-primary" />
+              ))}
+            </div>
+            <p className="text-muted-foreground">Based on 500+ verified reviews</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((testimonial, index) => (
+              <TestimonialCard key={index} testimonial={testimonial} variant="compact" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="section-padding bg-primary">
+        <div className="container mx-auto px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <h2 className="heading-section text-primary-foreground mb-6">
+              Ready to Transform Your Home?
+            </h2>
+            <p className="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
+              Book your complimentary in-home measure and quote. Our expert consultants will 
+              help you choose the perfect sheer curtains for your space.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+              <Button asChild variant="brass" size="xl">
+                <Link to="/contact">
+                  Book Free Measure & Quote
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Link>
+              </Button>
+              <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Link to="/contact">
+                  Visit Clayton Showroom
+                </Link>
+              </Button>
+            </div>
+            
+            {/* Trust Messages */}
+            <div className="flex flex-wrap justify-center gap-6 text-primary-foreground/70 text-sm">
+              <span>✓ Free measure and installation</span>
+              <span>✓ Family business for 70 years</span>
+              <span>✓ 5 year warranty</span>
+              <span>✓ Australian made</span>
+              <span>✓ Competitive prices</span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default SheerCurtainsPage;
