@@ -72,10 +72,20 @@ const calculateTimeLeft = () => {
 interface AwningsOfferPopupProps {
   triggerDelay?: number;
   showOnLoad?: boolean;
+  externalOpen?: boolean;
+  onExternalOpenChange?: (open: boolean) => void;
 }
 
-const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true }: AwningsOfferPopupProps) => {
+const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpen, onExternalOpenChange }: AwningsOfferPopupProps) => {
   const [isOpen, setIsOpen] = useState(false);
+
+  // Sync with external open state
+  useEffect(() => {
+    if (externalOpen) {
+      setIsOpen(true);
+      onExternalOpenChange?.(false);
+    }
+  }, [externalOpen, onExternalOpenChange]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
   const { toast } = useToast();
