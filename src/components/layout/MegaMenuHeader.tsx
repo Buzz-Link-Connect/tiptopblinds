@@ -305,16 +305,16 @@ const MegaMenuHeader = () => {
           isMobileMenuOpen ? "max-h-[80vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="bg-background border-t border-border/30 p-4 space-y-1">
-          {/* Product Categories First */}
+        {/* Product Categories - Dark background matching desktop */}
+        <div className="bg-[hsl(0_0%_15%)] border-t border-white/10 p-4 space-y-1">
           {productMenuCategories.map((category) => (
             <div key={category.slug}>
               <button
                 onClick={() => setMobileActiveCategory(mobileActiveCategory === category.slug ? null : category.slug)}
-                className="flex items-center justify-between w-full py-3 text-base font-semibold uppercase tracking-wide text-foreground"
+                className="flex items-center justify-between w-full py-3 text-base font-semibold uppercase tracking-wide font-serif text-white/85"
               >
                 {category.name}
-                <ChevronDown className={`w-4 h-4 transition-transform ${mobileActiveCategory === category.slug ? "rotate-180" : ""}`} />
+                <ChevronDown className={`w-4 h-4 text-white/60 transition-transform ${mobileActiveCategory === category.slug ? "rotate-180" : ""}`} />
               </button>
               
               {mobileActiveCategory === category.slug && (
@@ -323,7 +323,7 @@ const MegaMenuHeader = () => {
                     <Link
                       key={sub.name}
                       to={`/products/${sub.slug}`}
-                      className="block py-1.5 text-sm text-muted-foreground hover:text-accent"
+                      className="block py-1.5 text-sm text-white/60 hover:text-white transition-colors"
                     >
                       {sub.name}
                     </Link>
@@ -332,10 +332,10 @@ const MegaMenuHeader = () => {
               )}
             </div>
           ))}
-          
-          <div className="border-t border-border/50 my-3" />
-          
-          {/* Utility Links Below */}
+        </div>
+        
+        {/* Utility Links - Light background */}
+        <div className="bg-background p-4 space-y-1">
           {topNavLinks.map((link) => (
             <Link
               key={link.name}
