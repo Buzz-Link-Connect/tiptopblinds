@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import AwningsOfferPopup from "@/components/AwningsOfferPopup";
 import logo from "@/assets/logo.png";
 
 // Navigation structure based on customer feedback
@@ -140,6 +141,7 @@ const MegaMenuHeader = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileActiveCategory, setMobileActiveCategory] = useState<string | null>(null);
+  const [showOfferPopup, setShowOfferPopup] = useState(false);
   const location = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<number | null>(null);
@@ -191,10 +193,16 @@ const MegaMenuHeader = () => {
     >
       {/* Announcement Bar */}
       <div className="bg-red-700 text-white text-center py-2 px-4">
-        <Link to="/products/blinds/motorised-roller-blinds" className="text-xs sm:text-sm font-semibold uppercase tracking-wide hover:underline">
+        <button
+          onClick={() => setShowOfferPopup(true)}
+          className="text-xs sm:text-sm font-semibold uppercase tracking-wide hover:underline"
+        >
           🔥 Limited Time: 40% Off Motorisation Sale — Shop Now
-        </Link>
+        </button>
       </div>
+
+      {/* Offer Popup triggered from announcement bar */}
+      <AwningsOfferPopup showOnLoad={false} externalOpen={showOfferPopup} onExternalOpenChange={setShowOfferPopup} />
 
       {/* Top Row - Utility Navigation */}
       <div className="border-b border-border/50">
