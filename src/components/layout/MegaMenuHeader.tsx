@@ -94,6 +94,8 @@ const productMenuCategories = [
       { name: "Dutch Hood", slug: "awnings/dutch-hood" },
       { name: "Wedge Awning", slug: "awnings/wedge-awning" },
       { name: "Motorised Awnings", slug: "awnings/motorised-awnings" },
+      { name: "Bow Awning", slug: "awnings/bow-awning" },
+      { name: "French Canopy", slug: "awnings/french-canopy" },
     ],
   },
   {
