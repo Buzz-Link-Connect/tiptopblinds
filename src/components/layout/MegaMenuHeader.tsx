@@ -105,6 +105,7 @@ const productMenuCategories = [
       { name: "Bi-fold Shutters", slug: "shutters/bifold-shutters" },
       { name: "Sliding Shutters", slug: "shutters/sliding-shutters" },
       { name: "Specialty Shape Shutters", slug: "shutters/specialty-shape-shutters" },
+      { name: "Outdoor Shutters", slug: "shutters/outdoor-shutters" },
     ],
   },
   {
