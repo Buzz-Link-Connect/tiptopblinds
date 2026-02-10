@@ -10,7 +10,7 @@ const consultOptions = [
     description:
       "Experience our full range in person. Explore the latest trends, touch premium fabrics, and get expert advice in our designer showroom in Clayton.",
     cta: "Book a Showroom Visit",
-    link: "/contact",
+    link: "/showroom",
   },
   {
     icon: Home,

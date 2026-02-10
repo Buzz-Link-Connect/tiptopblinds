@@ -17,6 +17,7 @@ import SuburbProductPage from "@/pages/SuburbProductPage";
 import Blog from "@/pages/Blog";
 import BlogPost from "@/pages/BlogPost";
 import NotFound from "@/pages/NotFound";
+import Showroom from "@/pages/Showroom";
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -35,6 +36,7 @@ const AnimatedRoutes = () => {
         <Route path="/gallery" element={<PageTransition><Gallery /></PageTransition>} />
         <Route path="/testimonials" element={<PageTransition><Testimonials /></PageTransition>} />
         <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
+        <Route path="/showroom" element={<PageTransition><Showroom /></PageTransition>} />
         <Route path="/service-areas" element={<PageTransition><ServiceAreas /></PageTransition>} />
         <Route path="/service-areas/:suburb" element={<PageTransition><SuburbPage /></PageTransition>} />
         <Route path="/service-areas/:suburb/:product" element={<PageTransition><SuburbProductPage /></PageTransition>} />
