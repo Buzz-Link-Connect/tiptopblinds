@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Play, MapPin, Clock, Award, Shield, Star, Truck, Upload } from "lucide-react";
+import { ArrowRight, Check, Play, MapPin, Clock, Award, Shield, Star, Truck, Upload, ChevronLeft, ChevronRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useCallback, useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import heroBanner from "@/assets/hero-banner.jpg";
@@ -159,6 +160,63 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
   </div>
 );
 
+const videos = [
+  { videoId: "uyq1jJS0vvU", title: "Transform Your Space with Beautiful Curtains" },
+  { videoId: "ioBiDX8-PDw", title: "Stunning Curtains for Every Room" },
+  { videoId: "fQRKdxWM33Q", title: "Curtain Styles to Suit Every Room" },
+  { videoId: "rVfy5gXgwIA", title: "Beautiful Curtains for Every Home" },
+  { videoId: "VVGVinom1B8", title: "As Seen On The Block" },
+];
+
+const VideoCarousel = () => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", slidesToScroll: 1 });
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+  }, [emblaApi, onSelect]);
+
+  return (
+    <div className="relative">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex gap-6">
+          {videos.map((video) => (
+            <div key={video.videoId} className="flex-[0_0_100%] min-w-0 md:flex-[0_0_48%] lg:flex-[0_0_31.5%]">
+              <VideoSection videoId={video.videoId} title={video.title} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <button
+        onClick={() => emblaApi?.scrollPrev()}
+        className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-background shadow-md flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground transition-colors disabled:opacity-30"
+        disabled={!canScrollPrev}
+        aria-label="Previous videos"
+      >
+        <ChevronLeft className="w-5 h-5" />
+      </button>
+      <button
+        onClick={() => emblaApi?.scrollNext()}
+        className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-background shadow-md flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground transition-colors disabled:opacity-30"
+        disabled={!canScrollNext}
+        aria-label="Next videos"
+      >
+        <ChevronRight className="w-5 h-5" />
+      </button>
+    </div>
+  );
+};
+
 const SheerCurtainsPage = () => {
   const testimonials = getFeaturedTestimonials("curtains");
   const heroRef = useRef(null);
@@ -265,11 +323,7 @@ const SheerCurtainsPage = () => {
             <span className="label-uppercase block mb-3">See Our Work</span>
             <h2 className="heading-subsection text-foreground">Sheer Curtain Installations</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <VideoSection videoId="uyq1jJS0vvU" title="Transform Your Space with Beautiful Curtains" />
-            <VideoSection videoId="ioBiDX8-PDw" title="Stunning Curtains for Every Room" />
-            <VideoSection videoId="fQRKdxWM33Q" title="Curtain Styles to Suit Every Room" />
-          </div>
+          <VideoCarousel />
         </div>
       </section>
 
