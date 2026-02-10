@@ -6,11 +6,18 @@ import curtainsImage from "@/assets/curtains-dining.jpg";
 import shuttersImage from "@/assets/shutters-bedroom.jpg";
 import awningsImage from "@/assets/awnings-outdoor.jpg";
 
+import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
+import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg";
+
 const products = [
+  { name: "Indoor", image: blindsImage, slug: "indoor", tagline: "Interior solutions" },
+  { name: "Rollers", image: rollerBlindsImg, slug: "blinds/roller-blinds", tagline: "Sleek & versatile" },
+  { name: "Outdoor", image: awningsImage, slug: "outdoor", tagline: "Weather protection" },
   { name: "Curtains", image: curtainsImage, slug: "curtains", tagline: "Timeless luxury" },
-  { name: "Blinds", image: blindsImage, slug: "blinds", tagline: "Precise control" },
+  { name: "Awnings", image: foldingArmAwningImg, slug: "awnings", tagline: "Alfresco living" },
   { name: "Shutters", image: shuttersImage, slug: "shutters", tagline: "Enduring elegance" },
-  { name: "Awnings", image: awningsImage, slug: "awnings", tagline: "Outdoor living" },
+  { name: "Roof Systems", image: awningsImage, slug: "roof-systems", tagline: "Overhead shade" },
+  { name: "Motorisation", image: rollerBlindsImg, slug: "motorisation", tagline: "Smart control" },
 ];
 
 const containerVariants: Variants = {
