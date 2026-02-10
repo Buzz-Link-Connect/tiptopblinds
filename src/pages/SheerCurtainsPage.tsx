@@ -282,15 +282,19 @@ const SheerCurtainsPage = () => {
         <h2 className="heading-section text-foreground mb-6">
           White Sheer Curtains for Timeless <em className="italic">Light and Style</em>
         </h2>
-        <p className="text-body-lg mb-6">
+        <p className="text-body mb-6">
           White sheer curtains continue to be Melbourne's most sought-after window furnishing. 
           Whether you're searching for white sheer curtains, white linen curtains, or the popular 
-          white S-fold curtains, shades of white remain the number one choice.
+          white S-fold curtains, shades of white remain the number one choice for homeowners 
+          renovating or building new homes across Melbourne's eastern and south-eastern suburbs.
         </p>
         <p className="text-body mb-6">
           For over five years, white curtains have dominated interiors for their ability to make 
           a space feel brighter, bigger, cleaner and more open. Especially when installed wall-to-wall 
-          and ceiling-to-floor, white sheers enhance the sense of space without competing with your décor.
+          and ceiling-to-floor, white sheers enhance the sense of space without competing with your 
+          décor. They filter harsh sunlight beautifully while preserving your connection to the 
+          outdoors — perfect for Melbourne's variable climate where you want natural light without 
+          the glare.
         </p>
         <div className="flex flex-wrap gap-4 mb-8">
           <Button asChild variant="premium">
@@ -342,14 +346,19 @@ const SheerCurtainsPage = () => {
         <h2 className="heading-section text-foreground mb-6">
           Linen Sheer Curtains – A Natural Fibre Loved in <em className="italic">Melbourne Homes</em>
         </h2>
-        <p className="text-body-lg mb-6">
+        <p className="text-body mb-6">
           In 2025, pure linen is the most sought-after fabric for sheer curtains across Melbourne, 
-          favoured by interior designers, architects, and homeowners building or renovating.
+          favoured by interior designers, architects, and homeowners building or renovating. Its 
+          growing popularity reflects a wider shift toward natural, sustainable materials in 
+          Australian interiors — homeowners want fabrics that feel as good as they look.
         </p>
         <p className="text-body mb-6">
           Linen curtains are made from natural flax fibres, offering a raw, organic beauty that 
           no synthetic fabric can replicate. The soft crinkle and relaxed drape of linen give it 
-          a unique, lived-in look that linen lovers really appreciate.
+          a unique, lived-in look that linen lovers really appreciate. Over time, linen softens 
+          further with each wash, developing a character that synthetic sheers simply cannot match. 
+          Whether paired with S-fold or pinch pleat headings, pure linen sheers add warmth and 
+          texture to any room.
         </p>
         <ul className="space-y-3 mb-8">
           {[
@@ -416,15 +425,19 @@ const SheerCurtainsPage = () => {
         <h2 className="heading-section text-foreground mb-6">
           Linen Blend Sheer Curtains – <em className="italic">Affordable Style</em>
         </h2>
-        <p className="text-body-lg mb-6">
+        <p className="text-body mb-6">
           Linen blend fabrics are by far the most popular choice for sheer curtains at Tip Top Blinds, 
           especially among Melbourne homeowners, designers, and architects looking to achieve a 
-          high-end, designer look at an affordable price.
+          high-end, designer look at an affordable price. These blends typically combine polyester 
+          or viscose with linen, resulting in a fabric that holds its shape better and resists 
+          creasing — ideal for larger windows and open-plan living areas.
         </p>
         <p className="text-body mb-6">
-          These fabrics offer the best of both worlds—the organic texture, natural crinkle, and 
+          These fabrics offer the best of both worlds — the organic texture, natural crinkle, and 
           sophistication of pure linen sheers, with added durability, stability, and a more 
-          accessible price point.
+          accessible price point. Unlike pure linen, blends maintain a more consistent drape 
+          over time, making them a practical choice for high-traffic rooms like kitchens 
+          and family living spaces.
         </p>
         <div className="bg-secondary p-6 rounded-sm mb-8">
           <p className="text-sm font-medium text-foreground mb-2">Featured in our Clayton Showroom:</p>
@@ -450,9 +463,13 @@ const SheerCurtainsPage = () => {
         <h2 className="heading-section text-foreground mb-6">
           Motorised Sheer Curtains – Effortless Luxury for <em className="italic">Every Window</em>
         </h2>
-        <p className="text-body-lg mb-6">
-          All our curtains—whether S-fold, wave fold, pencil pleat, or pinch pleat—can be motorised, 
-          transforming them into electric curtains offering ultimate convenience and luxury.
+        <p className="text-body mb-6">
+          All our curtains — whether S-fold, wave fold, pencil pleat, or pinch pleat — can be motorised, 
+          transforming them into electric curtains offering ultimate convenience and luxury. Motorisation 
+          is especially popular for large bi-fold door openings and double-height windows where 
+          manual operation would be impractical. With quiet, smooth motors from leading brands like 
+          Somfy and Automate, your curtains glide open and closed at the touch of a button, on a 
+          schedule, or with a simple voice command.
         </p>
         <ul className="space-y-3 mb-8">
           {[
