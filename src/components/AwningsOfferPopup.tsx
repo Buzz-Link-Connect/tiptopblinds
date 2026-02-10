@@ -190,11 +190,11 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
 
               <div className="flex flex-col md:grid md:grid-cols-2 gap-0">
                 {/* Promo image side */}
-                <div className="relative">
+                <div className="relative bg-muted flex items-center justify-center">
                   <img
                     src={promoImage}
                     alt="40% Off Motorised Roller Blinds - February Sale"
-                    className="w-full h-full object-cover min-h-[200px] md:min-h-full"
+                    className="w-full h-auto object-contain"
                   />
                 </div>
 
