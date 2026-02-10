@@ -189,6 +189,13 @@ const MegaMenuHeader = () => {
           : "bg-background/95 backdrop-blur-sm"
       }`}
     >
+      {/* Announcement Bar */}
+      <div className="bg-red-700 text-white text-center py-2 px-4">
+        <Link to="/products/blinds/motorised-roller-blinds" className="text-xs sm:text-sm font-semibold uppercase tracking-wide hover:underline">
+          🔥 Limited Time: 40% Off Motorisation Sale — Shop Now
+        </Link>
+      </div>
+
       {/* Top Row - Utility Navigation */}
       <div className="border-b border-border/50">
         <div className="container mx-auto px-6 lg:px-8">
