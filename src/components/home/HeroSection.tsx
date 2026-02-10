@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[90vh] flex items-start pt-32 md:pt-36 overflow-hidden">
+    <section className="relative min-h-[90vh] flex items-center overflow-hidden">
       {/* Background Video */}
       <div className="absolute inset-0 bg-background">
         <div className="absolute inset-0 overflow-hidden">
@@ -15,60 +15,48 @@ const HeroSection = () => {
             loop
             playsInline
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto object-cover"
-            
             ref={(el) => { if (el) el.playbackRate = 0.75; }}
           >
             <source src="/videos/hero-banner.mp4" type="video/mp4" />
           </video>
         </div>
-        
       </div>
 
       {/* Content */}
       <div className="container relative z-10 mx-auto px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <motion.span 
-            className="label-uppercase inline-block mb-6 text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
+        <div className="max-w-xl">
+          <motion.h1 
+            className="font-serif text-4xl md:text-5xl lg:text-6xl font-light text-white mb-5 leading-[1.1] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
           >
-            Premium Window Furnishings
-          </motion.span>
-          
-          <motion.h1 
-            className="heading-display text-white mb-6 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-          >
-            Beautifully Crafted Window Furnishings for Exceptional Homes
+            Your Home, Perfected.
           </motion.h1>
           
           <motion.p 
-            className="text-body-lg mb-10 max-w-xl text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]"
-            initial={{ opacity: 0, y: 30 }}
+            className="text-base md:text-lg text-white/85 mb-8 max-w-md leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
+            transition={{ duration: 0.7, delay: 0.5 }}
           >
-            Transform your living spaces with bespoke blinds, curtains, shutters, 
-            and awnings. Expertly measured, custom made, and professionally installed.
+            Custom blinds, curtains & shutters — measured, made & installed by experts since 1956.
           </motion.p>
 
           <motion.div 
             className="flex flex-col sm:flex-row gap-4"
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.8 }}
+            transition={{ duration: 0.7, delay: 0.7 }}
           >
             <Button asChild variant="premium" size="xl">
               <Link to="/contact">
-                Book a Free Measure & Quote
+                Free Measure & Quote
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>
             <Button asChild variant="premiumOutline" size="xl">
-              <Link to="/products">Explore Our Range</Link>
+              <Link to="/products">Our Range</Link>
             </Button>
           </motion.div>
         </div>
