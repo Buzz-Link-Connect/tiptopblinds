@@ -39,6 +39,7 @@ const productMenuCategories = [
     name: "Outdoor",
     slug: "outdoor",
     subcategories: [
+      { name: "Awnings", slug: "awnings" },
       { name: "Zipscreen Blinds", slug: "awnings/outdoor-blinds" },
       { name: "Cafe Blinds", slug: "awnings/cafe-blinds" },
       { name: "Aluminium Shutters", slug: "shutters/aluminium-shutters" },
