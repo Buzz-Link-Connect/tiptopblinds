@@ -53,37 +53,10 @@ const itemVariants: Variants = {
 
 const TrustIndicators = () => {
   return (
-    <section className="py-10 md:py-24 bg-secondary">
+    <section className="py-16 md:py-24 bg-secondary">
       <div className="container mx-auto px-6 lg:px-8">
-        {/* Mobile: horizontal scroll row */}
-        <div className="md:hidden overflow-x-auto -mx-6 px-6 scrollbar-hide">
-          <motion.div 
-            className="flex gap-6 w-max"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            {features.map((feature) => (
-              <motion.div
-                key={feature.title}
-                className="text-center flex-shrink-0 w-[120px]"
-                variants={itemVariants}
-              >
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 mb-3">
-                  <feature.icon className="w-7 h-7 text-accent" strokeWidth={1.5} />
-                </div>
-                <h3 className="font-serif text-sm font-medium text-foreground leading-tight">
-                  {feature.title}
-                </h3>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Desktop: grid */}
         <motion.div 
-          className="hidden md:grid md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
