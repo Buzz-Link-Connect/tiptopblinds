@@ -11,7 +11,7 @@ const topNavLinks = [
   { name: "Gallery", path: "/gallery" },
   { name: "Service Areas", path: "/service-areas" },
   { name: "Testimonials", path: "/testimonials" },
-  { name: "Showroom", path: "/contact", highlight: true },
+  { name: "Showroom", path: "/showroom", highlight: true },
 ];
 
 // Product mega-menu categories with subcategories
