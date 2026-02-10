@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 import LazyImage from "@/components/LazyImage";
 import blindsImage from "@/assets/blinds-living.jpg";
@@ -9,28 +8,28 @@ import awningsImage from "@/assets/awnings-outdoor.jpg";
 
 const products = [
   {
-    name: "Blinds",
-    description: "Modern roller, venetian, and vertical blinds for every room.",
-    image: blindsImage,
-    slug: "blinds",
-  },
-  {
     name: "Curtains",
-    description: "Luxurious drapes and sheers that add warmth and elegance.",
     image: curtainsImage,
     slug: "curtains",
+    tall: true,
+  },
+  {
+    name: "Blinds",
+    image: blindsImage,
+    slug: "blinds",
+    tall: false,
   },
   {
     name: "Shutters",
-    description: "Timeless plantation shutters for classic sophistication.",
     image: shuttersImage,
     slug: "shutters",
+    tall: false,
   },
   {
     name: "Awnings",
-    description: "Outdoor shade solutions for patios and entertaining areas.",
     image: awningsImage,
     slug: "awnings",
+    tall: true,
   },
 ];
 
@@ -39,13 +38,13 @@ const containerVariants: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.2,
+      staggerChildren: 0.15,
     },
   },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
@@ -58,44 +57,51 @@ const itemVariants: Variants = {
 
 const ProductsOverview = () => {
   return (
-    <section className="section-padding">
+    <section className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div 
-          className="text-center max-w-2xl mx-auto mb-16"
-          initial={{ opacity: 0, y: 30 }}
+        {/* Editorial heading with line */}
+        <motion.div
+          className="flex items-start gap-6 mb-14 md:mb-20"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
         >
-          <span className="label-uppercase block mb-4">Our Collection</span>
-          <h2 className="heading-section text-foreground mb-6">
-            Window Furnishings for Every Style
-          </h2>
-          <p className="text-body-lg">
-            From contemporary minimalism to timeless elegance, discover the 
-            perfect window treatments for your home.
-          </p>
+          <div className="flex-shrink-0">
+            <span className="block font-serif text-3xl md:text-4xl lg:text-5xl text-foreground leading-tight">
+              Shop Our
+            </span>
+            <span className="block font-serif text-3xl md:text-4xl lg:text-5xl text-accent italic leading-tight">
+              Range
+            </span>
+          </div>
+          <div className="flex-1 mt-5 md:mt-7">
+            <div className="h-px bg-border w-full" />
+          </div>
         </motion.div>
 
-        {/* Products Grid */}
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+        {/* Asymmetric masonry grid */}
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[160px] md:auto-rows-[200px] lg:auto-rows-[280px]"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
         >
-          {products.map((product) => (
-            <motion.div key={product.name} variants={itemVariants}>
+          {products.map((product, i) => (
+            <motion.div
+              key={product.name}
+              variants={itemVariants}
+              className={product.tall ? "row-span-2" : "row-span-1"}
+            >
               <Link
                 to={`/products/${product.slug}`}
-                className="group relative aspect-[4/3] overflow-hidden rounded-sm block"
+                className="group relative block w-full h-full overflow-hidden"
               >
                 <motion.div
                   className="w-full h-full"
                   whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.7 }}
+                  transition={{ duration: 0.6 }}
                 >
                   <LazyImage
                     src={product.image}
@@ -104,19 +110,12 @@ const ProductsOverview = () => {
                     placeholderClassName="w-full h-full"
                   />
                 </motion.div>
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-transparent" />
-                
-                <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
-                  <h3 className="font-serif text-2xl lg:text-3xl font-medium text-primary-foreground mb-2">
+                {/* Subtle bottom gradient on hover */}
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute bottom-0 left-0 right-0 p-4 md:p-5 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                  <h3 className="font-serif text-lg md:text-2xl text-white">
                     {product.name}
                   </h3>
-                  <p className="text-primary-foreground/80 text-sm mb-4">
-                    {product.description}
-                  </p>
-                  <span className="inline-flex items-center text-sm font-medium text-accent group-hover:text-brass-light transition-colors">
-                    Explore {product.name}
-                    <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-                  </span>
                 </div>
               </Link>
             </motion.div>
