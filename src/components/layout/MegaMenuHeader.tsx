@@ -306,29 +306,12 @@ const MegaMenuHeader = () => {
         }`}
       >
         <div className="bg-background border-t border-border/30 p-4 space-y-1">
-          {/* Top Nav Links */}
-          {topNavLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className={`block py-2.5 text-base font-medium transition-colors ${
-                location.pathname === link.path ? "text-accent" : "text-foreground/80"
-              }`}
-            >
-              {link.name}
-            </Link>
-          ))}
-          
-          <div className="border-t border-border/50 my-3" />
-          
-          {/* Product Categories */}
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground py-2">Products</p>
-          
+          {/* Product Categories First */}
           {productMenuCategories.map((category) => (
             <div key={category.slug}>
               <button
                 onClick={() => setMobileActiveCategory(mobileActiveCategory === category.slug ? null : category.slug)}
-                className="flex items-center justify-between w-full py-2.5 text-base font-medium text-foreground/80"
+                className="flex items-center justify-between w-full py-3 text-base font-semibold uppercase tracking-wide text-foreground"
               >
                 {category.name}
                 <ChevronDown className={`w-4 h-4 transition-transform ${mobileActiveCategory === category.slug ? "rotate-180" : ""}`} />
@@ -348,6 +331,21 @@ const MegaMenuHeader = () => {
                 </div>
               )}
             </div>
+          ))}
+          
+          <div className="border-t border-border/50 my-3" />
+          
+          {/* Utility Links Below */}
+          {topNavLinks.map((link) => (
+            <Link
+              key={link.name}
+              to={link.path}
+              className={`block py-2.5 text-base font-medium transition-colors ${
+                location.pathname === link.path ? "text-accent" : "text-foreground/80"
+              }`}
+            >
+              {link.name}
+            </Link>
           ))}
           
           <div className="pt-4 border-t border-border/50">
