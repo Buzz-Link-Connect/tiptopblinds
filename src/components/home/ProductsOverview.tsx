@@ -24,16 +24,17 @@ const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.15 },
+    transition: { staggerChildren: 0.1 },
   },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 40, scale: 0.96 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: [0.25, 0.1, 0.25, 1] },
+    scale: 1,
+    transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
   },
 };
 
@@ -68,17 +69,22 @@ const ProductsOverview = () => {
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
         >
-          {products.map((product) => (
-            <motion.div key={product.name} variants={itemVariants}>
+          {products.map((product, index) => (
+            <motion.div
+              key={product.name}
+              variants={itemVariants}
+              whileHover={{ y: -6 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+            >
               <Link
                 to={`/products/${product.slug}`}
-                className="group relative block w-full overflow-hidden aspect-[3/4]"
+                className="group relative block w-full overflow-hidden aspect-[3/4] shadow-soft hover:shadow-large transition-shadow duration-700"
               >
                 {/* Image with hover zoom */}
                 <motion.div
                   className="w-full h-full"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+                  whileHover={{ scale: 1.08 }}
+                  transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
                 >
                   <LazyImage
                     src={product.image}
@@ -88,24 +94,29 @@ const ProductsOverview = () => {
                   />
                 </motion.div>
 
-                {/* Persistent gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--charcoal))/0.7] via-[hsl(var(--charcoal))/0.1] to-transparent" />
+                {/* Persistent gradient — deepens on hover */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--charcoal))/0.75] via-[hsl(var(--charcoal))/0.15] to-transparent group-hover:from-[hsl(var(--charcoal))/0.85] transition-all duration-700" />
 
-                {/* Text — always visible */}
+                {/* Text content */}
                 <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6">
-                  <span className="block text-white/50 text-[10px] md:text-xs tracking-[0.2em] uppercase mb-1">
+                  <span className="block text-white/40 text-[10px] md:text-xs tracking-[0.2em] uppercase mb-1 transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500 delay-100">
                     {product.tagline}
                   </span>
-                  <h3 className="font-serif text-xl md:text-2xl lg:text-3xl text-white leading-tight">
+                  <h3 className="font-serif text-xl md:text-2xl lg:text-3xl text-white leading-tight transform group-hover:-translate-y-0.5 transition-transform duration-500">
                     {product.name}
                   </h3>
-                  <span className="inline-block mt-2 text-white/60 text-xs tracking-wider uppercase group-hover:text-accent transition-colors duration-500">
-                    Explore →
-                  </span>
+                  <div className="overflow-hidden h-0 group-hover:h-6 transition-all duration-500 delay-75">
+                    <span className="inline-block text-white/60 text-xs tracking-wider uppercase group-hover:text-accent transition-colors duration-500">
+                      Explore →
+                    </span>
+                  </div>
                 </div>
 
                 {/* Top-left accent line on hover */}
-                <div className="absolute top-4 left-4 md:top-6 md:left-6 w-6 h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500" />
+                <div className="absolute top-4 left-4 md:top-6 md:left-6 w-8 h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-600 delay-150" />
+
+                {/* Bottom accent line */}
+                <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-700 delay-200" />
               </Link>
             </motion.div>
           ))}
