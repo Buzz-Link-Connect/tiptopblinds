@@ -1,4 +1,4 @@
-import { Award, Ruler, Shield, Sparkles } from "lucide-react";
+import { Factory, Ruler, Shield, Award, Store } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 
 const features = [
@@ -8,9 +8,14 @@ const features = [
     description: "Expert consultants visit your home to measure and advise on the perfect solution.",
   },
   {
-    icon: Sparkles,
-    title: "Custom Made",
-    description: "Every product is tailored to your exact specifications and style preferences.",
+    icon: Factory,
+    title: "Factory Direct Prices",
+    description: "We manufacture blinds, curtains and awnings in our Clayton factory — no middleman, just great value.",
+  },
+  {
+    icon: Store,
+    title: "Designer Showroom",
+    description: "Visit our showroom to see our full range of curtains, blinds and awnings on display before you buy.",
   },
   {
     icon: Shield,
@@ -48,10 +53,10 @@ const itemVariants: Variants = {
 
 const TrustIndicators = () => {
   return (
-    <section className="section-padding bg-secondary">
+    <section className="py-16 md:py-24 bg-secondary">
       <div className="container mx-auto px-6 lg:px-8">
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -64,16 +69,16 @@ const TrustIndicators = () => {
               variants={itemVariants}
             >
               <motion.div 
-                className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent/10 mb-5"
+                className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-accent/10 mb-6"
                 whileHover={{ scale: 1.1 }}
                 transition={{ type: "spring", stiffness: 400, damping: 10 }}
               >
-                <feature.icon className="w-6 h-6 text-accent" />
+                <feature.icon className="w-9 h-9 text-accent" strokeWidth={1.5} />
               </motion.div>
-              <h3 className="font-serif text-xl font-medium text-foreground mb-3">
+              <h3 className="font-serif text-2xl font-medium text-foreground mb-3">
                 {feature.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-[240px] mx-auto">
                 {feature.description}
               </p>
             </motion.div>
