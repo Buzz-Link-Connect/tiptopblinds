@@ -15,10 +15,13 @@ const HeroSection = () => {
             loop
             playsInline
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto object-cover"
+            
+            ref={(el) => { if (el) el.playbackRate = 0.75; }}
           >
             <source src="/videos/hero-banner.mp4" type="video/mp4" />
           </video>
         </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/50 to-background/20" />
       </div>
 
       {/* Content */}
