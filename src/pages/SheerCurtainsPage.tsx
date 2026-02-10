@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import heroBanner from "@/assets/hero-banner.jpg";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({ 
@@ -175,11 +176,17 @@ const SheerCurtainsPage = () => {
       <section ref={heroRef} className="relative min-h-[90vh] flex items-center overflow-hidden">
         <motion.div 
           className="absolute inset-0"
+          initial={{ scale: 1.15 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 8, ease: [0.25, 0.1, 0.25, 1] }}
           style={{ scale: heroScale }}
         >
-          {/* Placeholder - replace with actual hero image */}
-          <div className="w-full h-full bg-gradient-to-br from-stone-300 to-stone-400" />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/40" />
+          <img 
+            src={heroBanner} 
+            alt="Elegant sheer curtains in a modern Australian home" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-transparent" />
         </motion.div>
         
         <motion.div 

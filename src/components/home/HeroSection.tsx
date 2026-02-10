@@ -2,33 +2,31 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import heroBanner from "@/assets/hero-banner.jpg";
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-      {/* Background Image with zoom animation */}
-      <motion.div
-        className="absolute inset-0"
-        initial={{ scale: 1.15 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 8, ease: [0.25, 0.1, 0.25, 1] }}
-      >
-        <img
-          src={heroBanner}
-          alt="Elegant sheer curtains in a modern Australian home"
-          className="w-full h-full object-cover"
-        />
-      </motion.div>
-
-      {/* Gradient overlay for text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
+      {/* Background Video */}
+      <div className="absolute inset-0 bg-background">
+        <div className="absolute inset-0 overflow-hidden">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto object-cover"
+            ref={(el) => { if (el) el.playbackRate = 0.75; }}
+          >
+            <source src="/videos/hero-banner.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
 
       {/* Content */}
       <div className="container relative z-10 mx-auto px-6 lg:px-8">
         <div className="max-w-xl">
           <motion.h1 
-            className="font-serif text-4xl md:text-5xl lg:text-6xl font-light text-white mb-5 leading-[1.1]"
+            className="font-serif text-4xl md:text-5xl lg:text-6xl font-light text-white mb-5 leading-[1.1] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
@@ -37,7 +35,7 @@ const HeroSection = () => {
           </motion.h1>
           
           <motion.p 
-            className="text-base md:text-lg text-white/85 mb-8 max-w-md leading-relaxed"
+            className="text-base md:text-lg text-white/85 mb-8 max-w-md leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
