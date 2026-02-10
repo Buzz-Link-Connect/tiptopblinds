@@ -76,6 +76,7 @@ const productMenuCategories = [
       { name: "Theatre Curtains", slug: "curtains/theatre-curtains" },
       { name: "Lined Curtains", slug: "curtains/lined-curtains" },
       { name: "Motorised Curtains", slug: "curtains/motorised-curtains" },
+      { name: "Decorative Rods and Finials", slug: "curtains/decorative-rods-and-finials" },
     ],
   },
   {
