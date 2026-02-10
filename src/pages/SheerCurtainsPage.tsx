@@ -9,6 +9,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import heroBanner from "@/assets/hero-banner.jpg";
 import sheerCurtainsWhite from "@/assets/sheer-curtains-white.png";
+import showroomHero from "@/assets/showroom-hero.jpg";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({ 
@@ -367,7 +368,7 @@ const SheerCurtainsPage = () => {
 
       {/* Showroom CTA - Break up content */}
       <AnimatedSection 
-        imageUrl="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200"
+        imageUrl={showroomHero}
         overlayText={true}
         className=""
       >
