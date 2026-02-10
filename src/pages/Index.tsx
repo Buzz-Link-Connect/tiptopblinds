@@ -3,6 +3,7 @@ import HeroSection from "@/components/home/HeroSection";
 import TrustIndicators from "@/components/home/TrustIndicators";
 import ProductsOverview from "@/components/home/ProductsOverview";
 import FeaturedVideoSection from "@/components/home/FeaturedVideoSection";
+import ShowroomSection from "@/components/home/ShowroomSection";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import CTASection from "@/components/home/CTASection";
@@ -16,6 +17,7 @@ const Index = () => {
       <TrustIndicators />
       <FeaturedVideoSection />
       <ProductsOverview />
+      <ShowroomSection />
       <WhyChooseUs />
       <TestimonialsSection />
       <CTASection />
