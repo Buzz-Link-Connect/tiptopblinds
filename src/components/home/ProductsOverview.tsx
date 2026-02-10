@@ -4,13 +4,24 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import LazyImage from "@/components/LazyImage";
 import { productCategories } from "@/data/products";
 
-// Sub-product images mapping (only those we have dedicated images for)
+// Sub-product images mapping
 import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
 import venetianBlindsImg from "@/assets/products/venetian-blinds.jpg";
 import romanBlindsImg from "@/assets/products/roman-blinds.jpg";
 import sheerCurtainsImg from "@/assets/products/sheer-curtains.jpg";
 import plantationShuttersImg from "@/assets/products/plantation-shutters.jpg";
 import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg";
+import blindsImage from "@/assets/blinds-living.jpg";
+import curtainsImage from "@/assets/curtains-dining.jpg";
+import shuttersImage from "@/assets/shutters-bedroom.jpg";
+import awningsImage from "@/assets/awnings-outdoor.jpg";
+
+const categoryFallbacks: Record<string, string> = {
+  blinds: blindsImage,
+  curtains: curtainsImage,
+  shutters: shuttersImage,
+  awnings: awningsImage,
+};
 
 const subProductImages: Record<string, string> = {
   "roller-blinds": rollerBlindsImg,
@@ -26,35 +37,34 @@ const subProductImages: Record<string, string> = {
   "folding-arm-awnings": foldingArmAwningImg,
 };
 
-const containerVariants: Variants = {
+const gridVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.08 },
+    transition: { staggerChildren: 0.06 },
   },
-  exit: { opacity: 0, transition: { duration: 0.2 } },
+  exit: { opacity: 0, transition: { duration: 0.15 } },
 };
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] },
+    transition: { duration: 0.4, ease: [0.25, 0.1, 0.25, 1] },
   },
 };
 
 const ProductsOverview = () => {
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-
-  const activeData = productCategories.find((c) => c.slug === activeCategory);
+  const [activeSlug, setActiveSlug] = useState(productCategories[0].slug);
+  const activeCategory = productCategories.find((c) => c.slug === activeSlug)!;
 
   return (
     <section className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-6 lg:px-8">
-        {/* Editorial heading */}
+        {/* Heading */}
         <motion.div
-          className="flex items-start gap-6 mb-14 md:mb-20"
+          className="flex items-start gap-6 mb-10 md:mb-14"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -73,103 +83,62 @@ const ProductsOverview = () => {
           </div>
         </motion.div>
 
-        {/* Category tabs */}
+        {/* Compact card with tabs + grid */}
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          className="border border-border rounded-sm bg-card overflow-hidden"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          {productCategories.map((category) => {
-            const isActive = activeCategory === category.slug;
-            return (
-              <button
-                key={category.slug}
-                onClick={() =>
-                  setActiveCategory(isActive ? null : category.slug)
-                }
-                className="group relative block w-full overflow-hidden aspect-[3/4] focus:outline-none"
-              >
-                <motion.div
-                  className="w-full h-full"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <LazyImage
-                    src={category.image}
-                    alt={category.name}
-                    className="w-full h-full object-cover"
-                    placeholderClassName="w-full h-full"
-                  />
-                </motion.div>
-                {/* Overlay */}
-                <div
-                  className={`absolute inset-0 transition-all duration-500 ${
+          {/* Tab bar */}
+          <div className="flex border-b border-border overflow-x-auto">
+            {productCategories.map((cat) => {
+              const isActive = activeSlug === cat.slug;
+              return (
+                <button
+                  key={cat.slug}
+                  onClick={() => setActiveSlug(cat.slug)}
+                  className={`relative flex-1 min-w-[100px] px-4 md:px-6 py-3 md:py-4 text-sm md:text-base font-sans font-medium tracking-wide transition-colors duration-300 whitespace-nowrap ${
                     isActive
-                      ? "bg-primary/70"
-                      : "bg-gradient-to-t from-primary/60 via-transparent to-transparent opacity-0 group-hover:opacity-100"
-                  }`}
-                />
-                {/* Label */}
-                <div
-                  className={`absolute bottom-0 left-0 right-0 p-4 md:p-5 transition-all duration-500 ${
-                    isActive
-                      ? "translate-y-0 opacity-100"
-                      : "translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100"
+                      ? "text-accent"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <h3 className="font-serif text-lg md:text-2xl text-white">
-                    {category.name}
-                  </h3>
+                  {cat.name}
                   {isActive && (
-                    <p className="text-white/80 text-xs mt-1 font-sans">
-                      Tap to close
-                    </p>
+                    <motion.div
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent"
+                      layoutId="tabIndicator"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
                   )}
-                </div>
-                {/* Active indicator */}
-                {isActive && (
-                  <motion.div
-                    className="absolute bottom-0 left-0 right-0 h-1 bg-accent"
-                    layoutId="activeTab"
-                    transition={{ duration: 0.3 }}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </motion.div>
+                </button>
+              );
+            })}
+          </div>
 
-        {/* Sub-products grid */}
-        <AnimatePresence mode="wait">
-          {activeData && (
-            <motion.div
-              key={activeData.slug}
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="mt-6"
-            >
-              <motion.p
-                className="text-muted-foreground text-sm md:text-base mb-6 max-w-2xl"
-                variants={itemVariants}
-              >
-                {activeData.tagline}
-              </motion.p>
+          {/* Sub-products grid */}
+          <div className="p-4 md:p-6">
+            <AnimatePresence mode="wait">
               <motion.div
-                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"
-                variants={containerVariants}
+                key={activeSlug}
+                variants={gridVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
+                className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 md:gap-4"
               >
-                {activeData.subProducts.map((sub) => {
+                {activeCategory.subProducts.map((sub) => {
                   const img =
-                    subProductImages[sub.slug] || activeData.image;
+                    subProductImages[sub.slug] ||
+                    categoryFallbacks[activeSlug] ||
+                    activeCategory.image;
                   return (
-                    <motion.div key={sub.slug} variants={itemVariants}>
+                    <motion.div key={sub.slug} variants={cardVariants}>
                       <Link
-                        to={`/products/${activeData.slug}/${sub.slug}`}
-                        className="group relative block w-full overflow-hidden rounded-sm aspect-[4/3]"
+                        to={`/products/${activeSlug}/${sub.slug}`}
+                        className="group relative block w-full overflow-hidden rounded-sm aspect-[3/4]"
                       >
                         <motion.div
                           className="w-full h-full"
@@ -184,11 +153,11 @@ const ProductsOverview = () => {
                           />
                         </motion.div>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                        <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4">
-                          <h4 className="font-serif text-sm md:text-base text-white leading-snug">
+                        <div className="absolute bottom-0 left-0 right-0 p-3">
+                          <h4 className="font-serif text-xs md:text-sm text-white leading-snug">
                             {sub.name}
                           </h4>
-                          <span className="text-white/70 text-xs font-sans mt-1 inline-block group-hover:text-accent transition-colors duration-300">
+                          <span className="text-white/60 text-[10px] md:text-xs font-sans mt-0.5 inline-block group-hover:text-accent transition-colors duration-300">
                             Learn more →
                           </span>
                         </div>
@@ -197,9 +166,9 @@ const ProductsOverview = () => {
                   );
                 })}
               </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </AnimatePresence>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
