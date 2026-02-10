@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { X, ArrowRight, Clock, Check } from "lucide-react";
+import { X, ArrowRight, Clock } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
+import promoImage from "@/assets/motorised-feb-sale.png";
 
 const leadSchema = z.object({
   name: z
@@ -44,16 +45,15 @@ const leadSchema = z.object({
 
 type LeadFormData = z.infer<typeof leadSchema>;
 
-const STORAGE_KEY = "awnings_offer_popup_shown";
+const STORAGE_KEY = "motorised_feb_offer_popup_shown";
 
-// Calculate end of current month for countdown
-const getEndOfMonth = () => {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+// End of February 2026
+const getEndOfOffer = () => {
+  return new Date(2026, 1, 28, 23, 59, 59); // Feb 28, 2026
 };
 
 const calculateTimeLeft = () => {
-  const endDate = getEndOfMonth();
+  const endDate = getEndOfOffer();
   const now = new Date();
   const difference = endDate.getTime() - now.getTime();
 
@@ -79,13 +79,13 @@ interface AwningsOfferPopupProps {
 const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpen, onExternalOpenChange }: AwningsOfferPopupProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  // Sync with external open state
   useEffect(() => {
     if (externalOpen) {
       setIsOpen(true);
       onExternalOpenChange?.(false);
     }
   }, [externalOpen, onExternalOpenChange]);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
   const { toast } = useToast();
@@ -128,7 +128,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
         email: data.email,
         phone: data.phone,
         suburb: null,
-        source_page: "Awnings Offer Popup",
+        source_page: "Motorised Feb Sale Popup",
       });
 
       if (error) throw error;
@@ -140,18 +140,17 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
             email: data.email,
             phone: data.phone,
             suburb: null,
-            sourcePage: "Awnings Offer Popup - $1000 Off",
-            formType: "awnings_offer",
-            // Honeypot fields
-            website: (document.getElementById("awnings-website") as HTMLInputElement)?.value || "",
-            company: (document.getElementById("awnings-company") as HTMLInputElement)?.value || "",
+            sourcePage: "Motorised Feb Sale - 40% Off",
+            formType: "motorised_offer",
+            website: (document.getElementById("motorised-website") as HTMLInputElement)?.value || "",
+            company: (document.getElementById("motorised-company") as HTMLInputElement)?.value || "",
           },
         })
         .catch(console.error);
 
       toast({
         title: "Thank you!",
-        description: "We'll be in touch shortly about your awnings quote.",
+        description: "We'll be in touch shortly about your motorised blinds quote.",
       });
 
       form.reset();
@@ -167,12 +166,6 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
       setIsSubmitting(false);
     }
   };
-
-  const freeExtras = [
-    "Free Motor",
-    "Free Wind & Rain Sensor", 
-    "Free Electrical Works",
-  ];
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -196,70 +189,26 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
               </button>
 
               <div className="flex flex-col md:grid md:grid-cols-2 gap-0">
-                {/* Promotional content side */}
-                <div className="relative bg-gradient-to-br from-secondary via-card to-secondary p-6 md:p-10 flex flex-col justify-center">
-                  {/* Decorative stripes pattern */}
-                  <div className="absolute top-0 right-0 w-24 h-24 opacity-10">
-                    <div className="w-full h-full bg-repeating-linear-gradient" style={{
-                      background: 'repeating-linear-gradient(45deg, hsl(var(--primary)), hsl(var(--primary)) 4px, transparent 4px, transparent 12px)'
-                    }} />
-                  </div>
-
-                  <div className="relative z-10">
-                    <span className="text-xs md:text-sm font-medium tracking-widest uppercase text-muted-foreground mb-2 block">
-                      Beat The Heat
-                    </span>
-                    
-                    <h3 className="font-serif text-base md:text-lg text-muted-foreground mb-1">
-                      Get Up To
-                    </h3>
-                    
-                    <div className="mb-2">
-                      <span className="font-serif text-4xl md:text-6xl font-bold text-primary">
-                        $1,000
-                      </span>
-                      <span className="font-serif text-2xl md:text-4xl font-bold text-primary ml-2">
-                        OFF
-                      </span>
-                    </div>
-                    
-                    <h2 className="font-serif text-xl md:text-3xl font-medium text-foreground mb-4 md:mb-6">
-                      Folding Arm Awnings
-                    </h2>
-
-                    <div className="bg-background/60 rounded-lg p-4 md:p-5 mb-3 md:mb-4">
-                      <p className="text-[10px] md:text-xs font-medium uppercase tracking-wider text-muted-foreground mb-2 md:mb-3">
-                        For a limited time, we are giving away:
-                      </p>
-                      <ul className="space-y-1.5 md:space-y-2">
-                        {freeExtras.map((extra) => (
-                          <li key={extra} className="flex items-center gap-2">
-                            <span className="flex-shrink-0 w-4 h-4 md:w-5 md:h-5 rounded-full bg-accent/20 flex items-center justify-center">
-                              <Check className="w-2.5 h-2.5 md:w-3 md:h-3 text-accent" />
-                            </span>
-                            <span className="font-medium text-sm md:text-base text-foreground">{extra}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <p className="text-[10px] md:text-xs text-muted-foreground text-center">
-                      For all Folding Arm Awnings • Valued at up to $1,000
-                    </p>
-                  </div>
+                {/* Promo image side */}
+                <div className="relative">
+                  <img
+                    src={promoImage}
+                    alt="40% Off Motorised Roller Blinds - February Sale"
+                    className="w-full h-full object-cover min-h-[200px] md:min-h-full"
+                  />
                 </div>
 
                 {/* Form side */}
                 <div className="p-5 md:p-8 bg-card flex flex-col justify-center">
                   <DialogHeader className="mb-2 md:mb-3">
-                    <span className="inline-block px-3 py-1 bg-accent/20 text-accent-foreground text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
-                      Limited Time Offer
+                    <span className="inline-block px-3 py-1 bg-red-700/10 text-red-700 text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
+                      February Sale
                     </span>
                     <DialogTitle className="font-serif text-lg md:text-2xl text-foreground mb-1">
-                      Claim Your Free Extras
+                      40% Off Motorised Roller Blinds
                     </DialogTitle>
                     <p className="text-muted-foreground text-xs md:text-sm">
-                      Get a free measure & quote today
+                      Battery operated roller blinds only. Get a free measure & quote today.
                     </p>
                   </DialogHeader>
 
@@ -268,7 +217,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                     <div className="flex items-center justify-center gap-2 mb-1.5 md:mb-2">
                       <Clock className="w-3 h-3 md:w-3.5 md:h-3.5 text-primary" />
                       <span className="text-[9px] md:text-[10px] font-medium uppercase tracking-wider text-primary">
-                        Offer Ends In
+                        Offer Ends 28 February
                       </span>
                     </div>
                     <div className="grid grid-cols-4 gap-1 md:gap-1.5 text-center">
@@ -308,12 +257,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                           <FormItem>
                             <FormLabel className="text-xs">Name</FormLabel>
                             <FormControl>
-                              <Input
-                                placeholder="Your name"
-                                {...field}
-                                disabled={isSubmitting}
-                                className="h-9"
-                              />
+                              <Input placeholder="Your name" {...field} disabled={isSubmitting} className="h-9" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -326,13 +270,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                           <FormItem>
                             <FormLabel className="text-xs">Email</FormLabel>
                             <FormControl>
-                              <Input
-                                type="email"
-                                placeholder="your@email.com"
-                                {...field}
-                                disabled={isSubmitting}
-                                className="h-9"
-                              />
+                              <Input type="email" placeholder="your@email.com" {...field} disabled={isSubmitting} className="h-9" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -345,37 +283,24 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                           <FormItem>
                             <FormLabel className="text-xs">Phone</FormLabel>
                             <FormControl>
-                              <Input
-                                type="tel"
-                                placeholder="0412 345 678"
-                                {...field}
-                                disabled={isSubmitting}
-                                className="h-9"
-                              />
+                              <Input type="tel" placeholder="0412 345 678" {...field} disabled={isSubmitting} className="h-9" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
                       />
-                      <Button
-                        type="submit"
-                        variant="premium"
-                        className="w-full h-10 text-sm mt-1"
-                        disabled={isSubmitting}
-                      >
-                        {isSubmitting ? (
-                          "Processing..."
-                        ) : (
+                      <Button type="submit" variant="premium" className="w-full h-10 text-sm mt-1" disabled={isSubmitting}>
+                        {isSubmitting ? "Processing..." : (
                           <>
-                            Claim Your Discount
+                            Claim 40% Off
                             <ArrowRight className="w-4 h-4 ml-2" />
                           </>
                         )}
                       </Button>
-                      {/* Honeypot fields - hidden from users, filled by bots */}
+                      {/* Honeypot fields */}
                       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
-                        <input type="text" id="awnings-website" name="website" tabIndex={-1} autoComplete="off" />
-                        <input type="text" id="awnings-company" name="company" tabIndex={-1} autoComplete="off" />
+                        <input type="text" id="motorised-website" name="website" tabIndex={-1} autoComplete="off" />
+                        <input type="text" id="motorised-company" name="company" tabIndex={-1} autoComplete="off" />
                       </div>
                       <button
                         type="button"
@@ -386,6 +311,10 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                       </button>
                     </form>
                   </Form>
+
+                  <p className="text-[8px] md:text-[9px] text-muted-foreground text-center mt-3">
+                    *Terms & conditions apply. Battery operated roller blinds only. Offer ends 28 February 2026.
+                  </p>
                 </div>
               </div>
             </motion.div>
