@@ -82,17 +82,17 @@ const ProductsOverview = () => {
 
         {/* Asymmetric masonry grid */}
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[160px] md:auto-rows-[200px] lg:auto-rows-[280px]"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
         >
-          {products.map((product, i) => (
+          {products.map((product) => (
             <motion.div
               key={product.name}
               variants={itemVariants}
-              className={product.tall ? "row-span-2" : "row-span-1"}
+              className="aspect-[3/4]"
             >
               <Link
                 to={`/products/${product.slug}`}
