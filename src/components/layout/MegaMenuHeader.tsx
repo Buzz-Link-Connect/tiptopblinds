@@ -109,6 +109,17 @@ const productMenuCategories = [
     ],
   },
   {
+    name: "Roof Systems",
+    slug: "roof-systems",
+    subcategories: [
+      { name: "Louvred Roof System", slug: "roof-systems/louvred-roof-system" },
+      { name: "Roman Retractable Pergola", slug: "roof-systems/roman-retractable-pergola" },
+      { name: "Tera Roof System", slug: "roof-systems/tera-roof-system" },
+      { name: "Folding Arm Awnings", slug: "awnings/folding-arm-awnings" },
+      { name: "Frame Conservatory Roof", slug: "roof-systems/frame-conservatory-roof" },
+    ],
+  },
+  {
     name: "Motorisation",
     slug: "motorisation",
     subcategories: [
