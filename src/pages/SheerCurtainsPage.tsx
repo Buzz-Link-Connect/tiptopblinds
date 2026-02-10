@@ -8,6 +8,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import heroBanner from "@/assets/hero-banner.jpg";
+import sheerCurtainsWhite from "@/assets/sheer-curtains-white.png";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({ 
@@ -93,7 +94,7 @@ const AnimatedSection = ({
             </div>
             {imagePosition === "right" && (
               <motion.div 
-                className="relative overflow-hidden rounded-sm aspect-[4/3]"
+                className="relative overflow-hidden rounded-sm aspect-[3/4]"
                 style={{ y }}
               >
                 <motion.img 
@@ -329,7 +330,7 @@ const SheerCurtainsPage = () => {
 
       {/* White Sheer Curtains Section */}
       <AnimatedSection 
-        imageUrl="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1200"
+        imageUrl={sheerCurtainsWhite}
         imagePosition="right"
       >
         <span className="label-uppercase block mb-4">Most Popular Choice</span>
