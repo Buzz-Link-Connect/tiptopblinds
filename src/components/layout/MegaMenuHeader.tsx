@@ -255,8 +255,8 @@ const MegaMenuHeader = () => {
         </div>
       </div>
 
-      {/* Second Row - Product Mega Menu */}
-      <div className="hidden lg:block border-b border-border/30" ref={dropdownRef}>
+      {/* Second Row - Product Mega Menu (Dark Background) */}
+      <div className="hidden lg:block bg-[hsl(0_0%_15%)] border-b border-white/10" ref={dropdownRef}>
         <div className="container mx-auto px-6 lg:px-8">
           <nav className="flex items-center justify-center space-x-1">
             {productMenuCategories.map((category) => (
@@ -267,8 +267,8 @@ const MegaMenuHeader = () => {
                 onMouseLeave={handleMouseLeave}
               >
                 <button
-                  className={`flex items-center gap-1 px-4 py-3 text-sm font-semibold tracking-wide uppercase transition-colors duration-300 hover:text-accent ${
-                    activeDropdown === category.slug ? "text-accent" : "text-foreground/80"
+                  className={`flex items-center gap-1 px-4 py-3 text-sm font-semibold tracking-wide uppercase transition-colors duration-300 hover:text-white ${
+                    activeDropdown === category.slug ? "text-white" : "text-white/75"
                   }`}
                 >
                   {category.name}
