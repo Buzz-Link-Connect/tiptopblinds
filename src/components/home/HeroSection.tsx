@@ -21,14 +21,14 @@ const HeroSection = () => {
             <source src="/videos/hero-banner.mp4" type="video/mp4" />
           </video>
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/50 to-background/20" />
+        
       </div>
 
       {/* Content */}
       <div className="container relative z-10 mx-auto px-6 lg:px-8">
         <div className="max-w-2xl">
           <motion.span 
-            className="label-uppercase inline-block mb-6"
+            className="label-uppercase inline-block mb-6 text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -37,7 +37,7 @@ const HeroSection = () => {
           </motion.span>
           
           <motion.h1 
-            className="heading-display text-foreground mb-6"
+            className="heading-display text-white mb-6 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4 }}
@@ -46,7 +46,7 @@ const HeroSection = () => {
           </motion.h1>
           
           <motion.p 
-            className="text-body-lg mb-10 max-w-xl"
+            className="text-body-lg mb-10 max-w-xl text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.6 }}
