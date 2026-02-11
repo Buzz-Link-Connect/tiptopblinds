@@ -10,6 +10,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import heroBanner from "@/assets/hero-banner.jpg";
 import sheerCurtainsWhite from "@/assets/sheer-curtains-white.png";
 import showroomHero from "@/assets/showroom-hero.jpg";
+import linenSheers from "@/assets/linen-sheers.jpeg";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({ 
@@ -76,7 +77,7 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center ${imagePosition === "left" ? "lg:flex-row-reverse" : ""}`}>
             {imagePosition === "left" && (
               <motion.div 
-                className="relative overflow-hidden rounded-sm aspect-[4/3]"
+                className="relative overflow-hidden rounded-sm aspect-[3/4]"
                 style={{ y }}
               >
                 <motion.img 
@@ -395,7 +396,7 @@ const SheerCurtainsPage = () => {
 
       {/* Linen Sheer Curtains */}
       <AnimatedSection 
-        imageUrl="https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=1200"
+        imageUrl={linenSheers}
         imagePosition="left"
       >
         <span className="label-uppercase block mb-4">Natural Luxury</span>
