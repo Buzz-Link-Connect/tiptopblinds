@@ -11,6 +11,7 @@ import heroBanner from "@/assets/hero-banner.jpg";
 import sheerCurtainsWhite from "@/assets/sheer-curtains-white.png";
 import showroomHero from "@/assets/showroom-hero.jpg";
 import linenSheers from "@/assets/linen-sheers.jpeg";
+import linenBlendSheers from "@/assets/linen-blend-sheers.jpg";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({ 
@@ -475,7 +476,7 @@ const SheerCurtainsPage = () => {
 
       {/* Linen Blend Section */}
       <AnimatedSection 
-        imageUrl="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200"
+        imageUrl={linenBlendSheers}
         imagePosition="right"
       >
         <span className="label-uppercase block mb-4">Best Value</span>
