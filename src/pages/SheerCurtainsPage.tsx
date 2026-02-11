@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Play, MapPin, Clock, Award, Shield, Star, Truck, Upload, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Check, Play, MapPin, Clock, Award, Shield, Star, Truck, Upload, ChevronLeft, ChevronRight, HelpCircle } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -572,6 +573,158 @@ const SheerCurtainsPage = () => {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="section-padding bg-background">
+        <div className="container mx-auto px-6 lg:px-8 max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <span className="label-uppercase block mb-3">Got Questions?</span>
+            <h2 className="text-3xl md:text-4xl font-light text-foreground">
+              Frequently Asked <em className="font-serif">Questions</em>
+            </h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="faq-1">
+                <AccordionTrigger className="text-left text-base">How can I make my living room look brighter without sacrificing privacy?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  Choose sheer curtains in an S-fold heading style, in white or off-white. A very sheer, transparent fabric lets the eye travel through to outdoor views while offering privacy and still diffusing glare—making the space feel brighter, fresher, and more spacious.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-2">
+                <AccordionTrigger className="text-left text-base">Are sheer curtains still in style for 2025 and beyond?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  Yes—absolutely. Sheer curtains are here to stay. Almost every window needs daytime privacy or sun protection, and sheer curtains offer both with effortless elegance, soft light diffusion, and a timeless, layered look that completes any interior.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-3">
+                <AccordionTrigger className="text-left text-base">What are the best curtains for a minimalist or coastal-style home?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  White or off-white sheer curtains in a linen blend suit both styles perfectly. In an S-fold heading, wall-to-wall and ceiling-to-floor, the transparent fabric with delicate texture and organic creasing adds softness, lightness, and a relaxed, natural feel.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-4">
+                <AccordionTrigger className="text-left text-base">Can you see through sheer curtains from the outside during the day?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  No, during the day, when the main light source is outside, sheer curtains block the view in. But at night, when it's dark outside and lights are on inside, sheer curtains become transparent and do not provide privacy.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-5">
+                <AccordionTrigger className="text-left text-base">What are some modern alternatives to heavy, traditional drapes?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  Sheer curtains in an S-fold heading style offer a light, elegant alternative. They diffuse daylight, preserve views, and suit contemporary interiors. For full blockout, add a lining behind or choose double curtains with sheer at the front and blockout behind.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-6">
+                <AccordionTrigger className="text-left text-base">What is the most durable and easy-to-clean fabric for sheer curtains?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  100% polyester fabrics are the most durable—sunlight won't damage them over time. They're easy to maintain with spot cleaning, and some can be machine washed on delicate or dry-cleaned. Popular options include Nettex Bali and Vevey, Zepel Graceful and Charles Parsons Drake.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-7">
+                <AccordionTrigger className="text-left text-base">How do I accurately measure my windows for custom-made sheer curtains?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  Measure the width and the drop, and decide if the curtains will sit just off the floor, touch the floor, or puddle. Choose left, right, or center opening. Go wall-to-wall and ceiling-to-floor. Tiptop Blinds offers complimentary professional measure and install.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-8">
+                <AccordionTrigger className="text-left text-base">What is the difference between S-fold, S-track, and pinch pleat sheer curtains?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  S-fold and S-track refer to the same modern wave-like curtain heading. Pinch pleat curtains, a more classic style from the 80s and 90s, come in double or triple pleats and are still popular today in classic and traditional homes made from contemporary fabrics.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-9">
+                <AccordionTrigger className="text-left text-base">Do sheer curtains actually provide any insulation or UV protection?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  No, sheer curtains don't provide insulation as heat and cold easily pass through the fabric. However, they do offer some UV protection by creating a barrier that helps prevent furniture and flooring from fading or discoloration caused by direct sunlight.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-10">
+                <AccordionTrigger className="text-left text-base">How do you properly layer sheer curtains behind blockout curtains or blinds?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  There are three ways: first, blockout roller blinds on the window with sheer curtains wall-to-wall; two curtain tracks with sheer curtains in front and blockout curtains behind; third, sheer curtains closest to the window with beautiful blockout drapes in front.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-11">
+                <AccordionTrigger className="text-left text-base">What is a realistic price for sheer curtains for a large sliding door in Melbourne?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  For a three-metre-wide sliding door, expect to pay around $1,000 for S-fold sheer curtains in linen-look polyester fabric. This price from Tiptop Blinds includes an on-site measure and professional installation.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-12">
+                <AccordionTrigger className="text-left text-base">Which companies offer free fabric samples for sheer curtains?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  At Tiptop Blinds' Clayton showroom, you can take free fabric samples of sheer curtains to help you decide. If a fabric isn't available in-store, simply request a sample, and we'll post it to you free of charge.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-13">
+                <AccordionTrigger className="text-left text-base">What's the best way to get creases and wrinkles out of new sheer curtains?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  Simply hang the curtains and let gravity naturally straighten the fabric. Linen blend or 100% linen curtains will have some creasing even after hanging, which is a beautiful, inherent characteristic cherished by linen lovers.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-14">
+                <AccordionTrigger className="text-left text-base">How should I wash and care for my linen sheer curtains to prevent shrinking?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  Do not wash linen sheer curtains yourself. Always call a professional curtain cleaner to remove and dry clean them off-site. Check and follow your supplier's specific care instructions carefully to avoid damage or shrinking.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-15">
+                <AccordionTrigger className="text-left text-base">What kind of curtain rod works best for lightweight sheer S-fold curtains?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  When people say curtain rods, they usually mean decorative rods meant to be seen, not minimalist ceiling tracks. Vanda offers elegant rods with ball or mushroom finials and optional rings, while other brands also provide stylish options in black, brushed nickel, bronze, and many other finishes.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="faq-16">
+                <AccordionTrigger className="text-left text-base">What are some elegant ways to tie back or style sheer curtains?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed">
+                  Fabric tiebacks made from the same curtain fabric are the most popular choice. Additionally, contemporary metal holdbacks mounted on the wall offer a stylish way to drape curtains casually while keeping them neatly pulled back.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </motion.div>
+        </div>
+
+        {/* FAQ JSON-LD Schema */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            { "@type": "Question", "name": "How can I make my living room look brighter without sacrificing privacy?", "acceptedAnswer": { "@type": "Answer", "text": "Choose sheer curtains in an S-fold heading style, in white or off-white." }},
+            { "@type": "Question", "name": "Are sheer curtains still in style for 2025 and beyond?", "acceptedAnswer": { "@type": "Answer", "text": "Yes—absolutely. Sheer curtains are here to stay." }},
+            { "@type": "Question", "name": "Can you see through sheer curtains from the outside during the day?", "acceptedAnswer": { "@type": "Answer", "text": "No, during the day sheer curtains block the view in. But at night they become transparent." }},
+            { "@type": "Question", "name": "What is a realistic price for sheer curtains for a large sliding door in Melbourne?", "acceptedAnswer": { "@type": "Answer", "text": "For a three-metre-wide sliding door, expect to pay around $1,000 for S-fold sheer curtains including measure and installation." }},
+            { "@type": "Question", "name": "What is the difference between S-fold, S-track, and pinch pleat sheer curtains?", "acceptedAnswer": { "@type": "Answer", "text": "S-fold and S-track refer to the same modern wave-like curtain heading. Pinch pleat is a more classic style." }}
+          ]
+        }) }} />
       </section>
 
       {/* Final CTA */}
