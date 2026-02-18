@@ -7,6 +7,7 @@ import Products from "@/pages/Products";
 import ProductCategory from "@/pages/ProductCategory";
 import ProductDetail from "@/pages/ProductDetail";
 import SheerCurtainsPage from "@/pages/SheerCurtainsPage";
+import RollerBlindsPage from "@/pages/RollerBlindsPage";
 import About from "@/pages/About";
 import Gallery from "@/pages/Gallery";
 import Testimonials from "@/pages/Testimonials";
@@ -31,6 +32,7 @@ const AnimatedRoutes = () => {
         <Route path="/products" element={<PageTransition><Products /></PageTransition>} />
         <Route path="/products/:category" element={<PageTransition><ProductCategory /></PageTransition>} />
         <Route path="/products/curtains/sheer-curtains" element={<PageTransition><SheerCurtainsPage /></PageTransition>} />
+        <Route path="/products/blinds/roller-blinds" element={<PageTransition><RollerBlindsPage /></PageTransition>} />
         <Route path="/products/:category/:product" element={<PageTransition><ProductDetail /></PageTransition>} />
         <Route path="/about" element={<PageTransition><About /></PageTransition>} />
         <Route path="/gallery" element={<PageTransition><Gallery /></PageTransition>} />
