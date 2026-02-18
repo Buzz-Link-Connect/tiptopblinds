@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import CallbackRequestModal from "./CallbackRequestModal";
+import GHLCallbackModal from "./GHLCallbackModal";
 
 const FloatingCallbackButton = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -42,7 +42,7 @@ const FloatingCallbackButton = () => {
         )}
       </AnimatePresence>
 
-      <CallbackRequestModal open={isModalOpen} onOpenChange={setIsModalOpen} />
+      <GHLCallbackModal open={isModalOpen} onOpenChange={setIsModalOpen} />
     </>
   );
 };
