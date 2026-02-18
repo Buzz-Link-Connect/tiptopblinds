@@ -150,51 +150,39 @@ const DualImageSection = ({
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -20]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, -30]);
+
+  const imageBlock = (
+    <div className="grid grid-cols-2 gap-4 overflow-hidden">
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
+        <img src={image1} alt="" className="w-full h-full object-cover" />
+      </motion.div>
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
+        <img src={image2} alt="" className="w-full h-full object-cover" />
+        {caption && (
+          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
+            <p className="text-xs text-muted-foreground">{caption}</p>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
 
   return (
     <motion.section
       ref={ref}
-      className={`section-padding overflow-hidden ${className}`}
+      className={`pt-16 md:pt-24 pb-4 overflow-hidden ${className}`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8 }}
     >
-      <div className="container mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {imagePosition === "left" && (
-            <div className="grid grid-cols-2 gap-4">
-              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-                <img src={image1} alt="" className="w-full h-full object-cover" />
-              </motion.div>
-              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-8" style={{ y: y2 }}>
-                <img src={image2} alt="" className="w-full h-full object-cover" />
-                {caption && (
-                  <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
-                    <p className="text-xs text-muted-foreground">{caption}</p>
-                  </div>
-                )}
-              </motion.div>
-            </div>
-          )}
-          <div>{children}</div>
-          {imagePosition === "right" && (
-            <div className="grid grid-cols-2 gap-4">
-              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-                <img src={image1} alt="" className="w-full h-full object-cover" />
-              </motion.div>
-              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-8" style={{ y: y2 }}>
-                <img src={image2} alt="" className="w-full h-full object-cover" />
-                {caption && (
-                  <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
-                    <p className="text-xs text-muted-foreground">{caption}</p>
-                  </div>
-                )}
-              </motion.div>
-            </div>
-          )}
+      <div className="container mx-auto px-6 lg:px-8 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start overflow-hidden">
+          {imagePosition === "left" && imageBlock}
+          <div className="lg:pt-8">{children}</div>
+          {imagePosition === "right" && imageBlock}
         </div>
       </div>
     </motion.section>
