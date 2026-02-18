@@ -14,6 +14,29 @@ import showroomHero from "@/assets/showroom-hero.jpg";
 import linenSheers from "@/assets/linen-sheers.jpeg";
 import linenBlendSheers from "@/assets/linen-blend-sheers.jpg";
 
+// New block images
+import sfoldErcildoune from "@/assets/sheer-curtains/sfold-ercildoune.jpg";
+import linenAlbertPark from "@/assets/sheer-curtains/linen-albert-park.jpg";
+import linenImg2735 from "@/assets/sheer-curtains/linen-img2735.jpg";
+import linenBlend1 from "@/assets/sheer-curtains/linen-blend-1.jpg";
+import linenBlend2 from "@/assets/sheer-curtains/linen-blend-2.jpg";
+import linenLookMolesworth from "@/assets/sheer-curtains/linen-look-molesworth.jpg";
+import headingSfold from "@/assets/sheer-curtains/heading-sfold.jpg";
+import headingPencil from "@/assets/sheer-curtains/heading-pencil.jpg";
+import hemLiberty from "@/assets/sheer-curtains/hem-liberty.jpg";
+import doubleCurtains1 from "@/assets/sheer-curtains/double-curtains-1.jpg";
+import blockoutRoller2 from "@/assets/sheer-curtains/blockout-roller-2.jpg";
+import decorativeRods2 from "@/assets/sheer-curtains/decorative-rods-2.jpg";
+import blockoutCurtains1 from "@/assets/sheer-curtains/blockout-curtains-1.jpg";
+import blockoutCurtains2 from "@/assets/sheer-curtains/blockout-curtains-2.jpg";
+import curvedTrack2 from "@/assets/sheer-curtains/curved-track-2.jpg";
+import bayWindow1 from "@/assets/sheer-curtains/bay-window-1.jpg";
+import recessedPelmet1 from "@/assets/sheer-curtains/recessed-pelmet-1.jpg";
+import recessedPelmet2 from "@/assets/sheer-curtains/recessed-pelmet-2.jpg";
+import recessedPelmet3 from "@/assets/sheer-curtains/recessed-pelmet-3.jpg";
+import bathroomSheers2 from "@/assets/sheer-curtains/bathroom-sheers-2.jpg";
+import commercialSheers from "@/assets/sheer-curtains/commercial-sheers.jpg";
+
 // Premium animated section component with parallax
 const AnimatedSection = ({ 
   children, 
@@ -21,12 +44,14 @@ const AnimatedSection = ({
   imageUrl,
   imagePosition = "right",
   overlayText = false,
+  caption,
 }: { 
   children: React.ReactNode; 
   className?: string;
   imageUrl?: string;
   imagePosition?: "left" | "right";
   overlayText?: boolean;
+  caption?: string;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -89,7 +114,7 @@ const AnimatedSection = ({
                   style={{ scale }}
                 />
                 <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
-                  <p className="text-xs text-muted-foreground">Sheer Curtains • Melbourne Project</p>
+                  <p className="text-xs text-muted-foreground">{caption || "Sheer Curtains • Melbourne Project"}</p>
                 </div>
               </motion.div>
             )}
@@ -108,7 +133,7 @@ const AnimatedSection = ({
                   style={{ scale }}
                 />
                 <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
-                  <p className="text-xs text-muted-foreground">Sheer Curtains • Melbourne Project</p>
+                  <p className="text-xs text-muted-foreground">{caption || "Sheer Curtains • Melbourne Project"}</p>
                 </div>
               </motion.div>
             )}
@@ -129,6 +154,75 @@ const AnimatedSection = ({
     >
       <div className="container mx-auto px-6 lg:px-8">
         {children}
+      </div>
+    </motion.section>
+  );
+};
+
+// Dual image section - two portrait images side by side with text
+const DualImageSection = ({
+  children,
+  image1,
+  image2,
+  imagePosition = "right",
+  caption,
+  className = "",
+}: {
+  children: React.ReactNode;
+  image1: string;
+  image2: string;
+  imagePosition?: "left" | "right";
+  caption?: string;
+  className?: string;
+}) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, -70]);
+
+  return (
+    <motion.section
+      ref={ref}
+      className={`section-padding overflow-hidden ${className}`}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8 }}
+    >
+      <div className="container mx-auto px-6 lg:px-8">
+        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
+          {imagePosition === "left" && (
+            <div className="grid grid-cols-2 gap-4">
+              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
+                <img src={image1} alt="" className="w-full h-full object-cover" />
+              </motion.div>
+              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-8" style={{ y: y2 }}>
+                <img src={image2} alt="" className="w-full h-full object-cover" />
+                {caption && (
+                  <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
+                    <p className="text-xs text-muted-foreground">{caption}</p>
+                  </div>
+                )}
+              </motion.div>
+            </div>
+          )}
+          <div>{children}</div>
+          {imagePosition === "right" && (
+            <div className="grid grid-cols-2 gap-4">
+              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
+                <img src={image1} alt="" className="w-full h-full object-cover" />
+              </motion.div>
+              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-8" style={{ y: y2 }}>
+                <img src={image2} alt="" className="w-full h-full object-cover" />
+                {caption && (
+                  <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
+                    <p className="text-xs text-muted-foreground">{caption}</p>
+                  </div>
+                )}
+              </motion.div>
+            </div>
+          )}
+        </div>
       </div>
     </motion.section>
   );
@@ -235,7 +329,7 @@ const SheerCurtainsPage = () => {
   
   return (
     <Layout>
-      {/* Hero Section with Parallax Zoom */}
+      {/* ── HERO ── */}
       <section ref={heroRef} className="relative min-h-[90vh] flex items-center overflow-hidden">
         <motion.div 
           className="absolute inset-0"
@@ -305,7 +399,6 @@ const SheerCurtainsPage = () => {
               </Button>
             </motion.div>
             
-            {/* Trust Indicators */}
             <motion.div 
               className="flex flex-wrap gap-6"
               initial={{ opacity: 0 }}
@@ -321,7 +414,7 @@ const SheerCurtainsPage = () => {
         </motion.div>
       </section>
 
-      {/* Video Gallery Carousel */}
+      {/* ── VIDEO CAROUSEL ── */}
       <section className="section-padding-sm bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="text-center mb-8">
@@ -332,48 +425,63 @@ const SheerCurtainsPage = () => {
         </div>
       </section>
 
-      {/* White Sheer Curtains Section */}
+      {/* ── BLOCK 1: S-FOLD SHEER CURTAINS ── */}
+      <AnimatedSection
+        imageUrl={sfoldErcildoune}
+        imagePosition="right"
+        caption="S-Fold Sheer Curtains • Ercildoune Project"
+      >
+        <span className="label-uppercase block mb-4">Most Popular Style</span>
+        <h2 className="heading-section text-foreground mb-6">
+          S-Fold Sheer Curtains for Contemporary <em className="italic">Melbourne Interiors</em>
+        </h2>
+        <p className="text-body mb-6">
+          S-fold sheer curtains are a stylish, contemporary choice for modern interiors. Named for the soft 'S' shape formed by the fabric, this heading style creates a uniform curve that gracefully falls from the ceiling to the floor by using a track that spaces the pleats evenly. It resembles and is sometimes interchanged with the 'wave-fold' heading style that creates a similar soft, flowing, and symmetrical look that works well in modern interiors.
+        </p>
+        <p className="text-body mb-6">
+          S-fold sheer curtains can be hand traversed and manually operated or upgraded and installed on motorized tracks that open and close at the touch of a button or voice command. S-fold sheers can stack to the left, right, or open from the centre, and can also be designed as free flowing — ideal for wide expanses of glass or rooms that require flexibility.
+        </p>
+        <p className="text-body mb-8">
+          S-fold sheer curtains remain incredibly popular in 2025 for their clean lines and contemporary look that suits both minimalist and high end interiors. Popular fabrics like linen, linen blends and linen-look polyesters in shades of white, warm greys and earthy neutral tones remain the sought after choice for Melbourne home owners.
+        </p>
+        <Button asChild variant="premium">
+          <Link to="/contact">
+            Book a Free Measure & Quote
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* ── BLOCK 2: WHITE SHEER CURTAINS ── */}
       <AnimatedSection 
         imageUrl={sheerCurtainsWhite}
-        imagePosition="right"
+        imagePosition="left"
+        className="bg-secondary"
+        caption="White Sheer Curtains • Mount Eliza Project"
       >
         <span className="label-uppercase block mb-4">Most Popular Choice</span>
         <h2 className="heading-section text-foreground mb-6">
-          White Sheer Curtains for Timeless <em className="italic">Light and Style</em>
+          White Sheer Curtains Melbourne – Still the Most Popular Look in <em className="italic">2025</em>
         </h2>
         <p className="text-body mb-6">
-          White sheer curtains continue to be Melbourne's most sought-after window furnishing. 
-          Whether you're searching for white sheer curtains, white linen curtains, or the popular 
-          white S-fold curtains, shades of white remain the number one choice for homeowners 
-          renovating or building new homes across Melbourne's eastern and south-eastern suburbs.
+          White sheer curtains continue to be Melbourne's most sought-after window furnishing, and for good reason. Whether you're searching for white sheer curtains, white linen curtains, or the popular white S-fold curtains, shades of white remains the number one choice for sheer curtains. For over five years, white curtains have dominated interiors for their ability to make a space feel brighter, bigger, cleaner and more open.
         </p>
         <p className="text-body mb-6">
-          For over five years, white curtains have dominated interiors for their ability to make 
-          a space feel brighter, bigger, cleaner and more open. Especially when installed wall-to-wall 
-          and ceiling-to-floor, white sheers enhance the sense of space without competing with your 
-          décor. They filter harsh sunlight beautifully while preserving your connection to the 
-          outdoors — perfect for Melbourne's variable climate where you want natural light without 
-          the glare.
+          Especially when installed wall-to-wall and ceiling-to-floor, white sheers don't draw attention or close in the room — instead, they enhance the sense of space without competing with your décor. White works with any colour palette, so there's no need to worry about a colour that will date, matching new furniture or repainting walls. In 2025, the most in-demand window treatment product in Melbourne homes is white sheer curtains with an S-fold heading, in a textured linen, linen-blend or polyester fabric — minimal, tailored, and effortlessly modern.
         </p>
-        <div className="flex flex-wrap gap-4 mb-8">
-          <Button asChild variant="premium">
-            <Link to="/products/curtains/s-fold-curtains">
-              Explore S-Fold Curtains
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Link>
-          </Button>
-        </div>
+        <p className="text-body mb-8">
+          At Tiptop Blinds, we source hundreds of white sheer curtain fabrics, with each range typically including three white tones: a pearl or vanilla shade for a soft off-white look, a crisp chalk white, and a bright snow white. We usually recommend choosing a subdued white to avoid harsh contrast and to promote a calm, restful space.
+        </p>
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Upload className="w-4 h-4 text-accent" />
           <span>Upload your plans for a free quote</span>
         </div>
       </AnimatedSection>
 
-      {/* Showroom CTA - Break up content */}
+      {/* ── SHOWROOM CTA ── */}
       <AnimatedSection 
         imageUrl={showroomHero}
         overlayText={true}
-        className=""
       >
         <div className="max-w-2xl">
           <span className="label-uppercase block mb-4 text-accent">Visit Us</span>
@@ -396,35 +504,94 @@ const SheerCurtainsPage = () => {
         </div>
       </AnimatedSection>
 
-      {/* Linen Sheer Curtains */}
-      <AnimatedSection 
-        imageUrl={linenSheers}
-        imagePosition="left"
+      {/* ── BLOCK 3: LINEN SHEER CURTAINS ── */}
+      <DualImageSection
+        image1={linenAlbertPark}
+        image2={linenImg2735}
+        imagePosition="right"
+        caption="Pure Linen Sheers • Albert Park"
       >
         <span className="label-uppercase block mb-4">Natural Luxury</span>
         <h2 className="heading-section text-foreground mb-6">
           Linen Sheer Curtains – A Natural Fibre Loved in <em className="italic">Melbourne Homes</em>
         </h2>
         <p className="text-body mb-6">
-          In 2025, pure linen is the most sought-after fabric for sheer curtains across Melbourne, 
-          favoured by interior designers, architects, and homeowners building or renovating. Its 
-          growing popularity reflects a wider shift toward natural, sustainable materials in 
-          Australian interiors — homeowners want fabrics that feel as good as they look.
+          In 2025, pure linen is the most sought-after fabric for sheer curtains across Melbourne, favoured by interior designers, architects, and homeowners building or renovating. Linen curtains are made from natural flax fibres, offering a raw, organic beauty that no synthetic fabric can replicate. The soft crinkle and relaxed drape of linen give it a unique, lived-in look that linen lovers really appreciate — similar to how pure linen clothing naturally creases.
         </p>
         <p className="text-body mb-6">
-          Linen curtains are made from natural flax fibres, offering a raw, organic beauty that 
-          no synthetic fabric can replicate. The soft crinkle and relaxed drape of linen give it 
-          a unique, lived-in look that linen lovers really appreciate. Over time, linen softens 
-          further with each wash, developing a character that synthetic sheers simply cannot match. 
-          Whether paired with S-fold or pinch pleat headings, pure linen sheers add warmth and 
-          texture to any room.
+          Different linen fabrics vary in texture, weave, transparency, and how much they crease. Some styles come across more crushed and casual, while others hang more cleanly with only minimal creasing. Linen also lends itself beautifully to all heading styles, whether you're after S-fold linen curtains, pencil pleat linen sheers, or classic pinch pleat linen sheer curtains. Some of our favourite pure linen fabrics, on display in the Tiptop Blinds showroom, include James Dunlop Laconia Air, Warwick's Linea Portofino, and the divine, soft Warwick Tiamo.
         </p>
+        <p className="text-body mb-8">
+          Because it's a natural fibre, linen costs more to produce than linen-look polyester or blended fabrics. We recommend pairing linen curtains with a motorised blockout roller blind or lining to protect them and extend their life, particularly on north- or west-facing windows in Melbourne where constant sun exposure can bleach the fabric.
+        </p>
+        <Button asChild variant="premiumOutline">
+          <Link to="/products/curtains">
+            View All Curtain Options
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </DualImageSection>
+
+      {/* ── BLOCK 4: LINEN BLEND CURTAINS ── */}
+      <DualImageSection
+        image1={linenBlend1}
+        image2={linenBlend2}
+        imagePosition="left"
+        className="bg-secondary"
+        caption="Linen Blend Sheers • Melbourne"
+      >
+        <span className="label-uppercase block mb-4">Best Value</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Linen Blend Sheer Curtains – <em className="italic">The Most Popular Choice for Melbourne Interiors</em>
+        </h2>
+        <p className="text-body mb-6">
+          Linen blend fabrics are by far the most popular choice for sheer curtains at Tiptop Blinds, especially among Melbourne homeowners, designers, and architects looking to achieve a high-end, designer look at an affordable price. These fabrics offer the best of both worlds — the organic texture, natural crinkle, and sophistication of pure linen sheers, with the added benefit of durability, stability, and a more accessible price point.
+        </p>
+        <p className="text-body mb-6">
+          Customers can achieve the look of a linen S-fold curtain — including the soft drape, texture, natural crease and crinkle and depth of colour — without the maintenance concerns or higher cost of pure linen. Each linen blend fabric is different, with its own level of transparency, texture, softness, and crease.
+        </p>
+        <div className="bg-background p-6 rounded-sm mb-8">
+          <p className="text-sm font-medium text-foreground mb-2">Featured in our Clayton Showroom:</p>
+          <p className="text-muted-foreground text-sm">
+            Zepel's Allusion cascading from a cathedral-height angled ceiling with a deep 20cm hem — puddled to perfection. Available in 20+ colours, with Pearl, Sesame and Rattan being the most popular.
+          </p>
+        </div>
+        <Button asChild variant="premium">
+          <Link to="/contact">
+            Get a Free Quote
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </DualImageSection>
+
+      {/* ── BLOCK 5: LINEN-LOOK POLYESTER ── */}
+      <AnimatedSection
+        imageUrl={linenLookMolesworth}
+        imagePosition="right"
+        caption="Linen-Look Polyester • Molesworth Project"
+      >
+        <span className="label-uppercase block mb-4">Affordable Elegance</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Linen-Look Polyester Sheer Curtains – <em className="italic">Affordable Elegance for Every Melbourne Home</em>
+        </h2>
+        <p className="text-body mb-6">
+          Over the past five years, sheer curtains have become a staple in Melbourne homes — whether it's a dream renovation, a build by volume builders like Henley, Carlisle, Metricon, or Carter Grange, or a custom-designed forever home. Homeowners and designers alike are choosing S-fold sheer curtains for living areas, master bedrooms, home offices, and even bathrooms, adding wall-to-wall and ceiling-to-floor sheers to almost all windows in the home.
+        </p>
+        <p className="text-body mb-6">
+          For those wanting the look of linen sheer curtains — natural, textured, and elegant — without the price tag of pure linen, polyester linen-look sheers are the ideal solution. These low-maintenance, washable, and budget-friendly sheer curtain fabrics come in countless options. Popular fabrics include Nettex's Bali or Vevey, Charles Parsons' Drake, and many others.
+        </p>
+        <div className="bg-secondary p-6 rounded-sm mb-8">
+          <p className="text-sm font-medium text-foreground mb-2">Our Clayton Showroom Feature:</p>
+          <p className="text-muted-foreground text-sm">
+            Our motorised 8-metre S-fold white sheer curtain in Nettex's Vevey Vanilla shows how linen-look sheer S-fold curtains can be affordable, low-maintenance, and absolutely beautiful.
+          </p>
+        </div>
         <ul className="space-y-3 mb-8">
           {[
-            "Natural flax fibre with organic beauty",
-            "Soft crinkle and relaxed drape",
-            "Beautiful with all heading styles",
-            "James Dunlop Laconia Air, Warwick Linea Portofino available"
+            "Low-maintenance and machine washable on delicate",
+            "Budget-friendly without sacrificing style",
+            "Available in white, warm neutrals and grey tones",
+            "Ideal for north- and west-facing sun-exposed windows"
           ].map((feature, i) => (
             <li key={i} className="flex items-start gap-3">
               <Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
@@ -433,27 +600,51 @@ const SheerCurtainsPage = () => {
           ))}
         </ul>
         <Button asChild variant="premiumOutline">
-          <Link to="/products/curtains">
-            View All Curtain Options
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
+          <Link to="/contact">Book a Free Measure & Quote <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
       </AnimatedSection>
 
-      {/* Second Video Section */}
+      {/* ── BLOCK 6: MOTORISED CURTAINS ── */}
       <section className="section-padding bg-primary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="label-uppercase block mb-4 text-accent">See the Difference</span>
+              <span className="label-uppercase block mb-4 text-accent">Smart Home Ready</span>
               <h2 className="heading-section text-primary-foreground mb-6">
-                Watch Our Curtain Transformations
+                Motorised Sheer Curtains – Effortless Luxury for <em className="italic">Every Window</em>
               </h2>
-              <p className="text-lg text-primary-foreground/80 mb-8">
-                See how our sheer curtains transform Melbourne homes. From modern apartments 
-                to heritage residences, discover the elegance of custom-made window furnishings.
+              <p className="text-lg text-primary-foreground/80 mb-6">
+                At Tiptop Blinds all curtains — whether S-fold, wave fold, pencil pleat, or pinch pleat — can be motorised, transforming them into electric curtains. With a simple remote, app, or voice command via Siri, Alexa or Google Home, your motorised sheers can glide open or closed effortlessly.
               </p>
-              <div className="flex items-center gap-6 text-primary-foreground/80">
+              <p className="text-lg text-primary-foreground/80 mb-6">
+                Motorised curtains are also an energy-efficient solution, helping regulate temperature and reducing the need for heating or cooling. Electric sheer curtains are especially ideal for double-height windows, void areas, staircases, or period homes with extra high ceilings.
+              </p>
+              <p className="text-lg text-primary-foreground/80 mb-8">
+                In large open-plan living areas, where as many as 4 or 6 large windows require a sheer curtain, we highly recommend automated curtain operation. One 15-channel remote can control 15 individual curtains, or all at once. Tiptop Blinds offers battery or hardwired motor options from Somfy, Acmeda and other suppliers.
+              </p>
+              <ul className="space-y-3 mb-8">
+                {[
+                  "Control with remote, app, or voice (Siri, Alexa, Google Home)",
+                  "Timer and scheduling options for energy efficiency",
+                  "Ideal for double-height windows and hard-to-reach areas",
+                  "Battery and hardwired options available from Somfy & Acmeda"
+                ].map((feature, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                    <span className="text-primary-foreground/80">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button asChild variant="brass" size="lg">
+                <Link to="/contact">
+                  Learn About Motorisation
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
+            <div>
+              <VideoSection videoId="rVfy5gXgwIA" title="Motorised Sheer Curtains Melbourne" />
+              <div className="flex items-center justify-center gap-8 mt-6 text-primary-foreground/80">
                 <div className="text-center">
                   <p className="text-3xl font-serif font-medium text-accent">500+</p>
                   <p className="text-sm">Happy Customers</p>
@@ -468,90 +659,517 @@ const SheerCurtainsPage = () => {
                 </div>
               </div>
             </div>
-            <div>
-              <VideoSection videoId="rVfy5gXgwIA" title="Beautiful Curtains for Every Home" />
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Linen Blend Section */}
-      <AnimatedSection 
-        imageUrl={linenBlendSheers}
+      {/* ── BLOCK 7: HEADING STYLES ── */}
+      <DualImageSection
+        image1={headingSfold}
+        image2={headingPencil}
         imagePosition="right"
+        caption="Heading Styles • Melbourne Installations"
       >
-        <span className="label-uppercase block mb-4">Best Value</span>
+        <span className="label-uppercase block mb-4">Beyond S-Fold</span>
         <h2 className="heading-section text-foreground mb-6">
-          Linen Blend Sheer Curtains – <em className="italic">Affordable Style</em>
+          Curtain Heading Styles: Discover the Perfect Look for <em className="italic">Your Home</em>
         </h2>
         <p className="text-body mb-6">
-          Linen blend fabrics are by far the most popular choice for sheer curtains at Tip Top Blinds, 
-          especially among Melbourne homeowners, designers, and architects looking to achieve a 
-          high-end, designer look at an affordable price. These blends typically combine polyester 
-          or viscose with linen, resulting in a fabric that holds its shape better and resists 
-          creasing — ideal for larger windows and open-plan living areas.
+          While S-fold sheer curtains remain the most popular and sought-after heading style for sheer curtains, they are not the only option we recommend. To achieve a designer look, it's worth exploring other heading styles that may better suit your home's character.
         </p>
-        <p className="text-body mb-6">
-          These fabrics offer the best of both worlds — the organic texture, natural crinkle, and 
-          sophistication of pure linen sheers, with added durability, stability, and a more 
-          accessible price point. Unlike pure linen, blends maintain a more consistent drape 
-          over time, making them a practical choice for high-traffic rooms like kitchens 
-          and family living spaces.
-        </p>
-        <div className="bg-secondary p-6 rounded-sm mb-8">
-          <p className="text-sm font-medium text-foreground mb-2">Featured in our Clayton Showroom:</p>
-          <p className="text-muted-foreground">
-            Zepel's Allusion cascading from cathedral-height ceiling with a deep 20cm hem, 
-            available in 20+ colours including Pearl, Sesame and Rattan.
-          </p>
+        <div className="space-y-4 mb-8">
+          {[
+            { title: "Pinch Pleat", desc: "A classic, timeless aesthetic — perfect for traditional, period and French Provincial homes. Stunning in sheer linen, linen blends or chunky open weaves." },
+            { title: "Pencil Pleat (Knife Pleat)", desc: "Quietly making a return. Our Clayton showroom showcases the Elongated Pencil Pleat — a dramatic 25cm deep pleat that creates a relaxed yet elegant flow." },
+            { title: "Box Pleat (Flat Pleat)", desc: "A smart solution for narrow spaces, often suitable for homes with existing pelmets, projecting only 5mm. Clean, tailored lines for a minimalist finish." },
+          ].map((item, i) => (
+            <div key={i} className="border-l-2 border-accent pl-4">
+              <p className="font-medium text-foreground mb-1">{item.title}</p>
+              <p className="text-sm text-muted-foreground">{item.desc}</p>
+            </div>
+          ))}
         </div>
         <Button asChild variant="premium">
           <Link to="/contact">
-            Get a Free Quote
+            Discuss Your Style Options
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </Button>
-      </AnimatedSection>
+      </DualImageSection>
 
-      {/* Motorised Curtains */}
-      <AnimatedSection 
-        imageUrl="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1200"
+      {/* ── BLOCK 8: HEM OPTIONS ── */}
+      <DualImageSection
+        image1={hemLiberty}
+        image2={linenBlendSheers}
         imagePosition="left"
+        className="bg-secondary"
+        caption="Hem Finishes • Melbourne Installations"
       >
-        <span className="label-uppercase block mb-4">Smart Home Ready</span>
+        <span className="label-uppercase block mb-4">The Perfect Finish</span>
         <h2 className="heading-section text-foreground mb-6">
-          Motorised Sheer Curtains – Effortless Luxury for <em className="italic">Every Window</em>
+          Understanding Hem Options for <em className="italic">Sheer Curtains</em>
         </h2>
         <p className="text-body mb-6">
-          All our curtains — whether S-fold, wave fold, pencil pleat, or pinch pleat — can be motorised, 
-          transforming them into electric curtains offering ultimate convenience and luxury. Motorisation 
-          is especially popular for large bi-fold door openings and double-height windows where 
-          manual operation would be impractical. With quiet, smooth motors from leading brands like 
-          Somfy and Automate, your curtains glide open and closed at the touch of a button, on a 
-          schedule, or with a simple voice command.
+          There are several hem finishes available for sheer curtains, each offering a distinct aesthetic and practical benefit. One of the most popular options is having the curtain sit just off the floor — typically around one centimetre above. This creates a clean, architectural look that remains perfectly in place, allows for easy cleaning underneath, and is ideal for homes with small children, pets, or robotic vacuum cleaners.
         </p>
-        <ul className="space-y-3 mb-8">
-          {[
-            "Control with remote, app, or voice (Siri, Alexa, Google Home)",
-            "Timer and scheduling options for energy efficiency",
-            "Ideal for double-height windows and hard-to-reach areas",
-            "Battery and hardwired options available"
-          ].map((feature, i) => (
-            <li key={i} className="flex items-start gap-3">
-              <Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-              <span className="text-foreground">{feature}</span>
-            </li>
-          ))}
-        </ul>
+        <p className="text-body mb-8">
+          Interior designers often specify sheer curtains that are lightly puddled or "kissing the floor," where the fabric gently rests on the timber floors or carpets for a more high-end, designer aesthetic. A fuller puddled hem — where curtains are deliberately longer — is commonly used with natural fabrics like pure linen, which absorb moisture and can drop with seasonal changes. Some sheer fabrics feature a weighted hem, offering a seamless line of transparency from heading to hem; others are finished with a folded hem — typically 7cm deep or up to 25cm for high ceilings.
+        </p>
+        <div className="bg-background p-6 rounded-sm mb-8">
+          <p className="text-sm text-muted-foreground italic">
+            Visit the Tiptop Blinds Clayton showroom to see these hem options in full-size and know you are making the right decision for your project.
+          </p>
+        </div>
+        <Button asChild variant="premiumOutline">
+          <Link to="/contact">Visit Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </DualImageSection>
+
+      {/* ── BLOCK 9: FABRIC OPTIONS ── */}
+      <AnimatedSection className="">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div>
+            <span className="label-uppercase block mb-4">Make the Right Choice</span>
+            <h2 className="heading-section text-foreground mb-6">
+              Choosing the Right Fabric for <em className="italic">Your Home</em>
+            </h2>
+            <p className="text-body mb-6">
+              Sheer curtains — whether S-fold, pencil or pinch pleat — are a timeless feature in Melbourne interiors, valued for their elegance, functionality, and versatility. While all sheer curtains allow you to see through the fabric and out to the view beyond, no two offer exactly the same level of transparency. Some are ultra-sheer and open, while others have texture, slub and pattern.
+            </p>
+            <p className="text-body mb-6">
+              Their popularity stems from three key benefits: they provide daytime privacy from the outside in, allow clear views from inside the home, and add softness, diffused light, and acoustic comfort. When selecting fabric, most homeowners begin with colour — an element as important as paint and flooring, especially in homes where the same sheer curtain is used across many rooms.
+            </p>
+            <p className="text-body mb-8">
+              Fabric composition and texture are equally important. Pure linens have a beautiful, natural crinkle and a softness that linen blends mimic with added durability. Linen-look polyesters offer structure and a crease-free finish. For west- and north-facing windows, sun exposure should be considered — pure linen may not be suitable without blockout protection.
+            </p>
+            <Button asChild variant="brass">
+              <Link to="/contact">
+                Book a Free Consultation
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </div>
+          <div className="grid grid-cols-1 gap-4">
+            {[
+              { label: "Pure Linen", desc: "Natural flax fibre, organic beauty, soft crinkle. Best for south-facing and protected windows." },
+              { label: "Linen Blend", desc: "Best of both worlds — linen texture with polyester durability. Most popular choice." },
+              { label: "Linen-Look Polyester", desc: "Budget-friendly, low-maintenance, washable. Ideal for sun-facing windows." },
+              { label: "Open Weave", desc: "Chunky textures and 70s-inspired weaves making a design comeback in 2025." },
+            ].map((item, i) => (
+              <div key={i} className="flex items-start gap-4 p-4 border border-border rounded-sm hover:border-accent transition-colors">
+                <div className="w-2 h-2 rounded-full bg-accent mt-2 flex-shrink-0" />
+                <div>
+                  <p className="font-medium text-foreground mb-1">{item.label}</p>
+                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── BLOCK 10: DOUBLE CURTAINS ── */}
+      <DualImageSection
+        image1={doubleCurtains1}
+        image2={blockoutRoller2}
+        imagePosition="right"
+        className="bg-secondary"
+        caption="Double Curtains • St Kilda East"
+      >
+        <span className="label-uppercase block mb-4">Day & Night Privacy</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Double Curtains – Sheer & Blockout <em className="italic">Together</em>
+        </h2>
+        <p className="text-body mb-6">
+          Double curtains — combining a sheer curtain with a blockout curtain on the same or separate tracks — offer the ultimate in flexibility and design. During the day, the sheer curtain filters soft light and provides privacy. At night, the blockout curtain glides across to completely darken the room and ensure total privacy.
+        </p>
+        <p className="text-body mb-8">
+          There are several ways to achieve this look. Two curtain tracks with sheer curtains in front and blockout curtains behind; a single ceiling track with both sheer and blockout on independent gliders; or sheer curtains closest to the window with beautiful blockout drapes in front for a more dramatic, layered look. At Tiptop Blinds, we can design the perfect double curtain system for your space, whether it's a master bedroom, living area, or home theatre.
+        </p>
         <Button asChild variant="premium">
-          <Link to="/products/curtains/motorised-curtains">
-            Learn About Motorisation
+          <Link to="/contact">
+            Explore Double Curtain Options
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </DualImageSection>
+
+      {/* ── BLOCK 11: SHEERS + BLOCKOUT ROLLER BLINDS ── */}
+      <AnimatedSection
+        imageUrl={blockoutCurtains1}
+        imagePosition="left"
+        caption="Sheers & Blockout Rollers • Mount Eliza"
+      >
+        <span className="label-uppercase block mb-4">Melbourne's Favourite Combo</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Sheer Curtains with Blockout Roller Blinds – <em className="italic">The Most Popular Combination</em>
+        </h2>
+        <p className="text-body mb-6">
+          Sheer curtains paired with blockout roller blinds have become the most popular window furnishing combination in Melbourne homes. Sheer curtains provide daytime privacy, soft diffused natural light and a designer touch to any space — but they become completely transparent at night. When it's dark outside and the lights are switched on inside, the view into the home is completely visible.
+        </p>
+        <p className="text-body mb-6">
+          That's where blockout roller blinds come in. Discreetly positioned behind the sheer curtain — either within the window reveal or ceiling-mounted — blockout roller blinds are lowered in the evenings or when heat and sun protection are needed. During the day, they fully retract and can disappear entirely, especially when concealed inside recessed pelmets.
+        </p>
+        <p className="text-body mb-8">
+          Roller blinds are also highly economical, with magnificent fabric ranges to choose from, and can be motorised for as little as $250 per blind — offering added comfort, particularly in bedrooms and living areas.
+        </p>
+        <Button asChild variant="premiumOutline">
+          <Link to="/products/blinds/roller-blinds">
+            View Roller Blinds
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </Button>
       </AnimatedSection>
 
-      {/* Testimonials */}
+      {/* ── BLOCK 12: DECORATIVE RODS ── */}
+      <DualImageSection
+        image1={decorativeRods2}
+        image2={headingPencil}
+        imagePosition="right"
+        className="bg-secondary"
+        caption="Decorative Curtain Rods • Melbourne"
+      >
+        <span className="label-uppercase block mb-4">Designer Hardware</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Designer Sheer Curtains with Decorative <em className="italic">Curtain Rods</em>
+        </h2>
+        <p className="text-body mb-6">
+          Sheer curtains with classic heading styles like pinch pleat, pencil pleat, and the more contemporary S-fold offer a bespoke finish for more traditional and classic homes. These refined heading styles are often selected for formal living rooms, heritage homes, French Provincial interiors and period architecture — but look equally striking in modern spaces when paired with the right fabrics and hardware.
+        </p>
+        <p className="text-body mb-6">
+          Decorative curtain rods elevate the look further. While matte black is by far the most popular choice for modern homes, these rods are available in a wide range of finishes including glossy black, brushed silver, chrome, pewter, gold, and more. They can be enhanced with finials — decorative end caps — for a more classic or ornate feel.
+        </p>
+        <p className="text-body mb-8">
+          At Tiptop Blinds, you can choose from single or double decorative curtain rods, so it's easy to layer sheer curtains with blockouts. The Vanda range of decorative rods, known for their quality and design, is on display in our Clayton showroom.
+        </p>
+        <Button asChild variant="premium">
+          <Link to="/contact">Visit Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </DualImageSection>
+
+      {/* ── BLOCK 13: STACKBACK ── */}
+      <AnimatedSection
+        imageUrl={curvedTrack2}
+        imagePosition="left"
+        caption="Stackback Planning • Wellington Project"
+      >
+        <span className="label-uppercase block mb-4">Important to Know</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Where Do Curtains Go When You Open Them? <em className="italic">Understanding Stackback</em>
+        </h2>
+        <p className="text-body mb-6">
+          When sheer curtains are drawn open, the fabric needs to move somewhere along the track. It can stack to the left, to the right, or split in the middle for a center-opening look. In some cases, curtains are free-flow, meaning they can move anywhere along the track. The fabric that gathers at the side (or sides) of the window when open is called the curtain stackback — and it's one of the most overlooked aspects of curtain planning.
+        </p>
+        <p className="text-body mb-6">
+          As a general rule, around 30% of the curtain track length will be taken up by stackback. For center-opening curtains, this is split equally between the left and right. Where possible, we recommend extending curtain tracks wall-to-wall, so the stackback can rest neatly against the wall, keeping the window completely clear.
+        </p>
+        <div className="bg-secondary p-6 rounded-sm mb-8">
+          <p className="text-sm font-medium text-foreground mb-3">Stackback by heading style:</p>
+          <ul className="space-y-2">
+            {[
+              "S-fold & Wave Fold — largest stackback, requires most wall space",
+              "Pencil Pleat — medium stackback, versatile",
+              "Pinch Pleat — smaller stackback than S-fold",
+              "Motorised curtains — typically larger stackback than manual"
+            ].map((item, i) => (
+              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Button asChild variant="premiumOutline">
+          <Link to="/contact">Discuss Your Window Layout <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* ── BLOCK 14: MIX & MATCH ── */}
+      <DualImageSection
+        image1={blockoutCurtains2}
+        image2={bayWindow1}
+        imagePosition="right"
+        className="bg-secondary"
+        caption="Elevated Pairings • Melbourne Installations"
+      >
+        <span className="label-uppercase block mb-4">Elevated Pairings</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Sheers with Shutters, Romans & <em className="italic">External Venetians</em>
+        </h2>
+        <p className="text-body mb-6">
+          While sheer curtains paired with blockout roller blinds remain the most popular combination at Tiptop Blinds, there are other architectural and design-forward options that offer just as much function — with added character and sophistication.
+        </p>
+        <div className="space-y-4 mb-8">
+          {[
+            { title: "Plantation Shutters", desc: "A timeless choice, particularly in Melbourne's Art Deco, period, and classic homes. Installed behind sheer curtains, they provide full night-time privacy and elegant curb appeal." },
+            { title: "Roman Blinds", desc: "A stylish alternative, especially when paired with sheer curtains. The mix of textures and layers adds depth to a room. Roman blinds tuck neatly into a pelmet for a clean finish." },
+            { title: "External Aluminium Venetians", desc: "For a true minimalist look, motorised aluminium Venetian blinds installed externally offer complete privacy and sunlight control — without interrupting the interior view." },
+          ].map((item, i) => (
+            <div key={i} className="border-l-2 border-accent pl-4">
+              <p className="font-medium text-foreground mb-1">{item.title}</p>
+              <p className="text-sm text-muted-foreground">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+        <Button asChild variant="premium">
+          <Link to="/contact">Book a Free Consultation <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </DualImageSection>
+
+      {/* ── BLOCK 15: CATHEDRAL CEILINGS ── */}
+      <AnimatedSection
+        imageUrl={recessedPelmet1}
+        imagePosition="left"
+        caption="Cathedral Ceiling Sheers • Ercildoune"
+      >
+        <span className="label-uppercase block mb-4">Architectural Spaces</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Sheer Curtains for Cathedral <em className="italic">Ceilings</em>
+        </h2>
+        <p className="text-body mb-6">
+          Cathedral ceilings, gabled ceilings, and raked ceilings are increasingly popular in contemporary Melbourne architecture. These raked rooflines bring drama, natural light, and a sense of space to the home. At Tiptop Blinds, we often design sheer curtains for these striking spaces — each requiring thoughtful, customised solutions.
+        </p>
+        <p className="text-body mb-6">
+          When windows are square or rectangular but the ceiling is angled, we usually recommend installing a horizontal wall-mounted track just above the window. This allows the sheer curtain to function normally, while the triangular space above is left open for a clean architectural finish. If the window is gabled or triangular, we can install a fixed sheer curtain on a sloped track that follows the angle of the ceiling.
+        </p>
+        <p className="text-body mb-8">
+          A stunning example of this treatment can be viewed at our Clayton showroom, where a fixed white linen S-fold sheer curtain is installed above the reception desk on a raked ceiling — an elegant solution for a challenging architectural feature.
+        </p>
+        <Button asChild variant="premiumOutline">
+          <Link to="/contact">View Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* ── BLOCK 16 + 22: RECESSED PELMETS ── */}
+      <motion.section
+        className="section-padding bg-secondary overflow-hidden"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div>
+              <span className="label-uppercase block mb-4">Seamless Finish</span>
+              <h2 className="heading-section text-foreground mb-6">
+                Recessed Pelmets vs <em className="italic">Ceiling Mount Tracks</em>
+              </h2>
+              <p className="text-body mb-6">
+                We recommend all sheer curtains be installed from ceiling to floor to achieve a polished, elegant finish. There are three main ways to do this.
+              </p>
+              <div className="space-y-4 mb-8">
+                {[
+                  { title: "Ceiling Mount Track", desc: "Fixed directly to the ceiling, sits around 1cm below it. The sheer curtain hangs down from this track, giving a minimal, architectural look. Most common method." },
+                  { title: "Wall-Mounted Track", desc: "For homes with decorative cornices, wall-mounted curtain tracks installed just beneath the cornice are often a better choice." },
+                  { title: "Recessed Pelmet", desc: "Built into the ceiling cavity — usually during construction — concealing the curtain track entirely. The most bespoke, high-end solution." },
+                ].map((item, i) => (
+                  <div key={i} className="border-l-2 border-accent pl-4">
+                    <p className="font-medium text-foreground mb-1">{item.title}</p>
+                    <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="bg-background p-6 rounded-sm mb-8">
+                <p className="text-sm font-medium text-foreground mb-3">Recommended cavity depths for recessed pelmets:</p>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li>• <strong className="text-foreground">120mm</strong> — S-fold sheer curtains only</li>
+                  <li>• <strong className="text-foreground">200mm</strong> — Sheer curtains paired with blockout roller blinds</li>
+                  <li>• <strong className="text-foreground">250mm</strong> — Double curtain tracks (sheer + blockout)</li>
+                </ul>
+              </div>
+              <Button asChild variant="premium">
+                <Link to="/contact">Discuss Your Build <ArrowRight className="w-4 h-4 ml-2" /></Link>
+              </Button>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="relative overflow-hidden rounded-sm aspect-[3/4]">
+                <img src={recessedPelmet2} alt="Recessed pelmet installation" className="w-full h-full object-cover" />
+              </div>
+              <div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-8">
+                <img src={recessedPelmet3} alt="Ceiling mount curtain track" className="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* ── BLOCK 17: BLACK CURTAIN TRACKS ── */}
+      <AnimatedSection
+        imageUrl={headingPencil}
+        imagePosition="right"
+        caption="Black Curtain Tracks • Designer Finish"
+      >
+        <span className="label-uppercase block mb-4">Designer Detail</span>
+        <h2 className="heading-section text-foreground mb-6">
+          The Power of a Black Curtain <em className="italic">Track</em>
+        </h2>
+        <p className="text-body mb-6">
+          At Tiptop Blinds, most of our sheer curtains are installed on designer, ceiling-mounted tracks for a clean, architectural look. These low-profile tracks sit just below the ceiling, so the curtain becomes the main feature. You can choose between a slim square or oval-shaped profile, depending on the look you're going for.
+        </p>
+        <p className="text-body mb-6">
+          While white tracks are by far the most popular — blending seamlessly with the ceiling — there are occasions when a black track creates something truly special. When sitting above the S-fold or pencil pleat heading styles, a black track creates a subtle shadow line that adds depth and contrast. This look is especially striking in homes with black window frames, black tapware, furniture, or other dark accents.
+        </p>
+        <p className="text-body mb-8">
+          Black is also available for motorised curtain tracks, offering both function and style without compromise. In the right setting, simply choosing a black curtain track over a white one can elevate the entire room — introducing a high-end, designer aesthetic that feels intentional, tailored, and remarkably refined.
+        </p>
+        <Button asChild variant="premiumOutline">
+          <Link to="/contact">Explore Track Options <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* ── BLOCK 18: VOID CURTAINS ── */}
+      <AnimatedSection
+        imageUrl={recessedPelmet1}
+        imagePosition="left"
+        className="bg-secondary"
+        caption="Void Curtains • Double-Height Spaces"
+      >
+        <span className="label-uppercase block mb-4">Double-Height Spaces</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Sheer Curtains in Voids: Making the Most of <em className="italic">Double-Height Spaces</em>
+        </h2>
+        <p className="text-body mb-6">
+          Voids — those striking double-height spaces often found in entryways, staircases, and living rooms — offer the perfect opportunity to showcase sheer curtains. These architectural features, typically seen in two-storey homes where the ceiling reaches 5 or 6 metres, bring in abundant natural light and elevate the sense of space. There's nothing quite like sheer S-fold curtains to finish the look — those long, vertical waves bring a sense of height and elegance from floor to ceiling.
+        </p>
+        <p className="text-body mb-6">
+          At Tiptop Blinds, we always recommend motorising these sheer curtains as manually opening and closing them is not practical. If you're building or renovating, we recommend reaching out to us during the frame stage — this gives your builder time to rough in Molex cables, so there's no need for extra electrical work later on.
+        </p>
+        <p className="text-body mb-8">
+          Access is another important consideration — we are well prepared with scaffolds available for hire. Because no sheer curtain fabric is manufactured wide enough for such long drops, expect to see vertical French seams in your void curtains. When done well, they blend beautifully and add to the tailored, luxurious finish.
+        </p>
+        <Button asChild variant="premium">
+          <Link to="/contact">Plan Your Void Curtains <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* ── BLOCK 19: BLOCKOUT CURTAINS ── */}
+      <DualImageSection
+        image1={blockoutCurtains1}
+        image2={blockoutCurtains2}
+        imagePosition="right"
+        caption="Blockout Curtains • Wellington & Liberty"
+      >
+        <span className="label-uppercase block mb-4">Full Privacy & Darkness</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Blockout Curtains – Practical and <em className="italic">Stylish Privacy</em>
+        </h2>
+        <p className="text-body mb-6">
+          While sheer curtains remain a favourite for daytime privacy and soft light, many homeowners and designers prefer the simplicity and full coverage of blockout curtains. Also known as lined curtains, these combine your choice of fabric — whether it's a lightweight linen blend, a textured open weave, or a heavier, solid fabric — with a special blockout lining sewn directly to the fabric at the heading, creating a single curtain that blocks out light and ensures privacy.
+        </p>
+        <p className="text-body mb-6">
+          Even fabrics that look solid or textured often let some light through, especially if they're sheer or loosely woven. That's why the lining — typically a high-quality 3-pass blockout fabric — is essential for complete room darkening and privacy at night.
+        </p>
+        <p className="text-body mb-8">
+          Blockout curtains work beautifully in classic and traditional homes, particularly in formal living rooms or smaller windows where you want elegant framing. They can be made with any heading style — from pencil pleats to pinch pleats and of course the popular S-folds — and installed on ceiling-mount tracks, decorative rods, or inside recessed pelmets.
+        </p>
+        <Button asChild variant="premiumOutline">
+          <Link to="/contact">Explore Blockout Options <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </DualImageSection>
+
+      {/* ── BLOCK 20: CURVED TRACKS ── */}
+      <AnimatedSection
+        imageUrl={curvedTrack2}
+        imagePosition="left"
+        caption="Curved & Bent Tracks • Wellington"
+      >
+        <span className="label-uppercase block mb-4">2025 Trend</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Curved & Bent Curtain <em className="italic">Tracks</em>
+        </h2>
+        <p className="text-body mb-6">
+          Curves are everywhere in 2025 design — from rounded facades and curved kitchen islands to arched walls, rounded joinery, and sculptural furniture. It's no surprise that curved curtain tracks are becoming just as essential. When your architecture leans into curves, your window furnishings should follow suit. Even in homes without curved walls, adding a curved curtain in the corner can soften the space and bring in that fashionable, trendy aesthetic — especially when paired with S-fold sheer curtains for a light, airy look.
+        </p>
+        <p className="text-body mb-6">
+          At Tiptop Blinds, we custom-bend curtain tracks to perfectly follow the shape of your space. Whether it's a single bend for a corner of the room, a double curve for a wall-to-wall curtain wrapping through multiple corners, or a pair of tracks — one for sheer curtains and one for blockouts — we can shape it to suit.
+        </p>
+        <p className="text-body mb-8">
+          Curved curtain tracks can also be motorised for seamless operation. And for a truly elevated finish, we can recess the track into the ceiling — so the curtains appear to fall down from the ceiling with no visible hardware in sight.
+        </p>
+        <Button asChild variant="premium">
+          <Link to="/contact">Design Your Curved Track <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* ── BLOCK 21: BAY & BOX WINDOWS ── */}
+      <AnimatedSection
+        imageUrl={bayWindow1}
+        imagePosition="right"
+        className="bg-secondary"
+        caption="Bay & Box Windows • St Kilda East"
+      >
+        <span className="label-uppercase block mb-4">Heritage & Classic Homes</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Sheer Curtains for Bay & <em className="italic">Box Windows</em>
+        </h2>
+        <p className="text-body mb-6">
+          Bay windows and box windows are iconic features in many period, art deco, and classic-style homes — and at Tiptop Blinds, we treat them as the architectural hero of the space. Whether you're keeping the traditional charm of the original Victorian or Edwardian home or blending it with a modern extension and renovation, the window furnishings should always respect the style and intent of the home.
+        </p>
+        <p className="text-body mb-6">
+          We specialise in designing sheer curtains for bay windows and box windows that work in harmony with both the architecture and interior decor. From curved and bent tracks that follow the exact shape of the window to classic tiebacks and decorative rods that evoke timeless elegance, we tailor every detail.
+        </p>
+        <p className="text-body mb-8">
+          When using curved tracks, the sheer curtains draw open and stack to the side, gently covering part of the glass. Alternatively, curtains can be designed to run across the full width of the room, with the bay or box windows set behind them. We also offer wall-mounted double tracks — perfect for combining sheer curtains with blockout curtains on bay windows.
+        </p>
+        <Button asChild variant="premiumOutline">
+          <Link to="/contact">Discuss Your Windows <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* ── BLOCK 22: BATHROOM SHEERS ── */}
+      <DualImageSection
+        image1={bathroomSheers2}
+        image2={linenAlbertPark}
+        imagePosition="left"
+        caption="Bathroom Sheers • Berwick & Melbourne"
+      >
+        <span className="label-uppercase block mb-4">Latest Trend</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Sheer Curtains in <em className="italic">Bathrooms</em>
+        </h2>
+        <p className="text-body mb-6">
+          It may sound unexpected, but sheer curtains in bathrooms are one of the latest trends taking the interior design world by storm. They bring a softness that beautifully balances the harder surfaces found in most bathrooms — tiles, stone, tapware and ceramic fittings — and create a calming, spa-like atmosphere.
+        </p>
+        <p className="text-body mb-6">
+          Whether draped behind a freestanding bath for a dramatic, hotel-at-home feel or used to dress a window elsewhere in the room, sheer curtains in bathrooms add elegance, grandeur, and warmth. Sheers provide excellent daytime privacy while still letting light filter through. If the window isn't frosted, we recommend pairing them with a motorised roller blind, neatly fitted inside the reveal, for complete privacy at night.
+        </p>
+        <p className="text-body mb-8">
+          At Tiptop Blinds, we suggest having sheer curtains finish just 1cm above the floor to allow for easy cleaning. There are plenty of moisture-tolerant fabric options, including polyesters and linen blends, that work beautifully in bathroom settings. We highly recommend this refined and luxurious window treatment, especially in master ensuites and guest bathrooms.
+        </p>
+        <Button asChild variant="premium">
+          <Link to="/contact">Get a Free Quote <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </DualImageSection>
+
+      {/* ── BLOCK 23: COMMERCIAL ── */}
+      <AnimatedSection
+        imageUrl={commercialSheers}
+        imagePosition="right"
+        caption="Commercial Sheers • Melbourne"
+      >
+        <span className="label-uppercase block mb-4">Commercial Projects</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Sheer Curtains for <em className="italic">Commercial Spaces</em>
+        </h2>
+        <p className="text-body mb-6">
+          As sheer curtains continue to dominate residential interiors, the commercial sector has followed closely behind. From shopfronts to office fit-outs, sheer curtains are now a staple in modern commercial design. In retail spaces — whether it's a fashion boutique, hair salon, or skin clinic — sheer curtains bring softness, texture, and elegance, creating a warm and inviting atmosphere that enhances the customer experience.
+        </p>
+        <p className="text-body mb-6">
+          Changing rooms often feature bold and bespoke sheer curtain designs in luxurious fabrics like velvet, plush textures, and linen blends. In hospitality venues, sheer curtains are being used to define spaces and improve acoustics, reducing noise in busy restaurants and cafés. Offices are also embracing sheer curtains for their daytime privacy and light diffusion, as well as their ability to minimise echo and glare in open-plan layouts.
+        </p>
+        <p className="text-body mb-8">
+          Motorised sheer curtains are particularly popular in commercial spaces, offering seamless operation across large spans of glass at the touch of a button. At Tiptop Blinds, we specialise in supplying and installing sheer curtains for a wide range of commercial settings, including hotel rooms, retirement villages, retail, hospitality and more.
+        </p>
+        <Button asChild variant="brass">
+          <Link to="/contact">
+            Enquire About Commercial Projects
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* ── TESTIMONIALS ── */}
       <section className="section-padding bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -575,7 +1193,7 @@ const SheerCurtainsPage = () => {
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* ── FAQ SECTION ── */}
       <section className="section-padding bg-background">
         <div className="container mx-auto px-6 lg:px-8 max-w-4xl">
           <motion.div
@@ -721,50 +1339,41 @@ const SheerCurtainsPage = () => {
             { "@type": "Question", "name": "How can I make my living room look brighter without sacrificing privacy?", "acceptedAnswer": { "@type": "Answer", "text": "Choose sheer curtains in an S-fold heading style, in white or off-white." }},
             { "@type": "Question", "name": "Are sheer curtains still in style for 2025 and beyond?", "acceptedAnswer": { "@type": "Answer", "text": "Yes—absolutely. Sheer curtains are here to stay." }},
             { "@type": "Question", "name": "Can you see through sheer curtains from the outside during the day?", "acceptedAnswer": { "@type": "Answer", "text": "No, during the day sheer curtains block the view in. But at night they become transparent." }},
-            { "@type": "Question", "name": "What is a realistic price for sheer curtains for a large sliding door in Melbourne?", "acceptedAnswer": { "@type": "Answer", "text": "For a three-metre-wide sliding door, expect to pay around $1,000 for S-fold sheer curtains including measure and installation." }},
-            { "@type": "Question", "name": "What is the difference between S-fold, S-track, and pinch pleat sheer curtains?", "acceptedAnswer": { "@type": "Answer", "text": "S-fold and S-track refer to the same modern wave-like curtain heading. Pinch pleat is a more classic style." }}
+            { "@type": "Question", "name": "What is the most durable and easy-to-clean fabric for sheer curtains?", "acceptedAnswer": { "@type": "Answer", "text": "100% polyester fabrics are the most durable." }},
+            { "@type": "Question", "name": "What is a realistic price for sheer curtains for a large sliding door in Melbourne?", "acceptedAnswer": { "@type": "Answer", "text": "For a three-metre-wide sliding door, expect to pay around $1,000 for S-fold sheer curtains." }},
           ]
-        }) }} />
+        })}} />
       </section>
 
-      {/* Final CTA */}
+      {/* ── FINAL CTA ── */}
       <section className="section-padding bg-primary">
         <div className="container mx-auto px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.6 }}
           >
-            <h2 className="heading-section text-primary-foreground mb-6">
-              Ready to Transform Your Home?
+            <span className="label-uppercase block mb-4 text-accent">Ready to Transform Your Home?</span>
+            <h2 className="heading-section text-primary-foreground mb-6 max-w-2xl mx-auto">
+              Book Your Free Measure & Quote Today
             </h2>
-            <p className="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
-              Book your complimentary in-home measure and quote. Our expert consultants will 
-              help you choose the perfect sheer curtains for your space.
+            <p className="text-lg text-primary-foreground/80 mb-8 max-w-xl mx-auto">
+              Our expert team comes to you, measures every window, and provides a detailed quote — all completely free and with no obligation.
             </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild variant="brass" size="xl">
                 <Link to="/contact">
-                  Book Free Measure & Quote
+                  Book a Free Measure & Quote
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
               </Button>
               <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                <Link to="/contact">
+                <Link to="/showroom">
+                  <MapPin className="w-5 h-5 mr-2" />
                   Visit Clayton Showroom
                 </Link>
               </Button>
-            </div>
-            
-            {/* Trust Messages */}
-            <div className="flex flex-wrap justify-center gap-6 text-primary-foreground/70 text-sm">
-              <span>✓ Free measure and installation</span>
-              <span>✓ Family business for 70 years</span>
-              <span>✓ 5 year warranty</span>
-              <span>✓ Australian made</span>
-              <span>✓ Competitive prices</span>
             </div>
           </motion.div>
         </div>
