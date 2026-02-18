@@ -8,7 +8,7 @@ import { useRef, useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
-import heroBanner from "@/assets/hero-banner.jpg";
+import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
 import sheerCurtainsWhite from "@/assets/sheer-curtains-white.png";
 import showroomHero from "@/assets/showroom-hero.jpg";
 import linenSheers from "@/assets/linen-sheers.jpeg";
