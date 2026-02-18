@@ -23,14 +23,14 @@ const GHLCallbackModal = ({ open, onOpenChange }: GHLCallbackModalProps) => {
           </p>
         </DialogHeader>
         
-        <div className="px-2 pb-2">
+        <div className="px-2 pb-2" style={{ height: '508px' }}>
           <iframe
             src="https://link.tiptopblinds.co/widget/form/Zf98WINhw9CpDz1V8mvH"
             style={{
               width: '100%',
-              height: '508px',
+              height: '100%',
               border: 'none',
-              borderRadius: '8px',
+              borderRadius: '4px',
             }}
             id="inline-Zf98WINhw9CpDz1V8mvH"
             data-layout="{'id':'INLINE'}"
@@ -44,7 +44,7 @@ const GHLCallbackModal = ({ open, onOpenChange }: GHLCallbackModalProps) => {
             data-height="508"
             data-layout-iframe-id="inline-Zf98WINhw9CpDz1V8mvH"
             data-form-id="Zf98WINhw9CpDz1V8mvH"
-            title="Request A Call Back From Sales"
+            title="B-006-CB. Request A Call Back From Sales (During Business Hours)"
           />
         </div>
       </DialogContent>
