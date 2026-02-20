@@ -15,6 +15,7 @@ import sunscreenRollerBlinds from "@/assets/roller-blinds/sunscreen-roller-blind
 import motorisedRollerBlinds from "@/assets/roller-blinds/motorised-roller-blinds.jpg";
 import lightFilteringRollerBlinds from "@/assets/roller-blinds/light-filtering-roller-blinds.jpg";
 import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.jpg";
+import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds.jpg";
 
 // Fallback images for large files that couldn't be downloaded
 import heroBannerFallback from "@/assets/roller-blinds/hero-banner.jpg";
@@ -566,7 +567,7 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 4: DOUBLE ROLLER BLINDS ── */}
       <DualImageSection
-        image1={blockoutRollerBlinds}
+        image1={doubleRollerBlinds}
         image2={sunscreenRollerBlinds}
         imagePosition="right"
         caption="Double Roller Blinds • Regent Street"
