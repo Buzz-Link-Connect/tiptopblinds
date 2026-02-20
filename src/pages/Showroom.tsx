@@ -18,7 +18,7 @@ import awningsDisplayImg from "@/assets/showroom/folding-arm-awnings.jpg";
 import shuttersImg from "@/assets/showroom/plantation-shutters-display.png";
 import fabricLibraryImg from "@/assets/showroom/sheer-curtain-fabric-library.png";
 import rollerBlindsImg from "@/assets/showroom/roller-blinds-showroom.jpg";
-import nineMetreSheerImg from "@/assets/showroom/nine-metre-sheer.jpg";
+import nineMetreSheerImg from "@/assets/showroom/nine-metre-sheer-curtain.png";
 import doubleCurtainsImg from "@/assets/showroom/double-curtains-pelmet.jpg";
 import skylightImg from "@/assets/showroom/skylight-blinds.jpg";
 import doubleRollerImg from "@/assets/showroom/double-roller-blinds.jpg";
