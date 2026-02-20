@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Truck, Clock, Shield, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+    <section className="relative min-h-[90vh] flex items-end pb-20 overflow-hidden">
       {/* Background Video */}
       <div className="absolute inset-0 bg-background">
         <div className="absolute inset-0 overflow-hidden">
@@ -58,6 +58,25 @@ const HeroSection = () => {
             <Button asChild variant="premiumOutline" size="xl">
               <Link to="/products">Our Range</Link>
             </Button>
+          </motion.div>
+
+          <motion.div 
+            className="flex flex-wrap gap-6 mt-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.9 }}
+          >
+            {[
+              { icon: Truck, text: "Free Installation" },
+              { icon: Clock, text: "70+ Years Experience" },
+              { icon: Shield, text: "5 Year Warranty" },
+              { icon: Award, text: "Australian Made" },
+            ].map(({ icon: Icon, text }) => (
+              <div key={text} className="flex items-center gap-2 text-white/80">
+                <Icon className="w-4 h-4" />
+                <span className="text-sm font-medium drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]">{text}</span>
+              </div>
+            ))}
           </motion.div>
         </div>
       </div>
