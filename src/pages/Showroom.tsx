@@ -23,7 +23,7 @@ import doubleCurtainsImg from "@/assets/showroom/double-curtains-pelmet.jpg";
 import skylightImg from "@/assets/showroom/skylight-blinds-new.png";
 import doubleRollerImg from "@/assets/showroom/double-roller-blinds.jpg";
 import fengAwningImg from "@/assets/showroom/feng-folding-arm-awning.png";
-import hardwareImg from "@/assets/showroom/folding-arm-awnings-display.jpg";
+import hardwareImg from "@/assets/showroom/hardware-brackets.png";
 import factoryImg from "@/assets/showroom/roller-blinds-display.jpg";
 
 const Showroom = () => {
