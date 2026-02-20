@@ -11,7 +11,7 @@ import LazyImage from "@/components/LazyImage";
 
 // Images - using existing + newly downloaded
 import showroomHero from "@/assets/showroom/showroom-hero-banner.png";
-import inspirationImg from "@/assets/showroom/nine-metre-sheer.jpg";
+import inspirationImg from "@/assets/showroom/fabric-library.png";
 import designersImg from "@/assets/showroom/folding-arm-awnings-display.jpg";
 import sfoldSheerImg from "@/assets/showroom/nine-metre-sheer.jpg";
 import awningsDisplayImg from "@/assets/showroom/folding-arm-awnings.jpg";
