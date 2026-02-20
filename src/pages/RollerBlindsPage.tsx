@@ -17,7 +17,7 @@ import lightFilteringRollerBlinds from "@/assets/roller-blinds/light-filtering-r
 import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.jpg";
 
 // Fallback images for large files that couldn't be downloaded
-import heroBannerFallback from "@/assets/blinds-living.jpg";
+import heroBannerFallback from "@/assets/roller-blinds/hero-banner.jpg";
 import showroomHero from "@/assets/showroom-hero.jpg";
 import productRollerBlinds from "@/assets/products/roller-blinds.jpg";
 
