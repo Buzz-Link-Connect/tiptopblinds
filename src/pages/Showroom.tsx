@@ -20,7 +20,7 @@ import fabricLibraryImg from "@/assets/showroom/sheer-curtain-fabric-library.png
 import rollerBlindsImg from "@/assets/showroom/roller-blinds-showroom.jpg";
 import nineMetreSheerImg from "@/assets/showroom/nine-metre-sheer-curtain.png";
 import doubleCurtainsImg from "@/assets/showroom/double-curtains-pelmet.jpg";
-import skylightImg from "@/assets/showroom/skylight-blinds.jpg";
+import skylightImg from "@/assets/showroom/skylight-blinds-new.png";
 import doubleRollerImg from "@/assets/showroom/double-roller-blinds.jpg";
 import fengAwningImg from "@/assets/showroom/folding-arm-awnings.jpg";
 import hardwareImg from "@/assets/showroom/folding-arm-awnings-display.jpg";
