@@ -99,6 +99,7 @@ const Showroom = () => {
       image: doubleRollerImg,
       title: "Double Roller Blinds",
       description: "Our double roller blinds, also called dual roller blinds, are ideal for entry-level window treatments, providing both daytime privacy and night-time blockout. Featured in Linensque blockout and Classic Cool sunscreen fabrics, finished with our flagship wrapped base rail.",
+      objectFit: "contain" as const,
     },
     {
       image: fengAwningImg,
@@ -388,11 +389,11 @@ const Showroom = () => {
                   index % 2 === 1 ? "lg:[direction:rtl]" : ""
                 }`}
               >
-                <div className="aspect-[4/3] overflow-hidden rounded-sm shadow-lg">
+                <div className={`overflow-hidden rounded-sm shadow-lg ${item.objectFit === "contain" ? "aspect-[4/3] bg-secondary" : "aspect-[4/3]"}`}>
                   <LazyImage
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${item.objectFit === "contain" ? "object-contain" : "object-cover"}`}
                   />
                 </div>
                 <div className={index % 2 === 1 ? "lg:[direction:ltr]" : ""}>
