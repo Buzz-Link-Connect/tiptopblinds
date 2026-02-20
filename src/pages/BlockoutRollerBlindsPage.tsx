@@ -320,7 +320,7 @@ const BlockoutRollerBlindsPage = () => {
       <title>Blockout Roller Blinds Melbourne | Factory-Direct Prices | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex items-end pb-20 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-[90vh] flex flex-col overflow-hidden">
         <motion.div
           className="absolute inset-0"
           initial={{ scale: 1.15 }}
@@ -333,30 +333,40 @@ const BlockoutRollerBlindsPage = () => {
             alt="Premium blockout roller blinds in a modern Melbourne bedroom"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
         </motion.div>
 
+        {/* Main hero content - centered */}
         <motion.div
-          className="container relative z-10 mx-auto px-6 lg:px-8"
+          className="container relative z-10 mx-auto px-6 lg:px-8 flex-1 flex items-center"
           style={{ opacity: heroOpacity }}
         >
-          <div className="max-w-3xl">
+          <div className="max-w-2xl">
+            <motion.span
+              className="inline-block bg-accent/90 text-accent-foreground text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-sm mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              100% Light Blockout
+            </motion.span>
+
             <motion.h1
               className="heading-display text-primary-foreground mb-6"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
             >
-              Blockout Roller Blinds That Block Light Completely.
+              Total Darkness. Total Privacy.
             </motion.h1>
 
             <motion.p
-              className="text-xl text-primary-foreground/85 mb-8 max-w-2xl"
+              className="text-xl text-primary-foreground/85 mb-8 max-w-xl"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.6 }}
             >
-              Factory-made in Clayton and installed by our team — with a 5-year warranty.
+              Factory-made blockout roller blinds that eliminate every ray of light — measured, manufactured, and installed by our Melbourne team.
             </motion.p>
 
             <motion.div
@@ -378,18 +388,47 @@ const BlockoutRollerBlindsPage = () => {
                 </Link>
               </Button>
             </motion.div>
+          </div>
+        </motion.div>
 
-            <motion.div
-              className="flex flex-wrap gap-6 mt-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 1 }}
-            >
-              <TrustBadge icon={Truck} text="Free Installation" />
-              <TrustBadge icon={Clock} text="70+ Years Experience" />
-              <TrustBadge icon={Shield} text="5 Year Warranty" />
-              <TrustBadge icon={Award} text="Australian Made" />
-            </motion.div>
+        {/* Bottom feature strip */}
+        <motion.div
+          className="relative z-10 bg-black/60 backdrop-blur-md border-t border-white/10"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 1 }}
+        >
+          <div className="container mx-auto px-6 lg:px-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+              <div className="flex items-center gap-3 py-5 px-4">
+                <Shield className="w-5 h-5 text-accent flex-shrink-0" />
+                <div>
+                  <p className="text-sm font-semibold text-primary-foreground">5 Year Warranty</p>
+                  <p className="text-xs text-primary-foreground/60">On all installations</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 py-5 px-4">
+                <Truck className="w-5 h-5 text-accent flex-shrink-0" />
+                <div>
+                  <p className="text-sm font-semibold text-primary-foreground">Free Installation</p>
+                  <p className="text-xs text-primary-foreground/60">Measure, make & install</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 py-5 px-4">
+                <Award className="w-5 h-5 text-accent flex-shrink-0" />
+                <div>
+                  <p className="text-sm font-semibold text-primary-foreground">Australian Made</p>
+                  <p className="text-xs text-primary-foreground/60">Clayton factory since 1956</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 py-5 px-4">
+                <Zap className="w-5 h-5 text-accent flex-shrink-0" />
+                <div>
+                  <p className="text-sm font-semibold text-primary-foreground">Motorisation</p>
+                  <p className="text-xs text-primary-foreground/60">From $120 per blind</p>
+                </div>
+              </div>
+            </div>
           </div>
         </motion.div>
       </section>
