@@ -36,6 +36,8 @@ import recessedPelmet2 from "@/assets/sheer-curtains/recessed-pelmet-2.jpg";
 import recessedPelmet3 from "@/assets/sheer-curtains/recessed-pelmet-3.jpg";
 import bathroomSheers2 from "@/assets/sheer-curtains/bathroom-sheers-2.jpg";
 import commercialSheers from "@/assets/sheer-curtains/commercial-sheers.jpg";
+import blackTrack1 from "@/assets/sheer-curtains/black-track-1.jpg";
+import blackTrack2 from "@/assets/sheer-curtains/black-track-2.jpg";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({ 
@@ -996,10 +998,11 @@ const SheerCurtainsPage = () => {
       </motion.section>
 
       {/* ── BLOCK 17: BLACK CURTAIN TRACKS ── */}
-      <AnimatedSection
-        imageUrl={headingPencil}
+      <DualImageSection
+        image1={blackTrack1}
+        image2={blackTrack2}
         imagePosition="right"
-        caption="Black Curtain Tracks • Designer Finish"
+        caption="Black Curtain Tracks • Berwick & Mount Eliza"
       >
         <span className="label-uppercase block mb-4">Designer Detail</span>
         <h2 className="heading-section text-foreground mb-6">
