@@ -24,7 +24,9 @@ import skylightImg from "@/assets/showroom/skylight-blinds-new.png";
 import doubleRollerImg from "@/assets/showroom/double-roller-blinds.jpg";
 import fengAwningImg from "@/assets/showroom/feng-folding-arm-awning.png";
 import hardwareImg from "@/assets/showroom/hardware-brackets.png";
-import factoryImg from "@/assets/showroom/roller-blinds-display.jpg";
+import factoryFloorImg from "@/assets/showroom/factory-floor.jpg";
+import factoryWorker1Img from "@/assets/showroom/factory-worker-1.jpg";
+import factoryWorker2Img from "@/assets/showroom/factory-worker-2.jpg";
 
 const Showroom = () => {
   const { toast } = useToast();
@@ -463,13 +465,31 @@ const Showroom = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="aspect-[3/4] overflow-hidden rounded-sm"
+              className="grid grid-cols-2 gap-3"
             >
-              <LazyImage
-                src={factoryImg}
-                alt="Tiptop Blinds Clayton factory"
-                className="w-full h-full object-cover"
-              />
+              {/* Wide top image spanning full width */}
+              <div className="col-span-2 aspect-[16/9] overflow-hidden rounded-sm shadow-md">
+                <LazyImage
+                  src={factoryFloorImg}
+                  alt="Tiptop Blinds Clayton factory floor"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              {/* Two portrait images side by side */}
+              <div className="aspect-[3/4] overflow-hidden rounded-sm shadow-md">
+                <LazyImage
+                  src={factoryWorker1Img}
+                  alt="Tiptop Blinds factory team member assembling roller blinds"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-[3/4] overflow-hidden rounded-sm shadow-md">
+                <LazyImage
+                  src={factoryWorker2Img}
+                  alt="Tiptop Blinds factory craftsman at work"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </motion.div>
           </div>
         </div>
