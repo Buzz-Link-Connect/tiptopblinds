@@ -1020,10 +1020,10 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 18: VOID CURTAINS ── */}
       <AnimatedSection
-        imageUrl={recessedPelmet1}
+        imageUrl={recessedPelmet2}
         imagePosition="left"
         className="bg-secondary"
-        caption="Void Curtains • Double-Height Spaces"
+        caption="Void Curtains • Arbor Street"
       >
         <span className="label-uppercase block mb-4">Double-Height Spaces</span>
         <h2 className="heading-section text-foreground mb-6">
