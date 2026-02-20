@@ -38,6 +38,8 @@ import bathroomSheers2 from "@/assets/sheer-curtains/bathroom-sheers-2.jpg";
 import commercialSheers from "@/assets/sheer-curtains/commercial-sheers.jpg";
 import blackTrack1 from "@/assets/sheer-curtains/black-track-1.jpg";
 import blackTrack2 from "@/assets/sheer-curtains/black-track-2.jpg";
+import voidCurtains1 from "@/assets/sheer-curtains/void-curtains-1.jpg";
+import voidCurtains2 from "@/assets/sheer-curtains/void-curtains-2.jpg";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({ 
@@ -1020,14 +1022,15 @@ const SheerCurtainsPage = () => {
         <Button asChild variant="premiumOutline">
           <Link to="/contact">Explore Track Options <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
-      </AnimatedSection>
+      </DualImageSection>
 
       {/* ── BLOCK 18: VOID CURTAINS ── */}
-      <AnimatedSection
-        imageUrl={recessedPelmet2}
+      <DualImageSection
+        image1={voidCurtains1}
+        image2={voidCurtains2}
         imagePosition="left"
         className="bg-secondary"
-        caption="Void Curtains • Arbor Street"
+        caption="Void Curtains • Arbor Street & Berwick"
       >
         <span className="label-uppercase block mb-4">Double-Height Spaces</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -1045,7 +1048,7 @@ const SheerCurtainsPage = () => {
         <Button asChild variant="premium">
           <Link to="/contact">Plan Your Void Curtains <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
-      </AnimatedSection>
+      </DualImageSection>
 
       {/* ── BLOCK 19: BLOCKOUT CURTAINS ── */}
       <DualImageSection
