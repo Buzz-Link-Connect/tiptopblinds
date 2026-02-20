@@ -16,6 +16,7 @@ import motorisedRollerBlinds from "@/assets/roller-blinds/motorised-roller-blind
 import lightFilteringRollerBlinds from "@/assets/roller-blinds/light-filtering-roller-blinds.jpg";
 import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.jpg";
 import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds.jpg";
+import duoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
 
 // Fallback images for large files that couldn't be downloaded
 import heroBannerFallback from "@/assets/roller-blinds/hero-banner.jpg";
@@ -727,7 +728,7 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 8: THE PERFECT DUO ── */}
       <DualImageSection
-        image1={blockoutRollerBlinds}
+        image1={duoComboSheers}
         image2={lightFilteringRollerBlinds}
         imagePosition="right"
         caption="Roller Blinds & Sheer Curtains • Berwick"
