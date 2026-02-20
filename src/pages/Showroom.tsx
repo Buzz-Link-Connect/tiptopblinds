@@ -122,15 +122,19 @@ const Showroom = () => {
     <Layout>
       {/* Hero Section with zoom animation and info overlay */}
       <section className="relative w-full min-h-[60vh] md:min-h-[70vh] overflow-hidden flex items-end">
-        <motion.img
-          src={showroomHero}
-          alt="Tip Top Blinds designer showroom in Clayton, Melbourne"
-          className="absolute inset-0 w-full h-full object-cover"
+        <motion.div
+          className="absolute inset-0"
           initial={{ scale: 1.15 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.8, ease: [0.25, 0.1, 0.25, 1] }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--charcoal))/0.7] via-[hsl(var(--charcoal))/0.2] to-transparent" />
+        >
+          <img
+            src={showroomHero}
+            alt="Tip Top Blinds designer showroom in Clayton, Melbourne"
+            className="w-full h-full object-cover object-center"
+          />
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         <div className="container relative z-10 mx-auto px-6 lg:px-8 pb-12 md:pb-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -141,8 +145,7 @@ const Showroom = () => {
             <h1 className="heading-hero text-white mb-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
               Visit Our Designer Showroom
             </h1>
-            {/* Info box on banner */}
-            <div className="bg-[hsl(var(--charcoal))/0.65] backdrop-blur-sm rounded-sm px-6 py-4 inline-block mt-2">
+            <div className="bg-black/60 backdrop-blur-sm rounded-sm px-6 py-4 inline-block mt-2">
               <p className="text-sm text-white/90 font-medium">Open Mon–Fri 9am–5pm &nbsp;|&nbsp; Sunday 10am–1pm</p>
               <p className="text-sm text-white/80 mt-1">46-50 Buckland Street, Clayton 3168 &nbsp;|&nbsp; <a href="tel:95444999" className="text-accent hover:underline">9544 4999</a></p>
             </div>
