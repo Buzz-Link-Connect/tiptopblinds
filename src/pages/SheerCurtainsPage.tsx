@@ -848,10 +848,11 @@ const SheerCurtainsPage = () => {
       </DualImageSection>
 
       {/* ── BLOCK 13: STACKBACK ── */}
-      <AnimatedSection
-        imageUrl={curvedTrack2}
+      <DualImageSection
+        image1={recessedPelmet1}
+        image2={recessedPelmet2}
         imagePosition="left"
-        caption="Stackback Planning • Wellington Project"
+        caption="Stackback Planning • Berwick & Arbor Street"
       >
         <span className="label-uppercase block mb-4">Important to Know</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -882,7 +883,7 @@ const SheerCurtainsPage = () => {
         <Button asChild variant="premiumOutline">
           <Link to="/contact">Discuss Your Window Layout <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
-      </AnimatedSection>
+      </DualImageSection>
 
       {/* ── BLOCK 14: MIX & MATCH ── */}
       <DualImageSection
