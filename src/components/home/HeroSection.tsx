@@ -31,7 +31,7 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            Your Home, Perfected.
+            Blinds, Curtains & Shutters — Made for Your Home.
           </motion.h1>
           
           <motion.p 
@@ -40,7 +40,7 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
           >
-            Custom blinds, curtains & shutters — measured, made & installed by experts since 1956.
+            We measure, make and install — so you don't have to worry about a thing.
           </motion.p>
 
           <motion.div 

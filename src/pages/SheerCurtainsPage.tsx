@@ -355,22 +355,13 @@ const SheerCurtainsPage = () => {
           style={{ opacity: heroOpacity }}
         >
           <div className="max-w-3xl">
-            <motion.span 
-              className="label-uppercase inline-block mb-4 text-accent"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              Melbourne's Sheer Curtain Specialists
-            </motion.span>
-            
             <motion.h1 
               className="heading-display text-primary-foreground mb-6"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
             >
-              Sheer Curtains for <em className="italic">Beautiful</em> Melbourne Homes
+              Sheer Curtains That Let Light In & Keep Privacy.
             </motion.h1>
             
             <motion.p 
@@ -379,40 +370,27 @@ const SheerCurtainsPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.6 }}
             >
-              Transform your living spaces with custom-made sheer curtains. Expertly measured, 
-              crafted in our Clayton factory, and professionally installed with a 5-year warranty.
+              Custom-made in Melbourne and installed by our team — with a 5-year warranty.
             </motion.p>
 
             <motion.div 
-              className="flex flex-col sm:flex-row gap-4 mb-10"
+              className="flex flex-col sm:flex-row gap-4"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.8 }}
             >
               <Button asChild variant="brass" size="xl">
                 <Link to="/contact">
-                  Book a Free Measure & Quote
+                  Get a Free Quote
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
               </Button>
               <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
                 <Link to="/contact">
                   <MapPin className="w-5 h-5 mr-2" />
-                  Visit Clayton Showroom
+                  Visit Our Showroom
                 </Link>
               </Button>
-            </motion.div>
-            
-            <motion.div 
-              className="flex flex-wrap gap-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 1 }}
-            >
-              <TrustBadge icon={Truck} text="Free Installation" />
-              <TrustBadge icon={Clock} text="70+ Years Experience" />
-              <TrustBadge icon={Shield} text="5 Year Warranty" />
-              <TrustBadge icon={Award} text="Australian Made" />
             </motion.div>
           </div>
         </motion.div>
