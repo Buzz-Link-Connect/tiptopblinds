@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin, Clock, Phone, Mail, Check, ArrowRight } from "lucide-react";
+import { MapPin, Clock, Phone, Mail, Check, ArrowRight, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";
@@ -7,7 +7,24 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import showroomImage from "@/assets/showroom-hero.jpg";
+import LazyImage from "@/components/LazyImage";
+
+// Images - using existing + newly downloaded
+import showroomHero from "@/assets/showroom-hero.jpg";
+import inspirationImg from "@/assets/showroom/nine-metre-sheer.jpg";
+import designersImg from "@/assets/showroom/folding-arm-awnings-display.jpg";
+import sfoldSheerImg from "@/assets/showroom/nine-metre-sheer.jpg";
+import awningsDisplayImg from "@/assets/showroom/folding-arm-awnings.jpg";
+import shuttersImg from "@/assets/showroom/roller-blinds-display.jpg";
+import fabricLibraryImg from "@/assets/showroom/skylight-blinds.jpg";
+import rollerBlindsImg from "@/assets/showroom/roller-blinds-showroom.jpg";
+import nineMetreSheerImg from "@/assets/showroom/nine-metre-sheer.jpg";
+import doubleCurtainsImg from "@/assets/showroom/double-curtains-pelmet.jpg";
+import skylightImg from "@/assets/showroom/skylight-blinds.jpg";
+import doubleRollerImg from "@/assets/showroom/double-roller-blinds.jpg";
+import fengAwningImg from "@/assets/showroom/folding-arm-awnings.jpg";
+import hardwareImg from "@/assets/showroom/folding-arm-awnings-display.jpg";
+import factoryImg from "@/assets/showroom/roller-blinds-display.jpg";
 
 const Showroom = () => {
   const { toast } = useToast();
@@ -37,20 +54,76 @@ const Showroom = () => {
     setIsSubmitting(false);
   };
 
-  const highlights = [
-    "Touch & feel 500+ fabric samples",
-    "See motorised curtains in action",
-    "Get expert design advice on the spot",
-    "Factory-direct pricing — no middlemen",
-    "Free parking on-site",
+  const showroomGallery = [
+    {
+      image: sfoldSheerImg,
+      title: "S-Fold Sheer Curtains",
+      description: "Behind the front desk at the Tiptop Blinds showroom, an angled S-fold sheer curtain in Zepel's Allusion Snow cascades beautifully along the wall. Made from a linen-blend fabric, this bestseller showcases a natural, organic aesthetic, demonstrating how texture, light filtration, and elegant draping can transform a space with understated sophistication.",
+    },
+    {
+      image: awningsDisplayImg,
+      title: "Folding Arm Awnings",
+      description: "On display in the Clayton showroom are our folding arm awnings — Shan, Kumo, Piuma, Klip, and Feng — featuring fully enclosed cassettes and open designs with aluminium pelmets. Fully motorised and shown at full scale (5 m wide × 2 m projection), visitors can see exactly how each awning will look and operate.",
+    },
+    {
+      image: shuttersImg,
+      title: "Plantation Shutters",
+      description: "On display in the Clayton showroom are plantation shutters in timber and faux wood (PVC), perfect for wet areas. Shutters are shown in classic white, Dulux-matched colours, black, and dove gray. A full window of timber bifold shutters with wide blades delivers a stunning \"wow\" effect, showcasing scale and elegance.",
+    },
+    {
+      image: fabricLibraryImg,
+      title: "Sheer Curtain Fabric Library",
+      description: "The Clayton showroom's fabric library for sheer curtains showcases hundreds of fabrics in a range of shades, textures, and transparency levels. Featuring heading styles like S-fold, wave-fold, pinch pleat, pencil pleat, and more, it allows customers to touch, feel, and explore — the highlight of any visit.",
+    },
+    {
+      image: rollerBlindsImg,
+      title: "Roller Blinds Display",
+      description: "Almost every new home in Melbourne features roller blinds, and at Tiptop Blinds they can become a true design feature. Our showroom displays fabrics in a variety of colours, textures, transparency levels, and styles. Finished with our flagship wrapped base rail and fully motorised, these roller blinds are both stylish and functional.",
+    },
+    {
+      image: nineMetreSheerImg,
+      title: "Nine-Metre Sheer Curtain",
+      description: "On display is a spectacular sheer curtain spanning nine metres wall-to-wall and ceiling-to-floor in the contemporary S-fold. Finished with a folded hem one centimetre off the floor and fully motorised, it showcases ultimate luxury and the wow factor.",
+    },
+    {
+      image: doubleCurtainsImg,
+      title: "Double Curtains with Recessed Pelmet",
+      description: "In the front bay of the showroom, double curtains are displayed in a recessed pelmet, with both tracks fully hidden for a seamless finish. A sheer curtain is installed in a recessed ceiling track, where the plaster is cut to embed the track into the ceiling, creating a completely flush, minimalist aesthetic.",
+    },
+    {
+      image: skylightImg,
+      title: "Skylight Blinds",
+      description: "In the showroom atrium, skylight blinds showcase both motorised full blockout and translucent fabrics in a zip-screen style. These full-scale displays demonstrate how skylight solutions control light, reduce glare, and maintain comfort.",
+    },
+    {
+      image: doubleRollerImg,
+      title: "Double Roller Blinds",
+      description: "Our double roller blinds, also called dual roller blinds, are ideal for entry-level window treatments, providing both daytime privacy and night-time blockout. Featured in Linensque blockout and Classic Cool sunscreen fabrics, finished with our flagship wrapped base rail.",
+    },
+    {
+      image: fengAwningImg,
+      title: "FENG Folding Arm Awning",
+      description: "The FENG folding arm awning is our flagship shade solution, featuring a fully enclosed aluminium cassette with a sleek, rounded aesthetic and optional integrated lighting. Fully motorised and retractable, it combines style and functionality.",
+    },
+    {
+      image: hardwareImg,
+      title: "Hardware & Brackets",
+      description: "At Tiptop Blinds, we showcase a full range of hardware and brackets for single or double roller blinds. Whether installing in the window reveal, on the face or architrave, or using specially designed dual brackets, customers can see exactly how each option works.",
+    },
+  ];
+
+  const showroomVideos = [
+    { id: "42ivD3AquwE", title: "Showroom Tour" },
+    { id: "KyPvW4nXtWo", title: "Product Displays" },
+    { id: "qi4THVYcVJg", title: "Motorised Systems" },
   ];
 
   return (
     <Layout>
-      {/* Hero Section */}
+      {/* Hero Section with zoom animation and info overlay */}
       <section className="relative w-full min-h-[60vh] md:min-h-[70vh] overflow-hidden flex items-end">
         <motion.img
-          src={showroomImage}
+          src={showroomHero}
           alt="Tip Top Blinds designer showroom in Clayton, Melbourne"
           className="absolute inset-0 w-full h-full object-cover"
           initial={{ scale: 1.15 }}
@@ -68,15 +141,338 @@ const Showroom = () => {
             <h1 className="heading-hero text-white mb-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
               Visit Our Designer Showroom
             </h1>
-            <p className="text-lg md:text-xl text-white/85 max-w-2xl drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]">
-              Experience Melbourne's largest collection of blinds, curtains, shutters and awnings — all under one roof.
-            </p>
+            {/* Info box on banner */}
+            <div className="bg-[hsl(var(--charcoal))/0.65] backdrop-blur-sm rounded-sm px-6 py-4 inline-block mt-2">
+              <p className="text-sm text-white/90 font-medium">Open Mon–Fri 9am–5pm &nbsp;|&nbsp; Sunday 10am–1pm</p>
+              <p className="text-sm text-white/80 mt-1">46-50 Buckland Street, Clayton 3168 &nbsp;|&nbsp; <a href="tel:95444999" className="text-accent hover:underline">9544 4999</a></p>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Details + Booking Form */}
+      {/* Featured Video — Harry & Tash from The Block */}
+      <section className="section-padding bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-8"
+          >
+            <h2 className="heading-section text-foreground">
+              Harry & Tash from <em className="text-accent not-italic">THE BLOCK</em> Visit the Tiptop Blinds Clayton Showroom
+            </h2>
+          </motion.div>
+          <div className="max-w-4xl mx-auto">
+            <div className="aspect-video rounded-sm overflow-hidden shadow-lg">
+              <iframe
+                src="https://www.youtube.com/embed/xbcvNk9WPOQ"
+                title="Harry & Tash from THE BLOCK visit the Tiptop Blinds Clayton showroom"
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Block 1 — Inspiration Centre */}
       <section className="section-padding bg-background">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2 className="heading-section text-foreground mb-6">
+                Your Window Furnishing <em className="text-accent not-italic">Inspiration Centre</em>
+              </h2>
+              <div className="space-y-4 text-body">
+                <p>
+                  If you're building, renovating, updating your window furnishings or planning outdoor shade solutions, a visit to the Tiptop Blinds Clayton showroom is the ideal place to start. Located at the front of our factory, our purpose-built inspiration centre lets you see and operate full-size displays of sheer and blockout roller blinds, double roller blinds, curtains and sheers, plantation shutters, motorised systems, outdoor awnings, Zip-style pergola blinds and retractable roof systems — all in one space.
+                </p>
+                <p>
+                  Instead of choosing from small swatches, you'll experience how fabrics fall, how blinds glide, how motors operate, and how colours, textures and hardware finishes look at scale in real settings.
+                </p>
+                <p>
+                  We offer a complimentary 1-hour design consultation with an experienced specialist, providing tailored advice on layering curtains with blinds, balancing privacy and natural light, selecting bedroom blockout options, choosing the right sunscreen openness, and integrating hard-wired or battery motorisation. For alfresco areas and exterior windows, we assess sun direction, wind exposure and usability to recommend the most effective awnings, pergola blinds or retractable roofing systems for year-round comfort.
+                </p>
+                <p>
+                  Bring your floor plans, photos, videos and flooring or joinery samples so we can deliver cohesive, design-led recommendations tailored to your home — giving you clarity and confidence before you invest. Book your free consultation online and experience the difference firsthand.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-4 mt-8">
+                <Button variant="premium" size="lg" asChild>
+                  <a href="#booking-form">
+                    Visit Clayton Showroom
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </a>
+                </Button>
+                <Button variant="outline" size="lg" asChild>
+                  <Link to="/contact">
+                    Book a Free Measure & Quote
+                  </Link>
+                </Button>
+              </div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="aspect-[3/4] overflow-hidden rounded-sm"
+            >
+              <LazyImage
+                src={inspirationImg}
+                alt="Tiptop Blinds Clayton showroom inspiration centre"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Block 2 — Interior Designers */}
+      <section className="section-padding bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="aspect-[3/4] overflow-hidden rounded-sm order-2 lg:order-1"
+            >
+              <LazyImage
+                src={designersImg}
+                alt="Interior designers sourcing at Tiptop Blinds showroom"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="order-1 lg:order-2"
+            >
+              <h2 className="heading-section text-foreground mb-6">
+                A Sourcing Destination for <em className="text-accent not-italic">Interior Designers</em>
+              </h2>
+              <div className="space-y-4 text-body">
+                <p>
+                  The Tiptop Blinds Clayton showroom is a professional sourcing space for interior designers — visit independently or with clients to select the right window furnishings for any project. Designed as an inspiration and specification centre, it lets designers move beyond small swatches and plan complete window furnishing schedules in one location.
+                </p>
+                <p>
+                  Bring floor plans, finish schedules, joinery samples, flooring selections and concept boards. Working with our consultants, you can browse hundreds of fabric books, hardware finishes and motorisation options, and explore full-size displays of roller blinds, curtains, sheers, plantation shutters and outdoor shade systems — making it easy to specify products that suit the design intent, budget and function.
+                </p>
+                <p>
+                  Clients can also be involved, reviewing trends, technologies and options. Whether they need superior room darkening, toddler-friendly sleep solutions, or shading for north- and west-facing windows, every consideration can be assessed and addressed onsite.
+                </p>
+                <p>
+                  For interior designers sourcing for residential projects, the Clayton showroom offers clarity, expertise and a streamlined path from concept to specification.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-4 mt-8">
+                <Button variant="premium" size="lg" asChild>
+                  <a href="#booking-form">
+                    Visit Clayton Showroom
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </a>
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Block 3 — Nicole from Liberty Interiors Video */}
+      <section className="section-padding bg-background">
+        <div className="container mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-8"
+          >
+            <h2 className="heading-section text-foreground">
+              Nicole from Liberty Interiors Sources Window Furnishings at the <em className="text-accent not-italic">Tiptop Showroom</em>
+            </h2>
+          </motion.div>
+          <div className="max-w-4xl mx-auto">
+            <div className="aspect-video rounded-sm overflow-hidden shadow-lg">
+              <iframe
+                src="https://www.youtube.com/embed/incQLIN5aJ0"
+                title="Nicole from Liberty Interiors Sources Window Furnishings at the Tiptop Showroom"
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Video Carousel */}
+      <section className="section-padding bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-10"
+          >
+            <h2 className="heading-section text-foreground">
+              Explore Our <em className="text-accent not-italic">Showroom</em>
+            </h2>
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {showroomVideos.map((video, i) => (
+              <motion.div
+                key={video.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="aspect-video rounded-sm overflow-hidden shadow-md"
+              >
+                <iframe
+                  src={`https://www.youtube.com/embed/${video.id}`}
+                  title={video.title}
+                  className="w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Showroom Gallery — alternating image/text blocks */}
+      <section className="section-padding bg-background">
+        <div className="container mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-14"
+          >
+            <span className="label-uppercase text-accent mb-3 block">On Display</span>
+            <h2 className="heading-section text-foreground">
+              What You'll Find in Our <em className="text-accent not-italic">Showroom</em>
+            </h2>
+          </motion.div>
+          <div className="space-y-16 md:space-y-24">
+            {showroomGallery.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center ${
+                  index % 2 === 1 ? "lg:[direction:rtl]" : ""
+                }`}
+              >
+                <div className="aspect-[4/3] overflow-hidden rounded-sm shadow-lg">
+                  <LazyImage
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className={index % 2 === 1 ? "lg:[direction:ltr]" : ""}>
+                  <h3 className="font-serif text-xl md:text-2xl text-foreground mb-4">{item.title}</h3>
+                  <p className="text-body leading-relaxed">{item.description}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tom & Sarah-Jane from The Block Video */}
+      <section className="section-padding bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-8"
+          >
+            <h2 className="heading-section text-foreground">
+              Tom and Sarah-Jane from <em className="text-accent not-italic">The Block</em> Visit Tiptop Blinds
+            </h2>
+          </motion.div>
+          <div className="max-w-4xl mx-auto">
+            <div className="aspect-video rounded-sm overflow-hidden shadow-lg">
+              <iframe
+                src="https://www.youtube.com/embed/_iU3XFo_-PA"
+                title="Tom and Sarah-Jane from The Block Visit Tiptop Blinds"
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Factory Story Block */}
+      <section className="section-padding bg-background">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2 className="heading-section text-foreground mb-6">
+                Made Right Here in <em className="text-accent not-italic">Clayton</em>
+              </h2>
+              <p className="text-body leading-relaxed">
+                Located directly in front of the Clayton factory, the Tiptop Blinds showroom showcases window furnishings and outdoor shade solutions crafted by our skilled team, manufacturing quality products since 1956. Customers are encouraged to visit, say hello, and see firsthand where their blinds, curtains, shutters, and awnings are expertly made by our dedicated staff.
+              </p>
+              <Button variant="premium" size="lg" className="mt-8" asChild>
+                <a href="#booking-form">
+                  Book Your Visit
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </a>
+              </Button>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="aspect-[3/4] overflow-hidden rounded-sm"
+            >
+              <LazyImage
+                src={factoryImg}
+                alt="Tiptop Blinds Clayton factory"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Booking Form + Details */}
+      <section id="booking-form" className="section-padding bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
             {/* Left — Showroom Info */}
@@ -87,7 +483,7 @@ const Showroom = () => {
               transition={{ duration: 0.6 }}
             >
               <h2 className="heading-section text-foreground mb-6">
-                Why Visit <em className="text-accent not-italic">In Person?</em>
+                Plan Your <em className="text-accent not-italic">Visit</em>
               </h2>
               <p className="text-body mb-8">
                 Our Clayton showroom is purpose-built to showcase the full range of Tip Top products. 
@@ -97,7 +493,13 @@ const Showroom = () => {
               </p>
 
               <div className="space-y-3 mb-10">
-                {highlights.map((item) => (
+                {[
+                  "Touch & feel 500+ fabric samples",
+                  "See motorised curtains in action",
+                  "Get expert design advice on the spot",
+                  "Factory-direct pricing — no middlemen",
+                  "Free parking on-site",
+                ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
                     <Check className="w-4 h-4 text-accent flex-shrink-0" />
                     <span className="text-sm text-muted-foreground">{item}</span>
@@ -119,15 +521,14 @@ const Showroom = () => {
                   <div>
                     <p className="font-medium text-foreground">Opening Hours</p>
                     <p className="text-sm text-muted-foreground">Mon–Fri: 9am – 5pm</p>
-                    <p className="text-sm text-muted-foreground">Sat: 10am – 3pm</p>
-                    <p className="text-sm text-muted-foreground">Sun: Closed</p>
+                    <p className="text-sm text-muted-foreground">Sunday: 10am – 1pm</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
                   <Phone className="w-5 h-5 text-accent mt-0.5" />
                   <div>
                     <p className="font-medium text-foreground">
-                      <a href="tel:1300888794" className="hover:text-accent transition-colors">1300 888 794</a>
+                      <a href="tel:95444999" className="hover:text-accent transition-colors">9544 4999</a>
                     </p>
                   </div>
                 </div>
@@ -149,7 +550,7 @@ const Showroom = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.15 }}
             >
-              <div className="bg-secondary p-8 md:p-10 rounded-sm">
+              <div className="bg-background p-8 md:p-10 rounded-sm shadow-sm">
                 <h3 className="font-serif text-2xl text-foreground mb-2">Book a Showroom Visit</h3>
                 <p className="text-sm text-muted-foreground mb-8">
                   Reserve a time with one of our design consultants for a personalised tour.
