@@ -334,7 +334,7 @@ const SheerCurtainsPage = () => {
   return (
     <Layout>
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex items-center overflow-hidden">
+      <section ref={heroRef} className="relative min-h-[90vh] flex items-end pb-20 overflow-hidden">
         <motion.div 
           className="absolute inset-0"
           initial={{ scale: 1.15 }}
@@ -351,7 +351,7 @@ const SheerCurtainsPage = () => {
         </motion.div>
         
         <motion.div 
-          className="container relative z-10 mx-auto px-6 lg:px-8 pt-32"
+          className="container relative z-10 mx-auto px-6 lg:px-8"
           style={{ opacity: heroOpacity }}
         >
           <div className="max-w-3xl">
@@ -391,6 +391,18 @@ const SheerCurtainsPage = () => {
                   Visit Our Showroom
                 </Link>
               </Button>
+            </motion.div>
+
+            <motion.div 
+              className="flex flex-wrap gap-6 mt-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 1 }}
+            >
+              <TrustBadge icon={Truck} text="Free Installation" />
+              <TrustBadge icon={Clock} text="70+ Years Experience" />
+              <TrustBadge icon={Shield} text="5 Year Warranty" />
+              <TrustBadge icon={Award} text="Australian Made" />
             </motion.div>
           </div>
         </motion.div>
