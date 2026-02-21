@@ -231,12 +231,12 @@ const Showroom = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.15 }}
-            className="overflow-hidden rounded-sm"
+            className="overflow-hidden rounded-sm group"
             >
               <LazyImage
                 src={inspirationImg}
                 alt="Tiptop Blinds Clayton showroom inspiration centre"
-                className="w-full h-auto object-contain"
+                className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.08]"
               />
             </motion.div>
           </div>
@@ -252,12 +252,12 @@ const Showroom = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.15 }}
-            className="overflow-hidden rounded-sm order-2 lg:order-1"
+            className="overflow-hidden rounded-sm order-2 lg:order-1 group"
             >
               <LazyImage
                 src={designersImg}
                 alt="Interior designers sourcing at Tiptop Blinds showroom"
-                className="w-full h-auto object-contain"
+                className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.08]"
               />
             </motion.div>
             <motion.div
@@ -391,11 +391,11 @@ const Showroom = () => {
                   index % 2 === 1 ? "lg:[direction:rtl]" : ""
                 }`}
               >
-                <div className="overflow-hidden rounded-sm shadow-lg">
+                <div className="overflow-hidden rounded-sm shadow-lg group">
                   <LazyImage
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-auto object-contain"
+                    className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.08]"
                   />
                 </div>
                 <div className={index % 2 === 1 ? "lg:[direction:ltr]" : ""}>
@@ -468,26 +468,26 @@ const Showroom = () => {
               className="grid grid-cols-2 gap-3"
             >
               {/* Wide top image spanning full width */}
-              <div className="col-span-2 overflow-hidden rounded-sm shadow-md">
+              <div className="col-span-2 overflow-hidden rounded-sm shadow-md group">
                 <LazyImage
                   src={factoryFloorImg}
                   alt="Tiptop Blinds Clayton factory floor"
-                  className="w-full h-auto object-contain"
+                  className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.08]"
                 />
               </div>
               {/* Two portrait images side by side */}
-              <div className="overflow-hidden rounded-sm shadow-md">
+              <div className="overflow-hidden rounded-sm shadow-md group">
                 <LazyImage
                   src={factoryWorker1Img}
                   alt="Tiptop Blinds factory team member assembling roller blinds"
-                  className="w-full h-auto object-contain"
+                  className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.08]"
                 />
               </div>
-              <div className="overflow-hidden rounded-sm shadow-md">
+              <div className="overflow-hidden rounded-sm shadow-md group">
                 <LazyImage
                   src={factoryWorker2Img}
                   alt="Tiptop Blinds factory craftsman at work"
-                  className="w-full h-auto object-contain"
+                  className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.08]"
                 />
               </div>
             </motion.div>
