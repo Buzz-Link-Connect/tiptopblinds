@@ -124,7 +124,7 @@ const Showroom = () => {
   return (
     <Layout>
       {/* Hero Section with zoom animation and info overlay */}
-      <section className="relative w-full min-h-[60vh] md:min-h-[70vh] overflow-hidden flex items-end">
+      <section className="relative w-full min-h-[50vh] md:min-h-[70vh] overflow-hidden flex items-end">
         <motion.div
           className="absolute inset-0"
           initial={{ scale: 1.15 }}
@@ -138,7 +138,7 @@ const Showroom = () => {
           />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-        <div className="container relative z-10 mx-auto px-6 lg:px-8 pb-12 md:pb-16">
+        <div className="container relative z-10 mx-auto px-4 md:px-6 lg:px-8 pb-8 md:pb-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -148,9 +148,9 @@ const Showroom = () => {
             <h1 className="heading-hero text-white mb-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
               Visit Our Designer Showroom
             </h1>
-            <div className="bg-black/60 backdrop-blur-sm rounded-sm px-6 py-4 inline-block mt-2">
-              <p className="text-sm text-white/90 font-medium">Open Mon–Fri 9am–5pm &nbsp;|&nbsp; Sunday 10am–1pm</p>
-              <p className="text-sm text-white/80 mt-1">46-50 Buckland Street, Clayton 3168 &nbsp;|&nbsp; <a href="tel:95444999" className="text-accent hover:underline">9544 4999</a></p>
+            <div className="bg-black/60 backdrop-blur-sm rounded-sm px-4 py-3 md:px-6 md:py-4 inline-block mt-2">
+              <p className="text-xs md:text-sm text-white/90 font-medium">Open Mon–Fri 9am–5pm &nbsp;|&nbsp; Sunday 10am–1pm</p>
+              <p className="text-xs md:text-sm text-white/80 mt-1">46-50 Buckland Street, Clayton 3168 &nbsp;|&nbsp; <a href="tel:95444999" className="text-accent hover:underline">9544 4999</a></p>
             </div>
           </motion.div>
         </div>
@@ -379,7 +379,7 @@ const Showroom = () => {
               What You'll Find in Our <em className="text-accent not-italic">Showroom</em>
             </h2>
           </motion.div>
-          <div className="space-y-16 md:space-y-24">
+          <div className="space-y-12 md:space-y-24">
             {showroomGallery.map((item, index) => (
               <motion.div
                 key={item.title}
@@ -387,7 +387,7 @@ const Showroom = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center ${
+                className={`grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-center ${
                   index % 2 === 1 ? "lg:[direction:rtl]" : ""
                 }`}
               >
