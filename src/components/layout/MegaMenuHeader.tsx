@@ -24,6 +24,7 @@ const productMenuCategories = [
       { name: "Double Roller Blinds", slug: "blinds/double-roller-blinds" },
       { name: "Sunscreen Blinds", slug: "blinds/sunscreen-blinds" },
       
+      { name: "Blockout Roller Blinds", slug: "blinds/blockout-blinds" },
       { name: "Blackout Cassette Roller Blinds", slug: "blinds/blackout-cassette-roller-blinds" },
       { name: "Roman Blinds", slug: "curtains/roman-blinds" },
       { name: "Venetian Blinds", slug: "blinds/venetian-blinds" },
