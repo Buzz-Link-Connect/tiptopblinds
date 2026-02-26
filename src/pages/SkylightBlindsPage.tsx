@@ -10,7 +10,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 
 // Images
 import skylightBlindsNew from "@/assets/showroom/skylight-blinds-new.png";
-import skylightBlinds from "@/assets/showroom/skylight-blinds.jpg";
+import skylightBlinds from "@/assets/skylight-blinds/essential-sun-coverage.webp";
 import rollerBlindsShowroom from "@/assets/showroom/roller-blinds-showroom.jpg";
 import sunControl from "@/assets/skylight-blinds/sun-control.webp";
 import factoryWorker1 from "@/assets/showroom/factory-worker-1.jpg";
