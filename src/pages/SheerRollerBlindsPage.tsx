@@ -9,15 +9,16 @@ import useEmblaCarousel from "embla-carousel-react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
-// Reuse roller blind images where relevant
-import sunscreenRollerBlinds from "@/assets/roller-blinds/sunscreen-roller-blinds.jpg";
-import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds.jpg";
-import motorisedRollerBlinds from "@/assets/roller-blinds/motorised-roller-blinds.jpg";
-import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds.jpg";
-import duoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
-import lightFilteringRollerBlinds from "@/assets/roller-blinds/light-filtering-roller-blinds.jpg";
-import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.jpg";
-import heroBannerFallback from "@/assets/roller-blinds/hero-banner.jpg";
+// Sheer curtain images
+import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
+import sfoldErcildoune from "@/assets/sheer-curtains/sfold-ercildoune.jpg";
+import linenAlbertPark from "@/assets/sheer-curtains/linen-albert-park.jpg";
+import linenBlend1 from "@/assets/sheer-curtains/linen-blend-1.jpg";
+import linenBlend2 from "@/assets/sheer-curtains/linen-blend-2.jpg";
+import doubleCurtains1 from "@/assets/sheer-curtains/double-curtains-1.jpg";
+import blockoutRoller2 from "@/assets/sheer-curtains/blockout-roller-2.jpg";
+import commercialSheers from "@/assets/sheer-curtains/commercial-sheers.jpg";
+import bathroomSheers2 from "@/assets/sheer-curtains/bathroom-sheers-2.jpg";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({
@@ -308,7 +309,7 @@ const SheerRollerBlindsPage = () => {
           style={{ scale: heroScale }}
         >
           <img
-            src={sunscreenRollerBlinds}
+            src={heroBanner}
             alt="Sheer sunscreen roller blinds in a modern Melbourne home"
             className="w-full h-full object-cover"
           />
@@ -386,7 +387,7 @@ const SheerRollerBlindsPage = () => {
 
       {/* ── BLOCK 1: SUNSCREEN ROLLER BLINDS — DAYTIME PRIVACY ── */}
       <AnimatedSection
-        imageUrl={sunscreenRollerBlinds}
+        imageUrl={sfoldErcildoune}
         imagePosition="right"
         caption="Sunscreen Roller Blinds • Daytime Privacy & Glare Reduction"
       >
@@ -428,7 +429,7 @@ const SheerRollerBlindsPage = () => {
 
       {/* ── BLOCK 2: SUPERIOR CUSTOM MADE SHEER BLINDS ── */}
       <AnimatedSection
-        imageUrl={showroomRollerBlinds}
+        imageUrl={linenAlbertPark}
         imagePosition="left"
         className="bg-secondary"
         caption="Custom Made Sheer Blinds • Clayton Factory"
@@ -456,7 +457,7 @@ const SheerRollerBlindsPage = () => {
 
       {/* ── BLOCK 3: ENVIRONMENTALLY FRIENDLY ── */}
       <AnimatedSection
-        imageUrl={lightFilteringRollerBlinds}
+        imageUrl={linenBlend1}
         imagePosition="right"
         caption="Environmentally Friendly Sunscreen Roller Blinds"
       >
@@ -493,8 +494,8 @@ const SheerRollerBlindsPage = () => {
 
       {/* ── BLOCK 4: LINKED SHEER ROLLER BLINDS ── */}
       <DualImageSection
-        image1={duoComboSheers}
-        image2={motorisedRollerBlinds}
+        image1={doubleCurtains1}
+        image2={blockoutRoller2}
         imagePosition="right"
         caption="Linked Sheer Roller Blinds • Large Windows"
       >
@@ -602,7 +603,7 @@ const SheerRollerBlindsPage = () => {
 
       {/* ── BLOCK 6: FACTORY DIRECT ── */}
       <AnimatedSection
-        imageUrl={doubleRollerBlinds}
+        imageUrl={commercialSheers}
         imagePosition="left"
         caption="Factory-Direct Sheer Blinds • Melbourne"
       >
@@ -639,7 +640,7 @@ const SheerRollerBlindsPage = () => {
       </AnimatedSection>
 
       {/* ── SHOWROOM CTA ── */}
-      <AnimatedSection imageUrl={showroomRollerBlinds} overlayText={true}>
+      <AnimatedSection imageUrl={bathroomSheers2} overlayText={true}>
         <div className="max-w-2xl">
           <span className="label-uppercase block mb-4 text-accent">Visit Us</span>
           <h2 className="heading-section text-primary-foreground mb-6">
