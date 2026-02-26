@@ -11,6 +11,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 // Reuse sheer curtain images as requested
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
 import sfoldErcildoune from "@/assets/sheer-curtains/sfold-ercildoune.jpg";
+import choosingFabric from "@/assets/roman-blinds/choosing-fabric.jpg";
 import linenAlbertPark from "@/assets/sheer-curtains/linen-albert-park.jpg";
 import doubleCurtains1 from "@/assets/sheer-curtains/double-curtains-1.jpg";
 import linenBlend1 from "@/assets/sheer-curtains/linen-blend-1.jpg";
@@ -322,7 +323,7 @@ const RomanBlindsPage = () => {
 
       {/* ── BLOCK 2: CHOOSING THE PERFECT FABRIC ── */}
       <DualImageSection
-        image1={linenAlbertPark}
+        image1={choosingFabric}
         image2={doubleCurtains1}
         imagePosition="left"
         caption="Roman Blinds • Fabric Selection"
