@@ -12,6 +12,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import skylightBlindsNew from "@/assets/showroom/skylight-blinds-new.png";
 import skylightBlinds from "@/assets/showroom/skylight-blinds.jpg";
 import rollerBlindsShowroom from "@/assets/showroom/roller-blinds-showroom.jpg";
+import sunControl from "@/assets/skylight-blinds/sun-control.webp";
 import factoryWorker1 from "@/assets/showroom/factory-worker-1.jpg";
 import factoryWorker2 from "@/assets/showroom/factory-worker-2.jpg";
 import interiorDesigners from "@/assets/showroom/interior-designers.png";
@@ -341,8 +342,8 @@ const SkylightBlindsPage = () => {
 
       {/* ── BLOCK 2: SUN CONTROL & DURABILITY ── */}
       <DualImageSection
-        image1={factoryWorker1}
-        image2={factoryWorker2}
+        image1={sunControl}
+        image2={sunControl}
         imagePosition="right"
         caption="Skylight Blinds • Melbourne Factory"
       >
