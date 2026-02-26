@@ -104,15 +104,7 @@ const productMenuCategories = [
   {
     name: "Shutters",
     slug: "shutters",
-    subcategories: [
-      { name: "Timber Plantation Shutters", slug: "shutters/basswood-shutters" },
-      { name: "PVC Plantation Shutters", slug: "shutters/pvc-shutters" },
-      { name: "Aluminium Shutters", slug: "shutters/aluminium-shutters" },
-      { name: "Bi-fold Shutters", slug: "shutters/bifold-shutters" },
-      { name: "Sliding Shutters", slug: "shutters/sliding-shutters" },
-      { name: "Specialty Shape Shutters", slug: "shutters/specialty-shape-shutters" },
-      { name: "Outdoor Shutters", slug: "shutters/outdoor-shutters" },
-    ],
+    subcategories: [],
   },
   {
     name: "Roof Systems",
@@ -280,35 +272,46 @@ const MegaMenuHeader = () => {
               <div
                 key={category.slug}
                 className="relative"
-                onMouseEnter={() => handleMouseEnter(category.slug)}
-                onMouseLeave={handleMouseLeave}
+                onMouseEnter={() => category.subcategories.length > 0 ? handleMouseEnter(category.slug) : undefined}
+                onMouseLeave={category.subcategories.length > 0 ? handleMouseLeave : undefined}
               >
-                <button
-                  className={`flex items-center gap-1 px-4 py-3 text-sm font-semibold tracking-wide uppercase transition-colors duration-300 hover:text-white ${
-                    activeDropdown === category.slug ? "text-white" : "text-white/75"
-                  }`}
-                >
-                  {category.name}
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === category.slug ? "rotate-180" : ""}`} />
-                </button>
-                
-                {/* Dropdown */}
-                {activeDropdown === category.slug && (
-                  <div 
-                    className="absolute top-full left-0 mt-0 min-w-[240px] bg-background border border-border/50 shadow-medium py-3 z-50 animate-fade-in"
-                    onMouseEnter={() => handleMouseEnter(category.slug)}
-                    onMouseLeave={handleMouseLeave}
+                {category.subcategories.length === 0 ? (
+                  <Link
+                    to={`/products/${category.slug}`}
+                    className={`flex items-center gap-1 px-4 py-3 text-sm font-semibold tracking-wide uppercase transition-colors duration-300 hover:text-white text-white/75`}
                   >
-                    {category.subcategories.map((sub) => (
-                      <Link
-                        key={sub.name}
-                        to={`/products/${sub.slug}`}
-                        className="block px-5 py-2 text-sm text-foreground/80 hover:bg-secondary hover:text-accent transition-colors"
+                    {category.name}
+                  </Link>
+                ) : (
+                  <>
+                    <button
+                      className={`flex items-center gap-1 px-4 py-3 text-sm font-semibold tracking-wide uppercase transition-colors duration-300 hover:text-white ${
+                        activeDropdown === category.slug ? "text-white" : "text-white/75"
+                      }`}
+                    >
+                      {category.name}
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === category.slug ? "rotate-180" : ""}`} />
+                    </button>
+                    
+                    {/* Dropdown */}
+                    {activeDropdown === category.slug && (
+                      <div 
+                        className="absolute top-full left-0 mt-0 min-w-[240px] bg-background border border-border/50 shadow-medium py-3 z-50 animate-fade-in"
+                        onMouseEnter={() => handleMouseEnter(category.slug)}
+                        onMouseLeave={handleMouseLeave}
                       >
-                        {sub.name}
-                      </Link>
-                    ))}
-                  </div>
+                        {category.subcategories.map((sub) => (
+                          <Link
+                            key={sub.name}
+                            to={`/products/${sub.slug}`}
+                            className="block px-5 py-2 text-sm text-foreground/80 hover:bg-secondary hover:text-accent transition-colors"
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             ))}
@@ -326,26 +329,38 @@ const MegaMenuHeader = () => {
         <div className="bg-[hsl(0_0%_15%)] border-t border-white/10 p-4 space-y-1">
           {productMenuCategories.map((category) => (
             <div key={category.slug}>
-              <button
-                onClick={() => setMobileActiveCategory(mobileActiveCategory === category.slug ? null : category.slug)}
-                className="flex items-center justify-between w-full py-3 text-base font-semibold uppercase tracking-wide font-serif text-white/85"
-              >
-                {category.name}
-                <ChevronDown className={`w-4 h-4 text-white/60 transition-transform ${mobileActiveCategory === category.slug ? "rotate-180" : ""}`} />
-              </button>
-              
-              {mobileActiveCategory === category.slug && (
-                <div className="pl-4 pb-2 space-y-1">
-                  {category.subcategories.map((sub) => (
-                    <Link
-                      key={sub.name}
-                      to={`/products/${sub.slug}`}
-                      className="block py-1.5 text-sm text-white/60 hover:text-white transition-colors"
-                    >
-                      {sub.name}
-                    </Link>
-                  ))}
-                </div>
+              {category.subcategories.length === 0 ? (
+                <Link
+                  to={`/products/${category.slug}`}
+                  className="flex items-center justify-between w-full py-3 text-base font-semibold uppercase tracking-wide font-serif text-white/85 hover:text-white transition-colors"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {category.name}
+                </Link>
+              ) : (
+                <>
+                  <button
+                    onClick={() => setMobileActiveCategory(mobileActiveCategory === category.slug ? null : category.slug)}
+                    className="flex items-center justify-between w-full py-3 text-base font-semibold uppercase tracking-wide font-serif text-white/85"
+                  >
+                    {category.name}
+                    <ChevronDown className={`w-4 h-4 text-white/60 transition-transform ${mobileActiveCategory === category.slug ? "rotate-180" : ""}`} />
+                  </button>
+                  
+                  {mobileActiveCategory === category.slug && (
+                    <div className="pl-4 pb-2 space-y-1">
+                      {category.subcategories.map((sub) => (
+                        <Link
+                          key={sub.name}
+                          to={`/products/${sub.slug}`}
+                          className="block py-1.5 text-sm text-white/60 hover:text-white transition-colors"
+                        >
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </>
               )}
             </div>
           ))}
