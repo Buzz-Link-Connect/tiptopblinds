@@ -23,6 +23,7 @@ const productMenuCategories = [
       { name: "Roller Blinds", slug: "blinds/roller-blinds" },
       { name: "Double Roller Blinds", slug: "blinds/double-roller-blinds" },
       { name: "Sunscreen Blinds", slug: "blinds/sunscreen-blinds" },
+      { name: "Sheer Roller Blinds", slug: "blinds/sheer-roller-blinds" },
       
       { name: "Blockout Roller Blinds", slug: "blinds/blockout-blinds" },
       { name: "Blackout Cassette Roller Blinds", slug: "blinds/blackout-cassette-roller-blinds" },
