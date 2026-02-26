@@ -11,6 +11,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 // Images
 import heroBanner from "@/assets/double-curtains/hero-banner.jpg";
 import blockoutLiningTips from "@/assets/double-curtains/blockout-lining-tips.jpg";
+import contemporaryHero from "@/assets/double-curtains/contemporary-hero.webp";
 import blockoutFront1 from "@/assets/double-curtains/blockout-front-1.jpg";
 import blockoutFront2 from "@/assets/double-curtains/blockout-front-2.jpg";
 import facade1 from "@/assets/double-curtains/facade-1.jpg";
@@ -286,7 +287,7 @@ const DoubleCurtainsPage = () => {
 
       {/* ── BLOCK 1: CONTEMPORARY DOUBLE CURTAINS ── */}
       <AnimatedSection
-        imageUrl={blockoutLiningTips}
+        imageUrl={contemporaryHero}
         imagePosition="left"
         caption="Double Curtains • Mount Eliza Project"
       >
