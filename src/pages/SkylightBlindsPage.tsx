@@ -341,11 +341,10 @@ const SkylightBlindsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 2: SUN CONTROL & DURABILITY ── */}
-      <DualImageSection
-        image1={sunControl}
-        image2={sunControl}
+      <AnimatedSection
+        imageUrl={sunControl}
         imagePosition="right"
-        caption="Skylight Blinds • Melbourne Factory"
+        caption="Skylight Blinds • Melbourne Installation"
       >
         <span className="label-uppercase block mb-4">Built to Last</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -371,7 +370,7 @@ const SkylightBlindsPage = () => {
             <p className="text-xs text-muted-foreground font-medium">Energy Efficient</p>
           </div>
         </div>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── BLOCK 3: MOTORISATION ── */}
       <AnimatedSection
