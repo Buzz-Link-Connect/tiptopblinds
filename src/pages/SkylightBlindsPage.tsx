@@ -1,0 +1,629 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Check, MapPin, Clock, Award, Shield, Truck, Sun, Zap, Download, HelpCircle } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import Layout from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import TestimonialCard from "@/components/TestimonialCard";
+import { getFeaturedTestimonials } from "@/data/testimonials";
+
+// Images
+import skylightBlindsNew from "@/assets/showroom/skylight-blinds-new.png";
+import skylightBlinds from "@/assets/showroom/skylight-blinds.jpg";
+import rollerBlindsShowroom from "@/assets/showroom/roller-blinds-showroom.jpg";
+import factoryWorker1 from "@/assets/showroom/factory-worker-1.jpg";
+import factoryWorker2 from "@/assets/showroom/factory-worker-2.jpg";
+import interiorDesigners from "@/assets/showroom/interior-designers.png";
+import fabricLibrary from "@/assets/showroom/fabric-library.png";
+import showroomHeroBanner from "@/assets/showroom/showroom-hero-banner.png";
+
+// Premium animated section component with parallax
+const AnimatedSection = ({
+  children,
+  className = "",
+  imageUrl,
+  imagePosition = "right",
+  overlayText = false,
+  caption,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  imageUrl?: string;
+  imagePosition?: "left" | "right";
+  overlayText?: boolean;
+  caption?: string;
+}) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1.1, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
+
+  if (imageUrl && overlayText) {
+    return (
+      <motion.section
+        ref={ref}
+        className={`relative overflow-hidden min-h-[70vh] flex items-center ${className}`}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
+        <motion.div className="absolute inset-0" style={{ scale }}>
+          <img src={imageUrl} alt="" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
+        </motion.div>
+        <div className="container relative z-10 mx-auto px-6 lg:px-8">
+          {children}
+        </div>
+      </motion.section>
+    );
+  }
+
+  if (imageUrl) {
+    return (
+      <motion.section
+        ref={ref}
+        className={`section-padding overflow-hidden ${className}`}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
+            {imagePosition === "left" && (
+              <motion.div
+                className="relative overflow-hidden rounded-sm aspect-[3/4]"
+                style={{ y }}
+              >
+                <motion.img
+                  src={imageUrl}
+                  alt=""
+                  className="w-full h-full object-cover"
+                  style={{ scale }}
+                />
+                <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <p className="text-xs text-muted-foreground">{caption || "Skylight Blinds • Melbourne Project"}</p>
+                </div>
+              </motion.div>
+            )}
+            <div>{children}</div>
+            {imagePosition === "right" && (
+              <motion.div
+                className="relative overflow-hidden rounded-sm aspect-[3/4]"
+                style={{ y }}
+              >
+                <motion.img
+                  src={imageUrl}
+                  alt=""
+                  className="w-full h-full object-cover"
+                  style={{ scale }}
+                />
+                <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <p className="text-xs text-muted-foreground">{caption || "Skylight Blinds • Melbourne Project"}</p>
+                </div>
+              </motion.div>
+            )}
+          </div>
+        </div>
+      </motion.section>
+    );
+  }
+
+  return (
+    <motion.section
+      ref={ref}
+      className={`section-padding ${className}`}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8 }}
+    >
+      <div className="container mx-auto px-6 lg:px-8">{children}</div>
+    </motion.section>
+  );
+};
+
+// Dual image section
+const DualImageSection = ({
+  children,
+  image1,
+  image2,
+  imagePosition = "right",
+  caption,
+  className = "",
+}: {
+  children: React.ReactNode;
+  image1: string;
+  image2: string;
+  imagePosition?: "left" | "right";
+  caption?: string;
+  className?: string;
+}) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -20]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, -30]);
+
+  const imageBlock = (
+    <div className="grid grid-cols-2 gap-4 overflow-hidden">
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
+        <img src={image1} alt="" className="w-full h-full object-cover" />
+      </motion.div>
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
+        <img src={image2} alt="" className="w-full h-full object-cover" />
+        {caption && (
+          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
+            <p className="text-xs text-muted-foreground">{caption}</p>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
+
+  return (
+    <motion.section
+      ref={ref}
+      className={`pt-16 md:pt-24 pb-4 overflow-hidden ${className}`}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8 }}
+    >
+      <div className="container mx-auto px-6 lg:px-8 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start overflow-hidden">
+          {imagePosition === "left" && imageBlock}
+          <div className="lg:pt-8">{children}</div>
+          {imagePosition === "right" && imageBlock}
+        </div>
+      </div>
+    </motion.section>
+  );
+};
+
+// Trust indicator badge
+const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ className?: string }>; text: string }) => (
+  <div className="flex items-center gap-2 text-primary-foreground/90">
+    <Icon className="w-5 h-5 text-accent" />
+    <span className="text-sm font-medium">{text}</span>
+  </div>
+);
+
+// Spec box component
+const SpecBox = ({ title, items }: { title: string; items: string[] }) => (
+  <div className="bg-secondary border border-border rounded-sm p-6 mb-8">
+    <h3 className="font-semibold text-foreground mb-4 text-sm label-uppercase">{title}</h3>
+    <ul className="space-y-2">
+      {items.map((item, i) => (
+        <li key={i} className="flex items-start gap-3">
+          <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+          <span className="text-sm text-muted-foreground">{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+const SkylightBlindsPage = () => {
+  const testimonials = getFeaturedTestimonials("blinds");
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+
+  return (
+    <Layout>
+      {/* SEO */}
+      <title>Skylight Blinds Melbourne | Motorised & Blockout | Tiptop Blinds</title>
+
+      {/* ── HERO ── */}
+      <section ref={heroRef} className="relative min-h-[90vh] flex items-end pb-20 overflow-hidden">
+        <motion.div
+          className="absolute inset-0"
+          initial={{ scale: 1.15 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 8, ease: [0.25, 0.1, 0.25, 1] }}
+          style={{ scale: heroScale }}
+        >
+          <img
+            src={skylightBlindsNew}
+            alt="Premium skylight blinds installed in a modern Melbourne home"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-transparent" />
+        </motion.div>
+
+        <motion.div
+          className="container relative z-10 mx-auto px-6 lg:px-8"
+          style={{ opacity: heroOpacity }}
+        >
+          <div className="max-w-3xl">
+            <motion.h1
+              className="heading-display text-primary-foreground mb-6"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+            >
+              Skylight <em className="italic">Blinds</em>
+            </motion.h1>
+
+            <motion.p
+              className="text-xl text-primary-foreground/85 mb-8 max-w-2xl"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.6 }}
+            >
+              Essential sun coverage for skylights — fully motorised, factory-direct from Melbourne.
+            </motion.p>
+
+            <motion.div
+              className="flex flex-col sm:flex-row gap-4"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.8 }}
+            >
+              <Button asChild variant="brass" size="xl">
+                <Link to="/contact">
+                  Get a Free Quote
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Link>
+              </Button>
+              <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Link to="/showroom">
+                  <MapPin className="w-5 h-5 mr-2" />
+                  Visit Our Showroom
+                </Link>
+              </Button>
+            </motion.div>
+
+            <motion.div
+              className="flex flex-wrap gap-6 mt-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 1 }}
+            >
+              <TrustBadge icon={Truck} text="Free Installation" />
+              <TrustBadge icon={Clock} text="70+ Years Experience" />
+              <TrustBadge icon={Shield} text="5 Year Warranty" />
+              <TrustBadge icon={Award} text="Australian Made" />
+            </motion.div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ── BLOCK 1: ESSENTIAL SUN COVERAGE ── */}
+      <AnimatedSection
+        imageUrl={skylightBlinds}
+        imagePosition="left"
+        caption="Skylight Blinds • Melbourne Installation"
+      >
+        <span className="label-uppercase block mb-4">Total Sun Control</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Essential Sun Coverage for <em className="italic">Skylights</em>
+        </h2>
+        <p className="text-body mb-6">
+          Tiptop's range of skylight blinds protect and insulate your home and commercial space from the heat and glare of the Australian sun.
+        </p>
+        <p className="text-body mb-6">
+          We offer a state-of-the-art range of skylight blinds. Select translucent skylight blinds for everyday light filtering and UV protection, or fully blockout fabrics for complete protection from the sun. Tiptop skylight blinds are fully motorised providing the optimum thermal protection for these hard-to-reach areas.
+        </p>
+        <p className="text-body mb-6">
+          With the press of a button you have full control over the amount of sun and light that enters your home — manufactured and installed direct from our Melbourne factory.
+        </p>
+        <SpecBox
+          title="Skylight Blind Features"
+          items={[
+            "Translucent or fully blockout fabrics available",
+            "Fully motorised operation for hard-to-reach skylights",
+            "Sun-proof fabric resists warping in heat",
+            "Thermal insulation for energy efficiency",
+            "UV protection and glare reduction",
+            "Somfy & Alpha motor options",
+            "Smart home compatible (Alexa, Google Home)",
+          ]}
+        />
+        <Button asChild variant="premium">
+          <Link to="/contact">
+            Book a Free Measure & Quote
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* ── BLOCK 2: SUN CONTROL & DURABILITY ── */}
+      <DualImageSection
+        image1={factoryWorker1}
+        image2={factoryWorker2}
+        imagePosition="right"
+        caption="Skylight Blinds • Melbourne Factory"
+      >
+        <span className="label-uppercase block mb-4">Built to Last</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Skylight Blinds Allow for Total <em className="italic">Sun Control</em>
+        </h2>
+        <p className="text-body mb-6">
+          Made with a sun-proof fabric, our exclusive range of skylight blinds will resist warping in the heat, ensuring the skylight blinds system lasts effectively over the long term.
+        </p>
+        <p className="text-body mb-6">
+          Our skylight blinds allow for total sun control, and assist in insulating the building, while offering protection against glare and sun rays. Every blind is manufactured in our Clayton factory where we've been crafting premium window furnishings for over 70 years.
+        </p>
+        <div className="grid grid-cols-3 gap-4 mt-8">
+          <div className="text-center">
+            <Sun className="w-8 h-8 text-accent mx-auto mb-2" />
+            <p className="text-xs text-muted-foreground font-medium">Heat Resistant</p>
+          </div>
+          <div className="text-center">
+            <Shield className="w-8 h-8 text-accent mx-auto mb-2" />
+            <p className="text-xs text-muted-foreground font-medium">UV Protection</p>
+          </div>
+          <div className="text-center">
+            <Zap className="w-8 h-8 text-accent mx-auto mb-2" />
+            <p className="text-xs text-muted-foreground font-medium">Energy Efficient</p>
+          </div>
+        </div>
+      </DualImageSection>
+
+      {/* ── BLOCK 3: MOTORISATION ── */}
+      <AnimatedSection
+        imageUrl={rollerBlindsShowroom}
+        imagePosition="right"
+        caption="Skylight Blinds • Motorised Solutions"
+      >
+        <span className="label-uppercase block mb-4">Effortless Motorisation</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Design and Motorisation Options <em className="italic">to Suit You</em>
+        </h2>
+        <p className="text-body mb-6">
+          Tiptop offers motorisation for skylight blinds, ensuring the hard-to-reach location presents no inconvenience. With a range of high-quality fabrics matched to complementary hardware for a sleek, contemporary finish, our range of premium skylight blinds are an impressive design statement.
+        </p>
+        <p className="text-body mb-6">
+          We offer the latest Somfy or Alpha motors for the ultimate in affordable home automation. Light sensors and timers enable full control of the opening and closing of your skylight blinds to enhance your busy lifestyle.
+        </p>
+        <p className="text-body mb-6">
+          Control your window furnishings through Alexa or Google Home from your smartphone or our range of easy-to-use remotes. At Tiptop, we make operating your skylight blinds from any location simple and affordable.
+        </p>
+        <Button asChild variant="premium">
+          <Link to="/contact">
+            Explore Motorised Solutions
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </AnimatedSection>
+
+      {/* ── BLOCK 4: PERFECT FIT & FABRICS ── */}
+      <DualImageSection
+        image1={fabricLibrary}
+        image2={interiorDesigners}
+        imagePosition="left"
+        caption="Skylight Blinds • Fabric Selection"
+      >
+        <span className="label-uppercase block mb-4">Expert Installation</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Ensure a <em className="italic">Perfect Fit</em>
+        </h2>
+        <p className="text-body mb-6">
+          Our team of experts will measure and install your skylight blinds to ensure the perfect fit every time. Whether you want to fit inside your window reveal or mount in a plaster pelmet to conceal a header, our technicians provide expert advice and an exact measure and fit.
+        </p>
+        <p className="text-body mb-6">
+          You will be spoilt for choice with our large and luxurious selection of fabrics, tones, textures, hardware and finishes available to suit your needs. Choose from our wide selection of blockout, light filtering, sheer or sunscreen fabrics.
+        </p>
+        <p className="text-body mb-6">
+          Our extensive range of fabrics and finishes are sourced from local and international suppliers, allowing you to customise your project. Our expert team is passionate about helping you select the right fabric to fit and function perfectly in your home.
+        </p>
+        <Button asChild variant="premium">
+          <Link to="/showroom">
+            Explore Our Fabric Range
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
+        </Button>
+      </DualImageSection>
+
+      {/* ── SHOWROOM CTA ── */}
+      <AnimatedSection
+        imageUrl={showroomHeroBanner}
+        overlayText
+      >
+        <div className="max-w-2xl py-16">
+          <span className="label-uppercase block mb-4 text-primary-foreground/70">Premium Design Experience</span>
+          <h2 className="heading-section text-primary-foreground mb-6">
+            Consult the Interior Design <em className="italic">Experts</em>
+          </h2>
+          <p className="text-lg text-primary-foreground/85 mb-6">
+            Visit our Inspiration Showroom for an immersive design experience, where you can explore the latest trends, customisable options and allow our expert consultants to bring your vision to life.
+          </p>
+          <p className="text-lg text-primary-foreground/85 mb-8">
+            Or get a complimentary in-home consultation from our leading designers and receive a free measure & quote with expert product advice.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button asChild variant="brass" size="xl">
+              <Link to="/showroom">
+                Book a Showroom Visit
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
+            </Button>
+            <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+              <Link to="/contact">
+                Book a Home Consultation
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── TESTIMONIALS ── */}
+      {testimonials.length > 0 && (
+        <AnimatedSection className="bg-secondary">
+          <div className="text-center mb-12">
+            <span className="label-uppercase block mb-3">Client Stories</span>
+            <h2 className="heading-section text-foreground">
+              What Our Clients <em className="italic">Say</em>
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((t, i) => (
+              <TestimonialCard key={i} testimonial={t} />
+            ))}
+          </div>
+        </AnimatedSection>
+      )}
+
+      {/* ── FAQ ── */}
+      <AnimatedSection>
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <span className="label-uppercase block mb-3">Common Questions</span>
+            <h2 className="heading-section text-foreground">
+              Skylight Blinds <em className="italic">FAQ</em>
+            </h2>
+          </div>
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="q1">
+              <AccordionTrigger className="text-left">
+                <span className="flex items-center gap-3">
+                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
+                  What types of skylight blinds do you offer?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                We offer translucent skylight blinds for everyday light filtering and UV protection, as well as fully blockout fabrics for complete sun protection. All our skylight blinds are fully motorised for effortless operation.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q2">
+              <AccordionTrigger className="text-left">
+                <span className="flex items-center gap-3">
+                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
+                  Are skylight blinds motorised?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                Yes, all our skylight blinds are fully motorised as standard, since they're installed in hard-to-reach locations. We use premium Somfy or Alpha motors, and they can be controlled via remote, smartphone, Alexa or Google Home.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q3">
+              <AccordionTrigger className="text-left">
+                <span className="flex items-center gap-3">
+                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
+                  Will skylight blinds help with heat and energy efficiency?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                Absolutely. Our skylight blinds are made with sun-proof fabric that resists warping in heat and provides excellent thermal insulation. They help regulate indoor temperatures by blocking heat in summer and retaining warmth in winter, reducing your energy costs.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q4">
+              <AccordionTrigger className="text-left">
+                <span className="flex items-center gap-3">
+                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
+                  Do you offer a measure and install service?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                Yes, we manage the entire process — we measure, manufacture in our Melbourne factory, and install your skylight blinds to ensure a perfect fit every time. This is backed by our Impeccable Fit Guarantee.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q5">
+              <AccordionTrigger className="text-left">
+                <span className="flex items-center gap-3">
+                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
+                  What warranty do you offer on skylight blinds?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                All Tiptop skylight blinds come with a comprehensive 5-year warranty covering both the blind and the motorisation system, giving you peace of mind with your investment.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
+      </AnimatedSection>
+
+      {/* ── FINAL CTA ── */}
+      <section className="bg-primary text-primary-foreground py-20">
+        <div className="container mx-auto px-6 lg:px-8 text-center">
+          <h2 className="heading-section mb-4">
+            Ready to Transform Your <em className="italic">Skylight?</em>
+          </h2>
+          <p className="text-lg text-primary-foreground/85 mb-8 max-w-2xl mx-auto">
+            Get a free measure and quote from Melbourne's most trusted skylight blind specialists — over 70 years of craftsmanship, factory-direct to your home.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button asChild variant="brass" size="xl">
+              <Link to="/contact">
+                Get a Free Quote
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
+            </Button>
+            <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+              <Link to="/showroom">
+                Visit Our Showroom
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* JSON-LD FAQ Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "What types of skylight blinds do you offer?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "We offer translucent skylight blinds for everyday light filtering and UV protection, as well as fully blockout fabrics for complete sun protection. All our skylight blinds are fully motorised for effortless operation.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Are skylight blinds motorised?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Yes, all our skylight blinds are fully motorised as standard. We use premium Somfy or Alpha motors, and they can be controlled via remote, smartphone, Alexa or Google Home.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Will skylight blinds help with heat and energy efficiency?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Our skylight blinds are made with sun-proof fabric that resists warping in heat and provides excellent thermal insulation, reducing energy costs.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Do you offer a measure and install service?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Yes, we manage the entire process — measure, manufacture in our Melbourne factory, and install to ensure a perfect fit every time.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "What warranty do you offer on skylight blinds?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "All Tiptop skylight blinds come with a comprehensive 5-year warranty covering both the blind and the motorisation system.",
+                },
+              },
+            ],
+          }),
+        }}
+      />
+    </Layout>
+  );
+};
+
+export default SkylightBlindsPage;
