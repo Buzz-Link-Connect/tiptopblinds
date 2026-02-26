@@ -12,6 +12,7 @@ import BlockoutBlindsPage from "@/pages/BlockoutBlindsPage";
 import SheerRollerBlindsPage from "@/pages/SheerRollerBlindsPage";
 import DoubleRollerBlindsPage from "@/pages/DoubleRollerBlindsPage";
 import RomanBlindsPage from "@/pages/RomanBlindsPage";
+import SkylightBlindsPage from "@/pages/SkylightBlindsPage";
 
 import About from "@/pages/About";
 import Gallery from "@/pages/Gallery";
@@ -42,6 +43,7 @@ const AnimatedRoutes = () => {
         <Route path="/products/blinds/sheer-roller-blinds" element={<PageTransition><SheerRollerBlindsPage /></PageTransition>} />
         <Route path="/products/blinds/double-roller-blinds" element={<PageTransition><DoubleRollerBlindsPage /></PageTransition>} />
         <Route path="/products/curtains/roman-blinds" element={<PageTransition><RomanBlindsPage /></PageTransition>} />
+        <Route path="/products/blinds/skylight-blinds" element={<PageTransition><SkylightBlindsPage /></PageTransition>} />
         
         <Route path="/products/:category/:product" element={<PageTransition><ProductDetail /></PageTransition>} />
         <Route path="/about" element={<PageTransition><About /></PageTransition>} />
