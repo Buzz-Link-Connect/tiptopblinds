@@ -121,7 +121,7 @@ const productMenuCategories = [
     name: "Motorisation",
     slug: "motorisation",
     subcategories: [
-      { name: "Motorised Blinds", slug: "blinds/motorised-roller-blinds" },
+      { name: "Motorised Roller Blinds", slug: "motorisation/motorised-roller-blinds" },
       { name: "Motorised Curtains", slug: "curtains/motorised-curtains" },
       { name: "Motorised Awnings", slug: "awnings/motorised-awnings" },
       { name: "Motorised Skylight Blinds", slug: "blinds/motorised-skylight-blinds" },
