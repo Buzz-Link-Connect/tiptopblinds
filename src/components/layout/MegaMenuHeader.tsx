@@ -126,6 +126,7 @@ const productMenuCategories = [
       { name: "Motorised Outdoor Blinds", slug: "motorisation/motorised-outdoor-blinds" },
       { name: "Motorised Awnings", slug: "awnings/motorised-awnings" },
       { name: "Motorised Skylight Blinds", slug: "blinds/motorised-skylight-blinds" },
+      { name: "Accessories", slug: "motorisation/accessories" },
       { name: "Smart Home Integration", slug: "motorisation" },
     ],
   },
