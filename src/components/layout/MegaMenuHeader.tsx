@@ -57,7 +57,7 @@ const productMenuCategories = [
       { name: "Zipscreen Blinds", slug: "awnings/outdoor-blinds" },
       { name: "Cafe Blinds", slug: "awnings/cafe-blinds" },
       { name: "Aluminium Shutters", slug: "shutters/aluminium-shutters" },
-      { name: "External Venetians", slug: "blinds/external-venetians" },
+      { name: "External Venetians", slug: "outdoor/external-venetians" },
       { name: "Alfresco Blinds", slug: "awnings/outdoor-blinds" },
       { name: "Ziptrack Blinds", slug: "awnings/outdoor-blinds" },
       { name: "Straight Drop Awnings", slug: "awnings/straight-drop-awnings" },
