@@ -109,7 +109,7 @@ const productMenuCategories = [
   },
   {
     name: "Roof Systems",
-    slug: "roof-systems",
+    slug: "outdoor/external-roof-systems",
     subcategories: [
       { name: "Louvred Roof System", slug: "roof-systems/louvred-roof-system" },
       { name: "Roman Retractable Pergola", slug: "roof-systems/roman-retractable-pergola" },
