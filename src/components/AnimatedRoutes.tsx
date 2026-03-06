@@ -22,6 +22,7 @@ import MotorisedAccessoriesPage from "@/pages/MotorisedAccessoriesPage";
 import AwningsPage from "@/pages/AwningsPage";
 import FoldingArmAwningsPage from "@/pages/FoldingArmAwningsPage";
 import AlfrescoZipScreensPage from "@/pages/AlfrescoZipScreensPage";
+import ExternalVenetiansPage from "@/pages/ExternalVenetiansPage";
 
 import About from "@/pages/About";
 import Gallery from "@/pages/Gallery";
@@ -62,6 +63,7 @@ const AnimatedRoutes = () => {
         <Route path="/products/awnings" element={<PageTransition><AwningsPage /></PageTransition>} />
         <Route path="/products/awnings/folding-arm-awnings" element={<PageTransition><FoldingArmAwningsPage /></PageTransition>} />
         <Route path="/products/outdoor/alfresco-zip-screens" element={<PageTransition><AlfrescoZipScreensPage /></PageTransition>} />
+        <Route path="/products/outdoor/external-venetians" element={<PageTransition><ExternalVenetiansPage /></PageTransition>} />
         
         <Route path="/products/:category/:product" element={<PageTransition><ProductDetail /></PageTransition>} />
         <Route path="/about" element={<PageTransition><About /></PageTransition>} />
