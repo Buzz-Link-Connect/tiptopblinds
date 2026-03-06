@@ -17,6 +17,7 @@ import DoubleCurtainsPage from "@/pages/DoubleCurtainsPage";
 import ShuttersPage from "@/pages/ShuttersPage";
 import MotorisedRollerBlindsPage from "@/pages/MotorisedRollerBlindsPage";
 import MotorisedCurtainsPage from "@/pages/MotorisedCurtainsPage";
+import MotorisedOutdoorBlindsPage from "@/pages/MotorisedOutdoorBlindsPage";
 
 import About from "@/pages/About";
 import Gallery from "@/pages/Gallery";
@@ -52,6 +53,7 @@ const AnimatedRoutes = () => {
         <Route path="/products/shutters" element={<PageTransition><ShuttersPage /></PageTransition>} />
         <Route path="/products/motorisation/motorised-roller-blinds" element={<PageTransition><MotorisedRollerBlindsPage /></PageTransition>} />
         <Route path="/products/motorisation/motorised-curtains" element={<PageTransition><MotorisedCurtainsPage /></PageTransition>} />
+        <Route path="/products/motorisation/motorised-outdoor-blinds" element={<PageTransition><MotorisedOutdoorBlindsPage /></PageTransition>} />
         
         <Route path="/products/:category/:product" element={<PageTransition><ProductDetail /></PageTransition>} />
         <Route path="/about" element={<PageTransition><About /></PageTransition>} />

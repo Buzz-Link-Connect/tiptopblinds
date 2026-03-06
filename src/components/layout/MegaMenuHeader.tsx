@@ -123,6 +123,7 @@ const productMenuCategories = [
     subcategories: [
       { name: "Motorised Roller Blinds", slug: "motorisation/motorised-roller-blinds" },
       { name: "Motorised Curtains", slug: "motorisation/motorised-curtains" },
+      { name: "Motorised Outdoor Blinds", slug: "motorisation/motorised-outdoor-blinds" },
       { name: "Motorised Awnings", slug: "awnings/motorised-awnings" },
       { name: "Motorised Skylight Blinds", slug: "blinds/motorised-skylight-blinds" },
       { name: "Smart Home Integration", slug: "motorisation" },
