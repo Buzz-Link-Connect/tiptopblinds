@@ -24,6 +24,7 @@ import FoldingArmAwningsPage from "@/pages/FoldingArmAwningsPage";
 import AlfrescoZipScreensPage from "@/pages/AlfrescoZipScreensPage";
 import ExternalVenetiansPage from "@/pages/ExternalVenetiansPage";
 import ExternalRoofSystemsPage from "@/pages/ExternalRoofSystemsPage";
+import EstimatorPage from "@/pages/EstimatorPage";
 
 import About from "@/pages/About";
 import Gallery from "@/pages/Gallery";
