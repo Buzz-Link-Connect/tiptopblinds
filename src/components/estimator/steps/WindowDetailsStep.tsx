@@ -7,7 +7,7 @@ import { MOUNT_TYPES, ACCESS_LEVELS, WINDOW_SHAPES, getEnabledProducts } from '@
 import type { EstimatorState } from '@/hooks/useEstimatorState';
 import type { LineItem } from '@/utils/estimatorPricing';
 import { cn } from '@/lib/utils';
-import { v4 as uuidv4 } from 'crypto';
+
 
 interface WindowDetailsStepProps {
   state: EstimatorState;
