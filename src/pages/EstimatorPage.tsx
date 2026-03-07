@@ -183,12 +183,12 @@ const EstimatorPage = () => {
     }
   };
 
+  useEffect(() => {
+    document.title = 'Instant Window Furnishing Estimate | Tip Top Blinds Melbourne';
+  }, []);
+
   return (
     <Layout>
-      <Helmet>
-        <title>Instant Window Furnishing Estimate | Tip Top Blinds Melbourne</title>
-        <meta name="description" content="Get an instant indicative estimate for custom blinds, curtains, shutters & awnings. Answer a few questions and receive a personalised price range in minutes." />
-      </Helmet>
 
       <div className="min-h-screen bg-background">
         <div className="max-w-4xl mx-auto px-4 py-12 md:py-20">
