@@ -44,6 +44,191 @@ export type Database = {
         }
         Relationships: []
       }
+      estimator_config: {
+        Row: {
+          config_key: string
+          config_value: Json
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          config_key: string
+          config_value: Json
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          config_key?: string
+          config_value?: Json
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      estimator_leads: {
+        Row: {
+          address: string | null
+          best_time: string | null
+          consent: boolean | null
+          contact_postcode: string | null
+          contact_suburb: string | null
+          created_at: string
+          email: string
+          estimate_high: number | null
+          estimate_low: number | null
+          first_name: string
+          id: string
+          in_service_area: boolean | null
+          last_name: string
+          lead_score: number | null
+          mobile: string
+          motorisation_interest: boolean | null
+          notes: string | null
+          postcode: string | null
+          preferred_contact: string | null
+          priorities: string[] | null
+          project_type: string | null
+          property_type: string | null
+          recommended_products: string[] | null
+          rooms: string[] | null
+          selection_mode: string | null
+          state: string | null
+          suburb: string | null
+          tags: string[] | null
+          timeline: string | null
+          window_count: string | null
+        }
+        Insert: {
+          address?: string | null
+          best_time?: string | null
+          consent?: boolean | null
+          contact_postcode?: string | null
+          contact_suburb?: string | null
+          created_at?: string
+          email: string
+          estimate_high?: number | null
+          estimate_low?: number | null
+          first_name: string
+          id?: string
+          in_service_area?: boolean | null
+          last_name: string
+          lead_score?: number | null
+          mobile: string
+          motorisation_interest?: boolean | null
+          notes?: string | null
+          postcode?: string | null
+          preferred_contact?: string | null
+          priorities?: string[] | null
+          project_type?: string | null
+          property_type?: string | null
+          recommended_products?: string[] | null
+          rooms?: string[] | null
+          selection_mode?: string | null
+          state?: string | null
+          suburb?: string | null
+          tags?: string[] | null
+          timeline?: string | null
+          window_count?: string | null
+        }
+        Update: {
+          address?: string | null
+          best_time?: string | null
+          consent?: boolean | null
+          contact_postcode?: string | null
+          contact_suburb?: string | null
+          created_at?: string
+          email?: string
+          estimate_high?: number | null
+          estimate_low?: number | null
+          first_name?: string
+          id?: string
+          in_service_area?: boolean | null
+          last_name?: string
+          lead_score?: number | null
+          mobile?: string
+          motorisation_interest?: boolean | null
+          notes?: string | null
+          postcode?: string | null
+          preferred_contact?: string | null
+          priorities?: string[] | null
+          project_type?: string | null
+          property_type?: string | null
+          recommended_products?: string[] | null
+          rooms?: string[] | null
+          selection_mode?: string | null
+          state?: string | null
+          suburb?: string | null
+          tags?: string[] | null
+          timeline?: string | null
+          window_count?: string | null
+        }
+        Relationships: []
+      }
+      estimator_line_items: {
+        Row: {
+          access_difficulty: string | null
+          area_name: string | null
+          created_at: string
+          estimate_high: number | null
+          estimate_low: number | null
+          fabric_tier: string | null
+          height_mm: number | null
+          id: string
+          lead_id: string
+          material_type: string | null
+          motorised: boolean | null
+          mount_type: string | null
+          product_type: string | null
+          quantity: number | null
+          width_mm: number | null
+          window_shape: string | null
+        }
+        Insert: {
+          access_difficulty?: string | null
+          area_name?: string | null
+          created_at?: string
+          estimate_high?: number | null
+          estimate_low?: number | null
+          fabric_tier?: string | null
+          height_mm?: number | null
+          id?: string
+          lead_id: string
+          material_type?: string | null
+          motorised?: boolean | null
+          mount_type?: string | null
+          product_type?: string | null
+          quantity?: number | null
+          width_mm?: number | null
+          window_shape?: string | null
+        }
+        Update: {
+          access_difficulty?: string | null
+          area_name?: string | null
+          created_at?: string
+          estimate_high?: number | null
+          estimate_low?: number | null
+          fabric_tier?: string | null
+          height_mm?: number | null
+          id?: string
+          lead_id?: string
+          material_type?: string | null
+          motorised?: boolean | null
+          mount_type?: string | null
+          product_type?: string | null
+          quantity?: number | null
+          width_mm?: number | null
+          window_shape?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "estimator_line_items_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "estimator_leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       rate_limits: {
         Row: {
           created_at: string
