@@ -66,6 +66,7 @@ const AnimatedRoutes = () => {
         <Route path="/products/outdoor/alfresco-zip-screens" element={<PageTransition><AlfrescoZipScreensPage /></PageTransition>} />
         <Route path="/products/outdoor/external-venetians" element={<PageTransition><ExternalVenetiansPage /></PageTransition>} />
         <Route path="/products/outdoor/external-roof-systems" element={<PageTransition><ExternalRoofSystemsPage /></PageTransition>} />
+        <Route path="/estimate" element={<PageTransition><EstimatorPage /></PageTransition>} />
         
         <Route path="/products/:category/:product" element={<PageTransition><ProductDetail /></PageTransition>} />
         <Route path="/about" element={<PageTransition><About /></PageTransition>} />
