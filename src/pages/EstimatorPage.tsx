@@ -1,0 +1,208 @@
+import { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { useEffect } from 'react';
+import Layout from '@/components/layout/Layout';
+import EstimatorProgress from '@/components/estimator/EstimatorProgress';
+import WelcomeStep from '@/components/estimator/steps/WelcomeStep';
+import PropertyStep from '@/components/estimator/steps/PropertyStep';
+import LocationStep from '@/components/estimator/steps/LocationStep';
+import RoomStep from '@/components/estimator/steps/RoomStep';
+import ProductSelectionStep from '@/components/estimator/steps/ProductSelectionStep';
+import WindowDetailsStep from '@/components/estimator/steps/WindowDetailsStep';
+import MaterialStep from '@/components/estimator/steps/MaterialStep';
+import MotorisationStep from '@/components/estimator/steps/MotorisationStep';
+import PhotoUploadStep from '@/components/estimator/steps/PhotoUploadStep';
+import ContactStep from '@/components/estimator/steps/ContactStep';
+import ResultsStep from '@/components/estimator/steps/ResultsStep';
+import { useEstimatorState } from '@/hooks/useEstimatorState';
+import { calculateProjectEstimate, type LineItemEstimate } from '@/utils/estimatorPricing';
+import { calculateLeadScore, isHighIntent, generateTags } from '@/utils/estimatorScoring';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+
+const EstimatorPage = () => {
+  const { state, updateState, currentStep, nextStep, prevStep, goToStep, resetEstimator, totalSteps } = useEstimatorState();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [estimate, setEstimate] = useState<ReturnType<typeof calculateProjectEstimate> | null>(null);
+  const { toast } = useToast();
+
+  const handleSubmit = async () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+
+    try {
+      // Calculate estimate
+      const result = calculateProjectEstimate(state.lineItems);
+      setEstimate(result);
+
+      // Calculate lead score & tags
+      const hasExternalProducts = state.selectedProducts.some((id) =>
+        ['awnings', 'alfresco-zip-screens', 'external-venetians', 'external-roof-systems', 'folding-arm-awnings'].includes(id)
+      );
+
+      const scoringInput = {
+        timeline: state.timeline,
+        windowCount: state.windowCount,
+        motorisationInterest: state.motorisationPreference !== 'manual' && state.motorisationPreference !== '',
+        hasExternalProducts,
+        hasPhotos: state.photoFiles.length > 0,
+        totalEstimateHigh: result.totalHigh,
+        contactComplete: !!(state.firstName && state.lastName && state.mobile && state.email && state.address),
+        priorities: state.priorities,
+      };
+
+      const leadScore = calculateLeadScore(scoringInput);
+      const tags = generateTags({
+        ...scoringInput,
+        products: state.selectedProducts,
+        inServiceArea: state.inServiceArea !== false,
+      });
+
+      // Upload photos if any
+      const photoUploadPaths: string[] = [];
+      for (const file of state.photoFiles) {
+        const path = `${Date.now()}-${file.name}`;
+        const { error } = await supabase.storage.from('estimator-photos').upload(path, file);
+        if (!error) photoUploadPaths.push(path);
+      }
+
+      // Save lead to database
+      const { data: leadData, error: leadError } = await supabase
+        .from('estimator_leads')
+        .insert({
+          property_type: state.propertyType,
+          project_type: state.projectType,
+          window_count: state.windowCount,
+          suburb: state.suburb,
+          postcode: state.postcode,
+          state: state.state,
+          in_service_area: state.inServiceArea !== false,
+          rooms: state.rooms,
+          selection_mode: state.selectionMode,
+          priorities: state.priorities,
+          recommended_products: state.recommendedProducts,
+          first_name: state.firstName,
+          last_name: state.lastName,
+          mobile: state.mobile,
+          email: state.email,
+          address: state.address,
+          contact_suburb: state.contactSuburb || state.suburb,
+          contact_postcode: state.contactPostcode || state.postcode,
+          preferred_contact: state.preferredContact,
+          best_time: state.bestTime,
+          timeline: state.timeline,
+          notes: state.notes,
+          consent: state.consent,
+          estimate_low: result.totalLow,
+          estimate_high: result.totalHigh,
+          lead_score: leadScore,
+          tags,
+          motorisation_interest: state.motorisationPreference !== 'manual' && state.motorisationPreference !== '',
+        })
+        .select('id')
+        .single();
+
+      if (leadError) throw leadError;
+
+      // Save line items
+      if (leadData?.id) {
+        const lineItemsToInsert = result.lineItems.map((item) => ({
+          lead_id: leadData.id,
+          area_name: item.areaName,
+          product_type: item.productType,
+          width_mm: item.widthMm,
+          height_mm: item.heightMm,
+          mount_type: item.mountType,
+          access_difficulty: item.accessDifficulty,
+          window_shape: item.windowShape,
+          quantity: item.quantity,
+          material_type: item.materialType,
+          fabric_tier: item.fabricTier,
+          motorised: item.motorised,
+          estimate_low: item.totalLow,
+          estimate_high: item.totalHigh,
+        }));
+
+        await supabase.from('estimator_line_items').insert(lineItemsToInsert);
+      }
+
+      // Move to results step
+      nextStep();
+    } catch (error) {
+      console.error('Error submitting estimate:', error);
+      toast({
+        title: 'Something went wrong',
+        description: 'Please try again or contact us directly.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const renderStep = () => {
+    switch (currentStep) {
+      case 0:
+        return <WelcomeStep onNext={nextStep} />;
+      case 1:
+        return <PropertyStep state={state} updateState={updateState} onNext={nextStep} onBack={prevStep} />;
+      case 2:
+        return <LocationStep state={state} updateState={updateState} onNext={nextStep} onBack={prevStep} />;
+      case 3:
+        return <RoomStep state={state} updateState={updateState} onNext={nextStep} onBack={prevStep} />;
+      case 4:
+        return <ProductSelectionStep state={state} updateState={updateState} onNext={nextStep} onBack={prevStep} />;
+      case 5:
+        return <WindowDetailsStep state={state} updateState={updateState} onNext={nextStep} onBack={prevStep} />;
+      case 6:
+        return <MaterialStep state={state} updateState={updateState} onNext={nextStep} onBack={prevStep} />;
+      case 7:
+        return <MotorisationStep state={state} updateState={updateState} onNext={nextStep} onBack={prevStep} />;
+      case 8:
+        return <PhotoUploadStep state={state} updateState={updateState} onNext={nextStep} onBack={prevStep} />;
+      case 9:
+        return <ContactStep state={state} updateState={updateState} onSubmit={handleSubmit} onBack={prevStep} isSubmitting={isSubmitting} />;
+      case 10:
+        return estimate ? (
+          <ResultsStep
+            firstName={state.firstName}
+            totalLow={estimate.totalLow}
+            totalHigh={estimate.totalHigh}
+            lineItems={estimate.lineItems}
+            discountPercent={estimate.discountPercent}
+            totalWindows={estimate.totalWindows}
+            motorisationInterest={state.motorisationPreference !== 'manual'}
+            onReset={() => {
+              resetEstimator();
+              setEstimate(null);
+            }}
+          />
+        ) : null;
+      default:
+        return null;
+    }
+  };
+
+  useEffect(() => {
+    document.title = 'Instant Window Furnishing Estimate | Tip Top Blinds Melbourne';
+  }, []);
+
+  return (
+    <Layout>
+
+      <div className="min-h-screen bg-background">
+        <div className="max-w-4xl mx-auto px-4 py-12 md:py-20">
+          <EstimatorProgress currentStep={currentStep} totalSteps={totalSteps} />
+
+          <AnimatePresence mode="wait">
+            <div key={currentStep}>
+              {renderStep()}
+            </div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </Layout>
+  );
+};
+
+export default EstimatorPage;
