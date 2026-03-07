@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet-async';
+import { useEffect } from 'react';
 import Layout from '@/components/layout/Layout';
 import EstimatorProgress from '@/components/estimator/EstimatorProgress';
 import WelcomeStep from '@/components/estimator/steps/WelcomeStep';
