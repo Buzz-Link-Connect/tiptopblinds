@@ -172,6 +172,9 @@ const MegaMenuHeader = () => {
                 <span>(03) 9548 7744</span>
               </a>
               
+              <Button asChild variant="brass" size="sm">
+                <Link to="/estimate">Get Instant Estimate</Link>
+              </Button>
               <Button asChild variant="premium" size="sm">
                 <Link to="/contact">Book Free Measure</Link>
               </Button>
@@ -314,7 +317,10 @@ const MegaMenuHeader = () => {
             </Link>
           ))}
           
-          <div className="pt-4 border-t border-border/50">
+          <div className="pt-4 border-t border-border/50 space-y-2">
+            <Button asChild variant="brass" className="w-full">
+              <Link to="/estimate">Get Instant Estimate</Link>
+            </Button>
             <Button asChild variant="premium" className="w-full">
               <Link to="/contact">Book Free Measure & Quote</Link>
             </Button>
