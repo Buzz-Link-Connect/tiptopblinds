@@ -72,11 +72,9 @@ const EstimatorPage = () => {
       const leadId = generateUuid();
 
       // Upload photos if any (best-effort; failures won't block showing the estimate)
-      const photoUploadPaths: string[] = [];
       for (const file of state.photoFiles) {
         const path = `${leadId}/${Date.now()}-${file.name}`;
-        const { error } = await supabase.storage.from('estimator-photos').upload(path, file);
-        if (!error) photoUploadPaths.push(path);
+        await supabase.storage.from('estimator-photos').upload(path, file);
       }
 
       // Save lead to database (no .select() to avoid read-permission errors)
