@@ -172,6 +172,9 @@ const MegaMenuHeader = () => {
                 <span>(03) 9548 7744</span>
               </a>
               
+              <Button asChild variant="brass" size="sm">
+                <Link to="/estimate">Get Instant Estimate</Link>
+              </Button>
               <Button asChild variant="premium" size="sm">
                 <Link to="/contact">Book Free Measure</Link>
               </Button>
