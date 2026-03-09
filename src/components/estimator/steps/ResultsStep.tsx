@@ -125,6 +125,17 @@ const ResultsStep = ({
         </div>
       </motion.div>
 
+      {/* AI Tips */}
+      <AiTips
+        products={products}
+        rooms={rooms}
+        propertyType={propertyType}
+        motorisation={motorisation}
+        priorities={priorities}
+        totalLow={totalLow}
+        totalHigh={totalHigh}
+      />
+
       {/* Disclaimer */}
       <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 mb-8">
         <div className="flex items-start gap-3">
