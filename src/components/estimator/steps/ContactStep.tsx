@@ -23,6 +23,7 @@ const ContactStep = ({ state, updateState, onSubmit, onBack, isSubmitting }: Con
     state.lastName.trim() &&
     state.mobile.trim() &&
     state.email.trim() &&
+    (state.contactSuburb?.trim() || state.suburb?.trim()) &&
     state.consent;
 
   return (
