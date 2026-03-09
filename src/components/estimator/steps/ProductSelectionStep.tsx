@@ -11,6 +11,37 @@ import type { EstimatorState } from '@/hooks/useEstimatorState';
 import { cn } from '@/lib/utils';
 import { useMemo } from 'react';
 
+// Product images mapping
+import rollerBlindsImg from '@/assets/products/roller-blinds.jpg';
+import romanBlindsImg from '@/assets/products/roman-blinds.jpg';
+import venetianBlindsImg from '@/assets/products/venetian-blinds.jpg';
+import plantationShuttersImg from '@/assets/products/plantation-shutters.jpg';
+import sheerCurtainsImg from '@/assets/products/sheer-curtains.jpg';
+import foldingArmAwningImg from '@/assets/products/folding-arm-awning.jpg';
+import roofSystemsImg from '@/assets/products/roof-systems.jpg';
+import doubleRollerImg from '@/assets/roller-blinds/double-roller-blinds.jpg';
+import doubleCurtainsImg from '@/assets/double-curtains/hero-banner.jpg';
+import awningsImg from '@/assets/awnings/hero-awnings.jpg';
+import alfrescoImg from '@/assets/alfresco-zip-screens/ziptrak-blinds.jpg';
+import externalVenetiansImg from '@/assets/external-venetians/hero-external-venetians.jpg';
+import skylightImg from '@/assets/skylight-blinds/sun-control.webp';
+
+const PRODUCT_IMAGES: Record<string, string> = {
+  'roller-blinds': rollerBlindsImg,
+  'double-roller-blinds': doubleRollerImg,
+  'roman-blinds': romanBlindsImg,
+  'venetian-blinds': venetianBlindsImg,
+  'plantation-shutters': plantationShuttersImg,
+  'sheer-curtains': sheerCurtainsImg,
+  'double-curtains': doubleCurtainsImg,
+  'awnings': awningsImg,
+  'alfresco-zip-screens': alfrescoImg,
+  'external-venetians': externalVenetiansImg,
+  'skylight-blinds': skylightImg,
+  'folding-arm-awnings': foldingArmAwningImg,
+  'external-roof-systems': roofSystemsImg,
+};
+
 interface ProductSelectionStepProps {
   state: EstimatorState;
   updateState: (partial: Partial<EstimatorState>) => void;
@@ -21,7 +52,6 @@ interface ProductSelectionStepProps {
 const ProductSelectionStep = ({ state, updateState, onNext, onBack }: ProductSelectionStepProps) => {
   const enabledProducts = getEnabledProducts();
 
-  // Build recommendations from rooms + priorities
   const recommendations = useMemo(() => {
     const scores: Record<string, number> = {};
 
@@ -156,13 +186,23 @@ const ProductSelectionStep = ({ state, updateState, onNext, onBack }: ProductSel
               <Sparkles className="w-5 h-5 text-accent" />
               Our Recommendations
             </h3>
-            <div className="space-y-2 mb-4">
+            <div className="space-y-3 mb-5">
               {recommendations.map((id) => {
                 const product = enabledProducts.find((p) => p.id === id);
+                const img = PRODUCT_IMAGES[id];
                 return product ? (
-                  <div key={id} className="flex items-center gap-3 p-3 rounded-lg bg-muted">
-                    <Check className="w-4 h-4 text-primary" />
-                    <span className="text-sm font-medium">{product.label}</span>
+                  <div key={id} className="flex items-center gap-4 p-3 rounded-lg bg-muted">
+                    {img && (
+                      <img
+                        src={img}
+                        alt={product.label}
+                        className="w-14 h-14 rounded-md object-cover flex-shrink-0"
+                      />
+                    )}
+                    <div className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                      <span className="text-sm font-medium">{product.label}</span>
+                    </div>
                   </div>
                 ) : null;
               })}
@@ -183,71 +223,84 @@ const ProductSelectionStep = ({ state, updateState, onNext, onBack }: ProductSel
   }
 
   // Step 2b: Direct selection OR after recommendation
+  const ProductCard = ({ product }: { product: typeof enabledProducts[0] }) => {
+    const selected = state.selectedProducts.includes(product.id);
+    const img = PRODUCT_IMAGES[product.id];
+
+    return (
+      <motion.button
+        key={product.id}
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.98 }}
+        onClick={() => toggleProduct(product.id)}
+        className={cn(
+          'relative rounded-xl border overflow-hidden text-left transition-all duration-300 group',
+          selected
+            ? 'border-primary shadow-lg ring-1 ring-primary/20'
+            : 'border-border bg-card hover:border-accent hover:shadow-md'
+        )}
+      >
+        {/* Image */}
+        <div className="aspect-[4/3] overflow-hidden bg-muted">
+          {img ? (
+            <img
+              src={img}
+              alt={product.label}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <span className="text-3xl text-muted-foreground/40">🪟</span>
+            </div>
+          )}
+          {/* Selection overlay */}
+          {selected && (
+            <div className="absolute inset-0 bg-primary/10" />
+          )}
+        </div>
+
+        {/* Label */}
+        <div className="p-3">
+          <span className="text-sm font-medium text-foreground">{product.label}</span>
+        </div>
+
+        {/* Checkmark */}
+        {selected && (
+          <div className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-primary flex items-center justify-center shadow-md">
+            <Check className="w-3.5 h-3.5 text-primary-foreground" />
+          </div>
+        )}
+      </motion.button>
+    );
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, x: 40 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -40 }}
-      className="max-w-2xl mx-auto"
+      className="max-w-3xl mx-auto"
     >
       <h2 className="font-cormorant text-3xl md:text-4xl font-light text-foreground mb-2">
         Select Your Products
       </h2>
       <p className="text-muted-foreground mb-8">Choose the products you'd like to include in your estimate.</p>
 
-      <div className="mb-6">
-        <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">Internal</h3>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          {enabledProducts.filter((p) => p.category === 'internal').map((product) => {
-            const selected = state.selectedProducts.includes(product.id);
-            return (
-              <button
-                key={product.id}
-                onClick={() => toggleProduct(product.id)}
-                className={cn(
-                  'relative px-4 py-4 rounded-lg border text-left transition-all duration-200',
-                  selected
-                    ? 'border-primary bg-primary/5 shadow-md'
-                    : 'border-border bg-card hover:border-accent hover:shadow-sm'
-                )}
-              >
-                {selected && (
-                  <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary flex items-center justify-center">
-                    <Check className="w-3 h-3 text-primary-foreground" />
-                  </div>
-                )}
-                <span className="text-sm font-medium text-foreground">{product.label}</span>
-              </button>
-            );
-          })}
+      <div className="mb-8">
+        <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4">Indoor</h3>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {enabledProducts.filter((p) => p.category === 'internal').map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
       </div>
 
       <div>
-        <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">External</h3>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          {enabledProducts.filter((p) => p.category === 'external').map((product) => {
-            const selected = state.selectedProducts.includes(product.id);
-            return (
-              <button
-                key={product.id}
-                onClick={() => toggleProduct(product.id)}
-                className={cn(
-                  'relative px-4 py-4 rounded-lg border text-left transition-all duration-200',
-                  selected
-                    ? 'border-primary bg-primary/5 shadow-md'
-                    : 'border-border bg-card hover:border-accent hover:shadow-sm'
-                )}
-              >
-                {selected && (
-                  <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary flex items-center justify-center">
-                    <Check className="w-3 h-3 text-primary-foreground" />
-                  </div>
-                )}
-                <span className="text-sm font-medium text-foreground">{product.label}</span>
-              </button>
-            );
-          })}
+        <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-4">Outdoor</h3>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {enabledProducts.filter((p) => p.category === 'external').map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
       </div>
 
