@@ -94,26 +94,16 @@ const ContactStep = ({ state, updateState, onSubmit, onBack, isSubmitting }: Con
           </div>
         </div>
 
-        {/* Address */}
-        <div>
-          <Label htmlFor="address" className="text-sm font-medium">Address</Label>
-          <Input
-            id="address"
-            value={state.address}
-            onChange={(e) => updateState({ address: e.target.value })}
-            className="mt-1.5"
-            placeholder="123 Main Street"
-          />
-        </div>
-
+        {/* Suburb & Postcode */}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <Label htmlFor="contactSuburb" className="text-sm font-medium">Suburb</Label>
+            <Label htmlFor="contactSuburb" className="text-sm font-medium">Suburb *</Label>
             <Input
               id="contactSuburb"
               value={state.contactSuburb || state.suburb}
               onChange={(e) => updateState({ contactSuburb: e.target.value })}
               className="mt-1.5"
+              placeholder="e.g. Richmond"
             />
           </div>
           <div>
@@ -125,6 +115,18 @@ const ContactStep = ({ state, updateState, onSubmit, onBack, isSubmitting }: Con
               className="mt-1.5"
             />
           </div>
+        </div>
+
+        {/* Address (optional) */}
+        <div>
+          <Label htmlFor="address" className="text-sm font-medium">Address <span className="text-muted-foreground font-normal">(optional)</span></Label>
+          <Input
+            id="address"
+            value={state.address}
+            onChange={(e) => updateState({ address: e.target.value })}
+            className="mt-1.5"
+            placeholder="123 Main Street"
+          />
         </div>
 
         {/* Preferences */}
