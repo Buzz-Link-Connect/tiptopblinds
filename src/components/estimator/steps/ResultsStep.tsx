@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { CheckCircle2, Calendar, Phone, Mail, ArrowRight, Info, Shield } from 'lucide-react';
+import { CheckCircle2, Calendar, Phone, Info, Shield } from 'lucide-react';
 import type { LineItemEstimate } from '@/utils/estimatorPricing';
 import { getProductById } from '@/data/estimatorConfig';
+import AiTips from '../AiTips';
 
 interface ResultsStepProps {
   firstName: string;
@@ -12,6 +13,11 @@ interface ResultsStepProps {
   discountPercent: number;
   totalWindows: number;
   motorisationInterest: boolean;
+  products: string[];
+  rooms: string[];
+  propertyType: string;
+  motorisation: string;
+  priorities: string[];
   onReset: () => void;
 }
 
@@ -28,6 +34,11 @@ const ResultsStep = ({
   discountPercent,
   totalWindows,
   motorisationInterest,
+  products,
+  rooms,
+  propertyType,
+  motorisation,
+  priorities,
   onReset,
 }: ResultsStepProps) => {
   return (
@@ -113,6 +124,17 @@ const ResultsStep = ({
           })}
         </div>
       </motion.div>
+
+      {/* AI Tips */}
+      <AiTips
+        products={products}
+        rooms={rooms}
+        propertyType={propertyType}
+        motorisation={motorisation}
+        priorities={priorities}
+        totalLow={totalLow}
+        totalHigh={totalHigh}
+      />
 
       {/* Disclaimer */}
       <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 mb-8">

@@ -183,6 +183,11 @@ const EstimatorPage = () => {
             discountPercent={estimate.discountPercent}
             totalWindows={estimate.totalWindows}
             motorisationInterest={state.motorisationPreference !== 'manual'}
+            products={state.selectedProducts}
+            rooms={state.rooms}
+            propertyType={state.propertyType}
+            motorisation={state.motorisationPreference}
+            priorities={state.priorities}
             onReset={() => {
               resetEstimator();
               setEstimate(null);
