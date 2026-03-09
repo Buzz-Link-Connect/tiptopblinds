@@ -30,6 +30,17 @@ const EstimatorPage = () => {
     if (isSubmitting) return;
     setIsSubmitting(true);
 
+    // Generate a UUID client-side so we don't need to SELECT the inserted row
+    // (reads are admin-only, but anonymous inserts are allowed for lead capture).
+    const generateUuid = () => {
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      // RFC 4122 v4
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+      return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    };
+
     try {
       // Calculate estimate
       const result = calculateProjectEstimate(state.lineItems);
@@ -58,56 +69,53 @@ const EstimatorPage = () => {
         inServiceArea: state.inServiceArea !== false,
       });
 
-      // Upload photos if any
-      const photoUploadPaths: string[] = [];
+      const leadId = generateUuid();
+
+      // Upload photos if any (best-effort; failures won't block showing the estimate)
       for (const file of state.photoFiles) {
-        const path = `${Date.now()}-${file.name}`;
-        const { error } = await supabase.storage.from('estimator-photos').upload(path, file);
-        if (!error) photoUploadPaths.push(path);
+        const path = `${leadId}/${Date.now()}-${file.name}`;
+        await supabase.storage.from('estimator-photos').upload(path, file);
       }
 
-      // Save lead to database
-      const { data: leadData, error: leadError } = await supabase
-        .from('estimator_leads')
-        .insert({
-          property_type: state.propertyType,
-          project_type: state.projectType,
-          window_count: state.windowCount,
-          suburb: state.suburb,
-          postcode: state.postcode,
-          state: state.state,
-          in_service_area: state.inServiceArea !== false,
-          rooms: state.rooms,
-          selection_mode: state.selectionMode,
-          priorities: state.priorities,
-          recommended_products: state.recommendedProducts,
-          first_name: state.firstName,
-          last_name: state.lastName,
-          mobile: state.mobile,
-          email: state.email,
-          address: state.address,
-          contact_suburb: state.contactSuburb || state.suburb,
-          contact_postcode: state.contactPostcode || state.postcode,
-          preferred_contact: state.preferredContact,
-          best_time: state.bestTime,
-          timeline: state.timeline,
-          notes: state.notes,
-          consent: state.consent,
-          estimate_low: result.totalLow,
-          estimate_high: result.totalHigh,
-          lead_score: leadScore,
-          tags,
-          motorisation_interest: state.motorisationPreference !== 'manual' && state.motorisationPreference !== '',
-        })
-        .select('id')
-        .single();
+      // Save lead to database (no .select() to avoid read-permission errors)
+      const { error: leadError } = await supabase.from('estimator_leads').insert({
+        id: leadId,
+        property_type: state.propertyType,
+        project_type: state.projectType,
+        window_count: state.windowCount,
+        suburb: state.suburb,
+        postcode: state.postcode,
+        state: state.state,
+        in_service_area: state.inServiceArea !== false,
+        rooms: state.rooms,
+        selection_mode: state.selectionMode,
+        priorities: state.priorities,
+        recommended_products: state.recommendedProducts,
+        first_name: state.firstName,
+        last_name: state.lastName,
+        mobile: state.mobile,
+        email: state.email,
+        address: state.address,
+        contact_suburb: state.contactSuburb || state.suburb,
+        contact_postcode: state.contactPostcode || state.postcode,
+        preferred_contact: state.preferredContact,
+        best_time: state.bestTime,
+        timeline: state.timeline,
+        notes: state.notes,
+        consent: state.consent,
+        estimate_low: result.totalLow,
+        estimate_high: result.totalHigh,
+        lead_score: leadScore,
+        tags,
+        motorisation_interest: state.motorisationPreference !== 'manual' && state.motorisationPreference !== '',
+      });
 
       if (leadError) throw leadError;
 
-      // Save line items
-      if (leadData?.id) {
+      // Save line items (best-effort)
+      try {
         const lineItemsToInsert = result.lineItems.map((item) => ({
-          lead_id: leadData.id,
+          lead_id: leadId,
           area_name: item.areaName,
           product_type: item.productType,
           width_mm: item.widthMm,
@@ -123,7 +131,10 @@ const EstimatorPage = () => {
           estimate_high: item.totalHigh,
         }));
 
-        await supabase.from('estimator_line_items').insert(lineItemsToInsert);
+        const { error: lineItemsError } = await supabase.from('estimator_line_items').insert(lineItemsToInsert);
+        if (lineItemsError) console.warn('Estimator line items insert failed:', lineItemsError);
+      } catch (lineItemsError) {
+        console.warn('Estimator line items insert failed:', lineItemsError);
       }
 
       // Move to results step
