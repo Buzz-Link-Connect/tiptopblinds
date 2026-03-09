@@ -34,6 +34,11 @@ const ResultsStep = ({
   discountPercent,
   totalWindows,
   motorisationInterest,
+  products,
+  rooms,
+  propertyType,
+  motorisation,
+  priorities,
   onReset,
 }: ResultsStepProps) => {
   return (
