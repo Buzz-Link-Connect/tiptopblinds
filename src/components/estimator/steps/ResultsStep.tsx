@@ -200,9 +200,10 @@ const ResultsStep = ({
       </div>
 
       {/* Start over */}
-      <div className="text-center">
-        <Button variant="ghost" onClick={onReset} className="text-sm text-muted-foreground">
-          Start a New Estimate
+      <div className="text-center pt-4 border-t border-border">
+        <p className="text-sm text-muted-foreground mb-3">Need another estimate for a different project?</p>
+        <Button variant="outline" onClick={onReset} className="px-8">
+          Get Another Estimate
         </Button>
       </div>
     </motion.div>
