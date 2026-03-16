@@ -399,7 +399,7 @@ const Showroom = () => {
                   />
                 </div>
                 <div className={index % 2 === 1 ? "lg:[direction:ltr]" : ""}>
-                  <h3 className="font-serif text-xl md:text-2xl text-foreground mb-4">{item.title}</h3>
+                  <h3 className="text-xl md:text-2xl font-medium text-foreground mb-4">{item.title}</h3>
                   <p className="text-body leading-relaxed">{item.description}</p>
                 </div>
               </motion.div>
