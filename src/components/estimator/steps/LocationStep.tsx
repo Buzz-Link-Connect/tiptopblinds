@@ -82,15 +82,15 @@ const LocationStep = ({ state, updateState, onNext, onBack }: LocationStepProps)
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
-          className="mt-6 p-4 rounded-lg bg-amber-50 border border-amber-200"
+          className="mt-6 p-4 rounded-lg bg-secondary border border-border"
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />
+            <AlertTriangle className="w-5 h-5 text-primary mt-0.5 shrink-0" />
             <div>
-              <p className="text-sm font-medium text-amber-800">
+              <p className="text-sm font-medium text-foreground">
                 Outside Standard Service Area
               </p>
-              <p className="text-sm text-amber-700 mt-1">
+              <p className="text-sm text-muted-foreground mt-1">
                 Tip Top Blinds currently services Melbourne and surrounding areas. Submit your
                 details and our team will confirm if we can assist with your project.
               </p>
