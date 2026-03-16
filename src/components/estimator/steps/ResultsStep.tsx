@@ -54,9 +54,9 @@ const ResultsStep = ({
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ delay: 0.2, type: 'spring' }}
-          className="w-16 h-16 mx-auto mb-6 rounded-full bg-emerald-100 flex items-center justify-center"
+          className="w-16 h-16 mx-auto mb-6 rounded-full bg-secondary flex items-center justify-center"
         >
-          <CheckCircle2 className="w-8 h-8 text-emerald-600" />
+          <CheckCircle2 className="w-8 h-8 text-primary" />
         </motion.div>
 
         <h2 className="font-cormorant text-3xl md:text-4xl font-light text-foreground mb-3">
