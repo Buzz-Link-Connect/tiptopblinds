@@ -78,8 +78,8 @@ export default {
         },
       },
       fontFamily: {
-        serif: ["Cormorant Garamond", "Georgia", "serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        serif: ["Metropolis", "system-ui", "sans-serif"],
+        sans: ["Metropolis", "system-ui", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
