@@ -575,7 +575,7 @@ const Showroom = () => {
               transition={{ duration: 0.6, delay: 0.15 }}
             >
               <div className="bg-background p-8 md:p-10 rounded-sm shadow-sm">
-                <h3 className="font-serif text-2xl text-foreground mb-2">Book a Showroom Visit</h3>
+                <h3 className="text-2xl font-medium text-foreground mb-2">Book a Showroom Visit</h3>
                 <p className="text-sm text-muted-foreground mb-8">
                   Reserve a time with one of our design consultants for a personalised tour.
                 </p>
