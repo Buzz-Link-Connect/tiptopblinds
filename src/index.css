@@ -6,34 +6,30 @@
 
 @layer base {
   :root {
-    /* Brand palette from Tip Top brand guide */
-    /* Primary: Charcoal #787974, Light Charcoal #E0E0E0, White #FFFFFF, Black #000000 */
-    /* Secondary: Eucaliptus #B9D0C2, Evergreen #6F985B, Light Brown #D6CCAD, Light Beige #F1EDE4 */
-    /* Pale Rusty #BDAB9E, Charcoal Blue #90A3AD, Pale Pink #F7E4DC, Mustard #EEC16B */
+    /* Primary palette ONLY: Charcoal #787974, Light Charcoal #E0E0E0, White #FFFFFF, Black #000000 */
 
     --background: 0 0% 100%;
     --foreground: 0 0% 0%;
 
-    --card: 42 32% 92%;
+    --card: 0 0% 100%;
     --card-foreground: 0 0% 0%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 0%;
 
-    /* Charcoal #787974 primary */
+    /* Charcoal #787974 */
     --primary: 72 2% 46%;
     --primary-foreground: 0 0% 100%;
 
-    /* Light Beige #F1EDE4 secondary */
-    --secondary: 42 32% 92%;
+    /* Light Charcoal #E0E0E0 */
+    --secondary: 0 0% 88%;
     --secondary-foreground: 0 0% 0%;
 
-    /* Light Charcoal #E0E0E0 muted */
     --muted: 0 0% 88%;
     --muted-foreground: 72 2% 46%;
 
-    /* Pale Rusty #BDAB9E accent */
-    --accent: 25 17% 68%;
+    /* Charcoal as accent */
+    --accent: 72 2% 46%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
@@ -41,41 +37,41 @@
 
     --border: 0 0% 88%;
     --input: 0 0% 88%;
-    --ring: 25 17% 68%;
+    --ring: 72 2% 46%;
 
     --radius: 0.25rem;
 
-    /* Custom tokens */
-    --stone: 25 17% 68%;
-    --stone-light: 42 32% 92%;
+    /* Custom tokens – mapped to primary palette only */
+    --stone: 72 2% 46%;
+    --stone-light: 0 0% 88%;
     --charcoal: 0 0% 0%;
     --charcoal-light: 72 2% 46%;
-    --cream: 42 32% 92%;
-    --brass: 45 30% 76%;
-    --brass-light: 42 32% 92%;
-    --evergreen: 100 25% 48%;
-    --eucaliptus: 143 16% 77%;
-    --mustard: 39 81% 68%;
+    --cream: 0 0% 100%;
+    --brass: 72 2% 46%;
+    --brass-light: 0 0% 88%;
+    --evergreen: 72 2% 46%;
+    --eucaliptus: 0 0% 88%;
+    --mustard: 72 2% 46%;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100% / 0.95), hsl(42 32% 92%));
-    --gradient-section: linear-gradient(180deg, hsl(0 0% 100%), hsl(42 32% 92%));
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100% / 0.95), hsl(0 0% 88%));
+    --gradient-section: linear-gradient(180deg, hsl(0 0% 100%), hsl(0 0% 96%));
     --gradient-overlay: linear-gradient(180deg, hsl(0 0% 0% / 0.3), hsl(0 0% 0% / 0.6));
-    --gradient-brass: linear-gradient(135deg, hsl(25 17% 68%), hsl(72 2% 46%));
+    --gradient-brass: linear-gradient(135deg, hsl(72 2% 46%), hsl(0 0% 0%));
 
     /* Shadows */
     --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.06);
     --shadow-medium: 0 8px 30px -6px hsl(0 0% 0% / 0.10);
     --shadow-large: 0 20px 50px -12px hsl(0 0% 0% / 0.14);
 
-    --sidebar-background: 42 32% 92%;
+    --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 0 0% 0%;
     --sidebar-primary: 72 2% 46%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 0% 88%;
     --sidebar-accent-foreground: 0 0% 0%;
     --sidebar-border: 0 0% 88%;
-    --sidebar-ring: 25 17% 68%;
+    --sidebar-ring: 72 2% 46%;
   }
 
   .dark {
