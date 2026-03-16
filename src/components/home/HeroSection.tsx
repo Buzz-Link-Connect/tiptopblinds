@@ -26,7 +26,7 @@ const HeroSection = () => {
       <div className="container relative z-10 mx-auto px-6 lg:px-8">
         <div className="max-w-xl">
           <motion.h1 
-            className="font-serif text-4xl md:text-5xl lg:text-6xl font-light text-white mb-5 leading-[1.1] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
+            className="text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-5 leading-[1.1] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
