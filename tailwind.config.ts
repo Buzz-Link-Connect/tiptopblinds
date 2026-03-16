@@ -66,6 +66,9 @@ export default {
           DEFAULT: "hsl(var(--brass))",
           light: "hsl(var(--brass-light))",
         },
+        evergreen: "hsl(var(--evergreen))",
+        eucaliptus: "hsl(var(--eucaliptus))",
+        mustard: "hsl(var(--mustard))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
