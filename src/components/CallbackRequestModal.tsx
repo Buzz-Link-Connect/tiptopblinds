@@ -138,8 +138,8 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
               exit={{ opacity: 0, scale: 0.9 }}
               className="py-8 text-center"
             >
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
-                <Check className="w-8 h-8 text-green-600" />
+              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-secondary flex items-center justify-center">
+                <Check className="w-8 h-8 text-primary" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">
                 We'll Call You Soon!
