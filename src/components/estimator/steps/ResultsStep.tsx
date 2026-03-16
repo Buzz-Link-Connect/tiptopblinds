@@ -137,12 +137,12 @@ const ResultsStep = ({
       />
 
       {/* Disclaimer */}
-      <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 mb-8">
+      <div className="p-4 rounded-lg bg-secondary border border-border mb-8">
         <div className="flex items-start gap-3">
-          <Info className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />
-          <div className="text-sm text-amber-800">
+          <Info className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+          <div className="text-sm text-foreground">
             <p className="font-medium mb-1">Indicative Estimate Only</p>
-            <ul className="space-y-1 text-xs text-amber-700">
+            <ul className="space-y-1 text-xs text-muted-foreground">
               <li>• Final pricing may vary after measure, access check, fabric/material selection, and installation requirements</li>
               <li>• A Tip Top Blinds consultant will confirm your exact quote during a free measure and consultation</li>
               <li>• This estimate is based on standard specifications and may change with custom requirements</li>

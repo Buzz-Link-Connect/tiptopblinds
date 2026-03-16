@@ -201,7 +201,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                 {/* Form side */}
                 <div className="p-5 md:p-8 bg-card flex flex-col justify-center">
                   <DialogHeader className="mb-2 md:mb-3">
-                    <span className="inline-block px-3 py-1 bg-red-700/10 text-red-700 text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
+                    <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
                       February Sale
                     </span>
                     <DialogTitle className="font-serif text-lg md:text-2xl text-foreground mb-1">

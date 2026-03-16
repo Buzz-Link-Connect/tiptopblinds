@@ -103,7 +103,7 @@ const LocationStep = ({ state, updateState, onNext, onBack }: LocationStepProps)
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="mt-6 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-emerald-700 flex items-center gap-2"
+          className="mt-6 p-3 rounded-lg bg-secondary border border-border text-sm text-foreground flex items-center gap-2"
         >
           <MapPin className="w-4 h-4" />
           Great — you're within our service area!
