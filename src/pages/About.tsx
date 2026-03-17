@@ -153,7 +153,7 @@ const About = () => {
             </div>
             <div className="aspect-video rounded-sm overflow-hidden">
               <iframe
-                src="https://www.youtube.com/embed/8Cy6mUUlt7k?rel=0&modestbranding=1"
+                src="https://www.youtube.com/embed/8Cy6mUUlt7k?autoplay=1&mute=1&loop=1&playlist=8Cy6mUUlt7k&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0"
                 title="Visit Melbourne's Best Blinds Showroom"
                 className="w-full h-full"
                 style={{ border: 'none' }}
