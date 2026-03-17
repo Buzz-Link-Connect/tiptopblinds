@@ -135,7 +135,7 @@ const MegaMenuHeader = () => {
       {/* Top Row - Utility Navigation */}
       <div className="border-b border-border/50">
         <div className="container mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-12">
+          <div className="flex items-center justify-between h-20 md:h-24">
             {/* Logo */}
             <Link to="/" className="flex items-center">
               <img 
