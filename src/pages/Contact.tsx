@@ -224,8 +224,8 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Call Us</p>
-                      <a href="tel:0395487744" className="text-muted-foreground hover:text-accent transition-colors">
-                        (03) 9548 7744
+                      <a href="tel:0395444999" className="text-muted-foreground hover:text-accent transition-colors">
+                        (03) 9544 4999
                       </a>
                     </div>
                   </div>
@@ -259,8 +259,8 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Hours</p>
-                      <p className="text-muted-foreground">Mon-Fri: 8am - 6pm</p>
-                      <p className="text-muted-foreground">Sat: 9am - 4pm</p>
+                      <p className="text-muted-foreground">Mon–Fri: 9am – 5pm</p>
+                      <p className="text-muted-foreground">Sunday: 10am – 1pm</p>
                     </div>
                   </div>
                 </div>

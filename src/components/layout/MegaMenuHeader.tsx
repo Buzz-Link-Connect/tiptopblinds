@@ -165,11 +165,11 @@ const MegaMenuHeader = () => {
               
               {/* Phone */}
               <a
-                href="tel:0395487744"
+                href="tel:0395444999"
                 className="flex items-center space-x-2 text-sm font-semibold text-foreground hover:text-accent transition-colors"
               >
                 <Phone className="w-4 h-4 text-accent" />
-                <span>(03) 9548 7744</span>
+                <span>(03) 9544 4999</span>
               </a>
               
               <Button asChild variant="brass" size="sm">
@@ -183,7 +183,7 @@ const MegaMenuHeader = () => {
             {/* Mobile Controls */}
             <div className="lg:hidden flex items-center gap-2">
               <a
-                href="tel:0395487744"
+                href="tel:0395444999"
                 className="flex items-center justify-center w-10 h-10 rounded-full bg-accent text-accent-foreground hover:bg-accent/90 transition-colors"
                 aria-label="Call us"
               >
