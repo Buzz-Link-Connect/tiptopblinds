@@ -224,8 +224,8 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Call Us</p>
-                      <a href="tel:0395487744" className="text-muted-foreground hover:text-accent transition-colors">
-                        (03) 9548 7744
+                      <a href="tel:0395444999" className="text-muted-foreground hover:text-accent transition-colors">
+                        (03) 9544 4999
                       </a>
                     </div>
                   </div>
