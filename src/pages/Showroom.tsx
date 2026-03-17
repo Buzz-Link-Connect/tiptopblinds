@@ -180,8 +180,13 @@ const Showroom = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-8"
+            className="text-center mb-8 space-y-4"
           >
+            <a href="#book-showroom-visit">
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8">
+                Book a Showroom Visit
+              </Button>
+            </a>
             <h2 className="text-lg md:text-xl lg:text-2xl font-bold tracking-tight text-foreground whitespace-nowrap">
               Harry & Tash from <em className="text-accent not-italic">THE BLOCK</em> Visit the Tiptop Blinds Clayton Showroom
             </h2>
@@ -590,7 +595,7 @@ const Showroom = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.15 }}
             >
-              <div className="bg-background p-8 md:p-10 rounded-sm shadow-sm">
+              <div id="book-showroom-visit" className="bg-background p-8 md:p-10 rounded-sm shadow-sm scroll-mt-24">
                 <h3 className="text-2xl font-medium text-foreground mb-2">Book a Showroom Visit</h3>
                 <p className="text-sm text-muted-foreground mb-8">
                   Reserve a time with one of our design consultants for a personalised tour.
