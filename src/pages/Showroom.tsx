@@ -123,10 +123,9 @@ const Showroom = () => {
 
   return (
     <Layout>
-      {/* Hero Section with zoom animation and info overlay */}
-      <section className="relative w-full min-h-[50vh] md:min-h-[70vh] overflow-hidden flex items-end">
+      {/* Hero Image — full width, no overlay text */}
+      <section className="relative w-full overflow-hidden">
         <motion.div
-          className="absolute inset-0"
           initial={{ scale: 1.15 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.8, ease: [0.25, 0.1, 0.25, 1] }}
@@ -134,23 +133,40 @@ const Showroom = () => {
           <img
             src={showroomHero}
             alt="Tip Top Blinds designer showroom in Clayton, Melbourne"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-auto object-contain"
+            fetchPriority="high"
           />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-        <div className="container relative z-10 mx-auto px-4 md:px-6 lg:px-8 pb-8 md:pb-16">
+      </section>
+
+      {/* Hero Content — below the image */}
+      <section className="bg-foreground py-10 md:py-14">
+        <div className="container mx-auto px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
+            className="flex flex-col md:flex-row md:items-center md:justify-between gap-6"
           >
-            <span className="label-uppercase text-accent mb-4 block drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">Clayton, Melbourne</span>
-            <h1 className="heading-hero text-white mb-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
-              Visit Our Designer Showroom
-            </h1>
-            <div className="bg-black/60 backdrop-blur-sm rounded-sm px-4 py-3 md:px-6 md:py-4 inline-block mt-2">
-              <p className="text-xs md:text-sm text-white/90 font-medium">Open Mon–Fri 9am–5pm &nbsp;|&nbsp; Sunday 10am–1pm</p>
-              <p className="text-xs md:text-sm text-white/80 mt-1">46-50 Buckland Street, Clayton 3168 &nbsp;|&nbsp; <a href="tel:95444999" className="text-accent hover:underline">9544 4999</a></p>
+            <div>
+              <span className="label-uppercase text-accent mb-3 block">Clayton, Melbourne</span>
+              <h1 className="heading-hero text-background mb-0">
+                Visit Our Designer Showroom
+              </h1>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 text-background/80 text-sm md:text-base">
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-accent shrink-0" />
+                <span>Mon–Fri 9am–5pm &nbsp;|&nbsp; Sun 10am–1pm</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-accent shrink-0" />
+                <span>46-50 Buckland St, Clayton 3168</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-accent shrink-0" />
+                <a href="tel:95444999" className="text-accent hover:underline font-medium">9544 4999</a>
+              </div>
             </div>
           </motion.div>
         </div>
