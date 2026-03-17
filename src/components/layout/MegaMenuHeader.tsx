@@ -141,7 +141,7 @@ const MegaMenuHeader = () => {
               <img 
                 src={logo} 
                 alt="Tip Top Blinds" 
-                className="h-14 md:h-16 w-auto object-contain brightness-0"
+                className="h-20 md:h-24 w-auto object-contain brightness-0"
               />
             </Link>
 
