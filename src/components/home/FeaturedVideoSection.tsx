@@ -26,7 +26,7 @@ const FeaturedVideoSection = () => {
         >
           <div className="relative w-full rounded-lg overflow-hidden shadow-elegant" style={{ paddingBottom: '56.25%' }}>
             <iframe
-              src="https://www.youtube.com/embed/VVGVinom1B8?autoplay=1&mute=1&loop=1&playlist=VVGVinom1B8&rel=0&modestbranding=1&playsinline=1"
+              src="https://www.youtube.com/embed/VVGVinom1B8?autoplay=1&mute=1&loop=1&playlist=VVGVinom1B8&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0"
               title="Tip Top Blinds - As Seen On The Block"
               className="absolute inset-0 w-full h-full"
               style={{ border: 'none' }}
