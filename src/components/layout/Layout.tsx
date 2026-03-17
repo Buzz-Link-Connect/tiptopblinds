@@ -20,7 +20,6 @@ const Layout = ({ children }: LayoutProps) => {
       <FloatingCallbackButton />
       <FloatingShowroomButton />
     </div>
-    </div>
   );
 };
 
