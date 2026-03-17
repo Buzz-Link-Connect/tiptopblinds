@@ -56,14 +56,14 @@ const SuburbProductPage = () => {
         // LocalBusiness Schema
         {
           "@type": "LocalBusiness",
-          "@id": "https://example.com/#business",
-          "name": "Premium Window Furnishings",
+          "@id": "https://tiptopblinds.com.au/#business",
+          "name": "Tip Top Blinds",
           "description": `Premium ${subProduct.name} supplier and installer in ${suburb.name}, ${suburb.region}. Serving Melbourne's south-east with quality blinds, curtains, shutters and awnings.`,
-          "url": `https://example.com/service-areas/${suburb.slug}/${productSlug}`,
+          "url": `https://tiptopblinds.com.au/service-areas/${suburb.slug}/${productSlug}`,
           "telephone": "(03) 9544 4999",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "123 Clayton Road",
+            "streetAddress": "46-50 Buckland Street",
             "addressLocality": "Clayton",
             "addressRegion": "VIC",
             "postalCode": "3168",
