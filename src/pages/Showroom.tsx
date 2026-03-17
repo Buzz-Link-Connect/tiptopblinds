@@ -150,7 +150,7 @@ const Showroom = () => {
           >
             <div>
               <span className="label-uppercase text-accent mb-3 block">Clayton, Melbourne</span>
-              <h1 className="heading-hero text-background mb-0">
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-background mb-0">
                 Visit Our Designer Showroom
               </h1>
             </div>
