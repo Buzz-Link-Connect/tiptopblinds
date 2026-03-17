@@ -60,7 +60,7 @@ const SuburbProductPage = () => {
           "name": "Premium Window Furnishings",
           "description": `Premium ${subProduct.name} supplier and installer in ${suburb.name}, ${suburb.region}. Serving Melbourne's south-east with quality blinds, curtains, shutters and awnings.`,
           "url": `https://example.com/service-areas/${suburb.slug}/${productSlug}`,
-          "telephone": "1300123456",
+          "telephone": "(03) 9544 4999",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "123 Clayton Road",
@@ -276,9 +276,9 @@ const SuburbProductPage = () => {
                 </Link>
               </Button>
               <Button asChild variant="premiumOutline" size="lg">
-                <a href="tel:1300123456">
+                <a href="tel:0395444999">
                   <Phone className="w-4 h-4 mr-2" />
-                  1300 123 456
+                  (03) 9544 4999
                 </a>
               </Button>
             </div>
