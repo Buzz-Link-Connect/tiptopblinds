@@ -120,7 +120,7 @@ const MegaMenuHeader = () => {
       }`}
     >
       {/* Announcement Bar */}
-      <div className="bg-foreground text-white text-center py-2 px-4">
+      <div className="bg-secondary text-foreground text-center py-2 px-4">
         <button
           onClick={() => setShowOfferPopup(true)}
           className="text-xs sm:text-sm font-semibold uppercase tracking-wide hover:underline"
