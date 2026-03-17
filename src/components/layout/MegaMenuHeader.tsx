@@ -152,11 +152,9 @@ const MegaMenuHeader = () => {
                   key={link.name}
                   to={link.path}
                   className={`text-sm font-medium transition-colors duration-300 hover:text-accent ${
-                    link.highlight 
-                      ? "text-accent hover:text-primary" 
-                      : location.pathname === link.path 
-                        ? "text-accent" 
-                        : "text-foreground/70"
+                    location.pathname === link.path 
+                      ? "text-accent" 
+                      : "text-foreground/70"
                   }`}
                 >
                   {link.name}
