@@ -163,7 +163,7 @@ const Header = () => {
           {/* Mobile Call Button & Menu Toggle */}
           <div className="lg:hidden flex items-center gap-2">
             <a
-              href="tel:0395487744"
+              href="tel:0395444999"
               className="flex items-center justify-center w-10 h-10 rounded-full bg-accent text-accent-foreground hover:bg-accent/90 transition-colors"
               aria-label="Call us"
             >
