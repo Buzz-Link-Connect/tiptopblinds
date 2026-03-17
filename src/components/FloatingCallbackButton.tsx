@@ -28,7 +28,7 @@ const FloatingCallbackButton = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           transition={{ type: "spring", stiffness: 400, damping: 17 }}
-          className="fixed left-4 bottom-4 md:bottom-24 z-40 flex items-center gap-2 px-3 py-2 md:px-4 md:py-3 bg-primary text-primary-foreground rounded-full shadow-lg hover:shadow-xl transition-shadow group"
+          className="fixed left-4 bottom-4 md:bottom-24 z-40 flex items-center gap-2.5 px-4 py-2.5 md:px-5 md:py-3 bg-primary text-primary-foreground rounded-full shadow-lg hover:shadow-xl transition-shadow group"
           aria-label="Request a call back"
         >
           <Phone className="w-5 h-5" />
