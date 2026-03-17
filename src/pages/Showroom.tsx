@@ -186,7 +186,7 @@ const Showroom = () => {
               Harry & Tash from <em className="text-accent not-italic">THE BLOCK</em> Visit the Tiptop Blinds Clayton Showroom
             </h2>
           </motion.div>
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <div className="aspect-video rounded-sm overflow-hidden shadow-lg">
               <iframe
                 src="https://www.youtube.com/embed/xbcvNk9WPOQ"
