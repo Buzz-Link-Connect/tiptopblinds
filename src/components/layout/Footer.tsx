@@ -100,10 +100,10 @@ const Footer = () => {
                 <div>
                   <p className="text-sm text-primary-foreground/70">Call Us</p>
                   <a
-                    href="tel:0395487744"
+                    href="tel:0395444999"
                     className="text-sm font-medium hover:text-accent transition-colors"
                   >
-                    (03) 9548 7744
+                    (03) 9544 4999
                   </a>
                 </div>
               </li>

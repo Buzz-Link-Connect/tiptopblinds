@@ -231,9 +231,9 @@ const SuburbPage = () => {
                 </Link>
               </Button>
               <Button asChild variant="premiumOutline" size="lg">
-                <a href="tel:0395487744">
+                <a href="tel:0395444999">
                   <Phone className="w-4 h-4 mr-2" />
-                  (03) 9548 7744
+                  (03) 9544 4999
                 </a>
               </Button>
               <BrochureLeadCapture suburb={suburb.name} sourcePage={`suburb-${suburb.slug}`} />
