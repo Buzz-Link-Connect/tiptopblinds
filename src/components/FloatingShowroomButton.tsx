@@ -21,7 +21,7 @@ const FloatingShowroomButton = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           transition={{ type: "spring", stiffness: 400, damping: 17 }}
-          className="fixed left-4 bottom-[5rem] md:bottom-[9.5rem] z-40 flex items-center gap-2.5 px-4 py-2.5 md:px-5 md:py-3 rounded-full shadow-lg hover:shadow-xl transition-shadow overflow-hidden"
+          className="fixed left-4 bottom-[5rem] md:bottom-[9.5rem] z-40 flex items-center justify-center gap-2.5 w-[220px] h-[44px] md:w-[240px] md:h-[48px] rounded-full shadow-lg hover:shadow-xl transition-shadow overflow-hidden"
           style={{ backgroundColor: "#000000", color: "#FFFFFF" }}
           aria-label="Book a showroom visit"
         >
