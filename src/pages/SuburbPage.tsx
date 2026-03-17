@@ -31,7 +31,7 @@ const SuburbPage = () => {
           "name": "Tip Top Blinds",
           "description": `Premium window furnishings supplier and installer in ${suburb.name}, ${suburb.region}. Serving Melbourne's south-east with quality blinds, curtains, shutters and awnings.`,
           "url": `https://tiptopblinds.com.au/service-areas/${suburb.slug}`,
-          "telephone": "1300123456",
+          "telephone": "(03) 9544 4999",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "46-50 Buckland Street",
