@@ -397,7 +397,7 @@ const Showroom = () => {
             className="text-center mb-8"
           >
             <h2 className="text-base md:text-lg lg:text-2xl font-bold tracking-tight text-foreground lg:whitespace-nowrap">
-              Nicole from Liberty Interiors Sources Window Furnishings at the <em className="text-accent not-italic">Tiptop Showroom</em>
+              Nicole from Liberty Interiors Sources Window Furnishings at the Tiptop Showroom
             </h2>
           </motion.div>
           <div className="max-w-5xl mx-auto">
