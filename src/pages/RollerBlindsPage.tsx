@@ -16,6 +16,7 @@ import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-
 import sunscreenRollerBlinds from "@/assets/roller-blinds/sunscreen-roller-blinds-new.jpg";
 import motorisedRollerBlinds from "@/assets/roller-blinds/motorised-roller-blinds.jpg";
 import blockoutBerwick from "@/assets/roller-blinds/blockout-roller-blinds-berwick.jpg";
+import perfectDuoMobile from "@/assets/roller-blinds/perfect-duo-mobile.jpg";
 import lightFilteringRollerBlinds from "@/assets/roller-blinds/light-filtering-roller-blinds.jpg";
 import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.jpg";
 import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds-new.jpg";
