@@ -145,11 +145,9 @@ const About = () => {
                 Experience our products firsthand, feel the quality of materials, and 
                 get personalised advice from our experienced consultants.
               </p>
-              <Button asChild variant="premium" size="lg">
-                <Link to="/contact">
+              <Button variant="premium" size="lg" onClick={openCalendly}>
                   Book a Showroom Visit
                   <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
               </Button>
             </div>
             <YouTubeEmbed

@@ -454,11 +454,9 @@ const MotorisedCurtainsPage = () => {
             Get a complimentary in-home consultation from our leading designers and receive a free measure & quote with expert product advice. Discover the best motorised curtain solutions for your project.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild variant="brass" size="xl">
-              <Link to="/showroom">
+            <Button variant="brass" size="xl" onClick={openCalendly}>
                 Book a Showroom Visit
                 <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
             </Button>
             <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
               <Link to="/contact">Book a Home Consultation</Link>

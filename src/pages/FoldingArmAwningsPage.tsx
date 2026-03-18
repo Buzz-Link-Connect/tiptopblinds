@@ -451,11 +451,9 @@ const FoldingArmAwningsPage = () => {
         <p className="text-body mb-6">
           At the showroom entrance, admire our flagship Feng cassette retractable blind, showcasing integrated LED lighting and a rounded architectural finish above a stylish outdoor furniture setting. At the rear, see the Edge and Kumo cassette awnings alongside the Piuma and Klip exposed models.
         </p>
-        <Button asChild variant="premium" className="mt-8">
-          <Link to="/showroom">
+        <Button variant="premium" className="mt-8" onClick={openCalendly}>
             Book a Showroom Visit
             <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
         </Button>
       </AnimatedSection>
 
