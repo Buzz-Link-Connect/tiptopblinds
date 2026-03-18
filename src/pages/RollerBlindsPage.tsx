@@ -213,8 +213,8 @@ const SpecBox = ({ title, items, downloadLabel, downloadUrl }: { title: string; 
     <ul className="space-y-2 mb-4">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-3">
-          <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
-          <span className="text-sm text-muted-foreground">{item}</span>
+          <Check className="w-4 h-4 text-foreground flex-shrink-0 mt-0.5" />
+          <span className="text-sm text-foreground/80">{item}</span>
         </li>
       ))}
     </ul>
@@ -223,7 +223,7 @@ const SpecBox = ({ title, items, downloadLabel, downloadUrl }: { title: string; 
         href={downloadUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-sm text-accent hover:underline font-medium mt-2"
+        className="inline-flex items-center gap-2 text-sm text-foreground font-semibold hover:underline mt-2"
       >
         <Download className="w-4 h-4" />
         {downloadLabel}
