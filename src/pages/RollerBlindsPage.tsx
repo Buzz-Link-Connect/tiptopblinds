@@ -128,12 +128,29 @@ const AnimatedSection = ({
                 className={`relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4] ${afterImageContent ? 'hidden lg:block' : ''}`}
                 style={{ y }}
               >
-                <motion.img
-                  src={imageUrl}
-                  alt=""
-                  className="w-full h-full object-cover"
-                  style={{ scale }}
-                />
+                {mobileImageUrl && !afterImageContent ? (
+                  <>
+                    <motion.img
+                      src={mobileImageUrl}
+                      alt=""
+                      className="w-full h-full object-cover lg:hidden"
+                      style={{ scale }}
+                    />
+                    <motion.img
+                      src={imageUrl}
+                      alt=""
+                      className="w-full h-full object-cover hidden lg:block"
+                      style={{ scale }}
+                    />
+                  </>
+                ) : (
+                  <motion.img
+                    src={imageUrl}
+                    alt=""
+                    className="w-full h-full object-cover"
+                    style={{ scale }}
+                  />
+                )}
                 <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
                   <p className="text-xs text-muted-foreground">{caption || "Roller Blinds • Melbourne Project"}</p>
                 </div>
