@@ -111,7 +111,7 @@ const ShowroomVideoSlider = ({ videos, youtubeVideos }: Props) => {
           transition={{ duration: 0.6 }}
           className="text-center mb-10"
         >
-          <h2 className="text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground" style={{ fontFamily: "'Metropolis', sans-serif" }}>
+          <h2 className="text-sm sm:text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground whitespace-nowrap" style={{ fontFamily: "'Metropolis', sans-serif" }}>
             Explore Our Showroom
           </h2>
         </motion.div>
