@@ -114,7 +114,7 @@ const AnimatedSection = ({
                   style={{ y }}
                 >
                   <motion.img
-                    src={imageUrl}
+                    src={mobileImageUrl || imageUrl}
                     alt=""
                     className="w-full h-full object-cover"
                     style={{ scale }}
