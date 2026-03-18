@@ -381,7 +381,7 @@ const Showroom = () => {
       </section>
 
       {/* Block 3 — Nicole from Liberty Interiors Video */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-background overflow-hidden">
         <div className="container mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
