@@ -555,6 +555,25 @@ const RollerBlindsPage = () => {
         imageUrl={doubleRollerBlinds}
         imagePosition="right"
         caption="Double roller blinds in Linesque and Classic Cool with wrapped base rails in Elsternwick"
+        afterImageContent={
+          <>
+            <SpecBox
+              title="Double Roller Blind Features"
+              items={[
+                "Sunscreen + blockout for day and night privacy",
+                "Two bracket options for best fit",
+                "Builder's range or designer fabrics",
+                "Motorise one or both blinds",
+              ]}
+            />
+            <Button asChild variant="premium">
+              <Link to="/products/blinds/double-roller-blinds">
+                Explore Double Roller Options
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </>
+        }
       >
         <span className="label-uppercase block mb-4">Day & Night Dual Functionality</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -566,21 +585,6 @@ const RollerBlindsPage = () => {
         <p className="text-body mb-8">
           Tiptop Blinds offers hundreds of fabric options, from wipeable PVC and vinyl for bathrooms and wet areas to textured and woven fabrics in whites, neutrals, and earthy tones. Our flagship wrapped bottom rail wraps the fabric around the rail for a neat, sophisticated finish — view this craftsmanship on a factory tour at our Clayton showroom. For added convenience, double roller blinds can also be motorised.
         </p>
-        <SpecBox
-          title="Double Roller Blind Features"
-          items={[
-            "Sunscreen + blockout for day and night privacy",
-            "Two bracket options for best fit",
-            "Builder's range or designer fabrics",
-            "Motorise one or both blinds",
-          ]}
-        />
-        <Button asChild variant="premium">
-          <Link to="/products/blinds/double-roller-blinds">
-            Explore Double Roller Options
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
       </AnimatedSection>
 
       {/* ── SECOND VIDEO SECTION ── */}
