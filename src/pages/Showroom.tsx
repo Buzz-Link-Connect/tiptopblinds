@@ -600,6 +600,7 @@ const Showroom = () => {
           title="Tip Top Blinds Clayton Showroom Location"
         />
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };
