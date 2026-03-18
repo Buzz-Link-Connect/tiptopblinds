@@ -15,7 +15,7 @@ interface CalendlyPopupProps {
 const CalendlyPopup = ({ open, onOpenChange }: CalendlyPopupProps) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl w-[95vw] h-[80vh] p-0 overflow-hidden">
+      <DialogContent className="max-w-3xl w-[95vw] h-[85vh] sm:h-[80vh] p-0 overflow-hidden rounded-lg [&>button]:top-2 [&>button]:right-2 [&>button]:z-10 [&>button]:bg-background/80 [&>button]:rounded-full [&>button]:p-1.5">
         <DialogTitle className="sr-only">Book a Showroom Visit</DialogTitle>
         <iframe
           src={CALENDLY_URL}
