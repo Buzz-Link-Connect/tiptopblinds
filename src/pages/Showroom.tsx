@@ -357,7 +357,7 @@ const Showroom = () => {
               className="order-1 lg:order-2"
             >
               <h2 className="heading-section text-foreground mb-6">
-                A Sourcing Destination for <em className="text-accent not-italic">Interior Designers</em>
+                A Sourcing Destination for Interior Designers
               </h2>
               <div className="space-y-4 text-body">
                 <p>
