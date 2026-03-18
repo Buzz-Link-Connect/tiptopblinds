@@ -72,21 +72,21 @@ const AnimatedSection = ({
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.8 }}
       >
-        <div className="container mx-auto px-6 lg:px-8">
+        <div className="container mx-auto px-0 lg:px-8">
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start`}>
             {imagePosition === "left" && (
-              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y }}>
+              <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
-                <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
                   <p className="text-xs text-muted-foreground">{caption || "Motorised Roller Blinds • Melbourne Project"}</p>
                 </div>
               </motion.div>
             )}
-            <div className="lg:pt-8">{children}</div>
+            <div className="px-6 lg:px-0 lg:pt-8">{children}</div>
             {imagePosition === "right" && (
-              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y }}>
+              <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
-                <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
                   <p className="text-xs text-muted-foreground">{caption || "Motorised Roller Blinds • Melbourne Project"}</p>
                 </div>
               </motion.div>
