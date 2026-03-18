@@ -79,7 +79,18 @@ const Mp4Slide = ({ src, title }: Mp4Video) => {
   );
 };
 
-const ShowroomVideoSlider = ({ videos, youtubeVideos }: Props) => {
+const ShowroomVideoSlider = ({ videos, mobileVideos, youtubeVideos }: Props) => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mql.matches);
+    const handler = () => setIsMobile(mql.matches);
+    mql.addEventListener("change", handler);
+    return () => mql.removeEventListener("change", handler);
+  }, []);
+
+  const displayVideos = isMobile && mobileVideos ? [...mobileVideos, ...videos.filter(v => !mobileVideos.some(mv => mv.src === v.src))] : videos;
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "start",
