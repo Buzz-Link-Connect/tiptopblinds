@@ -515,7 +515,7 @@ const RollerBlindsPage = () => {
       <AnimatedSection
         imageUrl={doubleRollerBlinds}
         imagePosition="right"
-        caption="Double Roller Blinds • Regent Street"
+        caption="Double roller blinds in Linesque and Classic Cool with wrapped base rails in Elsternwick"
       >
         <span className="label-uppercase block mb-4">Day & Night Dual Functionality</span>
         <h2 className="heading-section text-foreground mb-6">
