@@ -281,7 +281,6 @@ const AlfrescoZipScreensPage = () => {
             </p>
             <div className="flex flex-wrap gap-4">
               <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>Visit Showroom</Button>
-              </Button>
               <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
                 <Link to="/contact">Book Consultation</Link>
               </Button>
