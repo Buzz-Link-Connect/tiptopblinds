@@ -213,77 +213,20 @@ const DoubleCurtainsPage = () => {
       <title>Double Curtains Melbourne | Sheer & Blockout Layering | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex items-end pb-20 overflow-hidden">
-        <motion.div
-          className="absolute inset-0"
-          initial={{ scale: 1.15 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 8, ease: [0.25, 0.1, 0.25, 1] }}
-          style={{ scale: heroScale }}
-        >
-          <img
-            src={heroBanner}
-            alt="Premium double curtains in a modern Melbourne bedroom"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-transparent" />
+      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+        <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
+          <img src={heroBanner} alt="Premium double curtains in a modern Melbourne bedroom" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/20" />
         </motion.div>
-
-        <motion.div
-          className="container relative z-10 mx-auto px-6 lg:px-8"
-          style={{ opacity: heroOpacity }}
-        >
-          <div className="max-w-3xl">
-            <motion.h1
-              className="heading-display text-primary-foreground mb-6"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-            >
-              Double <em className="italic">Curtains</em>
-            </motion.h1>
-
-            <motion.p
-              className="text-xl text-primary-foreground/85 mb-8 max-w-2xl"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
-            >
-              Two layers of performance and style — sheer elegance meets total blockout, factory-direct from Melbourne.
-            </motion.p>
-
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.8 }}
-            >
-              <Button asChild variant="brass" size="xl">
-                <Link to="/contact">
-                  Get a Free Quote
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Link>
-              </Button>
-              <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                <Link to="/showroom">
-                  <MapPin className="w-5 h-5 mr-2" />
-                  Visit Our Showroom
-                </Link>
-              </Button>
-            </motion.div>
-
-            <motion.div
-              className="flex flex-wrap gap-6 mt-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 1 }}
-            >
-              <TrustBadge icon={Truck} text="Free Installation" />
-              <TrustBadge icon={Clock} text="70+ Years Experience" />
-              <TrustBadge icon={Shield} text="5 Year Warranty" />
-              <TrustBadge icon={Award} text="Australian Made" />
-            </motion.div>
-          </div>
+        <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
+          <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
+            Double Curtains
+          </motion.h1>
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease: "easeOut" }} className="mt-8">
+            <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
+              <Link to="/contact">Book Consult</Link>
+            </Button>
+          </motion.div>
         </motion.div>
       </section>
 
