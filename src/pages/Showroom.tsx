@@ -425,7 +425,7 @@ const Showroom = () => {
             className="text-center mb-8"
           >
             <h2 className="heading-section text-foreground">
-              Tom and Sarah-Jane from <em className="text-accent not-italic">The Block</em> Visit Tiptop Blinds
+              Tom and Sarah-Jane from The Block Visit Tiptop Blinds
             </h2>
           </motion.div>
           <div className="max-w-4xl mx-auto">
