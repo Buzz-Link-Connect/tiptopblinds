@@ -418,7 +418,7 @@ const Showroom = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <h2 className="text-[13px] sm:text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground whitespace-nowrap" style={{ fontFamily: "'Metropolis', sans-serif" }}>
+            <h2 className="text-[13px] sm:text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground truncate" style={{ fontFamily: "'Metropolis', sans-serif" }}>
               Tom and Sarah-Jane from The Block Visit Tiptop Blinds
             </h2>
           </motion.div>
