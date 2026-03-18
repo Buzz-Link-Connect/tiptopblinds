@@ -121,7 +121,7 @@ const ShowroomVideoSlider = ({ videos, youtubeVideos }: Props) => {
               {videos.map((video, i) => (
                 <div
                   key={video.src}
-                  className="flex-[0_0_55%] sm:flex-[0_0_35%] md:flex-[0_0_22%] min-w-0"
+                  className="flex-[0_0_70%] sm:flex-[0_0_45%] md:flex-[0_0_33%] min-w-0"
                 >
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
