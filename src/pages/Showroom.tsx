@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import LazyImage from "@/components/LazyImage";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 // Images - using existing + newly downloaded
 import showroomHero from "@/assets/showroom/showroom-hero-banner.png";
@@ -199,16 +200,11 @@ const Showroom = () => {
             </h2>
           </motion.div>
           <div className="max-w-5xl mx-auto">
-            <div className="aspect-video rounded-sm overflow-hidden shadow-lg">
-              <iframe
-                src="https://www.youtube.com/embed/xbcvNk9WPOQ?autoplay=1&mute=1&loop=1&playlist=xbcvNk9WPOQ&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0"
-                title="Harry & Tash from THE BLOCK visit the Tiptop Blinds Clayton showroom"
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
+            <YouTubeEmbed
+              videoId="xbcvNk9WPOQ"
+              title="Harry & Tash from THE BLOCK visit the Tiptop Blinds Clayton showroom"
+              className="shadow-lg"
+            />
           </div>
         </div>
       </section>
@@ -340,16 +336,11 @@ const Showroom = () => {
             </h2>
           </motion.div>
           <div className="max-w-4xl mx-auto">
-            <div className="aspect-video rounded-sm overflow-hidden shadow-lg">
-              <iframe
-                src="https://www.youtube.com/embed/incQLIN5aJ0?autoplay=1&mute=1&loop=1&playlist=incQLIN5aJ0&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0"
-                title="Nicole from Liberty Interiors Sources Window Furnishings at the Tiptop Showroom"
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
+            <YouTubeEmbed
+              videoId="incQLIN5aJ0"
+              title="Nicole from Liberty Interiors Sources Window Furnishings at the Tiptop Showroom"
+              className="shadow-lg"
+            />
           </div>
         </div>
       </section>
@@ -376,15 +367,11 @@ const Showroom = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="aspect-video rounded-sm overflow-hidden shadow-md"
+                className="rounded-sm overflow-hidden shadow-md"
               >
-                <iframe
-                  src={`https://www.youtube.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0`}
+                <YouTubeEmbed
+                  videoId={video.id}
                   title={video.title}
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
                 />
               </motion.div>
             ))}
@@ -451,16 +438,11 @@ const Showroom = () => {
             </h2>
           </motion.div>
           <div className="max-w-4xl mx-auto">
-            <div className="aspect-video rounded-sm overflow-hidden shadow-lg">
-              <iframe
-                src="https://www.youtube.com/embed/_iU3XFo_-PA?autoplay=1&mute=1&loop=1&playlist=_iU3XFo_-PA&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0"
-                title="Tom and Sarah-Jane from The Block Visit Tiptop Blinds"
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
+            <YouTubeEmbed
+              videoId="_iU3XFo_-PA"
+              title="Tom and Sarah-Jane from The Block Visit Tiptop Blinds"
+              className="shadow-lg"
+            />
           </div>
         </div>
       </section>

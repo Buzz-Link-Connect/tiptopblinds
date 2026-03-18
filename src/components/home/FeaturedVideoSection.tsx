@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 const FeaturedVideoSection = () => {
   return (
@@ -24,17 +25,12 @@ const FeaturedVideoSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          <div className="relative w-full rounded-lg overflow-hidden shadow-elegant" style={{ paddingBottom: '56.25%' }}>
-            <iframe
-              src="https://www.youtube.com/embed/VVGVinom1B8?autoplay=1&mute=1&loop=1&playlist=VVGVinom1B8&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0"
-              title="Tip Top Blinds - As Seen On The Block"
-              className="absolute inset-0 w-full h-full"
-              style={{ border: 'none' }}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              loading="lazy"
-              allowFullScreen
-            />
-          </div>
+          <YouTubeEmbed
+            videoId="VVGVinom1B8"
+            title="Tip Top Blinds - As Seen On The Block"
+            className="shadow-elegant"
+            aspectRatioPadding
+          />
         </motion.div>
       </div>
     </section>

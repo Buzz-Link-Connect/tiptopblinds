@@ -3,6 +3,7 @@ import { ArrowRight, Award, Users, Heart, Ruler } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import CompanyTimeline from "@/components/about/CompanyTimeline";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 const values = [
   {
@@ -151,16 +152,10 @@ const About = () => {
                 </Link>
               </Button>
             </div>
-            <div className="aspect-video rounded-sm overflow-hidden">
-              <iframe
-                src="https://www.youtube.com/embed/8Cy6mUUlt7k?autoplay=1&mute=1&loop=1&playlist=8Cy6mUUlt7k&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0"
-                title="Visit Melbourne's Best Blinds Showroom"
-                className="w-full h-full"
-                style={{ border: 'none' }}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+            <YouTubeEmbed
+              videoId="8Cy6mUUlt7k"
+              title="Visit Melbourne's Best Blinds Showroom"
+            />
           </div>
         </div>
       </section>

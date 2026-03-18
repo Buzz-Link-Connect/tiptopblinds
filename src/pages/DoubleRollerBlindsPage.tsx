@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
@@ -196,15 +197,7 @@ const SpecBox = ({ title, items }: { title: string; items: string[] }) => (
 
 // Video section
 const VideoSection = ({ videoId, title, className = "" }: { videoId: string; title: string; className?: string }) => (
-  <div className={`relative aspect-video rounded-sm overflow-hidden group ${className}`}>
-    <iframe
-      src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0`}
-      title={title}
-      className="absolute inset-0 w-full h-full"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowFullScreen
-    />
-  </div>
+  <YouTubeEmbed videoId={videoId} title={title} className={className} />
 );
 
 const DoubleRollerBlindsPage = () => {
