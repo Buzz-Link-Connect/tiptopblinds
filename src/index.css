@@ -297,3 +297,16 @@
     transform: scale(1);
   }
 }
+
+@keyframes kenBurnsZoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsZoom 12s ease-out forwards;
+}
