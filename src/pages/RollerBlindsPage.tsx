@@ -606,6 +606,28 @@ const RollerBlindsPage = () => {
         imageUrl={blockoutBerwick}
         imagePosition="left"
         caption="Blockout roller blind in Duo Block Carbon in Berwick for AT Design Studio"
+        afterImageContent={
+          <>
+            <SpecBox
+              title="Designer Blockout Collection"
+              items={[
+                "Designer fabrics with upholstery-style textures",
+                "On-trend colours: whites to match popular wall paints, neutrals & greys",
+                "Fabric-wrapped base rail for a seamless look",
+                "Motorisation to eliminate visible chains",
+                "The bestseller – Linesque by Shaw",
+              ]}
+              downloadLabel="Download Linesque by Shaw Spec Sheet"
+              downloadUrl="https://shawblindfabrics.com/linesque-blackout"
+            />
+            <Button asChild variant="premiumOutline">
+              <Link to="/contact">
+                Book a Free Consultation
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </>
+        }
       >
         <span className="label-uppercase block mb-4">Elevated Interiors</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -620,24 +642,6 @@ const RollerBlindsPage = () => {
         <p className="text-body mb-6">
           Textures also play a key role: smooth fabrics suit a minimalist, modern aesthetic, while woven or tactile fabrics introduce warmth and depth, allowing your blockout roller blinds to enhance the style and atmosphere of any room.
         </p>
-        <SpecBox
-          title="Designer Blockout Collection"
-          items={[
-            "Designer fabrics with upholstery-style textures",
-            "On-trend colours: whites to match popular wall paints, neutrals & greys",
-            "Fabric-wrapped base rail for a seamless look",
-            "Motorisation to eliminate visible chains",
-            "The bestseller – Linesque by Shaw",
-          ]}
-          downloadLabel="Download Linesque by Shaw Spec Sheet"
-          downloadUrl="https://shawblindfabrics.com/linesque-blackout"
-        />
-        <Button asChild variant="premiumOutline">
-          <Link to="/contact">
-            Book a Free Consultation
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
       </AnimatedSection>
 
       {/* ── BLOCK 6: DESIGNER SUNSCREEN ROLLER BLINDS ── */}
