@@ -298,7 +298,7 @@ const Showroom = () => {
           >
             <span className="label-uppercase text-accent mb-3 block">On Display</span>
             <h2 className="heading-section text-foreground">
-              What You'll Find in Our <em className="text-accent not-italic">Showroom</em>
+              What You'll Find in Our Showroom
             </h2>
           </motion.div>
           <div className="space-y-12 md:space-y-24">
