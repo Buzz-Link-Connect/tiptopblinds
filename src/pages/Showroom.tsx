@@ -268,7 +268,7 @@ const Showroom = () => {
       </section>
 
       {/* Showroom Gallery — alternating image/text blocks */}
-      <section className="section-padding bg-secondary">
+      <section className="section-padding bg-muted">
         <div className="container mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
