@@ -317,7 +317,7 @@ const RollerBlindsPage = () => {
           <img
             src={heroBannerFallback}
             alt="Premium roller blinds in a modern Melbourne home"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover scale-90"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-transparent" />
         </motion.div>
