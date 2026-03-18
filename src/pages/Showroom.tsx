@@ -396,11 +396,11 @@ const Showroom = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <h2 className="heading-section text-foreground">
+            <h2 className="heading-section text-foreground whitespace-nowrap">
               Nicole from Liberty Interiors Sources Window Furnishings at the <em className="text-accent not-italic">Tiptop Showroom</em>
             </h2>
           </motion.div>
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <YouTubeEmbed
               videoId="incQLIN5aJ0"
               title="Nicole from Liberty Interiors Sources Window Furnishings at the Tiptop Showroom"
