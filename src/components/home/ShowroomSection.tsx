@@ -2,16 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { MapPin, Home, FileText } from "lucide-react";
 import showroomImage from "@/assets/showroom-hero.jpg";
-
-const consultOptions = [
-  {
-    icon: MapPin,
-    title: "Visit Our Showroom",
-    description:
-      "Experience our full range in person. Explore the latest trends, touch premium fabrics, and get expert advice in our designer showroom in Clayton.",
-    cta: "Book a Showroom Visit",
-    link: "/showroom",
-  },
+import { useCalendly } from "@/components/CalendlyPopup";
   {
     icon: Home,
     title: "We Come to You",
