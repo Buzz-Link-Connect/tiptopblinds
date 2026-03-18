@@ -300,7 +300,7 @@
 
 @keyframes kenBurnsZoom {
   from {
-    transform: scale(1.12);
+    transform: scale(1.25);
   }
   to {
     transform: scale(1);
@@ -308,5 +308,5 @@
 }
 
 .animate-ken-burns {
-  animation: kenBurnsZoom 12s ease-out forwards;
+  animation: kenBurnsZoom 25s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
