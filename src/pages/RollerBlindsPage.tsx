@@ -560,9 +560,9 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 5: DESIGNER BLOCKOUT FABRICS ── */}
       <AnimatedSection
-        imageUrl={motorisedRollerBlinds}
+        imageUrl={blockoutBerwick}
         imagePosition="left"
-        caption="Designer Blockout Roller Blinds • Mount Eliza"
+        caption="Blockout roller blind in Duo Block Carbon in Berwick for AT Design Studio"
       >
         <span className="label-uppercase block mb-4">Elevated Interiors</span>
         <h2 className="heading-section text-foreground mb-6">
