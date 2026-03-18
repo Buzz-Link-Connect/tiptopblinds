@@ -395,6 +395,30 @@ const RollerBlindsPage = () => {
         imageUrl={blockoutRollerBlinds}
         imagePosition="right"
         caption="Blockout Roller Blinds • Ercildoune Project"
+        afterImageContent={
+          <>
+            <SpecBox
+              title="Factory-Direct Blockout Roller Blinds"
+              items={[
+                "Vibe by Shaw blockout fabric in 31 colours",
+                "100% blockout polyester with acrylic coating",
+                "Oval base rail: white, black or anodised",
+                "Chain control: white, black or silver",
+                "Upgrade to a double roller with sunscreen roller blind",
+                "Up to 3m wide",
+                "Motorisation available",
+              ]}
+              downloadLabel="Download Vibe by Shaw Fabric Spec Sheet"
+              downloadUrl="/brochure.pdf"
+            />
+            <Button asChild variant="premium">
+              <Link to="/contact">
+                Book a Free Measure & Quote
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </>
+        }
       >
         <span className="label-uppercase block mb-4">Factory-Direct Quality</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -409,26 +433,6 @@ const RollerBlindsPage = () => {
         <p className="text-body mb-6">
           Whether you prefer chain-operated or fully motorised blinds, hardwired or battery-operated, Tiptop Blinds ensures your roller blinds are practical, elegant, and tailored to your home, combining professional results, convenience, and exceptional value in every installation.
         </p>
-        <SpecBox
-          title="Factory-Direct Blockout Roller Blinds"
-          items={[
-            "Vibe by Shaw blockout fabric in 31 colours",
-            "100% blockout polyester with acrylic coating",
-            "Oval base rail: white, black or anodised",
-            "Chain control: white, black or silver",
-            "Upgrade to a double roller with sunscreen roller blind",
-            "Up to 3m wide",
-            "Motorisation available",
-          ]}
-          downloadLabel="Download Vibe by Shaw Fabric Spec Sheet"
-          downloadUrl="/brochure.pdf"
-        />
-        <Button asChild variant="premium">
-          <Link to="/contact">
-            Book a Free Measure & Quote
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
       </AnimatedSection>
 
       {/* ── BLOCK 2: SUNSCREEN ROLLER BLINDS ── */}
