@@ -368,13 +368,9 @@ const Showroom = () => {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="aspect-video rounded-sm overflow-hidden shadow-md"
               >
-                <iframe
-                  src={`https://www.youtube.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0`}
+                <YouTubeEmbed
+                  videoId={video.id}
                   title={video.title}
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
                 />
               </motion.div>
             ))}
