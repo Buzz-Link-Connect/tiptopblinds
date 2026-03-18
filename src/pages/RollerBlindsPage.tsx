@@ -326,30 +326,12 @@ const RollerBlindsPage = () => {
           className="container relative z-10 mx-auto px-6 lg:px-8"
           style={{ opacity: heroOpacity }}
         >
-          <div className="max-w-3xl">
-            <motion.h1
-              className="heading-display text-primary-foreground mb-6"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-            >
-              Roller Blinds That Block Heat, Glare & UV.
-            </motion.h1>
-
-            <motion.p
-              className="text-xl text-primary-foreground/85 mb-8 max-w-2xl"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
-            >
-              We make them in our Melbourne factory and install them for you — with a 5-year warranty.
-            </motion.p>
-
+          <div className="max-w-2xl">
             <motion.div
               className="flex flex-col sm:flex-row gap-4"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.8 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
             >
               <Button asChild variant="brass" size="xl">
                 <Link to="/contact">
@@ -363,18 +345,6 @@ const RollerBlindsPage = () => {
                   Visit Our Showroom
                 </Link>
               </Button>
-            </motion.div>
-
-            <motion.div
-              className="flex flex-wrap gap-6 mt-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 1 }}
-            >
-              <TrustBadge icon={Truck} text="Free Installation" />
-              <TrustBadge icon={Clock} text="70+ Years Experience" />
-              <TrustBadge icon={Shield} text="5 Year Warranty" />
-              <TrustBadge icon={Award} text="Australian Made" />
             </motion.div>
           </div>
         </motion.div>
