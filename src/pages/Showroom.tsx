@@ -212,8 +212,8 @@ const Showroom = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <h2 className="text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground" style={{ fontFamily: "'Metropolis', sans-serif" }}>
-              Harry & Tash from THE BLOCK Visit the Tiptop Blinds Clayton Showroom
+            <h2 className="text-[13px] sm:text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground whitespace-nowrap" style={{ fontFamily: "'Metropolis', sans-serif" }}>
+              Harry &amp; Tash from THE BLOCK Visit the Tiptop Blinds Clayton Showroom
             </h2>
           </motion.div>
           <div className="max-w-5xl mx-auto">
@@ -390,7 +390,7 @@ const Showroom = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <h2 className="text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground" style={{ fontFamily: "'Metropolis', sans-serif" }}>
+            <h2 className="text-[11px] sm:text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground whitespace-nowrap" style={{ fontFamily: "'Metropolis', sans-serif" }}>
               Nicole from Liberty Interiors Sources Window Furnishings at the Tiptop Showroom
             </h2>
           </motion.div>
@@ -418,7 +418,7 @@ const Showroom = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <h2 className="text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground" style={{ fontFamily: "'Metropolis', sans-serif" }}>
+            <h2 className="text-[13px] sm:text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground whitespace-nowrap" style={{ fontFamily: "'Metropolis', sans-serif" }}>
               Tom and Sarah-Jane from The Block Visit Tiptop Blinds
             </h2>
           </motion.div>
