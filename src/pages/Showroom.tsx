@@ -299,7 +299,9 @@ const Showroom = () => {
                   <LazyImage
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.08]"
+                    className={`w-full transition-transform duration-700 ease-out group-hover:scale-[1.08] ${
+                      item.cropClass ? item.cropClass : "h-auto object-contain"
+                    }`}
                   />
                 </div>
                 <div className={index % 2 === 1 ? "lg:[direction:ltr]" : ""}>
