@@ -16,6 +16,7 @@ interface YTVideo {
 
 interface Props {
   videos: Mp4Video[];
+  mobileVideos?: Mp4Video[];
   youtubeVideos: YTVideo[];
 }
 
@@ -78,7 +79,18 @@ const Mp4Slide = ({ src, title }: Mp4Video) => {
   );
 };
 
-const ShowroomVideoSlider = ({ videos, youtubeVideos }: Props) => {
+const ShowroomVideoSlider = ({ videos, mobileVideos, youtubeVideos }: Props) => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 767px)");
+    setIsMobile(mql.matches);
+    const handler = () => setIsMobile(mql.matches);
+    mql.addEventListener("change", handler);
+    return () => mql.removeEventListener("change", handler);
+  }, []);
+
+  const displayVideos = isMobile && mobileVideos ? [...mobileVideos, ...videos.filter(v => !mobileVideos.some(mv => mv.src === v.src))] : videos;
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: "start",
@@ -139,7 +151,7 @@ const ShowroomVideoSlider = ({ videos, youtubeVideos }: Props) => {
           <div ref={emblaRef} className="overflow-hidden rounded-lg">
             <div className="flex gap-4">
               {/* MP4 Videos */}
-              {videos.map((video, i) => (
+              {displayVideos.map((video, i) => (
                 <div
                   key={video.src}
                   className="flex-[0_0_70%] sm:flex-[0_0_45%] md:flex-[0_0_33%] min-w-0"
