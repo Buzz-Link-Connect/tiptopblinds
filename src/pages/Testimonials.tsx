@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Star, Quote } from "lucide-react";
+import { ArrowRight, Star, ExternalLink } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { allTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 
