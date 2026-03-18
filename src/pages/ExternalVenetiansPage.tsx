@@ -3,6 +3,7 @@ import { ArrowRight, Check, Shield, Sun, Ruler, Award, Thermometer, Eye, HelpCir
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -176,6 +177,7 @@ const DualImageSection = ({
 };
 
 const ExternalVenetiansPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("blinds");
 
   return (
@@ -274,9 +276,7 @@ const ExternalVenetiansPage = () => {
               Sun protection meets curb appeal — aluminium louvre systems that shade large expanses of glass while creating striking architectural façades.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
-                <Link to="/showroom">Visit Showroom</Link>
-              </Button>
+              <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>Visit Showroom</Button>
               <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
                 <Link to="/contact">Book Consultation</Link>
               </Button>
@@ -488,15 +488,14 @@ const ExternalVenetiansPage = () => {
             Visit our Clayton showroom to see our external venetian range, or book a complimentary consultation with our architectural shading specialists.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
-              <Link to="/showroom">Visit Showroom</Link>
-            </Button>
+            <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>Visit Showroom</Button>
             <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
               <Link to="/contact">Book Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           </div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

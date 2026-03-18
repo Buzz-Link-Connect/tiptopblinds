@@ -3,6 +3,7 @@ import { ArrowRight, Check, Shield, Sun, Ruler, Award, CloudRain, Wind, HelpCirc
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -177,6 +178,7 @@ const DualImageSection = ({
 };
 
 const ExternalRoofSystemsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("awnings");
 
   return (
@@ -275,9 +277,7 @@ const ExternalRoofSystemsPage = () => {
               Retractable roofing solutions for year-round outdoor living — premium protection from sun, rain and wind at the touch of a button.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
-                <Link to="/showroom">Visit Showroom</Link>
-              </Button>
+              <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>Visit Showroom</Button>
               <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
                 <Link to="/contact">Book Consultation</Link>
               </Button>
@@ -521,15 +521,14 @@ const ExternalRoofSystemsPage = () => {
             Visit our Clayton showroom to see our retractable roof systems on display, or book a complimentary consultation with our outdoor living specialists.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
-              <Link to="/showroom">Visit Showroom</Link>
-            </Button>
+            <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>Visit Showroom</Button>
             <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
               <Link to="/contact">Book Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           </div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

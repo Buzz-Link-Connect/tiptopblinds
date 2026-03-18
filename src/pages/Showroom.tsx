@@ -254,11 +254,9 @@ const Showroom = () => {
                 </p>
               </div>
               <div className="flex flex-wrap gap-4 mt-8">
-                <Button variant="premium" size="lg" asChild>
-                  <a href="#booking-form">
+                <Button variant="premium" size="lg" onClick={openCalendly}>
                     Visit Clayton Showroom
                     <ArrowRight className="w-4 h-4 ml-2" />
-                  </a>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
                   <Link to="/contact">
@@ -372,11 +370,9 @@ const Showroom = () => {
                 </p>
               </div>
               <div className="flex flex-wrap gap-4 mt-8">
-                <Button variant="premium" size="lg" asChild>
-                  <a href="#booking-form">
+                <Button variant="premium" size="lg" onClick={openCalendly}>
                     Visit Clayton Showroom
                     <ArrowRight className="w-4 h-4 ml-2" />
-                  </a>
                 </Button>
               </div>
             </motion.div>
