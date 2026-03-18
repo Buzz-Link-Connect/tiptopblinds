@@ -175,11 +175,9 @@ const Showroom = () => {
                   Visit Our Designer Showroom
                 </h1>
               </div>
-              <a href="#book-showroom-visit" className="hidden md:block shrink-0">
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6">
-                  Book a Visit
-                </Button>
-              </a>
+              <Button size="lg" className="hidden md:inline-flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6" onClick={openCalendly}>
+                Book a Visit
+              </Button>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 text-background/80 text-xs md:text-sm whitespace-nowrap">
               <div className="flex items-center gap-2">
@@ -195,11 +193,9 @@ const Showroom = () => {
                 <a href="tel:95444999" className="text-accent hover:underline font-medium">9544 4999</a>
               </div>
             </div>
-            <a href="#book-showroom-visit" className="md:hidden">
-              <Button size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
-                Book a Showroom Visit
-              </Button>
-            </a>
+            <Button size="lg" className="md:hidden w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" onClick={openCalendly}>
+              Book a Showroom Visit
+            </Button>
           </motion.div>
         </div>
       </section>
