@@ -390,7 +390,7 @@ const Showroom = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <h2 className="text-[11px] sm:text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground truncate" style={{ fontFamily: "'Metropolis', sans-serif" }}>
+            <h2 className="text-sm sm:text-base md:text-lg lg:text-xl font-medium tracking-tight text-foreground" style={{ fontFamily: "'Metropolis', sans-serif" }}>
               Nicole from Liberty Interiors Sources Window Furnishings at the Tiptop Showroom
             </h2>
           </motion.div>
