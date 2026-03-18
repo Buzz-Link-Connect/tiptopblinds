@@ -409,7 +409,7 @@ const Showroom = () => {
 
 
       {/* Tom & Sarah-Jane from The Block Video */}
-      <section className="section-padding bg-secondary">
+      <section className="section-padding bg-secondary overflow-hidden">
         <div className="container mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
