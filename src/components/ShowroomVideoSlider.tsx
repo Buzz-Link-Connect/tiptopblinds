@@ -91,7 +91,7 @@ const ShowroomVideoSlider = ({ videos, youtubeVideos }: Props) => {
           className="text-center mb-10"
         >
           <h2 className="heading-section text-foreground">
-            Explore Our <em className="text-accent not-italic">Showroom</em>
+            Explore Our Showroom
           </h2>
         </motion.div>
 
