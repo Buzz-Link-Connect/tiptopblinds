@@ -335,16 +335,11 @@ const Showroom = () => {
             </h2>
           </motion.div>
           <div className="max-w-4xl mx-auto">
-            <div className="aspect-video rounded-sm overflow-hidden shadow-lg">
-              <iframe
-                src="https://www.youtube.com/embed/incQLIN5aJ0?autoplay=1&mute=1&loop=1&playlist=incQLIN5aJ0&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0"
-                title="Nicole from Liberty Interiors Sources Window Furnishings at the Tiptop Showroom"
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
+            <YouTubeEmbed
+              videoId="incQLIN5aJ0"
+              title="Nicole from Liberty Interiors Sources Window Furnishings at the Tiptop Showroom"
+              className="shadow-lg"
+            />
           </div>
         </div>
       </section>
