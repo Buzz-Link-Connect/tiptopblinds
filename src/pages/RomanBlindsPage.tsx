@@ -3,6 +3,7 @@ import { ArrowRight, Check, MapPin, Clock, Award, Shield, Star, Truck } from "lu
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
