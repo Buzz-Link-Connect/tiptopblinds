@@ -468,8 +468,8 @@ const RollerBlindsPage = () => {
                     "Retrofit motorisation for existing blinds",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
-                      <span className="text-sm text-primary-foreground/80">{item}</span>
+                      <Check className="w-4 h-4 text-primary-foreground flex-shrink-0 mt-0.5" />
+                      <span className="text-sm text-primary-foreground/90">{item}</span>
                     </li>
                   ))}
                 </ul>
