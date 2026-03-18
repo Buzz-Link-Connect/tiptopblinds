@@ -306,10 +306,10 @@ const RollerBlindsPage = () => {
       <title>Roller Blinds Melbourne | Blockout, Sunscreen & Motorised | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-screen flex items-end pb-16 md:pb-20 overflow-hidden">
+      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
         <motion.div
           className="absolute inset-0"
-          initial={{ scale: 1.12 }}
+          initial={{ scale: 1.08 }}
           animate={{ scale: 1 }}
           transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}
           style={{ scale: heroScale }}
@@ -319,34 +319,33 @@ const RollerBlindsPage = () => {
             alt="Premium roller blinds in a modern Melbourne home with window seat"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-black/20" />
         </motion.div>
 
         <motion.div
-          className="container relative z-10 mx-auto px-6 lg:px-8"
+          className="relative z-10 text-center"
           style={{ opacity: heroOpacity }}
         >
-          <div className="max-w-2xl">
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-            >
-              <Button asChild variant="brass" size="xl">
-                <Link to="/contact">
-                  Get a Free Quote
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Link>
-              </Button>
-              <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                <Link to="/contact">
-                  <MapPin className="w-5 h-5 mr-2" />
-                  Visit Our Showroom
-                </Link>
-              </Button>
-            </motion.div>
-          </div>
+          <motion.h1
+            className="text-5xl md:text-7xl lg:text-8xl font-semibold text-white tracking-wide uppercase"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            Roller Blinds
+          </motion.h1>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.6 }}
+            className="mt-8"
+          >
+            <Button asChild size="xl" className="bg-transparent border border-white text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium">
+              <Link to="/contact">
+                Book Consult
+              </Link>
+            </Button>
+          </motion.div>
         </motion.div>
       </section>
 
