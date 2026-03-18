@@ -31,7 +31,7 @@ const Mp4Slide = ({ src, title }: Mp4Video) => {
   };
 
   return (
-    <div className="relative aspect-[9/16] bg-black rounded-lg overflow-hidden">
+    <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
       <video
         ref={videoRef}
         src={src}
