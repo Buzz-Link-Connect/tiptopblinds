@@ -178,6 +178,7 @@ const DualImageSection = ({
 };
 
 const ExternalRoofSystemsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("awnings");
 
   return (
