@@ -31,6 +31,7 @@ import factoryWorker1Img from "@/assets/showroom/factory-worker-1.jpg";
 import factoryWorker2Img from "@/assets/showroom/factory-worker-2.jpg";
 
 const Showroom = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
