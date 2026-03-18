@@ -89,13 +89,13 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             {imagePosition === "left" && (
               <motion.div
-                className={`relative overflow-hidden rounded-sm aspect-[3/4] ${afterImageContent ? 'hidden lg:block' : ''}`}
+                className={`relative overflow-hidden rounded-sm aspect-square lg:aspect-[3/4] ${afterImageContent ? 'hidden lg:block' : ''}`}
                 style={{ y }}
               >
                 <motion.img
                   src={imageUrl}
                   alt=""
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain lg:object-cover"
                   style={{ scale }}
                 />
                 <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
