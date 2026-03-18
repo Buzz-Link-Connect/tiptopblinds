@@ -35,6 +35,7 @@ const AnimatedSection = ({
   imagePosition = "right",
   overlayText = false,
   caption,
+  afterImageContent,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -42,6 +43,7 @@ const AnimatedSection = ({
   imagePosition?: "left" | "right";
   overlayText?: boolean;
   caption?: string;
+  afterImageContent?: React.ReactNode;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -87,7 +89,7 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             {imagePosition === "left" && (
               <motion.div
-                className="relative overflow-hidden rounded-sm aspect-[3/4]"
+                className={`relative overflow-hidden rounded-sm aspect-[3/4] ${afterImageContent ? 'hidden lg:block' : ''}`}
                 style={{ y }}
               >
                 <motion.img
@@ -101,10 +103,30 @@ const AnimatedSection = ({
                 </div>
               </motion.div>
             )}
-            <div>{children}</div>
+            <div>
+              {children}
+              {/* Mobile only: image between text and afterImageContent */}
+              {afterImageContent && (
+                <motion.div
+                  className="relative overflow-hidden rounded-sm aspect-[3/4] my-8 lg:hidden"
+                  style={{ y }}
+                >
+                  <motion.img
+                    src={imageUrl}
+                    alt=""
+                    className="w-full h-full object-cover"
+                    style={{ scale }}
+                  />
+                  <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                    <p className="text-xs text-muted-foreground">{caption || "Roller Blinds • Melbourne Project"}</p>
+                  </div>
+                </motion.div>
+              )}
+              {afterImageContent}
+            </div>
             {imagePosition === "right" && (
               <motion.div
-                className="relative overflow-hidden rounded-sm aspect-[3/4]"
+                className={`relative overflow-hidden rounded-sm aspect-[3/4] ${afterImageContent ? 'hidden lg:block' : ''}`}
                 style={{ y }}
               >
                 <motion.img
@@ -373,6 +395,30 @@ const RollerBlindsPage = () => {
         imageUrl={blockoutRollerBlinds}
         imagePosition="right"
         caption="Blockout Roller Blinds • Ercildoune Project"
+        afterImageContent={
+          <>
+            <SpecBox
+              title="Factory-Direct Blockout Roller Blinds"
+              items={[
+                "Vibe by Shaw blockout fabric in 31 colours",
+                "100% blockout polyester with acrylic coating",
+                "Oval base rail: white, black or anodised",
+                "Chain control: white, black or silver",
+                "Upgrade to a double roller with sunscreen roller blind",
+                "Up to 3m wide",
+                "Motorisation available",
+              ]}
+              downloadLabel="Download Vibe by Shaw Fabric Spec Sheet"
+              downloadUrl="/brochure.pdf"
+            />
+            <Button asChild variant="premium">
+              <Link to="/contact">
+                Book a Free Measure & Quote
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </>
+        }
       >
         <span className="label-uppercase block mb-4">Factory-Direct Quality</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -387,26 +433,6 @@ const RollerBlindsPage = () => {
         <p className="text-body mb-6">
           Whether you prefer chain-operated or fully motorised blinds, hardwired or battery-operated, Tiptop Blinds ensures your roller blinds are practical, elegant, and tailored to your home, combining professional results, convenience, and exceptional value in every installation.
         </p>
-        <SpecBox
-          title="Factory-Direct Blockout Roller Blinds"
-          items={[
-            "Vibe by Shaw blockout fabric in 31 colours",
-            "100% blockout polyester with acrylic coating",
-            "Oval base rail: white, black or anodised",
-            "Chain control: white, black or silver",
-            "Upgrade to a double roller with sunscreen roller blind",
-            "Up to 3m wide",
-            "Motorisation available",
-          ]}
-          downloadLabel="Download Vibe by Shaw Fabric Spec Sheet"
-          downloadUrl="/brochure.pdf"
-        />
-        <Button asChild variant="premium">
-          <Link to="/contact">
-            Book a Free Measure & Quote
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
       </AnimatedSection>
 
       {/* ── BLOCK 2: SUNSCREEN ROLLER BLINDS ── */}
@@ -415,6 +441,28 @@ const RollerBlindsPage = () => {
         imagePosition="left"
         className="bg-secondary"
         caption="Sunscreen Roller Blinds • Wellington Project"
+        afterImageContent={
+          <>
+            <SpecBox
+              title="Factory Direct Sunscreen Roller Blinds"
+              items={[
+                "Classic Cool by Gracetech fabric in 17 colours",
+                "Choose a mesh fabric with 5% or 10% openness",
+                "Oval base rail: white, black or anodised",
+                "Chain control: white, black or silver",
+                "Upgrade to a double roller with blockout roller blind",
+                "Up to 3m wide",
+                "Motorisation available",
+              ]}
+            />
+            <Button asChild variant="premiumOutline">
+              <Link to="/contact">
+                Get a Free Quote
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </>
+        }
       >
         <span className="label-uppercase block mb-4">Daytime Privacy & Sun Diffusion</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -426,24 +474,6 @@ const RollerBlindsPage = () => {
         <p className="text-body mb-8">
           Sunscreen blinds can also be paired with blockout roller blinds to create dual roller blinds, providing flexible day-and-night control. Available chain-operated or fully motorised, hardwired or battery-operated, they offer effortless operation while complementing any interior style. Visit our Clayton showroom to explore the full fabric library and see our signature wrapped bottom rail, giving every sunscreen or sheer roller blind a polished, luxurious finish.
         </p>
-        <SpecBox
-          title="Factory Direct Sunscreen Roller Blinds"
-          items={[
-            "Classic Cool by Gracetech fabric in 17 colours",
-            "Choose a mesh fabric with 5% or 10% openness",
-            "Oval base rail: white, black or anodised",
-            "Chain control: white, black or silver",
-            "Upgrade to a double roller with blockout roller blind",
-            "Up to 3m wide",
-            "Motorisation available",
-          ]}
-        />
-        <Button asChild variant="premiumOutline">
-          <Link to="/contact">
-            Get a Free Quote
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
       </AnimatedSection>
 
       {/* ── BLOCK 3: MOTORISED ROLLER BLINDS ── */}
@@ -525,6 +555,25 @@ const RollerBlindsPage = () => {
         imageUrl={doubleRollerBlinds}
         imagePosition="right"
         caption="Double roller blinds in Linesque and Classic Cool with wrapped base rails in Elsternwick"
+        afterImageContent={
+          <>
+            <SpecBox
+              title="Double Roller Blind Features"
+              items={[
+                "Sunscreen + blockout for day and night privacy",
+                "Two bracket options for best fit",
+                "Builder's range or designer fabrics",
+                "Motorise one or both blinds",
+              ]}
+            />
+            <Button asChild variant="premium">
+              <Link to="/products/blinds/double-roller-blinds">
+                Explore Double Roller Options
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </>
+        }
       >
         <span className="label-uppercase block mb-4">Day & Night Dual Functionality</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -536,21 +585,6 @@ const RollerBlindsPage = () => {
         <p className="text-body mb-8">
           Tiptop Blinds offers hundreds of fabric options, from wipeable PVC and vinyl for bathrooms and wet areas to textured and woven fabrics in whites, neutrals, and earthy tones. Our flagship wrapped bottom rail wraps the fabric around the rail for a neat, sophisticated finish — view this craftsmanship on a factory tour at our Clayton showroom. For added convenience, double roller blinds can also be motorised.
         </p>
-        <SpecBox
-          title="Double Roller Blind Features"
-          items={[
-            "Sunscreen + blockout for day and night privacy",
-            "Two bracket options for best fit",
-            "Builder's range or designer fabrics",
-            "Motorise one or both blinds",
-          ]}
-        />
-        <Button asChild variant="premium">
-          <Link to="/products/blinds/double-roller-blinds">
-            Explore Double Roller Options
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
       </AnimatedSection>
 
       {/* ── SECOND VIDEO SECTION ── */}
@@ -572,6 +606,28 @@ const RollerBlindsPage = () => {
         imageUrl={blockoutBerwick}
         imagePosition="left"
         caption="Blockout roller blind in Duo Block Carbon in Berwick for AT Design Studio"
+        afterImageContent={
+          <>
+            <SpecBox
+              title="Designer Blockout Collection"
+              items={[
+                "Designer fabrics with upholstery-style textures",
+                "On-trend colours: whites to match popular wall paints, neutrals & greys",
+                "Fabric-wrapped base rail for a seamless look",
+                "Motorisation to eliminate visible chains",
+                "The bestseller – Linesque by Shaw",
+              ]}
+              downloadLabel="Download Linesque by Shaw Spec Sheet"
+              downloadUrl="https://shawblindfabrics.com/linesque-blackout"
+            />
+            <Button asChild variant="premiumOutline">
+              <Link to="/contact">
+                Book a Free Consultation
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </>
+        }
       >
         <span className="label-uppercase block mb-4">Elevated Interiors</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -586,24 +642,6 @@ const RollerBlindsPage = () => {
         <p className="text-body mb-6">
           Textures also play a key role: smooth fabrics suit a minimalist, modern aesthetic, while woven or tactile fabrics introduce warmth and depth, allowing your blockout roller blinds to enhance the style and atmosphere of any room.
         </p>
-        <SpecBox
-          title="Designer Blockout Collection"
-          items={[
-            "Designer fabrics with upholstery-style textures",
-            "On-trend colours: whites to match popular wall paints, neutrals & greys",
-            "Fabric-wrapped base rail for a seamless look",
-            "Motorisation to eliminate visible chains",
-            "The bestseller – Linesque by Shaw",
-          ]}
-          downloadLabel="Download Linesque by Shaw Spec Sheet"
-          downloadUrl="https://shawblindfabrics.com/linesque-blackout"
-        />
-        <Button asChild variant="premiumOutline">
-          <Link to="/contact">
-            Book a Free Consultation
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
       </AnimatedSection>
 
       {/* ── BLOCK 6: DESIGNER SUNSCREEN ROLLER BLINDS ── */}
