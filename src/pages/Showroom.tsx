@@ -409,39 +409,8 @@ const Showroom = () => {
         </div>
       </section>
 
-      {/* Video Carousel */}
-      <section className="section-padding bg-secondary">
-        <div className="container mx-auto px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10"
-          >
-            <h2 className="heading-section text-foreground">
-              Explore Our <em className="text-accent not-italic">Showroom</em>
-            </h2>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {showroomVideos.map((video, i) => (
-              <motion.div
-                key={video.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="rounded-sm overflow-hidden shadow-md"
-              >
-                <YouTubeEmbed
-                  videoId={video.id}
-                  title={video.title}
-                />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Video Carousel — Explore Our Showroom */}
+      <ShowroomVideoSlider videos={showroomMp4Videos} youtubeVideos={showroomVideos} />
 
 
       {/* Tom & Sarah-Jane from The Block Video */}
