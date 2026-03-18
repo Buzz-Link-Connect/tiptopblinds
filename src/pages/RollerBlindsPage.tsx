@@ -12,7 +12,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
 // Images successfully downloaded
-import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
+import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-berwick.jpg";
 import sunscreenRollerBlinds from "@/assets/roller-blinds/sunscreen-roller-blinds-new.jpg";
 import motorisedRollerBlinds from "@/assets/roller-blinds/motorised-roller-blinds.jpg";
 import lightFilteringRollerBlinds from "@/assets/roller-blinds/light-filtering-roller-blinds.jpg";
