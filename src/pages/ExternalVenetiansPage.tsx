@@ -177,6 +177,7 @@ const DualImageSection = ({
 };
 
 const ExternalVenetiansPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("blinds");
 
   return (
