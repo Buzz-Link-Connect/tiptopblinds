@@ -363,7 +363,7 @@ const RollerBlindsPage = () => {
       <AnimatedSection
         imageUrl={blockoutRollerBlinds}
         imagePosition="right"
-        caption="Blockout Roller Blinds • Ercildoune Project"
+        caption="Blockout roller blind in Duo Block Carbon in Berwick for AT Design Studio."
       >
         <span className="label-uppercase block mb-4">Factory-Direct Quality</span>
         <h2 className="heading-section text-foreground mb-6">
