@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { MapPin, Clock, Phone, Mail, Check, ArrowRight, Play } from "lucide-react";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { MapPin, Clock, Phone, Mail, Check, ArrowRight, Play, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";
@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import LazyImage from "@/components/LazyImage";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
+import ShowroomVideoSlider from "@/components/ShowroomVideoSlider";
 
 // Images - using existing + newly downloaded
 import showroomHero from "@/assets/showroom/showroom-hero-banner.png";
@@ -116,6 +117,22 @@ const Showroom = () => {
       title: "Hardware & Brackets",
       description: "At Tiptop Blinds, we showcase a full range of hardware and brackets for single or double roller blinds. Whether installing in the window reveal, on the face or architrave, or using specially designed dual brackets, customers can see exactly how each option works.",
     },
+  ];
+
+  const showroomMp4Videos = [
+    { src: "/videos/showroom/moodboard.mp4", title: "Moodboard Reel" },
+    { src: "/videos/showroom/fabrics.mp4", title: "Fabric Collection" },
+    { src: "/videos/showroom/factory-to-showroom.mp4", title: "Factory to Showroom" },
+    { src: "/videos/showroom/on-trend-curtains.mp4", title: "On Trend Curtains" },
+    { src: "/videos/showroom/awnings.mp4", title: "Awnings" },
+    { src: "/videos/showroom/showroom-footage.mp4", title: "Showroom Footage" },
+    { src: "/videos/showroom/high-end-showroom.mp4", title: "High End Showroom" },
+    { src: "/videos/showroom/skylights.mp4", title: "Skylight Blinds" },
+    { src: "/videos/showroom/google-cast-blinds.mp4", title: "Google Cast & Blinds" },
+    { src: "/videos/showroom/inspiration-showroom.mp4", title: "Inspiration Showroom" },
+    { src: "/videos/showroom/signs.mp4", title: "Showroom Signs" },
+    { src: "/videos/showroom/on-trend-moodboard.mp4", title: "On Trend Moodboard" },
+    { src: "/videos/showroom/bw-reel.mp4", title: "B&W Reel" },
   ];
 
   const showroomVideos = [
@@ -393,39 +410,8 @@ const Showroom = () => {
         </div>
       </section>
 
-      {/* Video Carousel */}
-      <section className="section-padding bg-secondary">
-        <div className="container mx-auto px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10"
-          >
-            <h2 className="heading-section text-foreground">
-              Explore Our <em className="text-accent not-italic">Showroom</em>
-            </h2>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {showroomVideos.map((video, i) => (
-              <motion.div
-                key={video.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="rounded-sm overflow-hidden shadow-md"
-              >
-                <YouTubeEmbed
-                  videoId={video.id}
-                  title={video.title}
-                />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Video Carousel — Explore Our Showroom */}
+      <ShowroomVideoSlider videos={showroomMp4Videos} youtubeVideos={showroomVideos} />
 
 
       {/* Tom & Sarah-Jane from The Block Video */}
