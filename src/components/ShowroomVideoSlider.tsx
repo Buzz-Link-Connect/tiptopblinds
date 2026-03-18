@@ -31,7 +31,7 @@ const Mp4Slide = ({ src, title }: Mp4Video) => {
   };
 
   return (
-    <div className="relative aspect-[9/16] bg-black rounded-lg overflow-hidden">
+    <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
       <video
         ref={videoRef}
         src={src}
@@ -121,7 +121,7 @@ const ShowroomVideoSlider = ({ videos, youtubeVideos }: Props) => {
               {videos.map((video, i) => (
                 <div
                   key={video.src}
-                  className="flex-[0_0_55%] sm:flex-[0_0_35%] md:flex-[0_0_22%] min-w-0"
+                  className="flex-[0_0_70%] sm:flex-[0_0_45%] md:flex-[0_0_33%] min-w-0"
                 >
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -137,7 +137,7 @@ const ShowroomVideoSlider = ({ videos, youtubeVideos }: Props) => {
               {youtubeVideos.map((video, i) => (
                 <div
                   key={video.id}
-                  className="flex-[0_0_70%] sm:flex-[0_0_50%] md:flex-[0_0_33%] min-w-0"
+                  className="flex-[0_0_70%] sm:flex-[0_0_45%] md:flex-[0_0_33%] min-w-0"
                 >
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
