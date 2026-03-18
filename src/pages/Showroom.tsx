@@ -267,6 +267,50 @@ const Showroom = () => {
         </div>
       </section>
 
+      {/* Showroom Gallery — alternating image/text blocks */}
+      <section className="section-padding bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-14"
+          >
+            <span className="label-uppercase text-accent mb-3 block">On Display</span>
+            <h2 className="heading-section text-foreground">
+              What You'll Find in Our <em className="text-accent not-italic">Showroom</em>
+            </h2>
+          </motion.div>
+          <div className="space-y-12 md:space-y-24">
+            {showroomGallery.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className={`grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-center ${
+                  index % 2 === 1 ? "lg:[direction:rtl]" : ""
+                }`}
+              >
+                <div className="overflow-hidden rounded-sm shadow-lg group">
+                  <LazyImage
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.08]"
+                  />
+                </div>
+                <div className={index % 2 === 1 ? "lg:[direction:ltr]" : ""}>
+                  <h3 className="text-xl md:text-2xl font-medium text-foreground mb-4">{item.title}</h3>
+                  <p className="text-body leading-relaxed">{item.description}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Block 2 — Interior Designers */}
       <section className="section-padding bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
@@ -379,49 +423,6 @@ const Showroom = () => {
         </div>
       </section>
 
-      {/* Showroom Gallery — alternating image/text blocks */}
-      <section className="section-padding bg-background">
-        <div className="container mx-auto px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-14"
-          >
-            <span className="label-uppercase text-accent mb-3 block">On Display</span>
-            <h2 className="heading-section text-foreground">
-              What You'll Find in Our <em className="text-accent not-italic">Showroom</em>
-            </h2>
-          </motion.div>
-          <div className="space-y-12 md:space-y-24">
-            {showroomGallery.map((item, index) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-center ${
-                  index % 2 === 1 ? "lg:[direction:rtl]" : ""
-                }`}
-              >
-                <div className="overflow-hidden rounded-sm shadow-lg group">
-                  <LazyImage
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.08]"
-                  />
-                </div>
-                <div className={index % 2 === 1 ? "lg:[direction:ltr]" : ""}>
-                  <h3 className="text-xl md:text-2xl font-medium text-foreground mb-4">{item.title}</h3>
-                  <p className="text-body leading-relaxed">{item.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Tom & Sarah-Jane from The Block Video */}
       <section className="section-padding bg-secondary">
