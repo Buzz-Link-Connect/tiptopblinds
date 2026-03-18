@@ -214,7 +214,7 @@ const Showroom = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <h2 className="text-lg md:text-xl lg:text-2xl font-bold tracking-tight text-foreground whitespace-nowrap">
+            <h2 className="heading-section text-foreground whitespace-nowrap">
               Harry & Tash from THE BLOCK Visit the Tiptop Blinds Clayton Showroom
             </h2>
           </motion.div>
@@ -396,7 +396,7 @@ const Showroom = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <h2 className="text-base md:text-lg lg:text-2xl font-bold tracking-tight text-foreground lg:whitespace-nowrap">
+            <h2 className="heading-subsection text-foreground">
               Nicole from Liberty Interiors Sources Window Furnishings at the Tiptop Showroom
             </h2>
           </motion.div>
