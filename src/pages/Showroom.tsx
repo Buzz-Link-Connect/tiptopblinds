@@ -405,7 +405,15 @@ const Showroom = () => {
       </section>
 
       {/* Video Carousel — Explore Our Showroom */}
-      <ShowroomVideoSlider videos={showroomMp4Videos} youtubeVideos={showroomVideos} />
+      <ShowroomVideoSlider
+        videos={showroomMp4Videos}
+        mobileVideos={[
+          { src: "/videos/showroom/mobile-factory-to-showroom.mp4", title: "Factory to Showroom" },
+          { src: "/videos/showroom/mobile-showroom-footage.mp4", title: "Showroom Footage" },
+          { src: "/videos/showroom/mobile-on-trend-curtains.mp4", title: "On Trend Curtains" },
+        ]}
+        youtubeVideos={showroomVideos}
+      />
 
 
       {/* Tom & Sarah-Jane from The Block Video */}

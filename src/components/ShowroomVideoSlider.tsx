@@ -151,7 +151,7 @@ const ShowroomVideoSlider = ({ videos, mobileVideos, youtubeVideos }: Props) => 
           <div ref={emblaRef} className="overflow-hidden rounded-lg">
             <div className="flex gap-4">
               {/* MP4 Videos */}
-              {videos.map((video, i) => (
+              {displayVideos.map((video, i) => (
                 <div
                   key={video.src}
                   className="flex-[0_0_70%] sm:flex-[0_0_45%] md:flex-[0_0_33%] min-w-0"
