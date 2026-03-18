@@ -234,46 +234,22 @@ const ExternalRoofSystemsPage = () => {
         }}
       />
 
-      {/* Hero Banner */}
-      <section className="relative h-[70vh] md:h-[80vh] overflow-hidden">
-        <motion.div
-          className="absolute inset-0"
-          initial={{ scale: 1.15 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.8, ease: "easeOut" }}
-        >
-          <img
-            src={roofSystemsHero}
-            alt="External retractable roof systems Melbourne"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+      {/* ── HERO ── */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}>
+          <img src={roofSystemsHero} alt="External retractable roof systems Melbourne" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/20" />
         </motion.div>
-        <div className="container relative z-10 mx-auto px-6 lg:px-8 h-full flex items-end pb-16 md:pb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="max-w-2xl"
-          >
-            <p className="text-white/70 text-sm tracking-[0.3em] uppercase mb-4 font-light">
-              Outdoor Roofing Solutions
-            </p>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-light text-white mb-6 leading-[1.1]">
-              External
-              <span className="block italic font-extralight">Roof Systems</span>
-            </h1>
-            <p className="text-white/80 text-lg font-light leading-relaxed max-w-lg mb-8">
-              Retractable roofing solutions for year-round outdoor living — premium protection from sun, rain and wind at the touch of a button.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>Visit Showroom</Button>
-              <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
-                <Link to="/contact">Book Consultation</Link>
-              </Button>
-            </div>
+        <motion.div className="relative z-10 text-center">
+          <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
+            External Roof Systems
+          </motion.h1>
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease: "easeOut" }} className="mt-8">
+            <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
+              <Link to="/contact">Book Consult</Link>
+            </Button>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Retractable Roof Systems Intro */}
