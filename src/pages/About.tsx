@@ -30,6 +30,7 @@ const values = [
 ];
 
 const About = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   return (
     <Layout>
       {/* Hero */}

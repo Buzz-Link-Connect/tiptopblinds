@@ -202,6 +202,7 @@ const VideoSection = ({ videoId, title, className = "" }: { videoId: string; tit
 );
 
 const DoubleRollerBlindsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({

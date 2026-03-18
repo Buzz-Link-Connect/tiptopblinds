@@ -178,6 +178,7 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
 );
 
 const ShuttersPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("shutters");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({

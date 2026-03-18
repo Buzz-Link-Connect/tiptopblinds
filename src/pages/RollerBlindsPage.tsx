@@ -289,6 +289,7 @@ const VideoCarousel = () => {
 };
 
 const RollerBlindsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({

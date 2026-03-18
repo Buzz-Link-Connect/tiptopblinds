@@ -196,6 +196,7 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
 );
 
 const DoubleCurtainsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("curtains");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({

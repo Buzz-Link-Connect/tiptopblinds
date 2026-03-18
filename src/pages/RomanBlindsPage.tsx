@@ -197,6 +197,7 @@ const SpecBox = ({ title, items }: { title: string; items: string[] }) => (
 );
 
 const RomanBlindsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
