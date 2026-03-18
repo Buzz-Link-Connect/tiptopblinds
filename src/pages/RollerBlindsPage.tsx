@@ -441,6 +441,28 @@ const RollerBlindsPage = () => {
         imagePosition="left"
         className="bg-secondary"
         caption="Sunscreen Roller Blinds • Wellington Project"
+        afterImageContent={
+          <>
+            <SpecBox
+              title="Factory Direct Sunscreen Roller Blinds"
+              items={[
+                "Classic Cool by Gracetech fabric in 17 colours",
+                "Choose a mesh fabric with 5% or 10% openness",
+                "Oval base rail: white, black or anodised",
+                "Chain control: white, black or silver",
+                "Upgrade to a double roller with blockout roller blind",
+                "Up to 3m wide",
+                "Motorisation available",
+              ]}
+            />
+            <Button asChild variant="premiumOutline">
+              <Link to="/contact">
+                Get a Free Quote
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </>
+        }
       >
         <span className="label-uppercase block mb-4">Daytime Privacy & Sun Diffusion</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -452,24 +474,6 @@ const RollerBlindsPage = () => {
         <p className="text-body mb-8">
           Sunscreen blinds can also be paired with blockout roller blinds to create dual roller blinds, providing flexible day-and-night control. Available chain-operated or fully motorised, hardwired or battery-operated, they offer effortless operation while complementing any interior style. Visit our Clayton showroom to explore the full fabric library and see our signature wrapped bottom rail, giving every sunscreen or sheer roller blind a polished, luxurious finish.
         </p>
-        <SpecBox
-          title="Factory Direct Sunscreen Roller Blinds"
-          items={[
-            "Classic Cool by Gracetech fabric in 17 colours",
-            "Choose a mesh fabric with 5% or 10% openness",
-            "Oval base rail: white, black or anodised",
-            "Chain control: white, black or silver",
-            "Upgrade to a double roller with blockout roller blind",
-            "Up to 3m wide",
-            "Motorisation available",
-          ]}
-        />
-        <Button asChild variant="premiumOutline">
-          <Link to="/contact">
-            Get a Free Quote
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
       </AnimatedSection>
 
       {/* ── BLOCK 3: MOTORISED ROLLER BLINDS ── */}
