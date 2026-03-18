@@ -512,9 +512,8 @@ const RollerBlindsPage = () => {
       </section>
 
       {/* ── BLOCK 4: DOUBLE ROLLER BLINDS ── */}
-      <DualImageSection
-        image1={doubleRollerBlinds}
-        image2={sunscreenRollerBlinds}
+      <AnimatedSection
+        imageUrl={doubleRollerBlinds}
         imagePosition="right"
         caption="Double Roller Blinds • Regent Street"
       >
