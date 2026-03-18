@@ -98,6 +98,7 @@ const Showroom = () => {
       image: skylightImg,
       title: "Skylight Blinds",
       description: "In the showroom atrium, skylight blinds showcase both motorised full blockout and translucent fabrics in a zip-screen style. These full-scale displays demonstrate how skylight solutions control light, reduce glare, and maintain comfort.",
+      cropClass: "h-[400px] md:h-[500px] object-cover object-top",
     },
     {
       image: doubleRollerImg,
