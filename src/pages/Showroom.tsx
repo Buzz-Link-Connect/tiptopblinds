@@ -82,6 +82,7 @@ const Showroom = () => {
       image: rollerBlindsImg,
       title: "Roller Blinds Display",
       description: "Almost every new home in Melbourne features roller blinds, and at Tiptop Blinds they can become a true design feature. Our showroom displays fabrics in a variety of colours, textures, transparency levels, and styles. Finished with our flagship wrapped base rail and fully motorised, these roller blinds are both stylish and functional.",
+      cropClass: "h-[400px] md:h-[500px] object-cover object-center",
     },
     {
       image: nineMetreSheerImg,
@@ -298,7 +299,9 @@ const Showroom = () => {
                   <LazyImage
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.08]"
+                    className={`w-full transition-transform duration-700 ease-out group-hover:scale-[1.08] ${
+                      item.cropClass ? item.cropClass : "h-auto object-contain"
+                    }`}
                   />
                 </div>
                 <div className={index % 2 === 1 ? "lg:[direction:ltr]" : ""}>
