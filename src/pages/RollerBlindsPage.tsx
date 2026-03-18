@@ -16,6 +16,7 @@ import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-
 import sunscreenRollerBlinds from "@/assets/roller-blinds/sunscreen-roller-blinds-new.jpg";
 import motorisedRollerBlinds from "@/assets/roller-blinds/motorised-roller-blinds.jpg";
 import blockoutBerwick from "@/assets/roller-blinds/blockout-roller-blinds-berwick.jpg";
+import perfectDuoMobile from "@/assets/roller-blinds/perfect-duo-mobile.jpg";
 import lightFilteringRollerBlinds from "@/assets/roller-blinds/light-filtering-roller-blinds.jpg";
 import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.jpg";
 import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds-new.jpg";
@@ -32,6 +33,7 @@ const AnimatedSection = ({
   children,
   className = "",
   imageUrl,
+  mobileImageUrl,
   imagePosition = "right",
   overlayText = false,
   caption,
@@ -40,6 +42,7 @@ const AnimatedSection = ({
   children: React.ReactNode;
   className?: string;
   imageUrl?: string;
+  mobileImageUrl?: string;
   imagePosition?: "left" | "right";
   overlayText?: boolean;
   caption?: string;
@@ -112,7 +115,7 @@ const AnimatedSection = ({
                   style={{ y }}
                 >
                   <motion.img
-                    src={imageUrl}
+                    src={mobileImageUrl || imageUrl}
                     alt=""
                     className="w-full h-full object-cover"
                     style={{ scale }}
@@ -126,12 +129,29 @@ const AnimatedSection = ({
                 className={`relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4] ${afterImageContent ? 'hidden lg:block' : ''}`}
                 style={{ y }}
               >
-                <motion.img
-                  src={imageUrl}
-                  alt=""
-                  className="w-full h-full object-cover"
-                  style={{ scale }}
-                />
+                {mobileImageUrl && !afterImageContent ? (
+                  <>
+                    <motion.img
+                      src={mobileImageUrl}
+                      alt=""
+                      className="w-full h-full object-cover lg:hidden"
+                      style={{ scale }}
+                    />
+                    <motion.img
+                      src={imageUrl}
+                      alt=""
+                      className="w-full h-full object-cover hidden lg:block"
+                      style={{ scale }}
+                    />
+                  </>
+                ) : (
+                  <motion.img
+                    src={imageUrl}
+                    alt=""
+                    className="w-full h-full object-cover"
+                    style={{ scale }}
+                  />
+                )}
                 <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
                   <p className="text-xs text-muted-foreground">{caption || "Roller Blinds • Melbourne Project"}</p>
                 </div>
@@ -716,6 +736,7 @@ const RollerBlindsPage = () => {
       {/* ── BLOCK 8: THE PERFECT DUO ── */}
       <AnimatedSection
         imageUrl={blockoutBerwick}
+        mobileImageUrl={perfectDuoMobile}
         imagePosition="right"
         caption="Blockout roller blind in Duo Block with wrapped base with s-fold sheer curtains"
       >
