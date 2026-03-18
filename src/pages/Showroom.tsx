@@ -428,7 +428,7 @@ const Showroom = () => {
               Tom and Sarah-Jane from The Block Visit Tiptop Blinds
             </h2>
           </motion.div>
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <YouTubeEmbed
               videoId="_iU3XFo_-PA"
               title="Tom and Sarah-Jane from The Block Visit Tiptop Blinds"
