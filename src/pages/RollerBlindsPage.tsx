@@ -21,7 +21,7 @@ import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds.jpg"
 import duoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
 
 // Fallback images for large files that couldn't be downloaded
-import heroBannerFallback from "@/assets/roller-blinds/hero-banner.jpg";
+import heroBannerFallback from "@/assets/roller-blinds/hero-banner-new.jpg";
 import showroomHero from "@/assets/showroom-hero.jpg";
 import productRollerBlinds from "@/assets/products/roller-blinds.jpg";
 
