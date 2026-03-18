@@ -603,7 +603,7 @@ const RollerBlindsPage = () => {
         imageUrl={sunscreenRollerBlinds}
         imagePosition="right"
         className="bg-secondary"
-        caption="Designer Sunscreen Roller Blinds • Arbor Street"
+        caption="Sunscreen roller blind in Husk with black base rail for Soft Loud Architects in Alphington"
       >
         <span className="label-uppercase block mb-4">Premium Style</span>
         <h2 className="heading-section text-foreground mb-6">
