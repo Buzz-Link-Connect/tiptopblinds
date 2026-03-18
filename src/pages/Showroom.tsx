@@ -24,7 +24,7 @@ import nineMetreSheerImg from "@/assets/showroom/nine-metre-sheer-curtain.png";
 import doubleCurtainsImg from "@/assets/showroom/double-curtains-pelmet.jpg";
 import skylightImg from "@/assets/showroom/skylight-blinds-new.png";
 import doubleRollerImg from "@/assets/showroom/double-roller-blinds.jpg";
-import fengAwningImg from "@/assets/showroom/feng-folding-arm-awning.png";
+import fengAwningImg from "@/assets/showroom/feng-folding-arm-awning.jpg";
 import hardwareImg from "@/assets/showroom/hardware-brackets.png";
 import factoryFloorImg from "@/assets/showroom/factory-floor.jpg";
 import factoryWorker1Img from "@/assets/showroom/factory-worker-1.jpg";
