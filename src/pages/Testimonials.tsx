@@ -38,16 +38,16 @@ const Testimonials = () => {
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <span className="font-serif text-5xl font-medium text-accent block mb-2">5.0</span>
-              <span className="text-sm text-muted-foreground">Average Rating</span>
+              <span className="font-serif text-5xl font-medium text-accent block mb-2">4.3</span>
+              <span className="text-sm text-muted-foreground">Google Rating</span>
             </div>
             <div>
-              <span className="font-serif text-5xl font-medium text-accent block mb-2">500+</span>
-              <span className="text-sm text-muted-foreground">5-Star Reviews</span>
+              <span className="font-serif text-5xl font-medium text-accent block mb-2">200+</span>
+              <span className="text-sm text-muted-foreground">Google Reviews</span>
             </div>
             <div>
-              <span className="font-serif text-5xl font-medium text-accent block mb-2">98%</span>
-              <span className="text-sm text-muted-foreground">Would Recommend</span>
+              <span className="font-serif text-5xl font-medium text-accent block mb-2">65+</span>
+              <span className="text-sm text-muted-foreground">Years in Business</span>
             </div>
             <div>
               <span className="font-serif text-5xl font-medium text-accent block mb-2">10K+</span>
