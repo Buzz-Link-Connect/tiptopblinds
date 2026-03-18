@@ -214,7 +214,7 @@ const Showroom = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <h2 className="heading-section text-foreground whitespace-nowrap">
+            <h2 className="text-xl md:text-2xl lg:text-3xl font-medium tracking-tight text-foreground whitespace-nowrap" style={{ fontFamily: "'Metropolis', sans-serif" }}>
               Harry & Tash from THE BLOCK Visit the Tiptop Blinds Clayton Showroom
             </h2>
           </motion.div>
