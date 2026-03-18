@@ -407,7 +407,7 @@ const Showroom = () => {
               Explore Our <em className="text-accent not-italic">Showroom</em>
             </h2>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {showroomVideos.map((video, i) => (
               <motion.div
                 key={video.id}
