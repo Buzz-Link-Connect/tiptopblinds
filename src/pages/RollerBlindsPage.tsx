@@ -670,11 +670,10 @@ const RollerBlindsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 8: THE PERFECT DUO ── */}
-      <DualImageSection
-        image1={duoComboSheers}
-        image2={lightFilteringRollerBlinds}
+      <AnimatedSection
+        imageUrl={blockoutBerwick}
         imagePosition="right"
-        caption="Roller Blinds & Sheer Curtains • Berwick"
+        caption="Blockout roller blind in Duo Block with wrapped base with s-fold sheer curtains"
       >
         <span className="label-uppercase block mb-4">Melbourne's Best-Selling Combo</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -695,7 +694,7 @@ const RollerBlindsPage = () => {
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </Button>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── TESTIMONIALS ── */}
       <section className="section-padding bg-secondary">
