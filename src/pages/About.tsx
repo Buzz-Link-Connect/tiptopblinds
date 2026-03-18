@@ -3,6 +3,7 @@ import { ArrowRight, Award, Users, Heart, Ruler } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import CompanyTimeline from "@/components/about/CompanyTimeline";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 const values = [
   {
