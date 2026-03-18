@@ -3,6 +3,7 @@ import { ArrowRight, Check, MapPin, Clock, Award, Shield, Star, Truck } from "lu
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -196,6 +197,7 @@ const SpecBox = ({ title, items }: { title: string; items: string[] }) => (
 );
 
 const RomanBlindsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -494,11 +496,9 @@ const RomanBlindsPage = () => {
             Visit our Inspiration Showroom for an immersive design experience, where you can explore the latest trends, customisable options and allow our expert consultants to bring your vision to life. See our Roman blind collection up close and experience the quality of our premium fabrics firsthand.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button asChild variant="brass" size="lg">
-              <Link to="/showroom">
+            <Button variant="brass" size="lg" onClick={openCalendly}>
                 <MapPin className="w-5 h-5 mr-2" />
                 Book Showroom Visit
-              </Link>
             </Button>
           </div>
         </div>
@@ -664,6 +664,7 @@ const RomanBlindsPage = () => {
           </motion.div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

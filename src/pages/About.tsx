@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Award, Users, Heart, Ruler } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import CompanyTimeline from "@/components/about/CompanyTimeline";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 
@@ -29,6 +30,7 @@ const values = [
 ];
 
 const About = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   return (
     <Layout>
       {/* Hero */}
@@ -145,11 +147,9 @@ const About = () => {
                 Experience our products firsthand, feel the quality of materials, and 
                 get personalised advice from our experienced consultants.
               </p>
-              <Button asChild variant="premium" size="lg">
-                <Link to="/contact">
+              <Button variant="premium" size="lg" onClick={openCalendly}>
                   Book a Showroom Visit
                   <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
               </Button>
             </div>
             <YouTubeEmbed
@@ -189,6 +189,7 @@ const About = () => {
           </div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

@@ -3,6 +3,7 @@ import { ArrowRight, Check, MapPin, Clock, Award, Shield, Truck, Smartphone, Zap
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -176,6 +177,7 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
 );
 
 const MotorisedRollerBlindsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -491,11 +493,9 @@ const MotorisedRollerBlindsPage = () => {
             Experience our complete range of motorised roller blinds at our Clayton showroom. Our expert consultants will demonstrate Acmeda and Somfy motors, smart home integration, and help you choose the perfect fabric and finish for your home.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild variant="brass" size="xl">
-              <Link to="/showroom">
+            <Button variant="brass" size="xl" onClick={openCalendly}>
                 Book a Showroom Visit
                 <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
             </Button>
             <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
               <Link to="/contact">
@@ -594,6 +594,7 @@ const MotorisedRollerBlindsPage = () => {
           }),
         }}
       />
+      <CalendlyDialog />
     </Layout>
   );
 };

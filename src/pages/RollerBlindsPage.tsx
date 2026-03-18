@@ -3,6 +3,7 @@ import { ArrowRight, Check, MapPin, Clock, Award, Shield, Star, Truck, ChevronLe
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -288,6 +289,7 @@ const VideoCarousel = () => {
 };
 
 const RollerBlindsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -691,11 +693,9 @@ const RollerBlindsPage = () => {
             The showroom's roller blind display showcases the latest collection of blockout, sunscreen, and light-filtering fabrics, all finished with our flagship fabric-wrapped base rail. Visitors can explore thousands of fabrics, experiencing textures, colours, and transparency levels firsthand to find the perfect blinds for any interior.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button asChild variant="brass" size="lg">
-              <Link to="/contact">
+            <Button variant="brass" size="lg" onClick={openCalendly}>
                 <MapPin className="w-5 h-5 mr-2" />
                 Book Showroom Visit
-              </Link>
             </Button>
           </div>
         </div>
@@ -896,6 +896,7 @@ const RollerBlindsPage = () => {
           </motion.div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

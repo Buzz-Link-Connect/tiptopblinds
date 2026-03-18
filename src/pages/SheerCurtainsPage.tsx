@@ -3,6 +3,7 @@ import { ArrowRight, Check, Play, MapPin, Clock, Award, Shield, Star, Truck, Upl
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -306,6 +307,7 @@ const VideoCarousel = () => {
 };
 
 const SheerCurtainsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("curtains");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -473,11 +475,9 @@ const SheerCurtainsPage = () => {
             S-fold display in action.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button asChild variant="brass" size="lg">
-              <Link to="/contact">
+            <Button variant="brass" size="lg" onClick={openCalendly}>
                 <MapPin className="w-5 h-5 mr-2" />
                 Book Showroom Visit
-              </Link>
             </Button>
           </div>
         </div>
@@ -1360,6 +1360,7 @@ const SheerCurtainsPage = () => {
           </motion.div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

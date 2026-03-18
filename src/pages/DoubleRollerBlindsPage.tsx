@@ -3,6 +3,7 @@ import { ArrowRight, Check, MapPin, Clock, Award, Shield, Star, Truck, ChevronLe
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -201,6 +202,7 @@ const VideoSection = ({ videoId, title, className = "" }: { videoId: string; tit
 );
 
 const DoubleRollerBlindsPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -501,11 +503,9 @@ const DoubleRollerBlindsPage = () => {
             Visit our Inspiration Showroom for an immersive design experience, where you can explore the latest trends, customisable options and allow our expert consultants to bring your vision to life. See our double roller blind systems up close and experience the quality of our fabric-wrapped bottom rails firsthand.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button asChild variant="brass" size="lg">
-              <Link to="/showroom">
+            <Button variant="brass" size="lg" onClick={openCalendly}>
                 <MapPin className="w-5 h-5 mr-2" />
                 Book Showroom Visit
-              </Link>
             </Button>
           </div>
         </div>
@@ -699,6 +699,7 @@ const DoubleRollerBlindsPage = () => {
           </motion.div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

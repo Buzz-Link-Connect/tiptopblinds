@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import LazyImage from "@/components/LazyImage";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import ShowroomVideoSlider from "@/components/ShowroomVideoSlider";
+import { useCalendly } from "@/components/CalendlyPopup";
 
 // Images - using existing + newly downloaded
 import showroomHero from "@/assets/showroom/showroom-hero-banner.png";
@@ -31,6 +32,7 @@ import factoryWorker1Img from "@/assets/showroom/factory-worker-1.jpg";
 import factoryWorker2Img from "@/assets/showroom/factory-worker-2.jpg";
 
 const Showroom = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
@@ -175,11 +177,9 @@ const Showroom = () => {
                   Visit Our Designer Showroom
                 </h1>
               </div>
-              <a href="#book-showroom-visit" className="hidden md:block shrink-0">
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6">
-                  Book a Visit
-                </Button>
-              </a>
+              <Button size="lg" className="hidden md:inline-flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6" onClick={openCalendly}>
+                Book a Visit
+              </Button>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 text-background/80 text-xs md:text-sm whitespace-nowrap">
               <div className="flex items-center gap-2">
@@ -195,11 +195,9 @@ const Showroom = () => {
                 <a href="tel:95444999" className="text-accent hover:underline font-medium">9544 4999</a>
               </div>
             </div>
-            <a href="#book-showroom-visit" className="md:hidden">
-              <Button size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
-                Book a Showroom Visit
-              </Button>
-            </a>
+            <Button size="lg" className="md:hidden w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" onClick={openCalendly}>
+              Book a Showroom Visit
+            </Button>
           </motion.div>
         </div>
       </section>
@@ -568,7 +566,7 @@ const Showroom = () => {
               </div>
             </motion.div>
 
-            {/* Right — Booking Form */}
+            {/* Right — Calendly Booking */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -580,58 +578,13 @@ const Showroom = () => {
                 <p className="text-sm text-muted-foreground mb-8">
                   Reserve a time with one of our design consultants for a personalised tour.
                 </p>
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <Input
-                    name="name"
-                    placeholder="Full Name *"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                  />
-                  <Input
-                    name="email"
-                    type="email"
-                    placeholder="Email *"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                  />
-                  <Input
-                    name="phone"
-                    type="tel"
-                    placeholder="Phone *"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    required
-                  />
-                  <Input
-                    name="suburb"
-                    placeholder="Your Suburb"
-                    value={formData.suburb}
-                    onChange={handleChange}
-                  />
-                  <Input
-                    name="preferredDate"
-                    type="date"
-                    placeholder="Preferred Date"
-                    value={formData.preferredDate}
-                    onChange={handleChange}
-                  />
-                  <Textarea
-                    name="message"
-                    placeholder="What products are you interested in? (optional)"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={3}
-                  />
-                  <Button type="submit" variant="premium" size="lg" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting ? "Submitting..." : "Book My Visit"}
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                  <p className="text-xs text-muted-foreground text-center">
-                    Walk-ins are also welcome during opening hours.
-                  </p>
-                </form>
+                <Button variant="premium" size="lg" className="w-full" onClick={openCalendly}>
+                  Book My Visit
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+                <p className="text-xs text-muted-foreground text-center mt-4">
+                  Walk-ins are also welcome during opening hours.
+                </p>
               </div>
             </motion.div>
           </div>
@@ -649,6 +602,7 @@ const Showroom = () => {
           title="Tip Top Blinds Clayton Showroom Location"
         />
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };
