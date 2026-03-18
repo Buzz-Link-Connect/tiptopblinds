@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Award, Users, Heart, Ruler } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import CompanyTimeline from "@/components/about/CompanyTimeline";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 
