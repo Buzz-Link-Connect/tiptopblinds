@@ -171,7 +171,7 @@ const MegaMenuHeader = () => {
               </a>
               
               <Button asChild variant="brass" size="sm">
-                <Link to="/estimate">Get Instant Estimate</Link>
+                <a href="https://go.tiptopblinds.co/request-a-call-back" target="_blank" rel="noopener noreferrer">Request a Call Back</a>
               </Button>
               <Button asChild variant="premium" size="sm">
                 <Link to="/contact">Book Free Measure</Link>
@@ -317,7 +317,7 @@ const MegaMenuHeader = () => {
           
           <div className="pt-4 border-t border-border/50 space-y-2">
             <Button asChild variant="brass" className="w-full">
-              <Link to="/estimate">Get Instant Estimate</Link>
+              <a href="https://go.tiptopblinds.co/request-a-call-back" target="_blank" rel="noopener noreferrer">Request a Call Back</a>
             </Button>
             <Button asChild variant="premium" className="w-full">
               <Link to="/contact">Book Free Measure & Quote</Link>
