@@ -306,20 +306,20 @@ const RollerBlindsPage = () => {
       <title>Roller Blinds Melbourne | Blockout, Sunscreen & Motorised | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative min-h-[90vh] flex items-end pb-20 overflow-hidden">
+      <section ref={heroRef} className="relative h-screen flex items-end pb-16 md:pb-20 overflow-hidden">
         <motion.div
           className="absolute inset-0"
-          initial={{ scale: 1.15 }}
+          initial={{ scale: 1.12 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 8, ease: [0.25, 0.1, 0.25, 1] }}
+          transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}
           style={{ scale: heroScale }}
         >
           <img
             src={heroBannerFallback}
-            alt="Premium roller blinds in a modern Melbourne home"
-            className="w-full h-full object-cover"
+            alt="Premium roller blinds in a modern Melbourne home with window seat"
+            className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         </motion.div>
 
         <motion.div
