@@ -181,6 +181,7 @@ const DualImageSection = ({
 };
 
 const AlfrescoZipScreensPage = () => {
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("awnings");
 
   return (
