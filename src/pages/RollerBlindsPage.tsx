@@ -484,7 +484,7 @@ const RollerBlindsPage = () => {
                 </a>
               </div>
               <Button asChild variant="brass" size="lg">
-                <Link to="/contact">
+                <Link to="/products/motorisation/motorised-roller-blinds">
                   Learn About Motorisation
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
