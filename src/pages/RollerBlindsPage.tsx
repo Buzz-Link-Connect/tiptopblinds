@@ -477,7 +477,7 @@ const RollerBlindsPage = () => {
                   href="https://alfrescoblindsco.com.au/wp-content/uploads/2020/04/Download-Rollease-Acmeda-Automate.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-accent hover:underline font-medium mt-2"
+                  className="inline-flex items-center gap-2 text-sm text-primary-foreground font-semibold hover:underline mt-2"
                 >
                   <Download className="w-4 h-4" />
                   Download Acmeda Automate Brochure
