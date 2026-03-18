@@ -651,7 +651,7 @@ const RollerBlindsPage = () => {
       </AnimatedSection>
 
       {/* ── SHOWROOM CTA ── */}
-      <AnimatedSection imageUrl={showroomRollerBlinds} overlayText={true}>
+      <AnimatedSection imageUrl={showroomRollerBlinds} overlayText={false} caption="Roller blind fabric display at the Tiptop Blinds Clayton showroom">
         <div className="max-w-2xl">
           <span className="label-uppercase block mb-4 text-accent">Visit Us</span>
           <h2 className="heading-section text-primary-foreground mb-6">
