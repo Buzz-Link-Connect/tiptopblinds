@@ -571,7 +571,7 @@ const SheerRollerBlindsPage = () => {
               <VideoSection videoId="uyq1jJS0vvU" title="Sheer Roller Blinds with Curtains" />
               <div className="flex items-center justify-center gap-8 mt-6 text-primary-foreground/80">
                 <div className="text-center">
-                  <p className="text-3xl font-serif font-medium text-accent">500+</p>
+                  <p className="text-3xl font-serif font-medium text-accent">1,500+</p>
                   <p className="text-sm">Happy Customers</p>
                 </div>
                 <div className="text-center">
