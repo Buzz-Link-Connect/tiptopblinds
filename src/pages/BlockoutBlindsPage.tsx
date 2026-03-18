@@ -172,24 +172,8 @@ const DualImageSection = ({
 };
 
 // Video embed component
-const VideoSection = ({
-  videoId,
-  title,
-  className = "",
-}: {
-  videoId: string;
-  title: string;
-  className?: string;
-}) => (
-  <div className={`relative aspect-video rounded-sm overflow-hidden group ${className}`}>
-    <iframe
-      src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0`}
-      title={title}
-      className="absolute inset-0 w-full h-full"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowFullScreen
-    />
-  </div>
+const VideoSection = ({ videoId, title, className = "" }: { videoId: string; title: string; className?: string }) => (
+  <YouTubeEmbed videoId={videoId} title={title} className={className} />
 );
 
 // Trust indicator badge

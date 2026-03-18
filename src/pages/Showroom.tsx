@@ -437,16 +437,11 @@ const Showroom = () => {
             </h2>
           </motion.div>
           <div className="max-w-4xl mx-auto">
-            <div className="aspect-video rounded-sm overflow-hidden shadow-lg">
-              <iframe
-                src="https://www.youtube.com/embed/_iU3XFo_-PA?autoplay=1&mute=1&loop=1&playlist=_iU3XFo_-PA&rel=0&modestbranding=1&playsinline=1&showinfo=0&iv_load_policy=3&controls=0"
-                title="Tom and Sarah-Jane from The Block Visit Tiptop Blinds"
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
+            <YouTubeEmbed
+              videoId="_iU3XFo_-PA"
+              title="Tom and Sarah-Jane from The Block Visit Tiptop Blinds"
+              className="shadow-lg"
+            />
           </div>
         </div>
       </section>
