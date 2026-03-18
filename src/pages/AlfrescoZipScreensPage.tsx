@@ -505,8 +505,7 @@ const AlfrescoZipScreensPage = () => {
             Visit our Clayton showroom to experience our full range of alfresco zip screens, or book a complimentary in-home consultation with our outdoor living specialists.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
-              <Link to="/showroom">Visit Showroom</Link>
+            <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>Visit Showroom</Button>
             </Button>
             <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
               <Link to="/contact">Book Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
