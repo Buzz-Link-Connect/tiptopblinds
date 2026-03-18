@@ -542,7 +542,7 @@ const RollerBlindsPage = () => {
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </Button>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── SECOND VIDEO SECTION ── */}
       <section className="section-padding-sm bg-secondary">
