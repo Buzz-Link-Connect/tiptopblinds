@@ -23,6 +23,7 @@ import duoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
 
 // Fallback images for large files that couldn't be downloaded
 import heroBannerFallback from "@/assets/roller-blinds/hero-banner-new.jpg";
+import heroMobile from "@/assets/roller-blinds/hero-mobile.jpg";
 import showroomHero from "@/assets/showroom-hero.jpg";
 import productRollerBlinds from "@/assets/products/roller-blinds.jpg";
 
@@ -306,7 +307,7 @@ const RollerBlindsPage = () => {
       <title>Roller Blinds Melbourne | Blockout, Sunscreen & Motorised | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
         <motion.div
           className="absolute inset-0"
           initial={{ scale: 1.08 }}
@@ -314,10 +315,17 @@ const RollerBlindsPage = () => {
           transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}
           style={{ scale: heroScale }}
         >
+          {/* Desktop hero */}
           <img
             src={heroBannerFallback}
             alt="Premium roller blinds in a modern Melbourne home with window seat"
-            className="w-full h-full object-cover object-center"
+            className="hidden md:block w-full h-full object-cover object-center"
+          />
+          {/* Mobile hero - shows full image */}
+          <img
+            src={heroMobile}
+            alt="Sunscreen roller blind in a modern dining room"
+            className="block md:hidden w-full h-full object-contain object-center"
           />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
