@@ -215,7 +215,7 @@ const Showroom = () => {
             className="text-center mb-8"
           >
             <h2 className="text-lg md:text-xl lg:text-2xl font-bold tracking-tight text-foreground whitespace-nowrap">
-              Harry & Tash from <em className="text-accent not-italic">THE BLOCK</em> Visit the Tiptop Blinds Clayton Showroom
+              Harry & Tash from THE BLOCK Visit the Tiptop Blinds Clayton Showroom
             </h2>
           </motion.div>
           <div className="max-w-5xl mx-auto">
