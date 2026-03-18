@@ -551,7 +551,7 @@ const RollerBlindsPage = () => {
             <span className="label-uppercase block mb-3">More Inspiration</span>
             <h2 className="heading-subsection text-foreground">Roller Blind Projects & Ideas</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             <VideoSection videoId="uyq1jJS0vvU" title="Roller Blinds Project Showcase" />
             <VideoSection videoId="ioBiDX8-PDw" title="Roller Blinds Before & After" />
           </div>
