@@ -594,6 +594,7 @@ const MotorisedRollerBlindsPage = () => {
           }),
         }}
       />
+      <CalendlyDialog />
     </Layout>
   );
 };

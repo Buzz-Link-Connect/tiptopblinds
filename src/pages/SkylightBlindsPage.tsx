@@ -622,6 +622,7 @@ const SkylightBlindsPage = () => {
           }),
         }}
       />
+      <CalendlyDialog />
     </Layout>
   );
 };

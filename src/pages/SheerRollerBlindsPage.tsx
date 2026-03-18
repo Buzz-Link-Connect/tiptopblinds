@@ -800,6 +800,7 @@ const SheerRollerBlindsPage = () => {
           </motion.div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

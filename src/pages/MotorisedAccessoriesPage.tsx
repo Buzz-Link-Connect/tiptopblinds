@@ -524,6 +524,7 @@ const MotorisedAccessoriesPage = () => {
           }),
         }}
       />
+      <CalendlyDialog />
     </Layout>
   );
 };

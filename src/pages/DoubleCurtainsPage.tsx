@@ -782,6 +782,7 @@ const DoubleCurtainsPage = () => {
           }),
         }}
       />
+      <CalendlyDialog />
     </Layout>
   );
 };

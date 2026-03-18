@@ -522,6 +522,7 @@ const MotorisedOutdoorBlindsPage = () => {
           }),
         }}
       />
+      <CalendlyDialog />
     </Layout>
   );
 };

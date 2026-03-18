@@ -1360,6 +1360,7 @@ const SheerCurtainsPage = () => {
           </motion.div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

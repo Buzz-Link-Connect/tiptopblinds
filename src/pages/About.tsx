@@ -189,6 +189,7 @@ const About = () => {
           </div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

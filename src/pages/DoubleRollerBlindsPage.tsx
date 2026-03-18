@@ -699,6 +699,7 @@ const DoubleRollerBlindsPage = () => {
           </motion.div>
         </div>
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };

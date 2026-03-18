@@ -554,6 +554,7 @@ const MotorisedCurtainsPage = () => {
           })),
         }),
       }} />
+      <CalendlyDialog />
     </Layout>
   );
 };
