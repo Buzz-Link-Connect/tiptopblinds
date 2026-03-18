@@ -564,7 +564,7 @@ const Showroom = () => {
               </div>
             </motion.div>
 
-            {/* Right — Booking Form */}
+            {/* Right — Calendly Booking */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -576,58 +576,13 @@ const Showroom = () => {
                 <p className="text-sm text-muted-foreground mb-8">
                   Reserve a time with one of our design consultants for a personalised tour.
                 </p>
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <Input
-                    name="name"
-                    placeholder="Full Name *"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                  />
-                  <Input
-                    name="email"
-                    type="email"
-                    placeholder="Email *"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                  />
-                  <Input
-                    name="phone"
-                    type="tel"
-                    placeholder="Phone *"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    required
-                  />
-                  <Input
-                    name="suburb"
-                    placeholder="Your Suburb"
-                    value={formData.suburb}
-                    onChange={handleChange}
-                  />
-                  <Input
-                    name="preferredDate"
-                    type="date"
-                    placeholder="Preferred Date"
-                    value={formData.preferredDate}
-                    onChange={handleChange}
-                  />
-                  <Textarea
-                    name="message"
-                    placeholder="What products are you interested in? (optional)"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={3}
-                  />
-                  <Button type="submit" variant="premium" size="lg" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting ? "Submitting..." : "Book My Visit"}
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                  <p className="text-xs text-muted-foreground text-center">
-                    Walk-ins are also welcome during opening hours.
-                  </p>
-                </form>
+                <Button variant="premium" size="lg" className="w-full" onClick={openCalendly}>
+                  Book My Visit
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+                <p className="text-xs text-muted-foreground text-center mt-4">
+                  Walk-ins are also welcome during opening hours.
+                </p>
               </div>
             </motion.div>
           </div>
