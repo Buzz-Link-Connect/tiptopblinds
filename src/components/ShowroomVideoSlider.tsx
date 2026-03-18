@@ -21,7 +21,27 @@ interface Props {
 
 const Mp4Slide = ({ src, title }: Mp4Video) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [muted, setMuted] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          videoRef.current?.play().catch(() => {});
+        } else {
+          videoRef.current?.pause();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const toggleMute = () => {
     if (videoRef.current) {
@@ -31,14 +51,15 @@ const Mp4Slide = ({ src, title }: Mp4Video) => {
   };
 
   return (
-    <div className="relative aspect-video bg-black rounded-lg overflow-hidden">
+    <div ref={containerRef} className="relative aspect-video bg-black rounded-lg overflow-hidden">
       <video
         ref={videoRef}
-        src={src}
+        src={isVisible ? src : undefined}
         autoPlay
         loop
         muted
         playsInline
+        preload="none"
         className="w-full h-full object-cover"
       />
       <button
