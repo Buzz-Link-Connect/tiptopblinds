@@ -118,6 +118,22 @@ const Showroom = () => {
     },
   ];
 
+  const showroomMp4Videos = [
+    { src: "/videos/showroom/moodboard.mp4", title: "Moodboard Reel" },
+    { src: "/videos/showroom/fabrics.mp4", title: "Fabric Collection" },
+    { src: "/videos/showroom/factory-to-showroom.mp4", title: "Factory to Showroom" },
+    { src: "/videos/showroom/on-trend-curtains.mp4", title: "On Trend Curtains" },
+    { src: "/videos/showroom/awnings.mp4", title: "Awnings" },
+    { src: "/videos/showroom/showroom-footage.mp4", title: "Showroom Footage" },
+    { src: "/videos/showroom/high-end-showroom.mp4", title: "High End Showroom" },
+    { src: "/videos/showroom/skylights.mp4", title: "Skylight Blinds" },
+    { src: "/videos/showroom/google-cast-blinds.mp4", title: "Google Cast & Blinds" },
+    { src: "/videos/showroom/inspiration-showroom.mp4", title: "Inspiration Showroom" },
+    { src: "/videos/showroom/signs.mp4", title: "Showroom Signs" },
+    { src: "/videos/showroom/on-trend-moodboard.mp4", title: "On Trend Moodboard" },
+    { src: "/videos/showroom/bw-reel.mp4", title: "B&W Reel" },
+  ];
+
   const showroomVideos = [
     { id: "42ivD3AquwE", title: "Showroom Tour" },
     { id: "KyPvW4nXtWo", title: "Product Displays" },
