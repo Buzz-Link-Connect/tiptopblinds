@@ -16,6 +16,7 @@ interface YTVideo {
 
 interface Props {
   videos: Mp4Video[];
+  mobileVideos?: Mp4Video[];
   youtubeVideos: YTVideo[];
 }
 
