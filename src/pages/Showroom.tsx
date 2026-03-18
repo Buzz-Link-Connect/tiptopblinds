@@ -396,7 +396,7 @@ const Showroom = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-8"
           >
-            <h2 className="heading-section text-foreground whitespace-nowrap">
+            <h2 className="text-base md:text-lg lg:text-2xl font-bold tracking-tight text-foreground lg:whitespace-nowrap">
               Nicole from Liberty Interiors Sources Window Furnishings at the <em className="text-accent not-italic">Tiptop Showroom</em>
             </h2>
           </motion.div>
