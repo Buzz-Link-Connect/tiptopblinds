@@ -327,20 +327,20 @@ const RollerBlindsPage = () => {
           style={{ opacity: heroOpacity }}
         >
           <motion.h1
-            className="text-5xl md:text-7xl lg:text-8xl font-light text-white tracking-[0.15em] uppercase"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase"
+            initial={{ opacity: 0, letterSpacing: "0.35em" }}
+            animate={{ opacity: 1, letterSpacing: "0.2em" }}
+            transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
           >
             Roller Blinds
           </motion.h1>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
+            transition={{ duration: 1, delay: 1.2, ease: "easeOut" }}
             className="mt-8"
           >
-            <Button asChild size="xl" className="bg-transparent border border-white text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium">
+            <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
               <Link to="/contact">
                 Book Consult
               </Link>
