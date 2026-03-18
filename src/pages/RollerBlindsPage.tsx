@@ -736,6 +736,7 @@ const RollerBlindsPage = () => {
       {/* ── BLOCK 8: THE PERFECT DUO ── */}
       <AnimatedSection
         imageUrl={blockoutBerwick}
+        mobileImageUrl={perfectDuoMobile}
         imagePosition="right"
         caption="Blockout roller blind in Duo Block with wrapped base with s-fold sheer curtains"
       >
