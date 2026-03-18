@@ -233,10 +233,9 @@ const SpecBox = ({ title, items, downloadLabel, downloadUrl }: { title: string; 
 );
 
 const rollerVideos = [
-  { videoId: "uyq1jJS0vvU", title: "Roller Blinds Melbourne – Tiptop Blinds" },
-  { videoId: "ioBiDX8-PDw", title: "Motorised Roller Blinds in Action" },
-  { videoId: "fQRKdxWM33Q", title: "Blockout Roller Blinds Installation" },
-  { videoId: "rVfy5gXgwIA", title: "Smart Home Roller Blinds" },
+  { videoId: "5ssLJo_aHks", title: "Roller Blinds Melbourne – Tiptop Blinds" },
+  { videoId: "nrG70oNsKY0", title: "Motorised Roller Blinds in Action" },
+  { videoId: "XjFUZlrOlqQ", title: "Blockout Roller Blinds Installation" },
 ];
 
 const VideoCarousel = () => {
