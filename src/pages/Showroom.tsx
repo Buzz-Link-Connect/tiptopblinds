@@ -203,7 +203,7 @@ const Showroom = () => {
       </section>
 
       {/* Featured Video — Harry & Tash from The Block */}
-      <section className="section-padding bg-secondary">
+      <section className="section-padding bg-secondary overflow-hidden">
         <div className="container mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
