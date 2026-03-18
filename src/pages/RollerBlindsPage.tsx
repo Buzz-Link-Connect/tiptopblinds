@@ -512,9 +512,8 @@ const RollerBlindsPage = () => {
       </section>
 
       {/* ── BLOCK 4: DOUBLE ROLLER BLINDS ── */}
-      <DualImageSection
-        image1={doubleRollerBlinds}
-        image2={sunscreenRollerBlinds}
+      <AnimatedSection
+        imageUrl={doubleRollerBlinds}
         imagePosition="right"
         caption="Double Roller Blinds • Regent Street"
       >
@@ -543,7 +542,7 @@ const RollerBlindsPage = () => {
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </Button>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── SECOND VIDEO SECTION ── */}
       <section className="section-padding-sm bg-secondary">
