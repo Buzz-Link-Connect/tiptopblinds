@@ -1087,10 +1087,9 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 19: BLOCKOUT CURTAINS ── */}
       <DualImageSection
-        image1={blockoutCurtains1}
-        image2={blockoutCurtains2}
+        image1="/images/blockout-liberty.jpg"
+        image2="/images/blockout-wellington.jpg"
         imagePosition="right"
-        caption="Blockout Curtains • Wellington & Liberty"
       >
         <span className="label-uppercase block mb-4">Full Privacy & Darkness</span>
         <h2 className="heading-section text-foreground mb-6">
