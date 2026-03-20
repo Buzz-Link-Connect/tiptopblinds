@@ -172,6 +172,8 @@ const DualImageSection = ({
   image2,
   imagePosition = "right",
   caption,
+  caption1,
+  caption2,
   className = "",
 }: {
   children: React.ReactNode;
@@ -179,12 +181,35 @@ const DualImageSection = ({
   image2: string;
   imagePosition?: "left" | "right";
   caption?: string;
+  caption1?: string;
+  caption2?: string;
   className?: string;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -40]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -70]);
+
+  const renderImages = () => (
+    <div className="grid grid-cols-2 gap-4">
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
+        <img src={image1} alt="" className="w-full h-full object-cover" />
+        {caption1 && (
+          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+            <p className="text-xs text-muted-foreground">{caption1}</p>
+          </div>
+        )}
+      </motion.div>
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-8" style={{ y: y2 }}>
+        <img src={image2} alt="" className="w-full h-full object-cover" />
+        {(caption2 || caption) && (
+          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+            <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
 
   return (
     <motion.section
@@ -197,37 +222,9 @@ const DualImageSection = ({
     >
       <div className="container mx-auto px-6 lg:px-8">
         <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
-          {imagePosition === "left" && (
-            <div className="grid grid-cols-2 gap-4">
-              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-                <img src={image1} alt="" className="w-full h-full object-cover" />
-              </motion.div>
-              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-8" style={{ y: y2 }}>
-                <img src={image2} alt="" className="w-full h-full object-cover" />
-                {caption && (
-                  <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
-                    <p className="text-xs text-muted-foreground">{caption}</p>
-                  </div>
-                )}
-              </motion.div>
-            </div>
-          )}
+          {imagePosition === "left" && renderImages()}
           <div>{children}</div>
-          {imagePosition === "right" && (
-            <div className="grid grid-cols-2 gap-4">
-              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-                <img src={image1} alt="" className="w-full h-full object-cover" />
-              </motion.div>
-              <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-8" style={{ y: y2 }}>
-                <img src={image2} alt="" className="w-full h-full object-cover" />
-                {caption && (
-                  <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
-                    <p className="text-xs text-muted-foreground">{caption}</p>
-                  </div>
-                )}
-              </motion.div>
-            </div>
-          )}
+          {imagePosition === "right" && renderImages()}
         </div>
       </div>
     </motion.section>
@@ -736,11 +733,12 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 8: HEM OPTIONS ── */}
       <DualImageSection
-        image1={hemLiberty}
-        image2={linenBlendSheers}
+        image1="/images/hem-hawthorn-puddled.jpg"
+        image2="/images/hem-clyde-north-floor.jpg"
         imagePosition="left"
         className="bg-secondary"
-        caption="Hem Finishes • Melbourne Installations"
+        caption1="Puddled curtains for Studio Mira in Hawthorn"
+        caption2="Curtains touching the floor in Clyde North"
       >
         <span className="label-uppercase block mb-4">The Perfect Finish</span>
         <h2 className="heading-section text-foreground mb-6">
