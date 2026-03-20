@@ -1158,11 +1158,9 @@ const SheerCurtainsPage = () => {
       </DualImageSection>
 
       {/* ── BLOCK 22: BATHROOM SHEERS ── */}
-      <DualImageSection
-        image1={bathroomSheers2}
-        image2={linenAlbertPark}
+      <AnimatedSection
+        imageUrl="/images/bathroom-berwick.jpg"
         imagePosition="left"
-        caption="Bathroom Sheers • Berwick & Melbourne"
       >
         <span className="label-uppercase block mb-4">Latest Trend</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -1180,7 +1178,7 @@ const SheerCurtainsPage = () => {
         <Button asChild variant="premium">
           <Link to="/contact">Get a Free Quote <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── BLOCK 23: COMMERCIAL ── */}
       <AnimatedSection
