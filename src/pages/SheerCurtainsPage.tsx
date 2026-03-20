@@ -1036,9 +1036,8 @@ const SheerCurtainsPage = () => {
       </motion.section>
 
       {/* ── BLOCK 17: BLACK CURTAIN TRACKS ── */}
-      <DualImageSection
-        image1="/images/black-track-liberty.jpg"
-        image2="/images/black-track-wellington.jpg"
+      <AnimatedSection
+        imageUrl="/images/black-track-mount-eliza.jpg"
         imagePosition="right"
       >
         <span className="label-uppercase block mb-4">Designer Detail</span>
@@ -1057,7 +1056,7 @@ const SheerCurtainsPage = () => {
         <Button asChild variant="premiumOutline">
           <Link to="/products/curtains">Explore Track Options <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── BLOCK 18: VOID CURTAINS ── */}
       <DualImageSection
@@ -1087,10 +1086,9 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 19: BLOCKOUT CURTAINS ── */}
       <DualImageSection
-        image1={blockoutCurtains1}
-        image2={blockoutCurtains2}
+        image1="/images/blockout-liberty.jpg"
+        image2="/images/blockout-wellington.jpg"
         imagePosition="right"
-        caption="Blockout Curtains • Wellington & Liberty"
       >
         <span className="label-uppercase block mb-4">Full Privacy & Darkness</span>
         <h2 className="heading-section text-foreground mb-6">
