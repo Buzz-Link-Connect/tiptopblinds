@@ -1208,7 +1208,32 @@ const SheerCurtainsPage = () => {
         </Button>
       </AnimatedSection>
 
-      {/* ── TESTIMONIALS ── */}
+      {/* ── BLOCK 24: RECESSED PELMETS VS CEILING MOUNT ── */}
+      <AnimatedSection
+        imageUrl="/images/recessed-pelmets-ercildoune.jpg"
+        imagePosition="left"
+      >
+        <span className="label-uppercase block mb-4">Installation Guide</span>
+        <h2 className="heading-section text-foreground mb-6">
+          Recessed Pelmets vs Ceiling Mount <em className="italic">Tracks</em>
+        </h2>
+        <p className="text-body mb-6">
+          We recommend all sheer curtains be installed from ceiling to floor to achieve a polished, elegant finish. There are three main ways to do this.
+        </p>
+        <p className="text-body mb-6">
+          The most common method is with a ceiling mount curtain track, which is fixed directly to the ceiling and sits around 1cm below it. The sheer curtain then hangs down from this track, giving a minimal, architectural look. In homes with decorative cornices, wall-mounted curtain tracks installed just beneath the cornice are often a better choice.
+        </p>
+        <p className="text-body mb-6">
+          For a truly high-end, seamless finish, recessed pelmets offer the most bespoke solution. These are built into the ceiling cavity — usually during construction — and conceal the curtain track. When done properly, the track and hardware are not visible, whether the curtains are drawn or open. This architectural detail is popular in high-end custom built homes.
+        </p>
+        <p className="text-body mb-8">
+          When designing recessed pelmets, we recommend leaving a cavity depth of 120mm for S-fold curtains, 200mm if pairing sheer curtains with blockout roller blinds, and 250mm for double curtain tracks with both a sheer and blockout curtain.
+        </p>
+        <Button asChild variant="premium">
+          <Link to="/showroom">Discuss Your Build <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        </Button>
+      </AnimatedSection>
+
       <section className="section-padding bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="text-center mb-12">
