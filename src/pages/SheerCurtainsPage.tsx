@@ -820,8 +820,9 @@ const SheerCurtainsPage = () => {
       </motion.section>
 
       {/* ── BLOCK 10: DOUBLE CURTAINS ── */}
-      <AnimatedSection
-        imageUrl="/images/double-curtains-sheer-blockout.jpg"
+      <DualImageSection
+        image1="/images/double-curtains-sheer-blockout.jpg"
+        image2="/images/double-curtains-stkilda.jpg"
         imagePosition="right"
         className="bg-secondary"
       >
@@ -841,7 +842,7 @@ const SheerCurtainsPage = () => {
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </Button>
-      </AnimatedSection>
+      </DualImageSection>
 
       {/* ── BLOCK 11: SHEERS + BLOCKOUT ROLLER BLINDS ── */}
       <AnimatedSection
