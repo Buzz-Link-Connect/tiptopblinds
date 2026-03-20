@@ -737,8 +737,6 @@ const SheerCurtainsPage = () => {
         image2="/images/hem-clyde-north-floor.jpg"
         imagePosition="left"
         className="bg-secondary"
-        caption1="Puddled curtains for Studio Mira in Hawthorn"
-        caption2="Curtains touching the floor in Clyde North"
       >
         <span className="label-uppercase block mb-4">The Perfect Finish</span>
         <h2 className="heading-section text-foreground mb-6">
