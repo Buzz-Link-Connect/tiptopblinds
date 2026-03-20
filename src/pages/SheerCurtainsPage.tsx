@@ -129,7 +129,7 @@ const AnimatedSection = ({
             </div>
             {imagePosition === "right" && (
               <motion.div 
-                className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]"
+                className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-auto lg:min-h-[500px] bg-muted"
                 style={{ y }}
               >
                 <motion.img 
