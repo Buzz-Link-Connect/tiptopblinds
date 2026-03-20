@@ -1037,10 +1037,9 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 17: BLACK CURTAIN TRACKS ── */}
       <DualImageSection
-        image1={blackTrack1}
-        image2={blackTrack2}
+        image1="/images/black-track-liberty.jpg"
+        image2="/images/black-track-wellington.jpg"
         imagePosition="right"
-        caption="Black Curtain Tracks • Berwick & Mount Eliza"
       >
         <span className="label-uppercase block mb-4">Designer Detail</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -1056,7 +1055,7 @@ const SheerCurtainsPage = () => {
           Black is also available for motorised curtain tracks, offering both function and style without compromise. In the right setting, simply choosing a black curtain track over a white one can elevate the entire room — introducing a high-end, designer aesthetic that feels intentional, tailored, and remarkably refined.
         </p>
         <Button asChild variant="premiumOutline">
-          <Link to="/contact">Explore Track Options <ArrowRight className="w-4 h-4 ml-2" /></Link>
+          <Link to="/products/curtains">Explore Track Options <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
       </DualImageSection>
 
