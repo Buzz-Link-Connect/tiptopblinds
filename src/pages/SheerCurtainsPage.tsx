@@ -561,7 +561,7 @@ const SheerCurtainsPage = () => {
       >
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="order-2 lg:order-1 relative w-full aspect-[4/5] md:aspect-[3/4] rounded-sm overflow-hidden">
+            <div className="order-2 lg:order-1 relative w-full aspect-[4/3] md:aspect-[3/4] rounded-sm overflow-hidden">
               <img
                 src="/images/linen-blend-liberty.jpg"
                 alt="Linen blend sheer curtains in Melbourne interior"
