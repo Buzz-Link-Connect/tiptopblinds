@@ -110,7 +110,7 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center ${imagePosition === "left" ? "lg:flex-row-reverse" : ""}`}>
             {imagePosition === "left" && (
               <motion.div 
-                className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-auto lg:min-h-[500px] bg-muted"
+                className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/5] lg:aspect-auto lg:min-h-[500px] bg-muted"
                 style={{ y }}
               >
                 <motion.img 
