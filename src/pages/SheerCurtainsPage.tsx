@@ -773,23 +773,23 @@ const SheerCurtainsPage = () => {
             alt=""
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-background/85 backdrop-blur-[2px]" />
+          <div className="absolute inset-0 bg-primary/80" />
         </div>
 
         <div className="container mx-auto px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
-              <span className="label-uppercase block mb-4">Make the Right Choice</span>
-              <h2 className="heading-section text-foreground mb-6">
+              <span className="label-uppercase block mb-4 text-accent">Make the Right Choice</span>
+              <h2 className="heading-section text-primary-foreground mb-6">
                 Choosing the Right Fabric for <em className="italic">Your Home</em>
               </h2>
-              <p className="text-body mb-6">
+              <p className="text-lg text-primary-foreground/80 mb-6">
                 Sheer curtains — whether S-fold, pencil or pinch pleat — are a timeless feature in Melbourne interiors, valued for their elegance, functionality, and versatility. While all sheer curtains allow you to see through the fabric and out to the view beyond, no two offer exactly the same level of transparency. Some are ultra-sheer and open, while others have texture, slub and pattern.
               </p>
-              <p className="text-body mb-6">
+              <p className="text-lg text-primary-foreground/80 mb-6">
                 Their popularity stems from three key benefits: they provide daytime privacy from the outside in, allow clear views from inside the home, and add softness, diffused light, and acoustic comfort. When selecting fabric, most homeowners begin with colour — an element as important as paint and flooring, especially in homes where the same sheer curtain is used across many rooms.
               </p>
-              <p className="text-body mb-8">
+              <p className="text-lg text-primary-foreground/80 mb-8">
                 Fabric composition and texture are equally important. Pure linens have a beautiful, natural crinkle and a softness that linen blends mimic with added durability. Linen-look polyesters offer structure and a crease-free finish. For west- and north-facing windows, sun exposure should be considered — pure linen may not be suitable without blockout protection.
               </p>
               <Button asChild variant="brass">
@@ -806,11 +806,11 @@ const SheerCurtainsPage = () => {
                 { label: "Linen-Look Polyester", desc: "Budget-friendly, low-maintenance, washable. Ideal for sun-facing windows." },
                 { label: "Open Weave", desc: "Chunky textures and 70s-inspired weaves making a design comeback in 2025." },
               ].map((item, i) => (
-                <div key={i} className="flex items-start gap-4 p-4 bg-background/70 backdrop-blur-sm border border-border rounded-sm hover:border-accent transition-colors">
+                <div key={i} className="flex items-start gap-4 p-4 bg-primary-foreground/10 border border-primary-foreground/20 rounded-sm hover:border-accent transition-colors">
                   <div className="w-2 h-2 rounded-full bg-accent mt-2 flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-foreground mb-1">{item.label}</p>
-                    <p className="text-sm text-muted-foreground">{item.desc}</p>
+                    <p className="font-medium text-primary-foreground mb-1">{item.label}</p>
+                    <p className="text-sm text-primary-foreground/70">{item.desc}</p>
                   </div>
                 </div>
               ))}
