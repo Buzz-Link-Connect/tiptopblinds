@@ -896,11 +896,9 @@ const SheerCurtainsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 13: STACKBACK ── */}
-      <DualImageSection
-        image1={recessedPelmet1}
-        image2={recessedPelmet2}
+      <AnimatedSection
+        imageUrl="/images/stackback-berwick.jpg"
         imagePosition="left"
-        caption="Stackback Planning • Berwick & Arbor Street"
       >
         <span className="label-uppercase block mb-4">Important to Know</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -929,9 +927,9 @@ const SheerCurtainsPage = () => {
           </ul>
         </div>
         <Button asChild variant="premiumOutline">
-          <Link to="/contact">Discuss Your Window Layout <ArrowRight className="w-4 h-4 ml-2" /></Link>
+          <Link to="/showroom">Discuss Your Window Layout <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── BLOCK 14: MIX & MATCH ── */}
       <DualImageSection
