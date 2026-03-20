@@ -110,13 +110,13 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center ${imagePosition === "left" ? "lg:flex-row-reverse" : ""}`}>
             {imagePosition === "left" && (
               <motion.div 
-                className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]"
+                className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-auto lg:min-h-[500px] bg-muted"
                 style={{ y }}
               >
                 <motion.img 
                   src={imageUrl} 
                   alt="" 
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   style={{ scale }}
                 />
                 <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
@@ -129,13 +129,13 @@ const AnimatedSection = ({
             </div>
             {imagePosition === "right" && (
               <motion.div 
-                className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]"
+                className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-auto lg:min-h-[500px] bg-muted"
                 style={{ y }}
               >
                 <motion.img 
                   src={imageUrl} 
                   alt="" 
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   style={{ scale }}
                 />
                 <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
