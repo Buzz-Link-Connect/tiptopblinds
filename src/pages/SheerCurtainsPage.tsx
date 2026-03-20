@@ -276,11 +276,11 @@ const VideoCarousel = () => {
   }, [emblaApi, onSelect]);
 
   return (
-    <div className="relative">
+    <div className="relative max-w-7xl mx-auto">
       <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex gap-6">
+        <div className="flex gap-4 md:gap-6">
           {videos.map((video) => (
-            <div key={video.videoId} className="flex-[0_0_100%] min-w-0 md:flex-[0_0_48%] lg:flex-[0_0_31.5%]">
+            <div key={video.videoId} className="flex-[0_0_92%] min-w-0 sm:flex-[0_0_70%] md:flex-[0_0_48%]">
               <VideoSection videoId={video.videoId} title={video.title} />
             </div>
           ))}
@@ -288,7 +288,7 @@ const VideoCarousel = () => {
       </div>
       <button
         onClick={() => emblaApi?.scrollPrev()}
-        className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-background shadow-md flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground transition-colors disabled:opacity-30"
+        className="absolute -left-3 md:-left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-background shadow-md flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground transition-colors disabled:opacity-30"
         disabled={!canScrollPrev}
         aria-label="Previous videos"
       >
@@ -296,7 +296,7 @@ const VideoCarousel = () => {
       </button>
       <button
         onClick={() => emblaApi?.scrollNext()}
-        className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-background shadow-md flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground transition-colors disabled:opacity-30"
+        className="absolute -right-3 md:-right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-background shadow-md flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground transition-colors disabled:opacity-30"
         disabled={!canScrollNext}
         aria-label="Next videos"
       >
