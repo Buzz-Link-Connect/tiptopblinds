@@ -453,10 +453,9 @@ const SheerCurtainsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 3: LINEN SHEER CURTAINS ── */}
-      <DualImageSection
+      <LinenCrossfadeSection
         image1={linenAlbertPark}
         image2={linenImg2735}
-        imagePosition="right"
         caption="Pure Linen Sheers • Albert Park"
       >
         <span className="label-uppercase block mb-4">Natural Luxury</span>
@@ -478,7 +477,7 @@ const SheerCurtainsPage = () => {
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </Button>
-      </DualImageSection>
+      </LinenCrossfadeSection>
 
       {/* ── BLOCK 4: LINEN BLEND CURTAINS ── */}
       <DualImageSection
