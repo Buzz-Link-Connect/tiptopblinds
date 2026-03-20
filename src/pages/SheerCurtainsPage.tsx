@@ -702,11 +702,10 @@ const SheerCurtainsPage = () => {
       </section>
 
       {/* ── BLOCK 7: HEADING STYLES ── */}
-      <DualImageSection
-        image1={headingSfold}
-        image2={headingPencil}
+      <AnimatedSection
+        imageUrl="/images/curtain-heading-ercildoune.jpg"
         imagePosition="right"
-        caption="Heading Styles • Melbourne Installations"
+        caption="Heading Styles • Ercildoune Project"
       >
         <span className="label-uppercase block mb-4">Beyond S-Fold</span>
         <h2 className="heading-section text-foreground mb-6">
