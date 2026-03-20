@@ -1025,16 +1025,11 @@ const SheerCurtainsPage = () => {
                 </ul>
               </div>
               <Button asChild variant="premium">
-                <Link to="/contact">Discuss Your Build <ArrowRight className="w-4 h-4 ml-2" /></Link>
+                <Link to="/showroom">Discuss Your Build <ArrowRight className="w-4 h-4 ml-2" /></Link>
               </Button>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="relative overflow-hidden rounded-sm aspect-[3/4]">
-                <img src={recessedPelmet2} alt="Recessed pelmet installation" className="w-full h-full object-cover" />
-              </div>
-              <div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-8">
-                <img src={recessedPelmet3} alt="Ceiling mount curtain track" className="w-full h-full object-cover" />
-              </div>
+            <div className="relative overflow-hidden rounded-sm">
+              <img src="/images/recessed-pelmets.jpg" alt="Recessed pelmet and ceiling mount track installation" className="w-full h-auto object-cover rounded-sm" />
             </div>
           </div>
         </div>
