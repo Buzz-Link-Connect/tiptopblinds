@@ -1155,7 +1155,7 @@ const SheerCurtainsPage = () => {
         <Button asChild variant="premiumOutline">
           <Link to="/contact">Discuss Your Windows <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
-      </AnimatedSection>
+      </DualImageSection>
 
       {/* ── BLOCK 22: BATHROOM SHEERS ── */}
       <DualImageSection
