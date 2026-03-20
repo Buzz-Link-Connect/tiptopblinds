@@ -1056,7 +1056,7 @@ const SheerCurtainsPage = () => {
         <Button asChild variant="premiumOutline">
           <Link to="/products/curtains">Explore Track Options <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── BLOCK 18: VOID CURTAINS ── */}
       <DualImageSection
