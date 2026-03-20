@@ -1036,9 +1036,8 @@ const SheerCurtainsPage = () => {
       </motion.section>
 
       {/* ── BLOCK 17: BLACK CURTAIN TRACKS ── */}
-      <DualImageSection
-        image1="/images/black-track-liberty.jpg"
-        image2="/images/black-track-wellington.jpg"
+      <AnimatedSection
+        imageUrl="/images/black-track-mount-eliza.jpg"
         imagePosition="right"
       >
         <span className="label-uppercase block mb-4">Designer Detail</span>
