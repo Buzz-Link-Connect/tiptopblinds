@@ -510,31 +510,49 @@ const SheerCurtainsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 3: LINEN SHEER CURTAINS ── */}
-      <LinenCrossfadeSection
-        image1={linenAlbertPark}
-        image2={linenImg2735}
-        caption="Pure Linen Sheers • Albert Park"
+      <motion.section
+        className="section-padding overflow-hidden"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
       >
-        <span className="label-uppercase block mb-4">Natural Luxury</span>
-        <h2 className="heading-section text-foreground mb-6">
-          Linen Sheer Curtains – A Natural Fibre Loved in <em className="italic">Melbourne Homes</em>
-        </h2>
-        <p className="text-body mb-6">
-          In 2025, pure linen is the most sought-after fabric for sheer curtains across Melbourne, favoured by interior designers, architects, and homeowners building or renovating. Linen curtains are made from natural flax fibres, offering a raw, organic beauty that no synthetic fabric can replicate. The soft crinkle and relaxed drape of linen give it a unique, lived-in look that linen lovers really appreciate — similar to how pure linen clothing naturally creases.
-        </p>
-        <p className="text-body mb-6">
-          Different linen fabrics vary in texture, weave, transparency, and how much they crease. Some styles come across more crushed and casual, while others hang more cleanly with only minimal creasing. Linen also lends itself beautifully to all heading styles, whether you're after S-fold linen curtains, pencil pleat linen sheers, or classic pinch pleat linen sheer curtains. Some of our favourite pure linen fabrics, on display in the Tiptop Blinds showroom, include James Dunlop Laconia Air, Warwick's Linea Portofino, and the divine, soft Warwick Tiamo.
-        </p>
-        <p className="text-body mb-8">
-          Because it's a natural fibre, linen costs more to produce than linen-look polyester or blended fabrics. We recommend pairing linen curtains with a motorised blockout roller blind or lining to protect them and extend their life, particularly on north- or west-facing windows in Melbourne where constant sun exposure can bleach the fabric.
-        </p>
-        <Button asChild variant="premiumOutline">
-          <Link to="/products/curtains">
-            View All Curtain Options
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
-      </LinenCrossfadeSection>
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div>
+              <span className="label-uppercase block mb-4">Natural Luxury</span>
+              <h2 className="heading-section text-foreground mb-6">
+                Linen Sheer Curtains – A Natural Fibre Loved in <em className="italic">Melbourne Homes</em>
+              </h2>
+              <p className="text-body mb-6">
+                In 2025, pure linen is the most sought-after fabric for sheer curtains across Melbourne, favoured by interior designers, architects, and homeowners building or renovating. Linen curtains are made from natural flax fibres, offering a raw, organic beauty that no synthetic fabric can replicate. The soft crinkle and relaxed drape of linen give it a unique, lived-in look that linen lovers really appreciate — similar to how pure linen clothing naturally creases.
+              </p>
+              <p className="text-body mb-6">
+                Different linen fabrics vary in texture, weave, transparency, and how much they crease. Some styles come across more crushed and casual, while others hang more cleanly with only minimal creasing. Linen also lends itself beautifully to all heading styles, whether you're after S-fold linen curtains, pencil pleat linen sheers, or classic pinch pleat linen sheer curtains. Some of our favourite pure linen fabrics, on display in the Tiptop Blinds showroom, include James Dunlop Laconia Air, Warwick's Linea Portofino, and the divine, soft Warwick Tiamo.
+              </p>
+              <p className="text-body mb-8">
+                Because it's a natural fibre, linen costs more to produce than linen-look polyester or blended fabrics. We recommend pairing linen curtains with a motorised blockout roller blind or lining to protect them and extend their life, particularly on north- or west-facing windows in Melbourne where constant sun exposure can bleach the fabric.
+              </p>
+              <Button asChild variant="premiumOutline">
+                <Link to="/products/curtains">
+                  View All Curtain Options
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
+            <div className="relative w-full aspect-[16/10] rounded-sm overflow-hidden">
+              <img
+                src="/images/linen-sheer-albert-park.jpg"
+                alt="Linen sheer curtains installation in Albert Park Melbourne home"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+                <p className="text-xs text-muted-foreground">Pure Linen Sheers • Albert Park</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.section>
 
       {/* ── BLOCK 4: LINEN BLEND CURTAINS ── */}
       <DualImageSection
