@@ -555,36 +555,52 @@ const SheerCurtainsPage = () => {
       </motion.section>
 
       {/* ── BLOCK 4: LINEN BLEND CURTAINS ── */}
-      <DualImageSection
-        image1={linenBlend1}
-        image2={linenBlend2}
-        imagePosition="left"
-        className="bg-secondary"
-        caption="Linen Blend Sheers • Melbourne"
+      <motion.section
+        className="section-padding overflow-hidden bg-secondary"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
       >
-        <span className="label-uppercase block mb-4">Best Value</span>
-        <h2 className="heading-section text-foreground mb-6">
-          Linen Blend Sheer Curtains – <em className="italic">The Most Popular Choice for Melbourne Interiors</em>
-        </h2>
-        <p className="text-body mb-6">
-          Linen blend fabrics are by far the most popular choice for sheer curtains at Tiptop Blinds, especially among Melbourne homeowners, designers, and architects looking to achieve a high-end, designer look at an affordable price. These fabrics offer the best of both worlds — the organic texture, natural crinkle, and sophistication of pure linen sheers, with the added benefit of durability, stability, and a more accessible price point.
-        </p>
-        <p className="text-body mb-6">
-          Customers can achieve the look of a linen S-fold curtain — including the soft drape, texture, natural crease and crinkle and depth of colour — without the maintenance concerns or higher cost of pure linen. Each linen blend fabric is different, with its own level of transparency, texture, softness, and crease.
-        </p>
-        <div className="bg-background p-6 rounded-sm mb-8">
-          <p className="text-sm font-medium text-foreground mb-2">Featured in our Clayton Showroom:</p>
-          <p className="text-muted-foreground text-sm">
-            Zepel's Allusion cascading from a cathedral-height angled ceiling with a deep 20cm hem — puddled to perfection. Available in 20+ colours, with Pearl, Sesame and Rattan being the most popular.
-          </p>
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div className="order-2 lg:order-1 relative w-full aspect-[4/3] md:aspect-[3/4] rounded-sm overflow-hidden">
+              <img
+                src="/images/linen-blend-liberty.jpg"
+                alt="Linen blend sheer curtains in Melbourne interior"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+                <p className="text-xs text-muted-foreground">Linen Blend Sheers • Melbourne</p>
+              </div>
+            </div>
+            <div className="order-1 lg:order-2">
+              <span className="label-uppercase block mb-4">Best Value</span>
+              <h2 className="heading-section text-foreground mb-6">
+                Linen Blend Sheer Curtains – <em className="italic">The Most Popular Choice for Melbourne Interiors</em>
+              </h2>
+              <p className="text-body mb-6">
+                Linen blend fabrics are by far the most popular choice for sheer curtains at Tiptop Blinds, especially among Melbourne homeowners, designers, and architects looking to achieve a high-end, designer look at an affordable price. These fabrics offer the best of both worlds — the organic texture, natural crinkle, and sophistication of pure linen sheers, with the added benefit of durability, stability, and a more accessible price point.
+              </p>
+              <p className="text-body mb-6">
+                Customers can achieve the look of a linen S-fold curtain — including the soft drape, texture, natural crease and crinkle and depth of colour — without the maintenance concerns or higher cost of pure linen. Each linen blend fabric is different, with its own level of transparency, texture, softness, and crease.
+              </p>
+              <div className="bg-background p-6 rounded-sm mb-8">
+                <p className="text-sm font-medium text-foreground mb-2">Featured in our Clayton Showroom:</p>
+                <p className="text-muted-foreground text-sm">
+                  Zepel's Allusion cascading from a cathedral-height angled ceiling with a deep 20cm hem — puddled to perfection. Available in 20+ colours, with Pearl, Sesame and Rattan being the most popular.
+                </p>
+              </div>
+              <Button asChild variant="premium">
+                <Link to="/contact">
+                  Get a Free Quote
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </div>
+          </div>
         </div>
-        <Button asChild variant="premium">
-          <Link to="/contact">
-            Get a Free Quote
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
-      </DualImageSection>
+      </motion.section>
 
       {/* ── BLOCK 5: LINEN-LOOK POLYESTER ── */}
       <AnimatedSection
