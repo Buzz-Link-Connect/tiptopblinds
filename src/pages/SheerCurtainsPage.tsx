@@ -1185,6 +1185,7 @@ const SheerCurtainsPage = () => {
         imageUrl={commercialSheers}
         imagePosition="right"
         caption="Commercial Sheers • Melbourne"
+        className="bg-secondary"
       >
         <span className="label-uppercase block mb-4">Commercial Projects</span>
         <h2 className="heading-section text-foreground mb-6">
