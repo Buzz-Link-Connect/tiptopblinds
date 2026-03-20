@@ -1133,11 +1133,11 @@ const SheerCurtainsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 21: BAY & BOX WINDOWS ── */}
-      <AnimatedSection
-        imageUrl={bayWindow1}
+      <DualImageSection
+        image1="/images/bay-stkilda.jpg"
+        image2="/images/bay-box-window.jpg"
         imagePosition="right"
         className="bg-secondary"
-        caption="Bay & Box Windows • St Kilda East"
       >
         <span className="label-uppercase block mb-4">Heritage & Classic Homes</span>
         <h2 className="heading-section text-foreground mb-6">
