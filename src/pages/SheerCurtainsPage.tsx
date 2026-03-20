@@ -754,7 +754,7 @@ const SheerCurtainsPage = () => {
           </p>
         </div>
         <Button asChild variant="premiumOutline">
-          <Link to="/contact">Visit Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
+          <Link to="/showroom">Visit Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
       </DualImageSection>
 
