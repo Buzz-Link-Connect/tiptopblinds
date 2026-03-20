@@ -872,12 +872,10 @@ const SheerCurtainsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 12: DECORATIVE RODS ── */}
-      <DualImageSection
-        image1={decorativeRods2}
-        image2={headingPencil}
+      <AnimatedSection
+        imageUrl="/images/designer-sheer-rods.jpg"
         imagePosition="right"
         className="bg-secondary"
-        caption="Decorative Curtain Rods • Melbourne"
       >
         <span className="label-uppercase block mb-4">Designer Hardware</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -895,7 +893,7 @@ const SheerCurtainsPage = () => {
         <Button asChild variant="premium">
           <Link to="/contact">Visit Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── BLOCK 13: STACKBACK ── */}
       <DualImageSection
