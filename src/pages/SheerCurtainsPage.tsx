@@ -846,8 +846,9 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 11: SHEERS + BLOCKOUT ROLLER BLINDS ── */}
       <AnimatedSection
-        imageUrl="/images/sheer-blockout-roller-mount-eliza.jpg"
+        imageUrl={blockoutCurtains1}
         imagePosition="left"
+        caption="Sheers & Blockout Rollers • Mount Eliza"
       >
         <span className="label-uppercase block mb-4">Melbourne's Favourite Combo</span>
         <h2 className="heading-section text-foreground mb-6">
