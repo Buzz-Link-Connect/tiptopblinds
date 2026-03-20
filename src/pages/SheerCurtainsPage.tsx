@@ -965,9 +965,8 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 15: CATHEDRAL CEILINGS ── */}
       <AnimatedSection
-        imageUrl={recessedPelmet1}
+        imageUrl="/images/cathedral-ceilings.jpg"
         imagePosition="left"
-        caption="Cathedral Ceiling Sheers • Ercildoune"
       >
         <span className="label-uppercase block mb-4">Architectural Spaces</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -983,7 +982,7 @@ const SheerCurtainsPage = () => {
           A stunning example of this treatment can be viewed at our Clayton showroom, where a fixed white linen S-fold sheer curtain is installed above the reception desk on a raked ceiling — an elegant solution for a challenging architectural feature.
         </p>
         <Button asChild variant="premiumOutline">
-          <Link to="/contact">View Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
+          <Link to="/showroom">View Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
       </AnimatedSection>
 
