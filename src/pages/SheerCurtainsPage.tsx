@@ -727,7 +727,7 @@ const SheerCurtainsPage = () => {
           ))}
         </div>
         <Button asChild variant="premium">
-          <Link to="/contact">
+          <Link to="/products/curtains">
             Discuss Your Style Options
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
