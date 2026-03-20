@@ -891,7 +891,7 @@ const SheerCurtainsPage = () => {
           At Tiptop Blinds, you can choose from single or double decorative curtain rods, so it's easy to layer sheer curtains with blockouts. The Vanda range of decorative rods, known for their quality and design, is on display in our Clayton showroom.
         </p>
         <Button asChild variant="premium">
-          <Link to="/contact">Visit Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
+          <Link to="/products/curtains">View All Curtains <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
       </AnimatedSection>
 
