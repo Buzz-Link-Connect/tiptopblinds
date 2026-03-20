@@ -547,7 +547,7 @@ const SheerCurtainsPage = () => {
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
-                <p className="text-xs text-muted-foreground">Pure Linen Sheers • Albert Park</p>
+                <p className="text-xs text-muted-foreground">Linen Sheer Curtains – Laconia Air for Empire Interiors in Albert Park</p>
               </div>
             </div>
           </div>
