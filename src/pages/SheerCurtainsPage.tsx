@@ -1081,7 +1081,7 @@ const SheerCurtainsPage = () => {
           Access is another important consideration — we are well prepared with scaffolds available for hire. Because no sheer curtain fabric is manufactured wide enough for such long drops, expect to see vertical French seams in your void curtains. When done well, they blend beautifully and add to the tailored, luxurious finish.
         </p>
         <Button asChild variant="premium">
-          <Link to="/contact">Plan Your Void Curtains <ArrowRight className="w-4 h-4 ml-2" /></Link>
+          <Link to="/showroom">Plan Your Void Curtains <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
       </DualImageSection>
 
