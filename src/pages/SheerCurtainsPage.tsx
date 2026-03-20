@@ -604,9 +604,9 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 5: LINEN-LOOK POLYESTER ── */}
       <AnimatedSection
-        imageUrl={linenLookMolesworth}
+        imageUrl="/images/linen-look-berwick.jpg"
         imagePosition="right"
-        caption="Linen-Look Polyester • Molesworth Project"
+        caption="Linen-Look Polyester • Berwick Project"
       >
         <span className="label-uppercase block mb-4">Affordable Elegance</span>
         <h2 className="heading-section text-foreground mb-6">
