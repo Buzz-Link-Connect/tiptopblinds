@@ -188,7 +188,7 @@ const DualImageSection = ({
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   const renderImages = () => (
     <div className="grid grid-cols-2 gap-4">
