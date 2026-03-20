@@ -234,7 +234,64 @@ const DualImageSection = ({
   );
 };
 
-// Video embed component
+// Crossfade section - single horizontal image that alternates between two images
+const LinenCrossfadeSection = ({
+  children,
+  image1,
+  image2,
+  caption,
+}: {
+  children: React.ReactNode;
+  image1: string;
+  image2: string;
+  caption?: string;
+}) => {
+  const [showFirst, setShowFirst] = useState(true);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setShowFirst((prev) => !prev);
+    }, 7000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <motion.section
+      ref={ref}
+      className="section-padding overflow-hidden"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8 }}
+    >
+      <div className="container mx-auto px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div>{children}</div>
+          <div className="relative w-full aspect-[16/10] rounded-sm overflow-hidden">
+            <img
+              src={image1}
+              alt="Linen sheer curtains installation"
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${showFirst ? 'opacity-100' : 'opacity-0'}`}
+            />
+            <img
+              src={image2}
+              alt="Linen sheer curtains detail"
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${showFirst ? 'opacity-0' : 'opacity-100'}`}
+            />
+            {caption && (
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
+                <p className="text-xs text-muted-foreground">{caption}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.section>
+  );
+};
+
+
 const VideoSection = ({ 
   videoId, title, className = "" 
 }: { videoId: string; title: string; className?: string }) => (
@@ -453,10 +510,9 @@ const SheerCurtainsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 3: LINEN SHEER CURTAINS ── */}
-      <DualImageSection
+      <LinenCrossfadeSection
         image1={linenAlbertPark}
         image2={linenImg2735}
-        imagePosition="right"
         caption="Pure Linen Sheers • Albert Park"
       >
         <span className="label-uppercase block mb-4">Natural Luxury</span>
@@ -478,7 +534,7 @@ const SheerCurtainsPage = () => {
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </Button>
-      </DualImageSection>
+      </LinenCrossfadeSection>
 
       {/* ── BLOCK 4: LINEN BLEND CURTAINS ── */}
       <DualImageSection
