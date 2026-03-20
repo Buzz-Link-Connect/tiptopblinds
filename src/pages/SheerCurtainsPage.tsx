@@ -736,11 +736,12 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 8: HEM OPTIONS ── */}
       <DualImageSection
-        image1={hemLiberty}
-        image2={linenBlendSheers}
+        image1="/images/hem-hawthorn-puddled.jpg"
+        image2="/images/hem-clyde-north-floor.jpg"
         imagePosition="left"
         className="bg-secondary"
-        caption="Hem Finishes • Melbourne Installations"
+        caption1="Puddled curtains for Studio Mira in Hawthorn"
+        caption2="Curtains touching the floor in Clyde North"
       >
         <span className="label-uppercase block mb-4">The Perfect Finish</span>
         <h2 className="heading-section text-foreground mb-6">
