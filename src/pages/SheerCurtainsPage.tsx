@@ -537,7 +537,7 @@ const SheerCurtainsPage = () => {
                 </Link>
               </Button>
             </div>
-            <div className="relative w-full aspect-[4/5] md:aspect-[3/4] rounded-sm overflow-hidden">
+            <div className="relative w-full aspect-[4/3] md:aspect-[3/4] rounded-sm overflow-hidden">
               <img
                 src="/images/linen-sheer-albert-park.jpg"
                 alt="Linen sheer curtains installation in Albert Park Melbourne home"
