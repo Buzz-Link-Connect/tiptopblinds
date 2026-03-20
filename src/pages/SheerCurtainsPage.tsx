@@ -732,7 +732,7 @@ const SheerCurtainsPage = () => {
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </Button>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── BLOCK 8: HEM OPTIONS ── */}
       <DualImageSection
