@@ -116,7 +116,7 @@ const AnimatedSection = ({
                 <motion.img 
                   src={imageUrl} 
                   alt="" 
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-cover"
                   style={{ scale }}
                 />
                 <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
