@@ -53,7 +53,7 @@ const Footer = () => {
               Quick Links
             </h4>
             <ul className="space-y-3">
-              {["About Us", "Our Products", "Gallery", "Blog", "Testimonials", "Contact"].map(
+              {["About Us", "Our Products", "Gallery", "Projects", "Blog", "Testimonials", "Contact"].map(
                 (link) => (
                   <li key={link}>
                     <Link

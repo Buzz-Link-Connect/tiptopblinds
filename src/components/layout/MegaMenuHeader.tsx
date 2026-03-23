@@ -9,6 +9,7 @@ import logo from "@/assets/logo.png";
 const topNavLinks = [
   { name: "About Us", path: "/about" },
   { name: "Gallery", path: "/gallery" },
+  { name: "Projects", path: "/projects" },
   { name: "Service Areas", path: "/service-areas" },
   { name: "Testimonials", path: "/testimonials" },
   { name: "Showroom", path: "/showroom", highlight: true },
