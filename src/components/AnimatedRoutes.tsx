@@ -39,6 +39,9 @@ const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Showroom = lazy(() => import("@/pages/Showroom"));
+const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
+const CommercialProjectsPage = lazy(() => import("@/pages/CommercialProjectsPage"));
+const ResidentialProjectsPage = lazy(() => import("@/pages/ResidentialProjectsPage"));
 
 const LazyPage = ({ children }: { children: React.ReactNode }) => (
   <PageTransition>
