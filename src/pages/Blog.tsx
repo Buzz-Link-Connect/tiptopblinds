@@ -37,9 +37,16 @@ const Blog = () => {
 
   const filteredPosts = useMemo(() => {
     const posts = blogPosts.slice(1);
-    if (!activeCategory) return posts;
-    return posts.filter(post => post.category === activeCategory);
-  }, [activeCategory]);
+    const query = searchQuery.toLowerCase().trim();
+    return posts.filter(post => {
+      const matchesCategory = !activeCategory || post.category === activeCategory;
+      const matchesSearch = !query || 
+        post.title.toLowerCase().includes(query) || 
+        post.excerpt.toLowerCase().includes(query) ||
+        post.content.toLowerCase().includes(query);
+      return matchesCategory && matchesSearch;
+    });
+  }, [activeCategory, searchQuery]);
 
   return (
     <Layout>
