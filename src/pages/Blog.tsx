@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, Clock, User } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import LazyImage from "@/components/LazyImage";
 import { blogPosts, getAllCategories } from "@/data/blogPosts";
 
 const Blog = () => {
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+
   useEffect(() => {
     document.title = "Blog | Window Furnishing Tips & Guides | Tip Top Blinds";
     
@@ -17,7 +19,6 @@ const Blog = () => {
       );
     }
 
-    // Update OG tags
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) {
       ogTitle.setAttribute('content', 'Blog | Window Furnishing Tips & Guides | Tip Top Blinds');
@@ -31,7 +32,12 @@ const Blog = () => {
 
   const categories = getAllCategories();
   const featuredPost = blogPosts[0];
-  const remainingPosts = blogPosts.slice(1);
+
+  const filteredPosts = useMemo(() => {
+    const posts = blogPosts.slice(1);
+    if (!activeCategory) return posts;
+    return posts.filter(post => post.category === activeCategory);
+  }, [activeCategory]);
 
   return (
     <Layout>
@@ -101,15 +107,26 @@ const Blog = () => {
         </div>
       </section>
 
-      {/* Categories */}
+      {/* Categories Filter */}
       <section className="py-8">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="flex flex-wrap gap-3 justify-center">
-            <Button variant="premiumOutline" size="sm" className="bg-accent text-accent-foreground">
+            <Button 
+              variant="premiumOutline" 
+              size="sm" 
+              className={!activeCategory ? "bg-accent text-accent-foreground" : ""}
+              onClick={() => setActiveCategory(null)}
+            >
               All Posts
             </Button>
             {categories.map((category) => (
-              <Button key={category} variant="premiumOutline" size="sm">
+              <Button 
+                key={category} 
+                variant="premiumOutline" 
+                size="sm"
+                className={activeCategory === category ? "bg-accent text-accent-foreground" : ""}
+                onClick={() => setActiveCategory(category)}
+              >
                 {category}
               </Button>
             ))}
@@ -120,41 +137,45 @@ const Blog = () => {
       {/* All Posts */}
       <section className="section-padding">
         <div className="container mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {remainingPosts.map((post) => (
-              <Link 
-                key={post.slug}
-                to={`/blog/${post.slug}`}
-                className="group bg-secondary rounded-sm overflow-hidden"
-              >
-                <div className="aspect-video bg-muted overflow-hidden">
-                  <LazyImage 
-                    src={post.image} 
-                    alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    placeholderClassName="w-full h-full"
-                  />
-                </div>
-                <div className="p-6">
-                  <span className="label-uppercase text-accent text-xs">{post.category}</span>
-                  <h3 className="font-serif text-lg font-medium text-foreground mt-2 mb-3 group-hover:text-accent transition-colors">
-                    {post.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                    {post.excerpt}
-                  </p>
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>{new Date(post.publishedAt).toLocaleDateString('en-AU', { 
-                      day: 'numeric', 
-                      month: 'short', 
-                      year: 'numeric' 
-                    })}</span>
-                    <span>{post.readTime} min read</span>
+          {filteredPosts.length === 0 ? (
+            <p className="text-center text-muted-foreground py-12">No posts found in this category.</p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredPosts.map((post) => (
+                <Link 
+                  key={post.slug}
+                  to={`/blog/${post.slug}`}
+                  className="group bg-secondary rounded-sm overflow-hidden"
+                >
+                  <div className="aspect-video bg-muted overflow-hidden">
+                    <LazyImage 
+                      src={post.image} 
+                      alt={post.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      placeholderClassName="w-full h-full"
+                    />
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+                  <div className="p-6">
+                    <span className="label-uppercase text-accent text-xs">{post.category}</span>
+                    <h3 className="font-serif text-lg font-medium text-foreground mt-2 mb-3 group-hover:text-accent transition-colors">
+                      {post.title}
+                    </h3>
+                    <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+                      {post.excerpt}
+                    </p>
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <span>{new Date(post.publishedAt).toLocaleDateString('en-AU', { 
+                        day: 'numeric', 
+                        month: 'short', 
+                        year: 'numeric' 
+                      })}</span>
+                      <span>{post.readTime} min read</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
