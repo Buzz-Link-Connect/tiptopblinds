@@ -1,34 +1,20 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import LazyImage from "@/components/LazyImage";
 import Lightbox from "@/components/Lightbox";
-import blindsImage from "@/assets/blinds-living.jpg";
-import curtainsImage from "@/assets/curtains-dining.jpg";
-import shuttersImage from "@/assets/shutters-bedroom.jpg";
-import awningsImage from "@/assets/awnings-outdoor.jpg";
-import heroImage from "@/assets/hero-living-room.jpg";
-
-const galleryImages = [
-  { src: heroImage, alt: "Luxury living room with sheer curtains", category: "Curtains" },
-  { src: blindsImage, alt: "Modern living room with roller blinds", category: "Blinds" },
-  { src: curtainsImage, alt: "Elegant dining room with drapes", category: "Curtains" },
-  { src: shuttersImage, alt: "Bedroom with plantation shutters", category: "Shutters" },
-  { src: awningsImage, alt: "Outdoor patio with awning", category: "Awnings" },
-  { src: heroImage, alt: "Contemporary home interior", category: "Curtains" },
-];
-
-const categories = ["All", "Blinds", "Curtains", "Shutters", "Awnings"];
+import { galleryImages, galleryCategories } from "@/data/galleryImages";
 
 const Gallery = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
-  const filteredImages = activeCategory === "All" 
-    ? galleryImages 
-    : galleryImages.filter(img => img.category === activeCategory);
+  const filteredImages = useMemo(() => {
+    if (activeCategory === "All") return galleryImages;
+    return galleryImages.filter(img => img.category === activeCategory);
+  }, [activeCategory]);
 
   return (
     <Layout>
@@ -41,7 +27,7 @@ const Gallery = () => {
           </h1>
           <p className="text-body-lg max-w-2xl mx-auto">
             Explore our collection of completed projects and discover how we've 
-            transformed homes across Sydney with beautiful window furnishings.
+            transformed homes across Melbourne with beautiful window furnishings.
           </p>
         </div>
       </section>
@@ -50,10 +36,13 @@ const Gallery = () => {
       <section className="py-8 border-b border-border">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="flex flex-wrap justify-center gap-2">
-            {categories.map((category) => (
+            {galleryCategories.map((category) => (
               <button
                 key={category}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => {
+                  setActiveCategory(category);
+                  setSelectedImage(null);
+                }}
                 className={`px-6 py-2 text-sm font-medium rounded-sm transition-colors ${
                   activeCategory === category
                     ? "bg-primary text-primary-foreground"
@@ -73,7 +62,7 @@ const Gallery = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredImages.map((image, index) => (
               <button
-                key={index}
+                key={`${image.category}-${index}`}
                 onClick={() => setSelectedImage(index)}
                 className="group relative aspect-[4/3] overflow-hidden rounded-sm cursor-pointer"
               >
