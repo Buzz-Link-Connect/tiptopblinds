@@ -163,7 +163,7 @@ const Blog = () => {
       <section className="section-padding">
         <div className="container mx-auto px-6 lg:px-8">
           {filteredPosts.length === 0 ? (
-            <p className="text-center text-muted-foreground py-12">No posts found in this category.</p>
+            <p className="text-center text-muted-foreground py-12">No posts found. Try adjusting your search or category filter.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredPosts.map((post) => (
