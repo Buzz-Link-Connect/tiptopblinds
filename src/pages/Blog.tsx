@@ -1,13 +1,15 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Calendar, Clock, User } from "lucide-react";
+import { ArrowRight, Calendar, Clock, User, Search } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import LazyImage from "@/components/LazyImage";
 import { blogPosts, getAllCategories } from "@/data/blogPosts";
 
 const Blog = () => {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     document.title = "Blog | Window Furnishing Tips & Guides | Tip Top Blinds";
@@ -35,9 +37,16 @@ const Blog = () => {
 
   const filteredPosts = useMemo(() => {
     const posts = blogPosts.slice(1);
-    if (!activeCategory) return posts;
-    return posts.filter(post => post.category === activeCategory);
-  }, [activeCategory]);
+    const query = searchQuery.toLowerCase().trim();
+    return posts.filter(post => {
+      const matchesCategory = !activeCategory || post.category === activeCategory;
+      const matchesSearch = !query || 
+        post.title.toLowerCase().includes(query) || 
+        post.excerpt.toLowerCase().includes(query) ||
+        post.content.toLowerCase().includes(query);
+      return matchesCategory && matchesSearch;
+    });
+  }, [activeCategory, searchQuery]);
 
   return (
     <Layout>
@@ -107,6 +116,22 @@ const Blog = () => {
         </div>
       </section>
 
+      {/* Search Bar */}
+      <section className="pt-12 pb-4">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="max-w-xl mx-auto relative">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            <Input
+              type="text"
+              placeholder="Search articles by title or content..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-12 h-12 text-base rounded-sm border-border"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Categories Filter */}
       <section className="py-8">
         <div className="container mx-auto px-6 lg:px-8">
@@ -138,7 +163,7 @@ const Blog = () => {
       <section className="section-padding">
         <div className="container mx-auto px-6 lg:px-8">
           {filteredPosts.length === 0 ? (
-            <p className="text-center text-muted-foreground py-12">No posts found in this category.</p>
+            <p className="text-center text-muted-foreground py-12">No posts found. Try adjusting your search or category filter.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredPosts.map((post) => (
