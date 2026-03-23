@@ -1,103 +1,72 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Truck, Clock, Shield, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 const HeroSection = () => {
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+
   return (
-    <section className="relative min-h-[90vh] flex items-end pb-20 overflow-hidden">
-      {/* Background Video */}
-      <div className="absolute inset-0 bg-background">
-        <div className="absolute inset-0 overflow-hidden">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto object-cover"
-            ref={(el) => { if (el) el.playbackRate = 0.75; }}
-          >
-            <source src="/videos/hero-banner.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="container relative z-10 mx-auto px-6 lg:px-8">
-        <div className="max-w-xl">
-          <motion.h1 
-            className="text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-5 leading-[1.1] drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-          >
-            Blinds, Curtains & Shutters — Made for Your Home.
-          </motion.h1>
-          
-          <motion.p 
-            className="text-base md:text-lg text-white/85 mb-8 max-w-md leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-          >
-            We measure, make and install — so you don't have to worry about a thing.
-          </motion.p>
-
-          <motion.div 
-            className="flex flex-col sm:flex-row gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.7 }}
-          >
-            <Button asChild variant="premium" size="xl">
-              <Link to="/contact">
-                Free Measure & Quote
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
-            </Button>
-            <Button asChild variant="premiumOutline" size="xl">
-              <Link to="/products">Our Range</Link>
-            </Button>
-          </motion.div>
-
-          <motion.div 
-            className="flex flex-wrap gap-6 mt-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.9 }}
-          >
-            {[
-              { icon: Truck, text: "Free Installation" },
-              { icon: Clock, text: "70+ Years Experience" },
-              { icon: Shield, text: "5 Year Warranty" },
-              { icon: Award, text: "Australian Made" },
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-2 text-white/80">
-                <Icon className="w-4 h-4" />
-                <span className="text-sm font-medium drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]">{text}</span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: [0, 10, 0] }}
-        transition={{ 
-          opacity: { duration: 0.5, delay: 1.2 },
-          y: { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
-        }}
+    <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
+      <motion.div
+        className="absolute inset-0"
+        initial={{ scale: 1.08 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}
+        style={{ scale: heroScale }}
       >
-        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
-          <motion.div 
-            className="w-1 h-2 bg-white/50 rounded-full"
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </div>
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto object-cover"
+          ref={(el) => { if (el) el.playbackRate = 0.75; }}
+        >
+          <source src="/videos/hero-banner.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-black/20" />
+      </motion.div>
+
+      <motion.div
+        className="relative z-10 text-center"
+        style={{ opacity: heroOpacity }}
+      >
+        <motion.h1
+          className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase"
+          initial={{ opacity: 0, letterSpacing: "0.35em" }}
+          animate={{ opacity: 1, letterSpacing: "0.2em" }}
+          transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+        >
+          Blinds, Curtains & Shutters
+        </motion.h1>
+        <motion.p
+          className="text-sm md:text-base text-white/70 tracking-[0.15em] uppercase mt-4"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.8, ease: "easeOut" }}
+        >
+          Made for Your Home
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1.2, ease: "easeOut" }}
+          className="mt-8"
+        >
+          <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
+            <Link to="/contact">
+              Book Consult
+            </Link>
+          </Button>
+        </motion.div>
       </motion.div>
     </section>
   );
