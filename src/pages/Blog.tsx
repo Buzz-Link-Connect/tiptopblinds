@@ -116,6 +116,22 @@ const Blog = () => {
         </div>
       </section>
 
+      {/* Search Bar */}
+      <section className="pt-12 pb-4">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="max-w-xl mx-auto relative">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            <Input
+              type="text"
+              placeholder="Search articles by title or content..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-12 h-12 text-base rounded-sm border-border"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Categories Filter */}
       <section className="py-8">
         <div className="container mx-auto px-6 lg:px-8">
