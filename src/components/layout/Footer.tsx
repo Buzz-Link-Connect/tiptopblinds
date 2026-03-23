@@ -87,6 +87,27 @@ const Footer = () => {
                 )
               )}
             </ul>
+
+            <h4 className="text-sm font-semibold tracking-wider uppercase mt-8 mb-6">
+              Projects
+            </h4>
+            <ul className="space-y-3">
+              <li>
+                <Link to="/projects" className="text-primary-foreground/70 text-sm hover:text-accent transition-colors">
+                  All Projects
+                </Link>
+              </li>
+              <li>
+                <Link to="/projects/commercial" className="text-primary-foreground/70 text-sm hover:text-accent transition-colors">
+                  Commercial Projects
+                </Link>
+              </li>
+              <li>
+                <Link to="/projects/residential" className="text-primary-foreground/70 text-sm hover:text-accent transition-colors">
+                  Residential Projects
+                </Link>
+              </li>
+            </ul>
           </div>
 
           {/* Contact */}
