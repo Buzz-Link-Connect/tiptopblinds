@@ -13,11 +13,11 @@ const BlogPost = () => {
   useEffect(() => {
     if (!post) return;
 
-    document.title = `${post.title} | Tip Top Blinds Blog`;
+    document.title = post.metaTitle || `${post.title} | Tip Top Blinds Blog`;
     
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', post.excerpt);
+      metaDescription.setAttribute('content', post.metaDescription || post.excerpt);
     }
 
     // Update OG tags
