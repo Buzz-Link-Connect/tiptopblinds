@@ -11,6 +11,14 @@ const Gallery = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: galleryImages.length };
+    galleryCategories.forEach(cat => {
+      if (cat !== "All") counts[cat] = galleryImages.filter(img => img.category === cat).length;
+    });
+    return counts;
+  }, []);
+
   const filteredImages = useMemo(() => {
     if (activeCategory === "All") return galleryImages;
     return galleryImages.filter(img => img.category === activeCategory);
@@ -50,6 +58,13 @@ const Gallery = () => {
                 }`}
               >
                 {category}
+                <span className={`ml-1.5 text-xs rounded-full px-1.5 py-0.5 ${
+                  activeCategory === category
+                    ? "bg-primary-foreground/20 text-primary-foreground"
+                    : "bg-muted text-muted-foreground"
+                }`}>
+                  {categoryCounts[category]}
+                </span>
               </button>
             ))}
           </div>
