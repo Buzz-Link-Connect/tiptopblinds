@@ -6,6 +6,7 @@ import FeaturedVideoSection from "@/components/home/FeaturedVideoSection";
 import ShowroomSection from "@/components/home/ShowroomSection";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
+import RecentBlogPosts from "@/components/home/RecentBlogPosts";
 import CTASection from "@/components/home/CTASection";
 import AwningsOfferPopup from "@/components/AwningsOfferPopup";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
@@ -20,6 +21,7 @@ const Index = () => {
       <ShowroomSection />
       <WhyChooseUs />
       <TestimonialsSection />
+      <RecentBlogPosts />
       <CTASection />
       <AwningsOfferPopup />
       <ExitIntentPopup />
