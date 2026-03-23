@@ -87,6 +87,9 @@ const AnimatedRoutes = () => {
           <Route path="/testimonials" element={<LazyPage><Testimonials /></LazyPage>} />
           <Route path="/contact" element={<LazyPage><Contact /></LazyPage>} />
           <Route path="/showroom" element={<LazyPage><Showroom /></LazyPage>} />
+          <Route path="/projects" element={<LazyPage><ProjectsPage /></LazyPage>} />
+          <Route path="/projects/commercial" element={<LazyPage><CommercialProjectsPage /></LazyPage>} />
+          <Route path="/projects/residential" element={<LazyPage><ResidentialProjectsPage /></LazyPage>} />
           <Route path="/service-areas" element={<LazyPage><ServiceAreas /></LazyPage>} />
           <Route path="/service-areas/:suburb" element={<LazyPage><SuburbPage /></LazyPage>} />
           <Route path="/service-areas/:suburb/:product" element={<LazyPage><SuburbProductPage /></LazyPage>} />
