@@ -10,12 +10,28 @@
   <url><loc>https://tiptopblinds.com.au/service-areas</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://tiptopblinds.com.au/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 
-  <!-- Blog Posts -->
-  <url><loc>https://tiptopblinds.com.au/blog/how-to-choose-the-right-blinds-for-your-home</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://tiptopblinds.com.au/blog/plantation-shutters-worth-the-investment</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://tiptopblinds.com.au/blog/motorised-blinds-smart-home-guide</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://tiptopblinds.com.au/blog/curtains-vs-blinds-which-is-better</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://tiptopblinds.com.au/blog/outdoor-blinds-extend-living-space</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- Blog Posts (21 posts) -->
+  <url><loc>https://tiptopblinds.com.au/blog/top-materials-for-roller-blinds-that-last-through-daily-wear</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/discover-the-benefits-of-blockout-roller-blinds-melbourne</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/discover-the-innovative-features-of-motorised-roller-blinds</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/ultimate-light-control-top-sheer-roller-blinds-options</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/patio-awnings-vs-pergola-blinds</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/top-benefits-of-outdoor-window-awnings-for-melbourne-homes</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/translucent-blinds-the-fine-balance-between-light-and-privacy</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/spring-into-alfresco-living-with-outdoor-awnings-more</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/beyond-the-shade-awnings-that-redefine-outdoor-living</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/sheer-blinds-for-enhancing-natural-light</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/why-blackout-blinds-are-your-best-bet-for-rest</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/energy-saving-window-treatments-for-maximum-heat-retention</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/thermal-insulation-how-blinds-and-curtains-enhance-efficiency</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/window-treatment-trends-elevate-your-home-decor</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/smart-living-transform-your-home-with-motorised-window-treatments</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/maximizing-outdoor-living-the-alfresco-zip-screen-revolution</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/transforming-light-the-art-and-science-behind-tiptop-blinds</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/what-are-the-popular-options-for-blinds</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/choosing-the-right-blinds</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/blog/transform-your-bathroom-shutters</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <!-- Product Categories -->
   <url><loc>https://tiptopblinds.com.au/products/blinds</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
