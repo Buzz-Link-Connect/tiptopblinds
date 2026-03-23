@@ -58,6 +58,13 @@ const Gallery = () => {
                 }`}
               >
                 {category}
+                <span className={`ml-1.5 text-xs rounded-full px-1.5 py-0.5 ${
+                  activeCategory === category
+                    ? "bg-primary-foreground/20 text-primary-foreground"
+                    : "bg-muted text-muted-foreground"
+                }`}>
+                  {categoryCounts[category]}
+                </span>
               </button>
             ))}
           </div>
