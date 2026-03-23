@@ -9,6 +9,7 @@ import { blogPosts, getAllCategories } from "@/data/blogPosts";
 
 const Blog = () => {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     document.title = "Blog | Window Furnishing Tips & Guides | Tip Top Blinds";
