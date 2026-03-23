@@ -1,5 +1,5 @@
 import { Link, useParams, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Calendar, Clock, User, Facebook, Linkedin, Twitter } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Clock, User, Share2 } from "lucide-react";
 import { useEffect } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
