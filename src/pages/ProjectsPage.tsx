@@ -6,17 +6,18 @@ import { Button } from "@/components/ui/button";
 import LazyImage from "@/components/LazyImage";
 
 const ProjectsPage = () => {
+  useEffect(() => {
+    document.title = "Projects | Commercial & Residential Window Furnishings Melbourne | Tiptop Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Explore Tiptop Blinds' commercial and residential window furnishing projects across Melbourne. From cafes and schools to luxury homes, see our expert installations.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Projects | Commercial & Residential Window Furnishings Melbourne");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Explore Tiptop Blinds' commercial and residential window furnishing projects across Melbourne.");
+  }, []);
+
   return (
     <Layout>
-      <Helmet>
-        <title>Projects | Commercial & Residential Window Furnishings Melbourne | Tiptop Blinds</title>
-        <meta name="description" content="Explore Tiptop Blinds' commercial and residential window furnishing projects across Melbourne. From cafes and schools to luxury homes, see our expert installations." />
-        <link rel="canonical" href="https://tiptopblinds.lovable.app/projects" />
-        <meta property="og:title" content="Projects | Commercial & Residential Window Furnishings Melbourne" />
-        <meta property="og:description" content="Explore Tiptop Blinds' commercial and residential window furnishing projects across Melbourne." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://tiptopblinds.lovable.app/projects" />
-      </Helmet>
 
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">

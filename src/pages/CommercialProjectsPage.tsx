@@ -55,17 +55,18 @@ const commercialProjects: Project[] = [
 ];
 
 const CommercialProjectsPage = () => {
+  useEffect(() => {
+    document.title = "Commercial Projects | Window Furnishings for Businesses Melbourne | Tiptop Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Explore Tiptop Blinds' commercial window furnishing projects including cafes, schools, hospitals, universities and apartment complexes across Melbourne.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Commercial Projects | Window Furnishings for Businesses Melbourne");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Explore Tiptop Blinds' commercial window furnishing projects across Melbourne.");
+  }, []);
+
   return (
     <Layout>
-      <Helmet>
-        <title>Commercial Projects | Window Furnishings for Businesses Melbourne | Tiptop Blinds</title>
-        <meta name="description" content="Explore Tiptop Blinds' commercial window furnishing projects including cafes, schools, hospitals, universities and apartment complexes across Melbourne." />
-        <link rel="canonical" href="https://tiptopblinds.lovable.app/projects/commercial" />
-        <meta property="og:title" content="Commercial Projects | Window Furnishings for Businesses Melbourne" />
-        <meta property="og:description" content="Explore Tiptop Blinds' commercial window furnishing projects across Melbourne." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://tiptopblinds.lovable.app/projects/commercial" />
-      </Helmet>
 
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">

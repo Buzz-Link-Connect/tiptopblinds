@@ -40,17 +40,18 @@ const residentialProjects: Project[] = [
 ];
 
 const ResidentialProjectsPage = () => {
+  useEffect(() => {
+    document.title = "Residential Projects | Luxury Home Window Furnishings Melbourne | Tiptop Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Discover Tiptop Blinds' residential window furnishing projects across Melbourne. From contemporary homes to Edwardian restorations, see our expert installations.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Residential Projects | Luxury Home Window Furnishings Melbourne");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Discover Tiptop Blinds' residential window furnishing projects across Melbourne.");
+  }, []);
+
   return (
     <Layout>
-      <Helmet>
-        <title>Residential Projects | Luxury Home Window Furnishings Melbourne | Tiptop Blinds</title>
-        <meta name="description" content="Discover Tiptop Blinds' residential window furnishing projects across Melbourne. From contemporary homes to Edwardian restorations, see our expert installations." />
-        <link rel="canonical" href="https://tiptopblinds.lovable.app/projects/residential" />
-        <meta property="og:title" content="Residential Projects | Luxury Home Window Furnishings Melbourne" />
-        <meta property="og:description" content="Discover Tiptop Blinds' residential window furnishing projects across Melbourne." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://tiptopblinds.lovable.app/projects/residential" />
-      </Helmet>
 
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
