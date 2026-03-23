@@ -7,7 +7,6 @@ import logo from "@/assets/logo.png";
 
 // Navigation structure based on customer feedback
 const topNavLinks = [
-  { name: "About Us", path: "/about" },
   { name: "Gallery", path: "/gallery" },
   { name: "Projects", path: "/projects" },
   { name: "Service Areas", path: "/service-areas" },
