@@ -511,7 +511,7 @@ const ZipScreensPage = () => {
                 loop
                 playsInline
               >
-                <source src="/videos/zipscreen-special.mp4" type="video/mp4" />
+                <source src={zipscreenSpecialVideo} type="video/mp4" />
               </video>
             </div>
           </div>
