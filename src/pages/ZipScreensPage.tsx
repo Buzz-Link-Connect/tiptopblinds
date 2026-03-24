@@ -11,8 +11,8 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 // Images
-import heroPoolImg from "@/assets/zipscreens/hero-pool.png";
-import zipscreenAlfrescoImg from "@/assets/zipscreens/zipscreen-alfresco.png";
+import heroBannerImg from "@/assets/zipscreens/hero-banner.jpg";
+import channelGuidedImg from "@/assets/zipscreens/channel-guided-system.jpg";
 import pergolaOutdoorImg from "@/assets/zipscreens/pergola-outdoor.png";
 import ziptrackBlindsImg from "@/assets/zipscreens/ziptrack-blinds.png";
 import powderCoatingImg from "@/assets/zipscreens/powder-coating.png";
@@ -146,8 +146,8 @@ const DualImageSection = ({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -30]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   return (
     <motion.section
@@ -161,12 +161,12 @@ const DualImageSection = ({
       <div className="container mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-5">
-            <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
+            <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y: y1 }}>
               <img src={image1} alt="" className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-4">
-            <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-0 lg:mt-24" style={{ y: y2 }}>
+            <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y: y2 }}>
               <img src={image2} alt="" className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
@@ -249,7 +249,7 @@ const ZipScreensPage = () => {
       {/* ── HERO ── */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}>
-          <img src={zipscreenAlfrescoImg} alt="ZipScreen blinds Melbourne — premium alfresco zip screens" className="w-full h-full object-cover" />
+          <img src={heroBannerImg} alt="ZipScreen blinds Melbourne — premium alfresco zip screens" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center">
@@ -273,25 +273,20 @@ const ZipScreensPage = () => {
       </section>
 
       {/* ── 1. Zip Screens Stylish Alfresco Blinds ── */}
-      <AnimatedSection imageUrl={heroPoolImg} imagePosition="left" caption="ZipScreen alfresco blind — pool area installation">
+      <AnimatedSection imageUrl={channelGuidedImg} imagePosition="left" caption="ZipScreen alfresco blind — channel-guided system">
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Channel-Guided System</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           Zip screens — stylish <span className="italic font-extralight">alfresco blinds</span>
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          ZipScreen alfresco blinds use a track-guided system that locks the fabric into side channels, keeping pergola and patio blinds secure as they glide smoothly up and down. This tensioned, retractable outdoor blind can be manual or fully motorised, creating a durable, weather-resistant outdoor shade solution that protects from sun, rain and wind—transforming your pergola or patio into a comfortable alfresco room.
+          ZipScreen alfresco blinds use a track-guided system that locks the fabric into side channels, keeping pergola and patio blinds secure as they glide smoothly up and down. This tensioned, retractable outdoor blind can be manual or fully motorised, creating a durable, weather-resistant outdoor shade solution that protects from sun, rain and wind—transforming your pergola or patio into a comfortable alfresco room. Loved by architects and homeowners, ZipScreen blinds maintain views and natural light while enabling year-round outdoor living.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          Loved by architects and homeowners, ZipScreen blinds maintain views and natural light while enabling year-round outdoor living.
+          Designed with a minimalist frame, these patio blinds retract into a discreet, powder-coated cassette when not in use. Ideal for enclosing alfresco areas, they come in a wide range of fabrics, colours and transparencies, including mesh fabrics and clear PVC. Our mesh fabrics offer up to 95% UV protection without sacrificing visibility, with 90% openness options for clearer outward views—perfect for pergola blinds. The tight, tensioned system prevents billowing, delivering a clean, modern finish.
         </p>
-        <ul className="space-y-3 mb-8">
-          {["Track or channel guided system", "Manual or fully motorised operation", "95% UV blockout mesh fabric", "Up to 5.8m width (7m with Extreme system)", "Powder-coated cassette concealment"].map((item) => (
-            <li key={item} className="flex items-start gap-3 text-muted-foreground">
-              <Check className="h-4 w-4 text-primary mt-1 shrink-0" />
-              <span className="text-sm">{item}</span>
-            </li>
-          ))}
-        </ul>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          With spans up to 5.8m wide, ZipScreen patio blinds suit most outdoor spaces. For larger openings, the ZipScreen Extreme system reaches up to 7m wide and 4m high. Also popular as external window coverings, these retractable outdoor blinds reduce heat by shading glass from the outside, improving indoor comfort and energy efficiency.
+        </p>
       </AnimatedSection>
 
       {/* ── 2. Elevating Your Outdoor Space ── */}
@@ -301,13 +296,13 @@ const ZipScreensPage = () => {
           Elevating your outdoor space with <span className="italic font-extralight">pergola blinds</span>
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          Designed with a minimalist frame, these patio blinds retract into a discreet, powder-coated cassette when not in use. Ideal for enclosing alfresco areas, they come in a wide range of fabrics, colours and transparencies, including mesh fabrics and clear PVC. Our mesh fabrics offer up to 95% UV protection without sacrificing visibility, with 90% openness options for clearer outward views—perfect for pergola blinds.
+          Zip screen blinds—also known as zip track blinds, eZip blinds or zip blinds—are now a staple in Melbourne alfresco and pergola design. In most modern homes, the alfresco is built under the main roofline, with two sides enclosed by the house (often large sliding doors from the living, meals or dining areas) and two open sides facing the outdoors. These open sections are where retractable outdoor blinds are essential, especially for north- and west-facing pergolas that receive harsh afternoon sun, or east-facing patios exposed to strong morning glare.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          With spans up to 5.8m wide, ZipScreen patio blinds suit most outdoor spaces. For larger openings, the ZipScreen Extreme system reaches up to 7m wide and 4m high. Also popular as external window coverings, these retractable outdoor blinds reduce heat by shading glass from the outside, improving indoor comfort and energy efficiency.
+          In Melbourne's unpredictable climate, zip screen alfresco blinds provide more than just shade. The fully tensioned zip track system creates a sealed outdoor barrier that blocks wind, helping retain warmth and making the space comfortable even in cooler months—particularly when paired with outdoor heating. These pergola blinds also protect against rain and airborne debris like dust, sand and leaves, keeping your alfresco clean and usable year-round.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Zip screen blinds—also known as zip track blinds, eZip blinds or zip blinds—are now a staple in Melbourne alfresco and pergola design.
+          Whether for a patio, pergola or covered outdoor room, retractable zip blinds are a practical and stylish outdoor shade solution. Manufactured in our Clayton factory, Tiptop Blinds Zipscreens are available at factory-direct pricing, making high-quality alfresco enclosure more accessible for Melbourne homeowners.
         </p>
       </AnimatedSection>
 
