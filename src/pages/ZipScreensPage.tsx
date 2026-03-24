@@ -5,7 +5,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
@@ -28,6 +28,75 @@ import louveredPergolaImg from "@/assets/zipscreens/louvered-pergola.png";
 import pleatedRomanPergolaImg from "@/assets/zipscreens/pleated-roman-pergola.png";
 import showroomHeroBanner from "@/assets/showroom/showroom-hero-banner.png";
 const zipscreenSpecialVideo = "/videos/zipscreen-special.mp4";
+const zipscreenSpecialPoster = "/videos/zipscreen-special-poster.jpg";
+
+const SpecialFeatureVideo = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [hasError, setHasError] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const attemptPlay = async () => {
+      try {
+        await video.play();
+      } catch {
+        // Controls remain visible as a manual fallback when autoplay is blocked.
+      }
+    };
+
+    if (video.readyState >= 2) {
+      setIsReady(true);
+      void attemptPlay();
+    }
+
+    const handleCanPlay = () => {
+      setIsReady(true);
+      void attemptPlay();
+    };
+
+    video.addEventListener("canplay", handleCanPlay);
+    return () => video.removeEventListener("canplay", handleCanPlay);
+  }, []);
+
+  return (
+    <div className="relative overflow-hidden rounded-sm aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto shadow-2xl ring-1 ring-background/10 bg-background/5">
+      <video
+        ref={videoRef}
+        src={zipscreenSpecialVideo}
+        poster={zipscreenSpecialPoster}
+        className="absolute inset-0 w-full h-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        controls
+        preload="metadata"
+        onLoadedData={() => setIsReady(true)}
+        onError={() => setHasError(true)}
+      >
+        Your browser does not support embedded MP4 playback.
+      </video>
+
+      {!isReady && !hasError && (
+        <div className="absolute inset-0 flex items-center justify-center bg-foreground/20 backdrop-blur-[2px]">
+          <span className="text-xs uppercase tracking-[0.25em] text-background/70">Loading video</span>
+        </div>
+      )}
+
+      {hasError && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-foreground/80 text-center px-6">
+          <p className="text-sm text-background/80">The video couldn&apos;t load inline.</p>
+          <Button asChild variant="premiumOutline" size="sm" className="border-background/30 text-background hover:bg-background hover:text-foreground">
+            <a href={zipscreenSpecialVideo} target="_blank" rel="noreferrer">Open Video</a>
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+};
 
 // Premium animated section component with parallax
 const AnimatedSection = ({
@@ -503,17 +572,7 @@ const ZipScreensPage = () => {
                 <Link to="/contact">Book a Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
-            <div className="relative overflow-hidden rounded-sm aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto shadow-2xl ring-1 ring-background/10">
-              <video
-                className="absolute inset-0 w-full h-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-              >
-                <source src={zipscreenSpecialVideo} type="video/mp4" />
-              </video>
-            </div>
+            <SpecialFeatureVideo />
           </div>
         </div>
       </motion.section>
