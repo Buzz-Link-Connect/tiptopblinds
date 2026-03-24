@@ -27,6 +27,7 @@ import commercialHospitalityImg from "@/assets/zipscreens/commercial-hospitality
 import louveredPergolaImg from "@/assets/zipscreens/louvered-pergola.png";
 import pleatedRomanPergolaImg from "@/assets/zipscreens/pleated-roman-pergola.png";
 import showroomHeroBanner from "@/assets/showroom/showroom-hero-banner.png";
+import zipscreenSpecialVideo from "@/assets/zipscreens/zipscreen-special.mp4";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({
@@ -510,7 +511,7 @@ const ZipScreensPage = () => {
                 loop
                 playsInline
               >
-                <source src="/videos/zipscreen-special.mp4" type="video/mp4" />
+                <source src={zipscreenSpecialVideo} type="video/mp4" />
               </video>
             </div>
           </div>
