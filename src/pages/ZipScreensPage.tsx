@@ -338,7 +338,7 @@ const ZipScreensPage = () => {
           <p className="text-white/80 leading-relaxed mb-8">
             In Melbourne's unpredictable climate, zip screen alfresco blinds provide more than just shade. The fully tensioned zip track system creates a sealed outdoor barrier that blocks wind, helping retain warmth and making the space comfortable even in cooler months—particularly when paired with outdoor heating.
           </p>
-          <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
+          <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-foreground">
             <Link to="/contact">Get Expert Advice <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
         </div>
