@@ -159,18 +159,18 @@ const DualImageSection = ({
       transition={{ duration: 0.8 }}
     >
       <div className="container mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-5">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y: y1 }}>
               <img src={image1} alt="" className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-4">
-            <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y: y2 }}>
+            <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[4/5]" style={{ y: y2 }}>
               <img src={image2} alt="" className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
-          <div className="lg:col-span-3 flex flex-col justify-center">
+          <div className="lg:col-span-3 flex flex-col justify-center pb-8">
             {children}
           </div>
         </div>
