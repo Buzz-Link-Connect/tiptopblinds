@@ -86,26 +86,26 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <div className="container mx-auto px-0 lg:px-8">
-          <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start`}>
+          <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ scale }} />
+                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
                 {caption && (
-                  <div className="hidden lg:block absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
-                    <p className="text-white/90 text-sm font-light tracking-wide">{caption}</p>
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                    <p className="text-xs text-muted-foreground">{caption}</p>
                   </div>
                 )}
               </motion.div>
             )}
-            <div className="px-6 lg:px-0 flex flex-col justify-center pt-16 md:pt-24 pb-4">
+            <div className="px-6 lg:px-0">
               {children}
             </div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ scale }} />
+                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
                 {caption && (
-                  <div className="hidden lg:block absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
-                    <p className="text-white/90 text-sm font-light tracking-wide">{caption}</p>
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                    <p className="text-xs text-muted-foreground">{caption}</p>
                   </div>
                 )}
               </motion.div>
