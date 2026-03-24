@@ -25,6 +25,7 @@ const MotorisedAccessoriesPage = lazy(() => import("@/pages/MotorisedAccessories
 const AwningsPage = lazy(() => import("@/pages/AwningsPage"));
 const FoldingArmAwningsPage = lazy(() => import("@/pages/FoldingArmAwningsPage"));
 const AlfrescoZipScreensPage = lazy(() => import("@/pages/AlfrescoZipScreensPage"));
+const ZipScreensPage = lazy(() => import("@/pages/ZipScreensPage"));
 const ExternalVenetiansPage = lazy(() => import("@/pages/ExternalVenetiansPage"));
 const ExternalRoofSystemsPage = lazy(() => import("@/pages/ExternalRoofSystemsPage"));
 const EstimatorPage = lazy(() => import("@/pages/EstimatorPage"));
@@ -78,6 +79,7 @@ const AnimatedRoutes = () => {
           <Route path="/products/awnings" element={<LazyPage><AwningsPage /></LazyPage>} />
           <Route path="/products/awnings/folding-arm-awnings" element={<LazyPage><FoldingArmAwningsPage /></LazyPage>} />
           <Route path="/products/outdoor/alfresco-zip-screens" element={<LazyPage><AlfrescoZipScreensPage /></LazyPage>} />
+          <Route path="/products/outdoor/zipscreens" element={<LazyPage><ZipScreensPage /></LazyPage>} />
           <Route path="/products/outdoor/external-venetians" element={<LazyPage><ExternalVenetiansPage /></LazyPage>} />
           <Route path="/products/outdoor/external-roof-systems" element={<LazyPage><ExternalRoofSystemsPage /></LazyPage>} />
           <Route path="/estimate" element={<LazyPage><EstimatorPage /></LazyPage>} />
