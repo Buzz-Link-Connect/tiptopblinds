@@ -34,7 +34,6 @@ const productMenuCategories = [
     subcategories: [
       { name: "Awnings", slug: "awnings" },
       { name: "Folding Arm Awnings", slug: "awnings/folding-arm-awnings" },
-      { name: "Alfresco Zip Screens", slug: "outdoor/alfresco-zip-screens" },
       { name: "ZipScreens", slug: "outdoor/zipscreens" },
       { name: "External Venetians", slug: "outdoor/external-venetians" },
       { name: "External Roof Systems", slug: "outdoor/external-roof-systems" },
