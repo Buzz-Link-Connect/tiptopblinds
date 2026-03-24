@@ -502,7 +502,7 @@ const ZipScreensPage = () => {
                 <Link to="/contact">Book a Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
-            <div className="relative overflow-hidden rounded-sm aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto">
+            <div className="relative overflow-hidden rounded-sm aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto shadow-2xl ring-1 ring-background/10">
               <video
                 className="absolute inset-0 w-full h-full object-cover"
                 autoPlay
