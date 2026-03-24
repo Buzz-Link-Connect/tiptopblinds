@@ -79,6 +79,7 @@ const AnimatedRoutes = () => {
           <Route path="/products/awnings" element={<LazyPage><AwningsPage /></LazyPage>} />
           <Route path="/products/awnings/folding-arm-awnings" element={<LazyPage><FoldingArmAwningsPage /></LazyPage>} />
           <Route path="/products/outdoor/alfresco-zip-screens" element={<LazyPage><AlfrescoZipScreensPage /></LazyPage>} />
+          <Route path="/products/outdoor/zipscreens" element={<LazyPage><ZipScreensPage /></LazyPage>} />
           <Route path="/products/outdoor/external-venetians" element={<LazyPage><ExternalVenetiansPage /></LazyPage>} />
           <Route path="/products/outdoor/external-roof-systems" element={<LazyPage><ExternalRoofSystemsPage /></LazyPage>} />
           <Route path="/estimate" element={<LazyPage><EstimatorPage /></LazyPage>} />
