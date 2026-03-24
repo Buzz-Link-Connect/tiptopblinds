@@ -159,18 +159,18 @@ const DualImageSection = ({
       transition={{ duration: 0.8 }}
     >
       <div className="container mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-5">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y: y1 }}>
               <img src={image1} alt="" className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-4">
-            <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y: y2 }}>
+            <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[4/5]" style={{ y: y2 }}>
               <img src={image2} alt="" className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
-          <div className="lg:col-span-3 flex flex-col justify-center">
+          <div className="lg:col-span-3 flex flex-col justify-center pb-8">
             {children}
           </div>
         </div>
@@ -479,6 +479,43 @@ const ZipScreensPage = () => {
           The second option is a <strong>manual crank</strong>, which allows you to raise or lower the blind using a handle while engaging the same locking mechanism. Both methods provide controlled, flexible shading for pergolas and alfresco areas while keeping installation straightforward and affordable.
         </p>
       </AnimatedSection>
+
+      {/* ── 11b. Special Video Section ── */}
+      <motion.section
+        className="section-padding bg-foreground"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="text-background/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Special Feature</p>
+              <h2 className="text-3xl md:text-4xl font-light text-background mb-6 leading-tight">
+                See ZipScreens <span className="italic font-extralight">in action</span>
+              </h2>
+              <p className="text-background/70 leading-relaxed mb-6">
+                Watch how ZipScreen blinds transform outdoor spaces — from full sun exposure to a shaded, comfortable alfresco room in seconds. The smooth, track-guided operation ensures a flawless finish every time.
+              </p>
+              <Button asChild variant="premiumOutline" size="lg" className="border-background/30 text-background hover:bg-background hover:text-foreground">
+                <Link to="/contact">Book a Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+            </div>
+            <div className="relative overflow-hidden rounded-sm aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto">
+              <video
+                className="absolute inset-0 w-full h-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+              >
+                <source src="/videos/zipscreen-special.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+        </div>
+      </motion.section>
 
       {/* ── 12. ZipScreen as Window Awnings ── */}
       <AnimatedSection>
