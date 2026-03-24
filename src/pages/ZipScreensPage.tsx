@@ -11,8 +11,8 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 // Images
-import heroPoolImg from "@/assets/zipscreens/hero-pool.png";
-import zipscreenAlfrescoImg from "@/assets/zipscreens/zipscreen-alfresco.png";
+import heroBannerImg from "@/assets/zipscreens/hero-banner.jpg";
+import channelGuidedImg from "@/assets/zipscreens/channel-guided-system.jpg";
 import pergolaOutdoorImg from "@/assets/zipscreens/pergola-outdoor.png";
 import ziptrackBlindsImg from "@/assets/zipscreens/ziptrack-blinds.png";
 import powderCoatingImg from "@/assets/zipscreens/powder-coating.png";
