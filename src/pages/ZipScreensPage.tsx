@@ -296,13 +296,13 @@ const ZipScreensPage = () => {
           Elevating your outdoor space with <span className="italic font-extralight">pergola blinds</span>
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          Designed with a minimalist frame, these patio blinds retract into a discreet, powder-coated cassette when not in use. Ideal for enclosing alfresco areas, they come in a wide range of fabrics, colours and transparencies, including mesh fabrics and clear PVC. Our mesh fabrics offer up to 95% UV protection without sacrificing visibility, with 90% openness options for clearer outward views—perfect for pergola blinds.
+          Zip screen blinds—also known as zip track blinds, eZip blinds or zip blinds—are now a staple in Melbourne alfresco and pergola design. In most modern homes, the alfresco is built under the main roofline, with two sides enclosed by the house (often large sliding doors from the living, meals or dining areas) and two open sides facing the outdoors. These open sections are where retractable outdoor blinds are essential, especially for north- and west-facing pergolas that receive harsh afternoon sun, or east-facing patios exposed to strong morning glare.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          With spans up to 5.8m wide, ZipScreen patio blinds suit most outdoor spaces. For larger openings, the ZipScreen Extreme system reaches up to 7m wide and 4m high. Also popular as external window coverings, these retractable outdoor blinds reduce heat by shading glass from the outside, improving indoor comfort and energy efficiency.
+          In Melbourne's unpredictable climate, zip screen alfresco blinds provide more than just shade. The fully tensioned zip track system creates a sealed outdoor barrier that blocks wind, helping retain warmth and making the space comfortable even in cooler months—particularly when paired with outdoor heating. These pergola blinds also protect against rain and airborne debris like dust, sand and leaves, keeping your alfresco clean and usable year-round.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Zip screen blinds—also known as zip track blinds, eZip blinds or zip blinds—are now a staple in Melbourne alfresco and pergola design.
+          Whether for a patio, pergola or covered outdoor room, retractable zip blinds are a practical and stylish outdoor shade solution. Manufactured in our Clayton factory, Tiptop Blinds Zipscreens are available at factory-direct pricing, making high-quality alfresco enclosure more accessible for Melbourne homeowners.
         </p>
       </AnimatedSection>
 

@@ -11,15 +11,12 @@ const HeroSection = () => {
   });
 
   const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.5], [1.08, 1]);
 
   return (
     <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
       <motion.div
         className="absolute inset-0"
-        initial={{ scale: 1.08 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}
         style={{ scale: heroScale }}
       >
         <video
