@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, MapPin, Clock, Award, Shield, Truck, Sun, Ruler, Lightbulb, HelpCircle } from "lucide-react";
+import { ArrowRight, Check, HelpCircle, Shield, Sun, Ruler, Award, Zap, Settings } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -8,15 +8,31 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 // Images
-import heroRetractable from "@/assets/folding-arm-awnings/hero-retractable.jpg";
-import customisableAwning from "@/assets/folding-arm-awnings/customisable-awning.jpg";
-import cassetteModels from "@/assets/folding-arm-awnings/cassette-models.jpg";
-import affordableLuxury from "@/assets/folding-arm-awnings/affordable-luxury.jpg";
-import showroomDisplay from "@/assets/folding-arm-awnings/showroom-display.webp";
-import showroomRear from "@/assets/folding-arm-awnings/showroom-rear.webp";
-import foldingArmExisting from "@/assets/awnings/folding-arm-awnings.jpg";
+const heroBanner = "/images/folding-arm-awnings/hero-banner.jpg";
+const whatAreFaa = "/images/folding-arm-awnings/what-are-faa.jpg";
+const feng1 = "/images/folding-arm-awnings/feng-1.jpg";
+const shanShowroom = "/images/folding-arm-awnings/shan-showroom.jpg";
+const edge1 = "/images/folding-arm-awnings/edge-1.jpg";
+const edge2 = "/images/folding-arm-awnings/edge-2.jpg";
+const klipImg = "/images/folding-arm-awnings/klip.jpg";
+const showroom4 = "/images/folding-arm-awnings/showroom-4-awnings.jpg";
+const kumo1 = "/images/folding-arm-awnings/kumo-1.jpg";
+const kumo2 = "/images/folding-arm-awnings/kumo-2.jpg";
+const piumaImg = "/images/folding-arm-awnings/piuma.jpg";
+const showroomFeng = "/images/folding-arm-awnings/showroom-feng.jpg";
+const siena1 = "/images/folding-arm-awnings/siena-1.jpg";
+const siena2 = "/images/folding-arm-awnings/siena-2.jpg";
+const valanceImg = "/images/folding-arm-awnings/valance.jpg";
+const fascia1 = "/images/folding-arm-awnings/fascia-1.jpg";
+const fascia2 = "/images/folding-arm-awnings/fascia-2.jpg";
+const sideBySide = "/images/folding-arm-awnings/side-by-side.jpg";
+const passiveHouse = "/images/folding-arm-awnings/passive-house.jpg";
+const openVsCassette = "/images/folding-arm-awnings/open-vs-cassette.jpg";
+const klipOpen = "/images/folding-arm-awnings/klip-open.jpg";
+const pelmetImg = "/images/folding-arm-awnings/pelmet.png";
 import showroomHeroBanner from "@/assets/showroom/showroom-hero-banner.png";
 
 // Premium animated section component with parallax
@@ -76,22 +92,28 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <div className="container mx-auto px-0 lg:px-8">
-          <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start`}>
+          <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
-                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
-                  <p className="text-xs text-muted-foreground">{caption || "Folding Arm Awnings • Melbourne"}</p>
-                </div>
+                {caption && (
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                    <p className="text-xs text-muted-foreground">{caption}</p>
+                  </div>
+                )}
               </motion.div>
             )}
-            <div className="px-6 lg:px-0 lg:pt-8">{children}</div>
+            <div className="px-6 lg:px-0">
+              {children}
+            </div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
-                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
-                  <p className="text-xs text-muted-foreground">{caption || "Folding Arm Awnings • Melbourne"}</p>
-                </div>
+                {caption && (
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                    <p className="text-xs text-muted-foreground">{caption}</p>
+                  </div>
+                )}
               </motion.div>
             )}
           </div>
@@ -116,80 +138,69 @@ const AnimatedSection = ({
 
 // Dual image section
 const DualImageSection = ({
-  children,
   image1,
   image2,
-  imagePosition = "right",
-  caption,
+  children,
   className = "",
 }: {
-  children: React.ReactNode;
   image1: string;
   image2: string;
-  imagePosition?: "left" | "right";
-  caption?: string;
+  children: React.ReactNode;
   className?: string;
 }) => {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -20]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, -30]);
-
-  const imageBlock = (
-    <div className="grid grid-cols-2 gap-4 overflow-hidden">
-      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-        <img src={image1} alt="" className="w-full h-full object-cover" />
-      </motion.div>
-      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
-        <img src={image2} alt="" className="w-full h-full object-cover" />
-        {caption && (
-          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
-            <p className="text-xs text-muted-foreground">{caption}</p>
-          </div>
-        )}
-      </motion.div>
-    </div>
-  );
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   return (
     <motion.section
       ref={ref}
-      className={`pt-16 md:pt-24 pb-4 overflow-hidden ${className}`}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      className={`section-padding overflow-hidden ${className}`}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8 }}
     >
-      <div className="container mx-auto px-6 lg:px-8 overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start overflow-hidden">
-          {imagePosition === "left" && imageBlock}
-          <div className="lg:pt-8">{children}</div>
-          {imagePosition === "right" && imageBlock}
+      <div className="container mx-auto px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          <div className="lg:col-span-5">
+            <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y: y1 }}>
+              <img src={image1} alt="" className="absolute inset-0 w-full h-full object-cover" />
+            </motion.div>
+          </div>
+          <div className="lg:col-span-4">
+            <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[4/5]" style={{ y: y2 }}>
+              <img src={image2} alt="" className="absolute inset-0 w-full h-full object-cover" />
+            </motion.div>
+          </div>
+          <div className="lg:col-span-3 flex flex-col justify-center pb-8">
+            {children}
+          </div>
         </div>
       </div>
     </motion.section>
   );
 };
 
-// Trust indicator badge
-const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ className?: string }>; text: string }) => (
-  <div className="flex items-center gap-2 text-primary-foreground/90">
-    <Icon className="w-5 h-5 text-accent" />
-    <span className="text-sm font-medium">{text}</span>
+// Spec band component for model specs
+const SpecBand = ({ specs }: { specs: string[] }) => (
+  <div className="flex flex-wrap gap-3 mt-6">
+    {specs.map((spec) => (
+      <div key={spec} className="flex items-center gap-2">
+        <Check className="w-4 h-4 text-accent flex-shrink-0" />
+        <span className="text-sm text-muted-foreground">{spec}</span>
+      </div>
+    ))}
   </div>
 );
 
 const FoldingArmAwningsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
-  const testimonials = getFeaturedTestimonials("blinds");
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const featuredTestimonials = getFeaturedTestimonials("awnings");
 
   const faqs = [
     {
@@ -198,11 +209,11 @@ const FoldingArmAwningsPage = () => {
     },
     {
       q: "What's the difference between cassette and standard folding arm awnings?",
-      a: "Standard (exposed) models like the Piuma and Klip feature a visible valance and pelmet that covers the retracted fabric. Cassette models like the Kumo, Edge, Feng, and Shan fully enclose the fabric, arms, and hardware in a protective housing, offering a sleeker look and added durability against the elements.",
+      a: "Standard (exposed) models like the Piuma and Klip feature a visible valance and pelmet that covers the retracted fabric. Cassette models like the Kumo, Edge, Feng, Shan and Siena fully enclose the fabric, arms, and hardware in a protective housing, offering a sleeker look and added durability against the elements.",
     },
     {
       q: "How wide can folding arm awnings span?",
-      a: "Our largest folding arm awnings can span up to 14 metres wide and project up to 4 metres outward. The Feng model extends up to 7 metres (14 metres when joined), while the Edge and Shan models offer up to 10 metres wide with a 4-metre projection. Smaller models like the Piuma span up to 6 metres.",
+      a: "Our largest folding arm awnings can span up to 14 metres wide and project up to 4 metres outward. The Shan model extends up to 10 metres (14 metres when coupled), while the Klip offers up to 14 metres wide with a 4.15-metre projection. Smaller models like the Piuma span up to 6 metres.",
     },
     {
       q: "Can folding arm awnings be motorised?",
@@ -220,288 +231,15 @@ const FoldingArmAwningsPage = () => {
       q: "What fabrics are available for folding arm awnings?",
       a: "We offer hundreds of locally manufactured and imported acrylic fabrics including solid colours, textured patterns, and classic stripes. All fabrics are UV-resistant, weather-resistant, bacteria and mould-resistant, and backed by a 5-year warranty against fading and discolouration. Hardware can be powder-coated to match any colour.",
     },
+    {
+      q: "Can folding arm awnings be installed on high-rise balconies?",
+      a: "Yes, folding arm awnings are ideal for high-rise balconies. At Tip Top Blinds, we often use a crane to lift and install the awning, creating a sleek, durable, and functional outdoor space even in challenging locations.",
+    },
   ];
 
   return (
     <Layout>
       {/* SEO */}
-      <title>Folding Arm Awnings Melbourne | Retractable Awnings | Tiptop Blinds</title>
-
-      {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
-        <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img src={customisableAwning} alt="Folding arm awning extended over an outdoor entertaining area in Melbourne" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-black/20" />
-        </motion.div>
-        <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
-          <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
-            Folding Arm Awnings
-          </motion.h1>
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease: "easeOut" }} className="mt-8">
-            <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
-              <Link to="/contact">Book Consult</Link>
-            </Button>
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* ── BLOCK 1: DESIGNER RETRACTABLE BLINDS ── */}
-      <AnimatedSection
-        imageUrl={heroRetractable}
-        imagePosition="left"
-        caption="Striped Folding Arm Awning • Melbourne Residence"
-      >
-        <span className="label-uppercase block mb-4">Retractable Shading</span>
-        <h2 className="heading-section text-foreground mb-6">
-          Explore Our Range of Designer Retractable <em className="italic">Blinds</em>
-        </h2>
-        <p className="text-body mb-6">
-          Folding arm awnings are a stylish and functional retractable blind solution for outdoor spaces, offering retractable sun protection for patios, balconies and alfresco areas. Retractable blinds are popular due to their ability to extend and provide shade when needed, and fully retract when not in use, maintaining full view of the sky and sun.
-        </p>
-        <p className="text-body mb-6">
-          At Tiptop Blinds we offer two main types: exposed models such as the Piuma and the Klip — the more affordable option featuring a valance that hides the retractable arms. And cassette models including the Edge, Kumo, Shan, and our flagship Feng, featuring enclosed designs that conceal the fabric and hardware when not in use, enhancing durability and aesthetics.
-        </p>
-        <p className="text-body mb-6">
-          All models are available in manual or motorised versions with the ability to add rain and wind sensors that automatically retract the awning during adverse weather. Available in standard colours like black, white and graphite, with the option to powder coat to match any colour. With hundreds of fabrics to choose from, Tiptop Blinds has a retractable blind to transform your outdoor space.
-        </p>
-        <div className="grid grid-cols-2 gap-4 mt-8">
-          {[
-            "Up to 14m span",
-            "Manual or motorised",
-            "Cassette or exposed",
-            "LED lighting options",
-          ].map((item) => (
-            <div key={item} className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-accent flex-shrink-0" />
-              <span className="text-sm text-muted-foreground">{item}</span>
-            </div>
-          ))}
-        </div>
-        <Button asChild variant="premium" className="mt-8">
-          <Link to="/contact">
-            Book a Free Measure & Quote
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-        </Button>
-      </AnimatedSection>
-
-      {/* ── BLOCK 2: FULLY CUSTOMISABLE ── */}
-      <DualImageSection
-        image1={foldingArmExisting}
-        image2={customisableAwning}
-        imagePosition="right"
-        caption="Custom Folding Arm Awnings • Residential & Commercial"
-      >
-        <span className="label-uppercase block mb-4">Customisable</span>
-        <h2 className="heading-section text-foreground mb-6">
-          Fully Customisable <em className="italic">Designs</em>
-        </h2>
-        <p className="text-body mb-6">
-          Our team is thoroughly trained and understands the orientation and architectural features of external living areas. Our folding arm fabric range includes textures and tones with varying light filtering and blockout options to maximise the choice of coverage and protection required for your individual space.
-        </p>
-        <p className="text-body mb-6">
-          All our hardware is available in standard powder-coat colours or can be colour matched to work with your external colour palette. Our team will advise whether darker tones will complement your facade or lighter colours are required to maximise light and transparency.
-        </p>
-        <p className="text-body mb-6">
-          All fabrics are backed with a 5-year warranty against fading and discolouration. Superior fabrics and treatments ensure they are bacteria and mould-resistant so you can enjoy hassle-free living for years. Our largest awnings can span up to 14 metres and project up to 4 metres for extra large spaces.
-        </p>
-        <div className="flex flex-wrap gap-6 mt-6">
-          <div className="flex items-center gap-2">
-            <Ruler className="w-5 h-5 text-accent" />
-            <span className="text-sm font-medium text-foreground">Custom Sizes</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Sun className="w-5 h-5 text-accent" />
-            <span className="text-sm font-medium text-foreground">UV Resistant</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Lightbulb className="w-5 h-5 text-accent" />
-            <span className="text-sm font-medium text-foreground">LED Lighting</span>
-          </div>
-        </div>
-      </DualImageSection>
-
-      {/* ── BLOCK 3: CASSETTE MODELS ── */}
-      <AnimatedSection
-        imageUrl={cassetteModels}
-        imagePosition="right"
-        caption="Cassette Awnings • Kumo, Shan, Edge & Feng"
-      >
-        <span className="label-uppercase block mb-4">Premium Range</span>
-        <h2 className="heading-section text-foreground mb-6">
-          Cassette Models: Kumo, Shan, Edge & <em className="italic">Feng</em>
-        </h2>
-        <p className="text-body mb-6">
-          At Tiptop Blinds' Clayton showroom, explore four premium motorised cassette retractable outdoor blinds, each offering unique features and unmatched quality. The <strong>Kumo</strong> combines durability and elegance with a fully enclosed design, offering up to 6 metres width and 3 metres projection with optional LED lighting.
-        </p>
-        <p className="text-body mb-6">
-          The <strong>Feng</strong>, designed by renowned Italian designer Mario Mazzer, is our flagship model. Featuring a sleek rounded cassette and integrated dimmable LED lighting, it extends up to 7 metres wide (14 metres when joined) with a 3.7-metre projection — ideal for day-to-night use.
-        </p>
-        <p className="text-body mb-6">
-          The <strong>Edge</strong> boasts a monolithic design with concealed components and integrated LED lighting on both arms and cassette — up to 10 metres wide with a 4-metre projection. The <strong>Shan</strong> is engineered for expansive coverage with an impressive 10-metre width and 4-metre projection, ideal for grand outdoor spaces.
-        </p>
-        <div className="grid grid-cols-2 gap-4 mt-8">
-          {[
-            "Kumo — 6m × 3m",
-            "Feng — 14m × 3.7m",
-            "Edge — 10m × 4m",
-            "Shan — 10m × 4m",
-          ].map((item) => (
-            <div key={item} className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-accent flex-shrink-0" />
-              <span className="text-sm text-muted-foreground">{item}</span>
-            </div>
-          ))}
-        </div>
-      </AnimatedSection>
-
-      {/* ── BLOCK 4: AFFORDABLE LUXURY ── */}
-      <DualImageSection
-        image1={affordableLuxury}
-        image2={heroRetractable}
-        imagePosition="left"
-        caption="Piuma & Klip • Affordable Retractable Blinds"
-      >
-        <span className="label-uppercase block mb-4">Affordable Range</span>
-        <h2 className="heading-section text-foreground mb-6">
-          Affordable Luxury: Piuma & Klip Retractable <em className="italic">Blinds</em>
-        </h2>
-        <p className="text-body mb-6">
-          The <strong>Piuma</strong> retractable blind is a versatile and economical open arm awning featuring a sleek European design with stainless steel fixings. Offering maximum durability and outstanding performance, it comes in up to 6-metre widths with a 3-metre projection. Available in white or graphite frame colours with an optional aluminium protection hood.
-        </p>
-        <p className="text-body mb-6">
-          The <strong>Klip</strong> retractable awning is a traditional folding arm awning engineered for durability and style, offering up to 14 metres of width with a 3.5-metre projection. Custom made in our Clayton factory, all Tiptop Blinds retractable awnings are made to suit your space.
-        </p>
-        <p className="text-body mb-6">
-          Choose from a huge range of fabric colours, patterns and stripes and customise the valance by selecting a straight or scalloped edge with matching or contrasting piping. Whether motorised for ultimate convenience or manually operated with a crank, these awnings will shade your outdoor space and upgrade your living experience.
-        </p>
-      </DualImageSection>
-
-      {/* ── BLOCK 5: SHOWROOM ── */}
-      <AnimatedSection
-        imageUrl={showroomDisplay}
-        imagePosition="left"
-        caption="Clayton Showroom • Full-Size Awning Display"
-      >
-        <span className="label-uppercase block mb-4">See Them in Action</span>
-        <h2 className="heading-section text-foreground mb-6">
-          Visit Our Clayton <em className="italic">Showroom</em>
-        </h2>
-        <p className="text-body mb-6">
-          Visit the Tiptop Blinds showroom in Clayton to explore our range of retractable blinds, including five full-size folding arm awning models. Compare cassette awnings with their sleek protective encasements versus models with exposed hardware and sheet metal pelmets.
-        </p>
-        <p className="text-body mb-6">
-          Ask for a tour of our factory, located behind the showroom, and see where Tiptop's retractable awnings are made. Our expert team will guide you through size, colour, and fabric choices to complement your home's facade. Operate the blinds with a remote to experience their seamless extension and adjustable angles.
-        </p>
-        <p className="text-body mb-6">
-          At the showroom entrance, admire our flagship Feng cassette retractable blind, showcasing integrated LED lighting and a rounded architectural finish above a stylish outdoor furniture setting. At the rear, see the Edge and Kumo cassette awnings alongside the Piuma and Klip exposed models.
-        </p>
-        <Button variant="premium" className="mt-8" onClick={openCalendly}>
-            Book a Showroom Visit
-            <ArrowRight className="w-4 h-4 ml-2" />
-        </Button>
-      </AnimatedSection>
-
-      {/* ── SHOWROOM CTA ── */}
-      <AnimatedSection
-        imageUrl={showroomHeroBanner}
-        overlayText
-        className="my-0"
-      >
-        <div className="max-w-2xl">
-          <span className="label-uppercase block mb-4 text-primary-foreground/80">Expert Advice</span>
-          <h2 className="heading-section text-primary-foreground mb-6">
-            Consult the Design <em className="italic">Experts</em>
-          </h2>
-          <p className="text-lg text-primary-foreground/80 mb-8">
-            Get a complimentary in-home consultation from our leading designers. Receive a free measure & quote with expert product advice tailored to your outdoor space.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild variant="brass" size="xl">
-              <Link to="/contact">
-                Book a Home Consultation
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
-            </Button>
-            <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-              <Link to="/showroom">
-                Visit Our Showroom
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </AnimatedSection>
-
-      {/* ── TESTIMONIALS ── */}
-      {testimonials.length > 0 && (
-        <AnimatedSection>
-          <div className="text-center mb-16">
-            <span className="label-uppercase block mb-4">Testimonials</span>
-            <h2 className="heading-section text-foreground">
-              What Our Clients <em className="italic">Say</em>
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <TestimonialCard key={index} testimonial={testimonial} />
-            ))}
-          </div>
-        </AnimatedSection>
-      )}
-
-      {/* ── FAQ ── */}
-      <AnimatedSection className="bg-secondary/30">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="label-uppercase block mb-4">Common Questions</span>
-            <h2 className="heading-section text-foreground">
-              Folding Arm Awnings <em className="italic">FAQs</em>
-            </h2>
-          </div>
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`faq-${index}`}>
-                <AccordionTrigger className="text-left text-base font-medium">
-                  <span className="flex items-start gap-3">
-                    <HelpCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-                    {faq.q}
-                  </span>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pl-8">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </AnimatedSection>
-
-      {/* ── FINAL CTA ── */}
-      <section className="py-20 bg-primary text-primary-foreground">
-        <div className="container mx-auto px-6 lg:px-8 text-center">
-          <h2 className="heading-section mb-6">
-            Ready to Transform Your <em className="italic">Outdoor Space?</em>
-          </h2>
-          <p className="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
-            Get a free measure and quote for folding arm awnings. Factory-direct pricing, expert installation, and a 5-year warranty on all systems.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild variant="brass" size="xl">
-              <Link to="/contact">
-                Get a Free Quote
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
-            </Button>
-            <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-              <a href="tel:0395444999">
-                Call (03) 9544 4999
-              </a>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -519,6 +257,598 @@ const FoldingArmAwningsPage = () => {
           }),
         }}
       />
+
+      {/* ── HERO ── */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}>
+          <img src={heroBanner} alt="Folding arm awnings Melbourne — premium retractable outdoor shading" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/20" />
+        </motion.div>
+        <motion.div className="relative z-10 text-center">
+          <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
+            Folding Arm Awnings
+          </motion.h1>
+          <motion.p
+            className="text-sm md:text-base text-white/70 tracking-[0.15em] uppercase mt-4"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.8, ease: "easeOut" }}
+          >
+            Retractable Shading for Melbourne Homes
+          </motion.p>
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease: "easeOut" }} className="mt-8">
+            <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
+              <Link to="/contact">Book Consult</Link>
+            </Button>
+          </motion.div>
+        </motion.div>
+      </section>
+
+      {/* ── 1. What Are Folding Arm Awnings? ── */}
+      <AnimatedSection imageUrl={whatAreFaa} imagePosition="left" caption="Folding arm awning — Melbourne residence">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Retractable Shading</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          What are folding arm <span className="italic font-extralight">awnings?</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          Folding arm awnings—also called retractable or alfresco awnings—are sleek, cantilevered shades usually wall-mounted. They extend over alfrescos, pergolas, decks, or balconies, making outdoor living more comfortable during Melbourne's warmer months.
+        </p>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          Most folding arm awnings in Melbourne are motorised, extending for shade and retracting at the push of a button. When retracted, the space opens to the sky, letting natural light in—perfect for shade when needed and open living when not.
+        </p>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          At Tiptop Blinds, folding arm awnings come in two refined styles. Cassette awnings fully enclose the fabric and arms within a streamlined aluminium housing for a clean, architectural finish. The range includes six cassette models, with FENG, KUMO and YUKI featuring softer, rounded profiles, while SHAN, EDGE and SIENA offer a more defined, square architectural look.
+        </p>
+        <p className="text-muted-foreground leading-relaxed">
+          Open awnings provide a more accessible option, with systems like PIUMA and KLIP retracting neatly toward the wall and protected by a slimline metal pelmet—balancing durability, style, and value.
+        </p>
+      </AnimatedSection>
+
+      {/* ── Awnings at a Glance Table ── */}
+      <AnimatedSection className="bg-secondary/30">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Product Range</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              Folding arm awnings <span className="italic font-extralight">at a glance</span>
+            </h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="text-left py-3 px-4 font-medium text-foreground">Awning Model</th>
+                  <th className="text-left py-3 px-4 font-medium text-foreground">Max Width</th>
+                  <th className="text-left py-3 px-4 font-medium text-foreground">Max Projection</th>
+                  <th className="text-center py-3 px-4 font-medium text-foreground">Manual</th>
+                  <th className="text-center py-3 px-4 font-medium text-foreground">Motorised</th>
+                  <th className="text-left py-3 px-4 font-medium text-foreground">Notes</th>
+                </tr>
+              </thead>
+              <tbody className="text-muted-foreground">
+                {[
+                  { model: "Yuki (Cassette)", width: "500 cm", proj: "300 cm", manual: true, motor: true, notes: "Compact, \"baby brother\" of Kumo" },
+                  { model: "Kumo (Cassette)", width: "600 cm", proj: "315 cm", manual: true, motor: true, notes: "Fully enclosed cassette" },
+                  { model: "Feng (Cassette)", width: "700 cm", proj: "370 cm", manual: false, motor: true, notes: "Flagship; optional LED" },
+                  { model: "Edge (Cassette)", width: "600 cm", proj: "365 cm", manual: true, motor: true, notes: "Architectural finish; optional LED" },
+                  { model: "Shan (Cassette)", width: "1000 cm", proj: "400 cm", manual: false, motor: true, notes: "Up to 14 m when coupled" },
+                  { model: "Siena (Cassette)", width: "600 cm", proj: "350 cm", manual: false, motor: true, notes: "Slimline cassette design" },
+                  { model: "Piuma (Open)", width: "600 cm", proj: "315 cm", manual: true, motor: true, notes: "Sheet metal pelmet" },
+                  { model: "Klip (Open)", width: "1400 cm", proj: "415 cm", manual: true, motor: true, notes: "Largest open awning" },
+                ].map((row) => (
+                  <tr key={row.model} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                    <td className="py-3 px-4 font-medium text-foreground">{row.model}</td>
+                    <td className="py-3 px-4">{row.width}</td>
+                    <td className="py-3 px-4">{row.proj}</td>
+                    <td className="py-3 px-4 text-center">{row.manual ? "✔" : "✖"}</td>
+                    <td className="py-3 px-4 text-center">{row.motor ? "✔" : "✖"}</td>
+                    <td className="py-3 px-4">{row.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── 2. FENG ── */}
+      <AnimatedSection imageUrl={feng1} imagePosition="right" caption="FENG folding arm awning — flagship rounded cassette">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Flagship Model</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          FENG — flagship rounded <span className="italic font-extralight">design</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          The FENG folding arm awning offers a refined balance of sculptural design and high-performance functionality, making it a standout retractable awning for homes across Melbourne. Designed by Italian designer Mario Mazzer, its distinctive rounded cassette fully encloses the fabric and arms, creating a smooth, architectural finish while protecting the system when retracted.
+        </p>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          Motorised for effortless operation, the FENG extends to provide generous shade and retracts completely when not in use. With projections up to 3.70 metres, widths up to 7 metres, and an adjustable pitch from 3° to 45°, it offers excellent flexibility for a range of outdoor spaces. Integrated LED lighting in both the arms and cassette adds a functional and ambient layer, making it a premium alfresco shading solution.
+        </p>
+        <SpecBand specs={[
+          "Maximum size 700 × 370 cm",
+          "Motorised operation only",
+          "LED lights on cassette and arms",
+          "Optional wind and rain sensors",
+          "Sleek rounded cassette design",
+        ]} />
+      </AnimatedSection>
+
+      {/* ── FENG Showroom Special Feature ── */}
+      <AnimatedSection
+        imageUrl={showroomFeng}
+        overlayText
+        className="my-0"
+      >
+        <div className="max-w-2xl py-16 md:py-24">
+          <p className="text-white/60 text-sm tracking-[0.25em] uppercase mb-4 font-light">Showroom Feature</p>
+          <h2 className="text-3xl md:text-5xl font-light text-white mb-6 leading-tight">
+            The FENG takes centre stage at our <span className="italic font-extralight">Clayton showroom</span>
+          </h2>
+          <p className="text-white/80 leading-relaxed mb-8">
+            The FENG folding arm awning takes centre stage at the entrance of the Tiptop Blinds Clayton showroom in Melbourne. With integrated LED lighting in both the arms and cassette, it creates a striking first impression—an architectural showpiece that immediately captures attention and showcases premium outdoor shade design.
+          </p>
+          <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-foreground">
+            <Link to="/showroom">Visit Our Showroom <ArrowRight className="ml-2 h-4 w-4" /></Link>
+          </Button>
+        </div>
+      </AnimatedSection>
+
+      {/* ── Video: FENG ── */}
+      <AnimatedSection>
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-10">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">See It In Action</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              The FENG awning <span className="italic font-extralight">in motion</span>
+            </h2>
+          </div>
+          <div className="aspect-video rounded-sm overflow-hidden">
+            <YouTubeEmbed videoId="KyPvW4nXtWo" title="FENG folding arm awning demonstration" />
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── 3. SHAN ── */}
+      <AnimatedSection imageUrl={shanShowroom} imagePosition="left" caption="SHAN folding arm awning — Dandenong Road project">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Broad Coverage</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          SHAN — sleek square cassette for <span className="italic font-extralight">modern spaces</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          The SHAN folding arm awning delivers a bold, architectural presence, combining clean lines with reliable performance for homes across Melbourne. Featuring a fully enclosed square cassette, it protects the fabric and arms when retracted while maintaining a sharp, modern finish. Motorised for ease of use, the SHAN extends to provide generous shade and is tested to withstand winds up to 50 km/h.
+        </p>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          With projections up to 4 metres, widths reaching the impressive size of 10 metres, and an adjustable pitch from 3° to 40°, it offers a practical and refined alfresco shading solution.
+        </p>
+        <SpecBand specs={[
+          "Maximum size: 1,000 × 400 cm",
+          "Motorised operation only",
+          "Cassette with square profile",
+          "Compatible with home automation",
+          "Optional wind and rain sensors",
+        ]} />
+      </AnimatedSection>
+
+      {/* ── Special Feature: High-Rise Balcony ── */}
+      <motion.section
+        className="section-padding bg-foreground"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="text-background/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Special Feature</p>
+              <h2 className="text-3xl md:text-4xl font-light text-background mb-6 leading-tight">
+                Folding arm awnings for <span className="italic font-extralight">high-rise balconies</span>
+              </h2>
+              <p className="text-background/70 leading-relaxed mb-6">
+                Folding arm awnings are ideal for high-rise balconies, providing adjustable shade and comfort. At Tip Top Blinds, we often use a crane to lift and install the awning, creating a sleek, durable, and functional outdoor space even in challenging locations.
+              </p>
+              <Button asChild variant="premiumOutline" size="lg" className="border-background/30 text-background hover:bg-background hover:text-foreground">
+                <Link to="/contact">Book a Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+            </div>
+            <div className="aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto rounded-sm overflow-hidden">
+              <YouTubeEmbed videoId="UKfTnwTA_sg" title="High-rise balcony folding arm awning installation" />
+            </div>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* ── 4. EDGE ── */}
+      <DualImageSection image1={edge1} image2={edge2}>
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Precision Design</p>
+        <h3 className="text-2xl md:text-3xl font-light text-primary mb-4 leading-tight">
+          EDGE — prism-shaped <span className="italic font-extralight">cassette</span>
+        </h3>
+        <p className="text-muted-foreground leading-relaxed mb-4 text-sm">
+          The EDGE combines sharp geometry with advanced functionality, featuring a unique prism-shaped cassette that fully encloses all mechanical components. Integrated LED lighting within both the cassette and arms enhances usability and creates a striking visual effect.
+        </p>
+        <SpecBand specs={[
+          "600 × 365 cm max",
+          "Manual or motorised",
+          "LED on arms & cassette",
+        ]} />
+      </DualImageSection>
+
+      {/* ── EDGE detail text ── */}
+      <AnimatedSection>
+        <div className="max-w-3xl mx-auto">
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            Defined by its unique prism-shaped cassette, the EDGE folding arm awning fully encloses all mechanical components within a clean, monolithic form—delivering a seamless, minimalist appearance from every angle. Engineered for versatility, it can be installed to both wall and ceiling applications, with a wide inclination range from 3° to 90°.
+          </p>
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            Available in both manual and motorised operation, it extends to provide generous shade and retracts neatly into its cassette when not in use. With spans up to 6 metres wide and 3.65 metres projection, an 80mm roller tube, and certified stainless-steel components, it is built for durability and performance.
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-8">
+            {[
+              "Maximum size 600 × 365 cm",
+              "Manual or motorised operation",
+              "LED lights on arms and cassette",
+              "Optional wind and rain sensors",
+              "Compatible with home automation",
+            ].map((spec) => (
+              <div key={spec} className="flex items-start gap-2">
+                <Check className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                <span className="text-xs text-muted-foreground">{spec}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── 5. KLIP ── */}
+      <AnimatedSection imageUrl={klipImg} imagePosition="right" caption="KLIP folding arm awning — expansive outdoor shading">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Maximum Coverage</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          KLIP — massive widths up to <span className="italic font-extralight">14 metres</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          The KLIP folding arm awning is a traditional-style, open-design folding arm awning, built for large-scale shading solutions. Unlike cassette awnings, the KLIP is the biggest folding arm awning in the range, achieving widths up to 14 metres and projections up to 3.5 metres—perfect for expansive alfresco areas or open wall applications. The awning is covered by a sheet metal pelmet that protects it from the elements.
+        </p>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          Available in manual or motorised operation, the KLIP is engineered to withstand winds up to 50 km/h. It combines impressive scale, reliability, and traditional style, backed by a 5-year hardware warranty.
+        </p>
+        <SpecBand specs={[
+          "14 m width × 3.5 m projection",
+          "Manual or motorised operation",
+          "Open style with pelmet protection",
+          "Optional wind and rain sensors",
+          "Compatible with home automation",
+        ]} />
+      </AnimatedSection>
+
+      {/* ── Showroom 4 Awnings Special Feature ── */}
+      <AnimatedSection
+        imageUrl={showroom4}
+        overlayText
+        className="my-0"
+      >
+        <div className="max-w-2xl py-16 md:py-24">
+          <p className="text-white/60 text-sm tracking-[0.25em] uppercase mb-4 font-light">Visit Our Showroom</p>
+          <h2 className="text-3xl md:text-5xl font-light text-white mb-6 leading-tight">
+            Four folding arm awnings <span className="italic font-extralight">on display</span>
+          </h2>
+          <p className="text-white/80 leading-relaxed mb-8">
+            At the Tiptop Blinds showroom in Melbourne, four folding arm awnings are on display, each fully motorised for demonstration. Visitors can press a button to watch the awnings extend and retract, experiencing firsthand the size, style, and functionality to help decide which model best suits their outdoor space.
+          </p>
+          <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>
+            Book a Showroom Visit <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
+      </AnimatedSection>
+
+      {/* ── 6. KUMO ── */}
+      <DualImageSection image1={kumo1} image2={kumo2}>
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Most Popular</p>
+        <h3 className="text-2xl md:text-3xl font-light text-primary mb-4 leading-tight">
+          KUMO — our most popular <span className="italic font-extralight">cassette awning</span>
+        </h3>
+        <p className="text-muted-foreground leading-relaxed mb-4 text-sm">
+          The KUMO is Tiptop Blinds' most popular cassette-style awning, combining sleek design with reliable performance. Its fully enclosed round cassette protects the fabric and arms. Available in manual or motorised operation with up to 5.5m width and 3m projection.
+        </p>
+        <SpecBand specs={[
+          "600 × 315 cm max",
+          "Manual or motorised",
+          "LED lights available",
+          "Wind sensors optional",
+        ]} />
+      </DualImageSection>
+
+      {/* ── 6b. YUKI ── */}
+      <AnimatedSection>
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Compact Cassette</p>
+          <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+            YUKI — the little brother to <span className="italic font-extralight">Kumo</span>
+          </h2>
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            The Yuki awning is a compact, fully enclosed folding arm system that offers smooth, reliable performance in a range of outdoor settings. It features a sleek cassette and, with adjustable pitch from 3° to 90°, the ability to be manually operated or motorised, and up to 5 m width and 3.09 m projection, Yuki is designed as the "baby brother" to the larger Kumo system—offering similar quality in a more streamlined package.
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-8">
+            {[
+              "Up to 5m width",
+              "3.09m projection",
+              "Wind rated to 38 km/h",
+              "Manual or motorised",
+              "Rain & wind sensors",
+            ].map((spec) => (
+              <div key={spec} className="flex flex-col items-center gap-2">
+                <Check className="h-5 w-5 text-accent" />
+                <span className="text-xs text-muted-foreground tracking-wide text-center">{spec}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── 7. PIUMA ── */}
+      <AnimatedSection imageUrl={piumaImg} imagePosition="left" caption="PIUMA folding arm awning — affordable luxury">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Affordable Luxury</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          PIUMA — affordable luxury for every <span className="italic font-extralight">outdoor space</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          The PIUMA folding arm awning is our best-selling affordable luxury option, delivering the same functionality as premium awnings without the higher price. This open-style awning features a protective sheet metal pelmet, robust European design, and stainless steel fixings for outstanding mechanical performance and maximum durability.
+        </p>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          Versatile and practical, the PIUMA can be installed on walls or ceilings, with arms adjustable in single-degree increments and an inclination range from 5° to 90°. Tested to withstand winds up to 50 km/h, it extends up to 6 metres wide with a 3-metre projection. Available in White or Graphite, with an optional aluminium protection hood.
+        </p>
+        <SpecBand specs={[
+          "Maximum width: 7 m",
+          "Maximum projection: 3.04 m",
+          "Wind resistance: Class 2",
+          "Motorised or manual operation",
+        ]} />
+      </AnimatedSection>
+
+      {/* ── Special Feature: House of Harvee ── */}
+      <motion.section
+        className="section-padding bg-foreground"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="text-background/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">House of Harvee × Tiptop Blinds</p>
+              <h2 className="text-3xl md:text-4xl font-light text-background mb-6 leading-tight">
+                Krystal's resort-style <span className="italic font-extralight">alfresco</span>
+              </h2>
+              <p className="text-background/70 leading-relaxed mb-6">
+                Tip Top Blinds collaborated with Krystal from House of Harvee to enhance her resort-style alfresco area. We installed the Piuma folding arm awning in Ricky's Docryl Walnut Stripe fabric, perfectly complementing the space. The awning provides stylish, adjustable shade with durable, high-quality materials, creating a functional and elegant outdoor area that blends comfort and design seamlessly.
+              </p>
+              <Button asChild variant="premiumOutline" size="lg" className="border-background/30 text-background hover:bg-background hover:text-foreground">
+                <Link to="/contact">Book a Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              </Button>
+            </div>
+            <div className="aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto rounded-sm overflow-hidden">
+              <YouTubeEmbed videoId="sJtd-VYawJk" title="House of Harvee x Tiptop Blinds — Piuma folding arm awning" />
+            </div>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* ── 8. SIENA ── */}
+      <DualImageSection image1={siena1} image2={siena2}>
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Advanced Technology</p>
+        <h3 className="text-2xl md:text-3xl font-light text-primary mb-4 leading-tight">
+          SIENA — signature <span className="italic font-extralight">slimline cassette</span>
+        </h3>
+        <p className="text-muted-foreground leading-relaxed mb-4 text-sm">
+          The SIENA is the ultimate in folding arm technology, featuring a fully enclosed slimline cassette for superior weather protection. Its sleek front rail retracts completely into the extruded aluminium headbox, creating a clean, architectural finish.
+        </p>
+        <SpecBand specs={[
+          "600 × 350 cm max",
+          "Motorised only",
+          "Home automation ready",
+          "Wind & rain sensors",
+        ]} />
+      </DualImageSection>
+
+      {/* ── 9. Choosing the Right Valance ── */}
+      <AnimatedSection imageUrl={valanceImg} imagePosition="right" caption="Open-style awning with scalloped valance">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Design Details</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          Choosing the right <span className="italic font-extralight">valance</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          The valance on an open-style folding arm awning is more than a decorative touch—it conceals the hardware and arms when the awning is fully retracted, creating a clean, polished appearance. Customers can choose the valance shape as either straight or scalloped, or opt for no valance at all for a minimalist look.
+        </p>
+        <p className="text-muted-foreground leading-relaxed">
+          Additionally, the piping colour on the valance can be customised to complement the fabric, allowing the awning to suit both the style of the home and personal taste while keeping the mechanism neatly hidden when not in use.
+        </p>
+      </AnimatedSection>
+
+      {/* ── 10. Fascia Brackets ── */}
+      <DualImageSection image1={fascia1} image2={fascia2}>
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Installation</p>
+        <h3 className="text-2xl md:text-3xl font-light text-primary mb-4 leading-tight">
+          Fascia bracket <span className="italic font-extralight">installation</span>
+        </h3>
+        <p className="text-muted-foreground leading-relaxed mb-4 text-sm">
+          Fascia brackets allow folding arm awnings to be installed above the roofline, securely fixed into the roof trusses for maximum stability. These specially designed brackets make it possible to fit awnings on challenging or unconventional homes.
+        </p>
+      </DualImageSection>
+
+      {/* ── 11. Side-by-Side Awnings ── */}
+      <AnimatedSection imageUrl={sideBySide} imagePosition="left" caption="Side-by-side folding arm awnings — irregular space">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Creative Solutions</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          Side-by-side awnings for <span className="italic font-extralight">irregular spaces</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          When an outdoor area isn't a perfect square or rectangle, a single folding arm awning may not provide complete shade. Installing two side-by-side awnings ensures the entire space is covered, creating even, consistent shade across irregular layouts.
+        </p>
+        <p className="text-muted-foreground leading-relaxed">
+          This solution keeps every part of the area protected from the sun while maintaining a seamless, polished appearance.
+        </p>
+      </AnimatedSection>
+
+      {/* ── 12. Passive House ── */}
+      <AnimatedSection imageUrl={passiveHouse} imagePosition="right" caption="KUMO awning — Northcote passive house project">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Energy Efficiency</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          Folding arm awnings & <span className="italic font-extralight">passive house ratings</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          More Melbourne homeowners and builders are aiming for passive house certification and reducing carbon emissions. Folding arm awnings and alfresco shade systems are a key solution, blocking direct sun from north- and west-facing windows to prevent overheating.
+        </p>
+        <p className="text-muted-foreground leading-relaxed">
+          For example, at a Northcote home by Napoleon Developments, a KUMO folding arm awning protects the north-facing living space, keeping it cooler while maintaining natural light and comfort. These shading systems help achieve better energy performance while enhancing the home's livability.
+        </p>
+      </AnimatedSection>
+
+      {/* ── 13. Open vs Cassette ── */}
+      <AnimatedSection imageUrl={openVsCassette} imagePosition="left" caption="Open vs cassette — choosing the right style">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">The Debate</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          Open vs cassette — <span className="italic font-extralight">which one to choose?</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          When choosing a folding arm awning, the classic debate is between open-style and cassette-style systems. Open awnings offer a more affordable luxury option with a protective pelmet and are ideal for medium-sized spaces, while cassette awnings fully enclose the fabric and arms for a sleek, architectural finish and enhanced weather protection.
+        </p>
+        <div className="space-y-3 mt-6">
+          <div>
+            <p className="text-sm font-medium text-foreground mb-2">Open Awnings</p>
+            <ul className="space-y-1.5">
+              {["More accessible price point", "Larger projections possible (up to 14 m for KLIP)", "Sheet metal pelmet protects hardware"].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <Check className="w-3.5 h-3.5 text-accent flex-shrink-0 mt-0.5" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-foreground mb-2">Cassette Awnings</p>
+            <ul className="space-y-1.5">
+              {["Fully enclosed for superior protection", "Integrated LED lighting options", "Sleek, modern architectural look"].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <Check className="w-3.5 h-3.5 text-accent flex-shrink-0 mt-0.5" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── 14. Protective Pelmet ── */}
+      <AnimatedSection imageUrl={pelmetImg} imagePosition="right" caption="Open awning with protective sheet metal pelmet">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Open Awning Detail</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          Open awnings with protective <span className="italic font-extralight">pelmet</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          Open folding arm awnings offer a stylish and practical shading solution, with fabric and arms exposed when extended. To protect the mechanism and fabric from the elements, a slim sheet metal pelmet is installed above the awning. This not only shields the awning from rain and dust but also gives it a clean, finished look that complements the home's exterior.
+        </p>
+        <p className="text-muted-foreground leading-relaxed">
+          Combining durability, functionality, and aesthetic appeal, open awnings with a protective pelmet provide reliable outdoor shading while maintaining a sleek, architectural presence over decks, alfrescos, and patios.
+        </p>
+      </AnimatedSection>
+
+      {/* ── Video Carousel ── */}
+      <AnimatedSection className="bg-muted/30">
+        <div className="text-center mb-10">
+          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Inspiration</p>
+          <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+            Folding arm awning <span className="italic font-extralight">projects</span>
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {["PhTwaRRfpRg", "adoYX793sPQ", "FM095hBJlTk"].map((id) => (
+            <div key={id} className="aspect-[9/16] max-w-md mx-auto w-full rounded-sm overflow-hidden">
+              <YouTubeEmbed videoId={id} title="Folding arm awning project showcase" />
+            </div>
+          ))}
+        </div>
+      </AnimatedSection>
+
+      {/* ── More Video Inspiration ── */}
+      <AnimatedSection>
+        <div className="text-center mb-10">
+          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">More Inspiration</p>
+          <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+            Awning <span className="italic font-extralight">gallery</span>
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {["jlH4LcCA_h0", "r3EcfoZVxzs", "z9lOYvBs-7E"].map((id) => (
+            <div key={id} className="aspect-[9/16] max-w-md mx-auto w-full rounded-sm overflow-hidden">
+              <YouTubeEmbed videoId={id} title="Folding arm awning installation showcase" />
+            </div>
+          ))}
+        </div>
+      </AnimatedSection>
+
+      {/* ── Testimonials ── */}
+      {featuredTestimonials.length > 0 && (
+        <AnimatedSection className="bg-muted/30">
+          <div className="text-center mb-12">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Client Experiences</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              What our clients <span className="italic font-extralight">say</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {featuredTestimonials.map((testimonial, index) => (
+              <TestimonialCard key={index} testimonial={testimonial} />
+            ))}
+          </div>
+        </AnimatedSection>
+      )}
+
+      {/* ── FAQ Section ── */}
+      <AnimatedSection>
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 mb-4">
+              <HelpCircle className="h-5 w-5 text-primary/60" />
+              <p className="text-primary/50 text-sm tracking-[0.25em] uppercase font-light">Expert Guidance</p>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              Frequently Asked <span className="italic font-extralight">Questions</span>
+            </h2>
+          </div>
+          <Accordion type="single" collapsible className="w-full">
+            {faqs.map((faq, index) => (
+              <AccordionItem key={index} value={`faq-${index}`}>
+                <AccordionTrigger className="text-left">{faq.q}</AccordionTrigger>
+                <AccordionContent>
+                  <p className="text-muted-foreground leading-relaxed">{faq.a}</p>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </AnimatedSection>
+
+      {/* ── CTA ── */}
+      <section className="relative overflow-hidden py-24 md:py-32">
+        <div className="absolute inset-0">
+          <img src={showroomHeroBanner} alt="" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-primary/80" />
+        </div>
+        <div className="container relative z-10 mx-auto px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-5xl font-light text-white mb-6">
+            Transform your <span className="italic font-extralight">outdoor space</span>
+          </h2>
+          <p className="text-white/80 text-lg max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+            Visit our Clayton showroom to explore our full range of folding arm awnings, or book a complimentary in-home consultation with our outdoor living specialists.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>Visit Showroom</Button>
+            <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
+              <Link to="/contact">Book Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+          </div>
+        </div>
+      </section>
       <CalendlyDialog />
     </Layout>
   );
