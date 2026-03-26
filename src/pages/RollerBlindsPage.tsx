@@ -354,10 +354,17 @@ const RollerBlindsPage = () => {
           transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}
           style={{ scale: heroScale }}
         >
+          {/* Desktop hero */}
           <img
-            src="/images/roller-blinds-hero-window-seat.png"
-            alt="Sunscreen roller blinds on a modern window seat with garden views"
-            className="w-full h-full object-cover object-center"
+            src={heroBannerFallback}
+            alt="Premium roller blinds in a modern Melbourne home with window seat"
+            className="hidden md:block w-full h-full object-cover object-center"
+          />
+          {/* Mobile hero - shows full image */}
+          <img
+            src={heroMobile}
+            alt="Sunscreen roller blind in a modern dining room"
+            className="block md:hidden w-full h-full object-contain object-center"
           />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
