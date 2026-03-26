@@ -409,7 +409,7 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 1: BLOCKOUT ROLLER BLINDS ── */}
       <AnimatedSection
-        imageUrl={blockoutRollerBlinds}
+        imageUrl="/images/blockout-ercildoune.jpg"
         imagePosition="right"
         caption="Blockout Roller Blinds • Ercildoune Project"
         afterImageContent={
