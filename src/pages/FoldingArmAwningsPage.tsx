@@ -11,7 +11,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 // Images
-const heroBanner = "/images/folding-arm-awnings/hero-banner.jpg";
+const heroBanner = "/images/folding-arm-awnings/hero-banner.png";
 const whatAreFaa = "/images/folding-arm-awnings/what-are-faa.jpg";
 const feng1 = "/images/folding-arm-awnings/feng-1.jpg";
 const shanShowroom = "/images/folding-arm-awnings/shan-showroom.jpg";
