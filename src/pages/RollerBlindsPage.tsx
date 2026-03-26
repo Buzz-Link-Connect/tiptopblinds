@@ -454,7 +454,7 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 2: SUNSCREEN ROLLER BLINDS ── */}
       <AnimatedSection
-        imageUrl={sunscreenRollerBlinds}
+        imageUrl="/images/sunscreen-wellington.jpg"
         imagePosition="left"
         className="bg-secondary"
         caption="Sunscreen Roller Blinds • Wellington Project"
@@ -547,7 +547,7 @@ const RollerBlindsPage = () => {
               </Button>
             </div>
             <div>
-              <VideoSection videoId="rVfy5gXgwIA" title="Motorised Roller Blinds Melbourne" />
+              <img src="/images/motorised-mounteliza.jpg" alt="Motorised Roller Blinds Melbourne – Mount Eliza Project" className="w-full rounded-sm object-cover aspect-[4/3]" loading="lazy" />
               <div className="flex items-center justify-center gap-8 mt-6 text-primary-foreground/80">
                 <div className="text-center">
                   <p className="text-3xl font-serif font-medium text-accent">1,500+</p>
@@ -621,9 +621,9 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 5: DESIGNER BLOCKOUT FABRICS ── */}
       <AnimatedSection
-        imageUrl={blockoutBerwick}
+        imageUrl="/images/blockout-regentstreet.jpg"
         imagePosition="left"
-        caption="Blockout roller blind in Duo Block Carbon in Berwick for AT Design Studio"
+        caption="Blockout Roller Blinds • Regent Street Project"
         afterImageContent={
           <>
             <SpecBox
@@ -689,9 +689,9 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 7: LIGHT-FILTERING ROLLER BLINDS ── */}
       <AnimatedSection
-        imageUrl={lightFilteringRollerBlinds}
+        imageUrl="/images/lightfiltering-arborstr.jpg"
         imagePosition="left"
-        caption="Light-Filtering Roller Blinds • Wellington Project"
+        caption="Light-Filtering Roller Blinds • Arbor Street Project"
       >
         <span className="label-uppercase block mb-4">The Middle Ground</span>
         <h2 className="heading-section text-foreground mb-6">
