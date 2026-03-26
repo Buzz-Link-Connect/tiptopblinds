@@ -547,7 +547,7 @@ const RollerBlindsPage = () => {
               </Button>
             </div>
             <div>
-              <img src="/images/motorised-mounteliza.jpg" alt="Motorised Roller Blinds Melbourne – Mount Eliza Project" className="w-full rounded-sm object-cover aspect-[4/3]" loading="lazy" />
+              <img src="/images/motorised-mounteliza.jpg" alt="Motorised Roller Blinds Melbourne – Mount Eliza Project" className="w-full rounded-sm object-contain" loading="lazy" />
               <div className="flex items-center justify-center gap-8 mt-6 text-primary-foreground/80">
                 <div className="text-center">
                   <p className="text-3xl font-serif font-medium text-accent">1,500+</p>
