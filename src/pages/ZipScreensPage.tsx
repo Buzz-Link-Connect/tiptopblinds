@@ -34,6 +34,8 @@ const SpecialFeatureVideo = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasError, setHasError] = useState(false);
   const [isReady, setIsReady] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -42,8 +44,9 @@ const SpecialFeatureVideo = () => {
     const attemptPlay = async () => {
       try {
         await video.play();
+        setIsPlaying(true);
       } catch {
-        // Controls remain visible as a manual fallback when autoplay is blocked.
+        setIsPlaying(false);
       }
     };
 
@@ -58,11 +61,38 @@ const SpecialFeatureVideo = () => {
     };
 
     video.addEventListener("canplay", handleCanPlay);
-    return () => video.removeEventListener("canplay", handleCanPlay);
+    video.addEventListener("play", () => setIsPlaying(true));
+    video.addEventListener("pause", () => setIsPlaying(false));
+    return () => {
+      video.removeEventListener("canplay", handleCanPlay);
+      video.removeEventListener("play", () => setIsPlaying(true));
+      video.removeEventListener("pause", () => setIsPlaying(false));
+    };
   }, []);
 
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play();
+    } else {
+      video.pause();
+    }
+  };
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(!isMuted);
+  };
+
   return (
-    <div className="relative overflow-hidden rounded-sm aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto shadow-2xl ring-1 ring-background/10 bg-background/5">
+    <div
+      className="relative overflow-hidden rounded-sm aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto shadow-2xl ring-1 ring-background/10 bg-background/5 cursor-pointer group"
+      onClick={togglePlay}
+    >
       <video
         ref={videoRef}
         src={zipscreenSpecialVideo}
@@ -72,13 +102,53 @@ const SpecialFeatureVideo = () => {
         muted
         loop
         playsInline
-        controls
         preload="metadata"
         onLoadedData={() => setIsReady(true)}
         onError={() => setHasError(true)}
       >
         Your browser does not support embedded MP4 playback.
       </video>
+
+      {/* Custom play/pause overlay */}
+      {isReady && !hasError && (
+        <>
+          <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${isPlaying ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'}`}>
+            <div className="w-16 h-16 rounded-full bg-background/30 backdrop-blur-md flex items-center justify-center border border-background/20 transition-transform duration-300 hover:scale-110">
+              {isPlaying ? (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-background">
+                  <rect x="6" y="4" width="4" height="16" rx="1" />
+                  <rect x="14" y="4" width="4" height="16" rx="1" />
+                </svg>
+              ) : (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-background ml-1">
+                  <polygon points="5,3 19,12 5,21" />
+                </svg>
+              )}
+            </div>
+          </div>
+
+          {/* Mute toggle */}
+          <button
+            onClick={toggleMute}
+            className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-background/30 backdrop-blur-md flex items-center justify-center border border-background/20 transition-all duration-300 hover:bg-background/50 z-10"
+            aria-label={isMuted ? "Unmute" : "Mute"}
+          >
+            {isMuted ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-background">
+                <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-background">
+                <polygon points="11,5 6,9 2,9 2,15 6,15 11,19" />
+                <path d="M19.07 4.93a10 10 0 010 14.14" />
+                <path d="M15.54 8.46a5 5 0 010 7.07" />
+              </svg>
+            )}
+          </button>
+        </>
+      )}
 
       {!isReady && !hasError && (
         <div className="absolute inset-0 flex items-center justify-center bg-foreground/20 backdrop-blur-[2px]">
