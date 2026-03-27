@@ -14,6 +14,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 const heroBanner = "/images/folding-arm-awnings/hero-banner.jpg";
 const whatAreFaa = "/images/folding-arm-awnings/what-are-faa.jpg";
 const feng1 = "/images/folding-arm-awnings/feng-1.jpg";
+const feng2 = "/images/folding-arm-awnings/feng-2.jpg";
 const shanShowroom = "/images/folding-arm-awnings/shan-showroom.jpg";
 const edge1 = "/images/folding-arm-awnings/edge-1.jpg";
 const edge2 = "/images/folding-arm-awnings/edge-2.jpg";
