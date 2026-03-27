@@ -409,7 +409,7 @@ const FoldingArmAwningsPage = () => {
       </AnimatedSection>
 
       {/* ── 3. SHAN ── */}
-      <AnimatedSection imageUrl={shanShowroom} imagePosition="left" caption="SHAN folding arm awning — Dandenong Road project">
+      <AnimatedSection imageUrl={shanShowroom} imagePosition="left" caption="SHAN folding arm awning — Dandenong Road project" className="bg-secondary/30">
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Broad Coverage</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           SHAN — sleek square cassette for <span className="italic font-extralight">modern spaces</span>
