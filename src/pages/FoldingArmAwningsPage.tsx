@@ -14,6 +14,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 const heroBanner = "/images/folding-arm-awnings/hero-banner.jpg";
 const whatAreFaa = "/images/folding-arm-awnings/what-are-faa.jpg";
 const feng1 = "/images/folding-arm-awnings/feng-1.jpg";
+const feng2 = "/images/folding-arm-awnings/feng-2.jpg";
 const shanShowroom = "/images/folding-arm-awnings/shan-showroom.jpg";
 const edge1 = "/images/folding-arm-awnings/edge-1.jpg";
 const edge2 = "/images/folding-arm-awnings/edge-2.jpg";
@@ -352,7 +353,7 @@ const FoldingArmAwningsPage = () => {
       </AnimatedSection>
 
       {/* ── 2. FENG ── */}
-      <AnimatedSection imageUrl={feng1} imagePosition="right" caption="FENG folding arm awning — flagship rounded cassette">
+      <DualImageSection image1={feng1} image2={feng2}>
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Flagship Model</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           FENG — flagship rounded <span className="italic font-extralight">design</span>
@@ -370,7 +371,7 @@ const FoldingArmAwningsPage = () => {
           "Optional wind and rain sensors",
           "Sleek rounded cassette design",
         ]} />
-      </AnimatedSection>
+      </DualImageSection>
 
       {/* ── FENG Showroom Special Feature ── */}
       <AnimatedSection
