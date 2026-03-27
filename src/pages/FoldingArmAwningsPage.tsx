@@ -362,54 +362,16 @@ const FoldingArmAwningsPage = () => {
           The FENG folding arm awning offers a refined balance of sculptural design and high-performance functionality, making it a standout retractable awning for homes across Melbourne. Designed by Italian designer Mario Mazzer, its distinctive rounded cassette fully encloses the fabric and arms, creating a smooth, architectural finish while protecting the system when retracted.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-6">
-          Motorised for effortless operation, the FENG extends to provide generous shade and retracts completely when not in use, allowing natural light back into the home. With projections up to 3.70 metres, widths up to 7 metres, and an adjustable pitch from 3° to 45°, it offers excellent flexibility for a range of outdoor spaces. Integrated LED lighting in both the arms and cassette adds a functional and ambient layer, making the FENG a premium alfresco shading solution.
+          Motorised for effortless operation, the FENG extends to provide generous shade and retracts completely when not in use. With projections up to 3.70 metres, widths up to 7 metres, and an adjustable pitch from 3° to 45°, it offers excellent flexibility for a range of outdoor spaces. Integrated LED lighting in both the arms and cassette adds a functional and ambient layer, making it a premium alfresco shading solution.
         </p>
+        <SpecBand specs={[
+          "Maximum size 700 × 370 cm",
+          "Motorised operation only",
+          "LED lights on cassette and arms",
+          "Optional wind and rain sensors",
+          "Sleek rounded cassette design",
+        ]} />
       </DualImageSection>
-
-      {/* ── FENG Spec Band ── */}
-      <motion.section
-        className="bg-foreground py-12 md:py-16 overflow-hidden"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="container mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Product render image */}
-            <div className="lg:col-span-5">
-              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 md:p-8">
-                <img
-                  src="/images/folding-arm-awnings/feng-cassette-detail.png"
-                  alt="FENG folding arm awning cassette dimensions — 245mm × 224mm rounded profile"
-                  className="w-full h-auto object-contain"
-                />
-              </div>
-            </div>
-            {/* Specs */}
-            <div className="lg:col-span-7">
-              <p className="text-background/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Specifications</p>
-              <h3 className="text-2xl md:text-3xl font-light text-background mb-6 leading-tight">
-                FENG <span className="italic font-extralight">at a glance</span>
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
-                {[
-                  "Maximum size 700 × 370 cm",
-                  "Motorised operation only",
-                  "LED lights available on both cassette and arm",
-                  "Optional wind and rain sensors",
-                  "Retractable arm awning with sleek cassette design",
-                ].map((spec) => (
-                  <div key={spec} className="flex items-start gap-3">
-                    <Check className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
-                    <span className="text-background/80 text-sm leading-relaxed">{spec}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.section>
 
       {/* ── FENG Showroom Special Feature ── */}
       <AnimatedSection
