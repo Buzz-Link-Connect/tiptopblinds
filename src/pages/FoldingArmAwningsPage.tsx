@@ -353,13 +353,7 @@ const FoldingArmAwningsPage = () => {
       </AnimatedSection>
 
       {/* ── 2. FENG ── */}
-      <DualImageSection
-        topImage={feng1}
-        bottomImage={feng2}
-        topCaption="FENG folding arm awning — flagship rounded cassette"
-        bottomCaption="FENG awning — premium outdoor shading"
-        imagePosition="right"
-      >
+      <DualImageSection image1={feng1} image2={feng2}>
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Flagship Model</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           FENG — flagship rounded <span className="italic font-extralight">design</span>
