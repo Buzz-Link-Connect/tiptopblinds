@@ -373,34 +373,6 @@ const FoldingArmAwningsPage = () => {
         ]} />
       </DualImageSection>
 
-      {/* ── FENG Cassette Detail ── */}
-      <section className="py-16 md:py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <img
-                src="/images/folding-arm-awnings/feng-cassette-detail.png"
-                alt="FENG folding arm awning cassette detail and technical dimensions"
-                className="w-full rounded-sm object-contain"
-                loading="lazy"
-              />
-            </div>
-            <div>
-              <h3 className="text-2xl md:text-3xl font-light text-primary mb-6 leading-tight">
-                Sleek cassette <span className="italic font-extralight">engineering</span>
-              </h3>
-              <ul className="space-y-3 text-muted-foreground">
-                <li className="flex items-start gap-2"><span className="text-primary mt-1">—</span> Maximum size 700 × 370 cm</li>
-                <li className="flex items-start gap-2"><span className="text-primary mt-1">—</span> Motorised operation only</li>
-                <li className="flex items-start gap-2"><span className="text-primary mt-1">—</span> LED lights available on both cassette and arm</li>
-                <li className="flex items-start gap-2"><span className="text-primary mt-1">—</span> Optional wind and rain sensors</li>
-                <li className="flex items-start gap-2"><span className="text-primary mt-1">—</span> Retractable arm awning with sleek cassette design</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── FENG Showroom Special Feature ── */}
       <AnimatedSection
         imageUrl={showroomFeng}
@@ -415,7 +387,7 @@ const FoldingArmAwningsPage = () => {
           <p className="text-white/80 leading-relaxed mb-8">
             The FENG folding arm awning takes centre stage at the entrance of the Tiptop Blinds Clayton showroom in Melbourne. With integrated LED lighting in both the arms and cassette, it creates a striking first impression—an architectural showpiece that immediately captures attention and showcases premium outdoor shade design.
           </p>
-          <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
+          <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-foreground">
             <Link to="/showroom">Visit Our Showroom <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
         </div>
