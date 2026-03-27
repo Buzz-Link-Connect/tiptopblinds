@@ -489,8 +489,16 @@ const FoldingArmAwningsPage = () => {
                 <Link to="/contact">Book a Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
-            <div className="aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto rounded-sm overflow-hidden">
-              <YouTubeEmbed videoId="UKfTnwTA_sg" title="High-rise balcony folding arm awning installation" />
+            <div className="max-w-sm mx-auto lg:mx-0 lg:ml-auto rounded-sm overflow-hidden">
+              <div className="relative w-full" style={{ paddingBottom: "177.78%" }}>
+                <iframe
+                  src={`https://www.youtube.com/embed/UKfTnwTA_sg?autoplay=1&mute=1&loop=1&playlist=UKfTnwTA_sg&rel=0&modestbranding=1&playsinline=1&controls=0`}
+                  title="High-rise balcony folding arm awning installation"
+                  className="absolute inset-0 w-full h-full border-0 rounded-sm"
+                  allow="autoplay; encrypted-media"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
         </div>
