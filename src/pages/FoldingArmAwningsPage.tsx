@@ -379,7 +379,7 @@ const FoldingArmAwningsPage = () => {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <img
-                src="/images/folding-arm-awnings/feng-cassette-clean.jpg"
+                src="/images/folding-arm-awnings/feng-cassette-detail.png"
                 alt="FENG folding arm awning cassette detail and technical dimensions"
                 className="w-full rounded-sm object-contain"
                 loading="lazy"
