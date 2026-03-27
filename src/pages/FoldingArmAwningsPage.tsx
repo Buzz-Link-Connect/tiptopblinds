@@ -434,6 +434,13 @@ const FoldingArmAwningsPage = () => {
           "Compatible with home automation",
           "Optional wind and rain sensors",
         ]} />
+        <div className="mt-6">
+          <Button asChild variant="premiumOutline" size="lg">
+            <a href="https://au.shadelab.com/prodotto/shan/" target="_blank" rel="noopener noreferrer">
+              <Download className="mr-2 h-4 w-4" /> Download SHAN Specifications
+            </a>
+          </Button>
+        </div>
       </AnimatedSection>
 
       {/* ── Special Feature: High-Rise Balcony ── */}
@@ -487,10 +494,17 @@ const FoldingArmAwningsPage = () => {
           "Manual or motorised",
           "LED on arms & cassette",
         ]} />
+        <div className="mt-6">
+          <Button asChild variant="premiumOutline" size="lg">
+            <a href="https://www.shadesystems.com.au/wp-content/uploads/2026/02/Edge_FAA-1.pdf" target="_blank" rel="noopener noreferrer">
+              <Download className="mr-2 h-4 w-4" /> Download EDGE Specifications
+            </a>
+          </Button>
+        </div>
       </DualImageSection>
 
       {/* ── EDGE detail text ── */}
-      <AnimatedSection>
+      <AnimatedSection className="bg-secondary/30">
         <div className="max-w-3xl mx-auto">
           <p className="text-muted-foreground leading-relaxed mb-6">
             Defined by its unique prism-shaped cassette, the EDGE folding arm awning fully encloses all mechanical components within a clean, monolithic form—delivering a seamless, minimalist appearance from every angle. Engineered for versatility, it can be installed to both wall and ceiling applications, with a wide inclination range from 3° to 90°.
@@ -534,6 +548,13 @@ const FoldingArmAwningsPage = () => {
           "Optional wind and rain sensors",
           "Compatible with home automation",
         ]} />
+        <div className="mt-6">
+          <Button asChild variant="premiumOutline" size="lg">
+            <a href="https://www.shadesystems.com.au/wp-content/uploads/2026/02/KLIP_System_Leaflet.pdf" target="_blank" rel="noopener noreferrer">
+              <Download className="mr-2 h-4 w-4" /> Download KLIP Specifications
+            </a>
+          </Button>
+        </div>
       </AnimatedSection>
 
       {/* ── Showroom 4 Awnings Special Feature ── */}
@@ -574,7 +595,7 @@ const FoldingArmAwningsPage = () => {
       </DualImageSection>
 
       {/* ── 6b. YUKI ── */}
-      <AnimatedSection>
+      <AnimatedSection className="bg-secondary/30">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Compact Cassette</p>
           <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
@@ -618,6 +639,13 @@ const FoldingArmAwningsPage = () => {
           "Wind resistance: Class 2",
           "Motorised or manual operation",
         ]} />
+        <div className="mt-6">
+          <Button asChild variant="premiumOutline" size="lg">
+            <a href="https://www.rolleaseacmeda.com/docs/default-source/au/folding-arm-awnings/piuma/flyer_awnings_piuma.pdf?sfvrsn=86d7ec3c_20" target="_blank" rel="noopener noreferrer">
+              <Download className="mr-2 h-4 w-4" /> Download PIUMA Specifications
+            </a>
+          </Button>
+        </div>
       </AnimatedSection>
 
       {/* ── Special Feature: House of Harvee ── */}
