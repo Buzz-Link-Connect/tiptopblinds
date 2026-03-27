@@ -376,13 +376,14 @@ const FoldingArmAwningsPage = () => {
       >
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Detail images */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-              <div className="aspect-square rounded-sm overflow-hidden">
-                <img src={feng1} alt="FENG cassette detail" className="w-full h-full object-cover" />
-              </div>
-              <div className="aspect-square rounded-sm overflow-hidden">
-                <img src={feng2} alt="FENG arm detail" className="w-full h-full object-cover" />
+            {/* Product render image */}
+            <div className="lg:col-span-5">
+              <div className="bg-white/10 backdrop-blur-sm rounded-sm p-6 md:p-8">
+                <img
+                  src="/images/folding-arm-awnings/feng-cassette-detail.png"
+                  alt="FENG folding arm awning cassette dimensions — 245mm × 224mm rounded profile"
+                  className="w-full h-auto object-contain"
+                />
               </div>
             </div>
             {/* Specs */}
