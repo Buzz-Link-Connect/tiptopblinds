@@ -353,7 +353,13 @@ const FoldingArmAwningsPage = () => {
       </AnimatedSection>
 
       {/* ── 2. FENG ── */}
-      <AnimatedSection imageUrl={feng1} imagePosition="right" caption="FENG folding arm awning — flagship rounded cassette">
+      <DualImageSection
+        topImage={feng1}
+        bottomImage={feng2}
+        topCaption="FENG folding arm awning — flagship rounded cassette"
+        bottomCaption="FENG awning — premium outdoor shading"
+        imagePosition="right"
+      >
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Flagship Model</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           FENG — flagship rounded <span className="italic font-extralight">design</span>
@@ -371,7 +377,7 @@ const FoldingArmAwningsPage = () => {
           "Optional wind and rain sensors",
           "Sleek rounded cassette design",
         ]} />
-      </AnimatedSection>
+      </DualImageSection>
 
       {/* ── FENG Showroom Special Feature ── */}
       <AnimatedSection
