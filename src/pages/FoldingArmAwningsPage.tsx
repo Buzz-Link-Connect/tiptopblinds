@@ -387,7 +387,7 @@ const FoldingArmAwningsPage = () => {
           <p className="text-white/80 leading-relaxed mb-8">
             The FENG folding arm awning takes centre stage at the entrance of the Tiptop Blinds Clayton showroom in Melbourne. With integrated LED lighting in both the arms and cassette, it creates a striking first impression—an architectural showpiece that immediately captures attention and showcases premium outdoor shade design.
           </p>
-          <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-foreground">
+          <Button asChild variant="outline" size="lg" className="border-white text-white bg-transparent hover:bg-white hover:text-foreground">
             <Link to="/showroom">Visit Our Showroom <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
         </div>
