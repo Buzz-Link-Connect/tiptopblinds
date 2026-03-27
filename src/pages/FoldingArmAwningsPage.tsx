@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, HelpCircle, Shield, Sun, Ruler, Award, Zap, Settings } from "lucide-react";
+import { ArrowRight, Check, HelpCircle, Shield, Sun, Ruler, Award, Zap, Settings, Download } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -371,6 +371,13 @@ const FoldingArmAwningsPage = () => {
           "Optional wind and rain sensors",
           "Sleek rounded cassette design",
         ]} />
+        <div className="mt-6">
+          <Button asChild variant="premiumOutline" size="lg">
+            <a href="https://www.shadesystems.com.au/wp-content/uploads/2026/02/Feng_FAA.pdf" target="_blank" rel="noopener noreferrer">
+              <Download className="mr-2 h-4 w-4" /> Download FENG Specifications
+            </a>
+          </Button>
+        </div>
       </DualImageSection>
 
       {/* ── FENG Showroom Special Feature ── */}
