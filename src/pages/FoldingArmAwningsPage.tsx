@@ -11,7 +11,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 
 // Images
-const heroBanner = "/images/folding-arm-awnings/hero-banner.jpg";
+const heroBanner = "/images/folding-arm-awnings/hero-banner.png";
 const whatAreFaa = "/images/folding-arm-awnings/what-are-faa.jpg";
 const feng1 = "/images/folding-arm-awnings/feng-1.jpg";
 const shanShowroom = "/images/folding-arm-awnings/shan-showroom.jpg";
@@ -259,12 +259,21 @@ const FoldingArmAwningsPage = () => {
       />
 
       {/* ── HERO ── */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}>
-          <img src={heroBanner} alt="Folding arm awnings Melbourne — premium retractable outdoor shading" className="w-full h-full object-cover" />
+      <section className="relative min-h-[70vh] md:min-h-screen flex items-center justify-center overflow-hidden bg-background">
+        <motion.div
+          className="absolute inset-0 flex items-center justify-center"
+          initial={{ scale: 1.02 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}
+        >
+          <img
+            src={heroBanner}
+            alt="Folding arm awnings Melbourne — premium retractable outdoor shading"
+            className="w-full h-auto max-h-full object-contain"
+          />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
-        <motion.div className="relative z-10 text-center">
+        <motion.div className="relative z-10 text-center px-6">
           <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
             Folding Arm Awnings
           </motion.h1>
