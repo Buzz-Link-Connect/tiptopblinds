@@ -371,6 +371,13 @@ const FoldingArmAwningsPage = () => {
           "Optional wind and rain sensors",
           "Sleek rounded cassette design",
         ]} />
+        <div className="mt-6">
+          <Button asChild variant="premiumOutline" size="lg">
+            <a href="https://www.shadesystems.com.au/wp-content/uploads/2026/02/Feng_FAA.pdf" target="_blank" rel="noopener noreferrer">
+              <Download className="mr-2 h-4 w-4" /> Download FENG Specifications
+            </a>
+          </Button>
+        </div>
       </DualImageSection>
 
       {/* ── FENG Showroom Special Feature ── */}
