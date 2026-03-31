@@ -177,6 +177,7 @@ const DualImageSection = ({
   caption1,
   caption2,
   className = "",
+  imageBackground = false,
 }: {
   children: React.ReactNode;
   image1: string;
