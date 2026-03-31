@@ -177,7 +177,6 @@ const DualImageSection = ({
   caption1,
   caption2,
   className = "",
-  imageBg = false,
 }: {
   children: React.ReactNode;
   image1: string;
@@ -187,14 +186,13 @@ const DualImageSection = ({
   caption1?: string;
   caption2?: string;
   className?: string;
-  imageBg?: boolean;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -40]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
-  const imageGrid = (
+  const renderImages = () => (
     <div className="grid grid-cols-2 gap-4">
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
         <img src={image1} alt="" className="w-full h-full object-cover" />
@@ -214,13 +212,6 @@ const DualImageSection = ({
       </motion.div>
     </div>
   );
-
-  const renderImages = () =>
-    imageBg ? (
-      <div className="bg-[hsl(0,0%,30%)] p-3 sm:p-4 rounded-sm">{imageGrid}</div>
-    ) : (
-      imageGrid
-    );
 
   return (
     <motion.section
@@ -1150,7 +1141,6 @@ const SheerCurtainsPage = () => {
         image2="/images/bay-box-window.jpg"
         imagePosition="right"
         className="bg-secondary"
-        imageBg
       >
         <span className="label-uppercase block mb-4">Heritage & Classic Homes</span>
         <h2 className="heading-section text-foreground mb-6">
