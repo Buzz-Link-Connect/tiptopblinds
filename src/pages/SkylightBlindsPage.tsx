@@ -348,11 +348,9 @@ const SkylightBlindsPage = () => {
         <p className="text-body mb-6">
           Our extensive range of fabrics and finishes are sourced from local and international suppliers, allowing you to customise your project. Our expert team is passionate about helping you select the right fabric to fit and function perfectly in your home.
         </p>
-        <Button asChild variant="premium">
-          <Link to="/showroom">
+        <Button variant="premium" onClick={openCalendly}>
             Explore Our Fabric Range
             <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
         </Button>
       </DualImageSection>
 
@@ -488,11 +486,9 @@ const SkylightBlindsPage = () => {
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>
-            <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-              <Link to="/showroom">
+            <Button variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" onClick={openCalendly}>
                 Visit Our Showroom
-              </Link>
-            </Button>
+              </Button>
           </div>
         </div>
       </section>

@@ -684,11 +684,9 @@ const DoubleCurtainsPage = () => {
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>
-            <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-              <Link to="/showroom">
+            <Button variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" onClick={openCalendly}>
                 Visit Our Showroom
-              </Link>
-            </Button>
+              </Button>
           </div>
         </div>
       </section>

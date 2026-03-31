@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import LazyImage from "@/components/LazyImage";
 
 interface Project {
@@ -65,6 +66,8 @@ const CommercialProjectsPage = () => {
     if (ogDesc) ogDesc.setAttribute('content', "Explore Tiptop Blinds' commercial window furnishing projects across Melbourne.");
   }, []);
 
+  const { openCalendly, CalendlyDialog } = useCalendly();
+
   return (
     <Layout>
 
@@ -79,9 +82,7 @@ const CommercialProjectsPage = () => {
             From cafes and schools to hospitals and apartment complexes, discover how Tiptop Blinds delivers premium window furnishing solutions for commercial spaces across Melbourne.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-            <Button asChild variant="brass" size="lg">
-              <Link to="/showroom">Visit Showroom</Link>
-            </Button>
+            <Button variant="brass" size="lg" onClick={openCalendly}>Visit Showroom</Button>
             <Button asChild variant="outline" size="lg">
               <Link to="/contact">Book Consultation</Link>
             </Button>
@@ -148,6 +149,7 @@ const CommercialProjectsPage = () => {
           "url": "https://tiptopblinds.lovable.app"
         }
       })}} />
+    <CalendlyDialog />
     </Layout>
   );
 };

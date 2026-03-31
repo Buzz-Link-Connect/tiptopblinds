@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Building2, Home, Ruler, Zap, Palette } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import LazyImage from "@/components/LazyImage";
 
 const ProjectsPage = () => {
@@ -16,6 +17,8 @@ const ProjectsPage = () => {
     if (ogDesc) ogDesc.setAttribute('content', "Explore Tiptop Blinds' commercial and residential window furnishing projects across Melbourne.");
   }, []);
 
+  const { openCalendly, CalendlyDialog } = useCalendly();
+
   return (
     <Layout>
 
@@ -28,9 +31,7 @@ const ProjectsPage = () => {
             Discover how Tiptop Blinds has transformed commercial and residential spaces across Melbourne with premium window furnishings and outdoor shade solutions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-            <Button asChild variant="brass" size="lg">
-              <Link to="/showroom">Visit Showroom</Link>
-            </Button>
+            <Button variant="brass" size="lg" onClick={openCalendly}>Visit Showroom</Button>
             <Button asChild variant="outline" size="lg">
               <Link to="/contact">Book Consultation</Link>
             </Button>
@@ -145,9 +146,7 @@ const ProjectsPage = () => {
               <p className="text-muted-foreground text-sm mb-6">
                 You will be spoilt for choice with our large and luxurious selection of fabrics, tones, textures, hardware and finishes. Choose from our wide selection of blockout, light filtering, sheer or sunscreen fabrics sourced from local and international suppliers.
               </p>
-              <Button asChild variant="outline" size="sm">
-                <Link to="/showroom">Explore Our Range</Link>
-              </Button>
+              <Button variant="outline" size="sm" onClick={openCalendly}>Explore Our Range</Button>
             </div>
           </div>
         </div>
@@ -172,9 +171,7 @@ const ProjectsPage = () => {
               <p className="text-primary-foreground/80 mb-6">
                 Visit our Inspiration Showroom for an immersive design experience, where you can explore the latest trends, customisable options and allow our expert consultants to bring your vision to life.
               </p>
-              <Button asChild variant="brass" size="lg">
-                <Link to="/showroom">Book a Showroom Visit</Link>
-              </Button>
+              <Button variant="brass" size="lg" onClick={openCalendly}>Book a Showroom Visit</Button>
             </div>
             <div className="bg-primary-foreground/10 rounded-sm p-8 text-center">
               <div className="aspect-[4/3] overflow-hidden rounded-sm mb-6">
@@ -218,6 +215,7 @@ const ProjectsPage = () => {
           "telephone": "(03) 9544 4999"
         }
       })}} />
+    <CalendlyDialog />
     </Layout>
   );
 };

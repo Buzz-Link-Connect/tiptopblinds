@@ -377,11 +377,9 @@ const SheerRollerBlindsPage = () => {
         <p className="text-body mb-6">
           From sheer curtains to Roman blinds, blockout and sunscreen roller blinds, and plantation shutters, our full selection of window treatments is available for viewing at the Tiptop showroom. You can also book a complimentary 45-minute showroom consultation with our in-house interior designer.
         </p>
-        <Button asChild variant="premiumOutline">
-          <Link to="/showroom">
+        <Button variant="premiumOutline" onClick={openCalendly}>
             Visit Our Showroom
             <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
         </Button>
       </AnimatedSection>
 
@@ -561,11 +559,9 @@ const SheerRollerBlindsPage = () => {
             </p>
           </div>
         </div>
-        <Button asChild variant="premiumOutline">
-          <Link to="/showroom">
+        <Button variant="premiumOutline" onClick={openCalendly}>
             Explore Our Showroom
             <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
         </Button>
       </AnimatedSection>
 
