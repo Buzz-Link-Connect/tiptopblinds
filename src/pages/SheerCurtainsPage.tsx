@@ -52,6 +52,7 @@ const AnimatedSection = ({
   overlayText = false,
   caption,
   imageClassName = "",
+  imageBackground = false,
 }: { 
   children: React.ReactNode; 
   className?: string;
@@ -60,6 +61,7 @@ const AnimatedSection = ({
   overlayText?: boolean;
   caption?: string;
   imageClassName?: string;
+  imageBackground?: boolean;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
