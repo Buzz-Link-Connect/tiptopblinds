@@ -148,9 +148,9 @@ const DualImageSection = ({
     >
       <div className="container mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 overflow-hidden">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-              <img src={image1} alt="" className="w-full h-full object-cover object-bottom" />
+              <img src={image1} alt="" className="w-full h-full object-cover object-[center_75%]" />
             </motion.div>
           </div>
           <div className="lg:col-span-4">
