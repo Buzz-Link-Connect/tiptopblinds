@@ -145,9 +145,10 @@ const Showroom = () => {
 
   return (
     <Layout>
-      {/* Hero Image — full width, no overlay text */}
-      <section className="relative w-full overflow-hidden">
+      {/* Hero Image — full width, matching other pages */}
+      <section className="relative w-full h-[60vh] md:h-screen overflow-hidden">
         <motion.div
+          className="absolute inset-0"
           initial={{ scale: 1.15 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.8, ease: [0.25, 0.1, 0.25, 1] }}
@@ -155,7 +156,7 @@ const Showroom = () => {
           <img
             src={showroomHero}
             alt="Tip Top Blinds designer showroom in Clayton, Melbourne"
-            className="w-full h-auto object-cover object-top"
+            className="w-full h-full object-cover object-center"
             fetchPriority="high"
           />
         </motion.div>
