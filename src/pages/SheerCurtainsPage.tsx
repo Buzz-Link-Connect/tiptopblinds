@@ -177,6 +177,7 @@ const DualImageSection = ({
   caption1,
   caption2,
   className = "",
+  imageBg = false,
 }: {
   children: React.ReactNode;
   image1: string;
@@ -186,34 +187,40 @@ const DualImageSection = ({
   caption1?: string;
   caption2?: string;
   className?: string;
+  imageBg?: boolean;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -40]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
-  const renderImages = () => (
-    <div className="bg-[hsl(72,2%,22%)] p-4 rounded-sm">
-      <div className="grid grid-cols-2 gap-4">
-        <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-          <img src={image1} alt="" className="w-full h-full object-cover" />
-          {caption1 && (
-            <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
-              <p className="text-xs text-muted-foreground">{caption1}</p>
-            </div>
-          )}
-        </motion.div>
-        <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y2 }}>
-          <img src={image2} alt="" className="w-full h-full object-cover" />
-          {(caption2 || caption) && (
-            <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
-              <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
-            </div>
-          )}
-        </motion.div>
-      </div>
+  const imageGrid = (
+    <div className="grid grid-cols-2 gap-4">
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
+        <img src={image1} alt="" className="w-full h-full object-cover" />
+        {caption1 && (
+          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+            <p className="text-xs text-muted-foreground">{caption1}</p>
+          </div>
+        )}
+      </motion.div>
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y2 }}>
+        <img src={image2} alt="" className="w-full h-full object-cover" />
+        {(caption2 || caption) && (
+          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+            <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
+          </div>
+        )}
+      </motion.div>
     </div>
   );
+
+  const renderImages = () =>
+    imageBg ? (
+      <div className="bg-[hsl(72,2%,22%)] p-4 rounded-sm">{imageGrid}</div>
+    ) : (
+      imageGrid
+    );
 
   return (
     <motion.section
