@@ -97,18 +97,12 @@ const AnimatedSection = ({
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
-                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
-                  <p className="text-xs text-muted-foreground">{caption || "Double Curtains • Melbourne Project"}</p>
-                </div>
               </motion.div>
             )}
             <div className="px-6 lg:px-0">{children}</div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
-                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
-                  <p className="text-xs text-muted-foreground">{caption || "Double Curtains • Melbourne Project"}</p>
-                </div>
               </motion.div>
             )}
           </div>
@@ -159,11 +153,6 @@ const DualImageSection = ({
       </motion.div>
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
         <img src={image2} alt="" className="w-full h-full object-cover" />
-        {caption && (
-          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
-            <p className="text-xs text-muted-foreground">{caption}</p>
-          </div>
-        )}
       </motion.div>
     </div>
   );
