@@ -193,23 +193,25 @@ const DualImageSection = ({
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   const renderImages = () => (
-    <div className="grid grid-cols-2 gap-4">
-      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] shadow-md ring-1 ring-border" style={{ y: y1 }}>
-        <img src={image1} alt="" className="w-full h-full object-cover" />
-        {caption1 && (
-          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
-            <p className="text-xs text-muted-foreground">{caption1}</p>
-          </div>
-        )}
-      </motion.div>
-      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] shadow-md ring-1 ring-border" style={{ y: y2 }}>
-        <img src={image2} alt="" className="w-full h-full object-cover" />
-        {(caption2 || caption) && (
-          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
-            <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
-          </div>
-        )}
-      </motion.div>
+    <div className="bg-[hsl(72,2%,22%)] p-4 rounded-sm">
+      <div className="grid grid-cols-2 gap-4">
+        <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
+          <img src={image1} alt="" className="w-full h-full object-cover" />
+          {caption1 && (
+            <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+              <p className="text-xs text-muted-foreground">{caption1}</p>
+            </div>
+          )}
+        </motion.div>
+        <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y2 }}>
+          <img src={image2} alt="" className="w-full h-full object-cover" />
+          {(caption2 || caption) && (
+            <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+              <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
+            </div>
+          )}
+        </motion.div>
+      </div>
     </div>
   );
 
@@ -1140,22 +1142,22 @@ const SheerCurtainsPage = () => {
         image1="/images/bay-stkilda.jpg"
         image2="/images/bay-box-window.jpg"
         imagePosition="right"
-        className="bg-[hsl(72,2%,22%)] text-background"
+        className="bg-secondary"
       >
-        <span className="label-uppercase block mb-4 text-secondary">Heritage & Classic Homes</span>
-        <h2 className="heading-section text-background mb-6">
+        <span className="label-uppercase block mb-4">Heritage & Classic Homes</span>
+        <h2 className="heading-section text-foreground mb-6">
           Sheer Curtains for Bay & <em className="italic">Box Windows</em>
         </h2>
-        <p className="text-secondary/80 text-base leading-relaxed mb-6">
+        <p className="text-body mb-6">
           Bay windows and box windows are iconic features in many period, art deco, and classic-style homes — and at Tiptop Blinds, we treat them as the architectural hero of the space. Whether you're keeping the traditional charm of the original Victorian or Edwardian home or blending it with a modern extension and renovation, the window furnishings should always respect the style and intent of the home.
         </p>
-        <p className="text-secondary/80 text-base leading-relaxed mb-6">
+        <p className="text-body mb-6">
           We specialise in designing sheer curtains for bay windows and box windows that work in harmony with both the architecture and interior decor. From curved and bent tracks that follow the exact shape of the window to classic tiebacks and decorative rods that evoke timeless elegance, we tailor every detail.
         </p>
-        <p className="text-secondary/80 text-base leading-relaxed mb-8">
+        <p className="text-body mb-8">
           When using curved tracks, the sheer curtains draw open and stack to the side, gently covering part of the glass. Alternatively, curtains can be designed to run across the full width of the room, with the bay or box windows set behind them. We also offer wall-mounted double tracks — perfect for combining sheer curtains with blockout curtains on bay windows.
         </p>
-        <Button asChild variant="premiumOutline" className="border-secondary text-secondary hover:bg-secondary hover:text-foreground">
+        <Button asChild variant="premiumOutline">
           <Link to="/contact">Discuss Your Windows <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
       </DualImageSection>
