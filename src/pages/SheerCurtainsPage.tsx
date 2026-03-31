@@ -878,6 +878,7 @@ const SheerCurtainsPage = () => {
         imageUrl="/images/designer-sheer-rods.jpg"
         imagePosition="right"
         className="bg-secondary"
+        imageClassName="object-top"
       >
         <span className="label-uppercase block mb-4">Designer Hardware</span>
         <h2 className="heading-section text-foreground mb-6">
