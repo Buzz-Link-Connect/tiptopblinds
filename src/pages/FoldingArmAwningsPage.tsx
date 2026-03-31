@@ -18,7 +18,7 @@ const feng2 = "/images/folding-arm-awnings/feng-2.jpg";
 const shanShowroom = "/images/folding-arm-awnings/shan-showroom.jpg";
 const edge1 = "/images/folding-arm-awnings/edge-1.jpg";
 const edge2 = "/images/folding-arm-awnings/edge-2.jpg";
-const klipImg = "/images/folding-arm-awnings/klip.jpg";
+import klipImg from "@/assets/klip-awning.jpg";
 const showroom4 = "/images/folding-arm-awnings/showroom-4-awnings.jpg";
 const kumo1 = "/images/folding-arm-awnings/kumo-1.jpg";
 const kumo2 = "/images/folding-arm-awnings/kumo-2.jpg";
@@ -189,11 +189,11 @@ const DualImageSection = ({
 
 // Spec band component for model specs
 const SpecBand = ({ specs }: { specs: string[] }) => (
-  <div className="flex flex-wrap gap-3 mt-6">
+  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-3 mt-6">
     {specs.map((spec) => (
-      <div key={spec} className="flex items-center gap-2">
+      <div key={spec} className="flex items-center gap-2 min-w-0">
         <Check className="w-4 h-4 text-accent flex-shrink-0" />
-        <span className="text-sm text-muted-foreground">{spec}</span>
+        <span className="text-sm text-muted-foreground break-words">{spec}</span>
       </div>
     ))}
   </div>
