@@ -186,6 +186,7 @@ const DualImageSection = ({
   caption1?: string;
   caption2?: string;
   className?: string;
+  imageBackground?: boolean;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
