@@ -290,7 +290,7 @@ const ExternalRoofSystemsPage = () => {
 
       {/* TERA Retractable Pergola - Overlay */}
       <AnimatedSection
-        imageUrl={retractableRoof}
+        imageUrl={qualityOutdoor}
         imagePosition="left"
         overlayText
       >
