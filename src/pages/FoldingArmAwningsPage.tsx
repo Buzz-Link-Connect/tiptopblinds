@@ -189,11 +189,11 @@ const DualImageSection = ({
 
 // Spec band component for model specs
 const SpecBand = ({ specs }: { specs: string[] }) => (
-  <div className="flex flex-wrap gap-3 mt-6">
+  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-3 mt-6">
     {specs.map((spec) => (
-      <div key={spec} className="flex items-center gap-2">
+      <div key={spec} className="flex items-center gap-2 min-w-0">
         <Check className="w-4 h-4 text-accent flex-shrink-0" />
-        <span className="text-sm text-muted-foreground">{spec}</span>
+        <span className="text-sm text-muted-foreground break-words">{spec}</span>
       </div>
     ))}
   </div>
