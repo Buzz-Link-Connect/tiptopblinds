@@ -326,7 +326,7 @@ const ExternalRoofSystemsPage = () => {
       </AnimatedSection>
 
       {/* ROMAN Pleated Patio Awning */}
-      <AnimatedSection imageUrl={qualityOutdoor} imagePosition="right" caption="Roman pleated patio awning — residential installation">
+      <AnimatedSection imageUrl={romanPatioAwning} imagePosition="right" caption="Roman pleated patio awning — residential installation">
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">ROMAN System</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           Explore the <span className="italic font-extralight">ROMAN</span> pleated patio awning
