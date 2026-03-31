@@ -549,6 +549,7 @@ const ZipScreensPage = () => {
       {/* ── 7. ZipScreen Extreme ── */}
       <AnimatedSection
         imageUrl={zipscreenExtremeImg}
+        mobileImageUrl="/images/zipscreens/TipTopBlinds-43.jpg"
         imagePosition="right"
         overlayText
       >
