@@ -50,7 +50,7 @@ const TestimonialsSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, type: "spring", stiffness: 200 }}
           >
-            <Quote className="w-12 h-12 text-accent mx-auto mb-8 opacity-50" />
+            <Quote className="w-8 h-8 md:w-10 md:h-10 text-accent mx-auto mb-5 opacity-50" />
           </motion.div>
           
           <div className="relative min-h-[280px] flex items-center justify-center">
