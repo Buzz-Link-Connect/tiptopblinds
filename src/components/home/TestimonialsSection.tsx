@@ -35,7 +35,7 @@ const TestimonialsSection = () => {
   };
 
   return (
-    <section className="section-padding bg-primary overflow-hidden">
+    <section className="py-12 md:py-16 bg-primary overflow-hidden">
       <div className="container mx-auto px-6 lg:px-8">
         <motion.div 
           className="max-w-4xl mx-auto text-center"
