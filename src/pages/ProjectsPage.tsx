@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Building2, Home, Ruler, Zap, Palette } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { useCalendly } from "@/components/CalendlyPopup";
 import LazyImage from "@/components/LazyImage";
 
 const ProjectsPage = () => {
@@ -16,8 +15,6 @@ const ProjectsPage = () => {
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Explore Tiptop Blinds' commercial and residential window furnishing projects across Melbourne.");
   }, []);
-
-  const { openCalendly, CalendlyDialog } = useCalendly();
 
   return (
     <Layout>
@@ -175,7 +172,9 @@ const ProjectsPage = () => {
               <p className="text-primary-foreground/80 mb-6">
                 Visit our Inspiration Showroom for an immersive design experience, where you can explore the latest trends, customisable options and allow our expert consultants to bring your vision to life.
               </p>
-              <Button variant="brass" size="lg" onClick={openCalendly}>Book a Showroom Visit</Button>
+              <Button asChild variant="brass" size="lg">
+                <Link to="/showroom">Book a Showroom Visit</Link>
+              </Button>
             </div>
             <div className="bg-primary-foreground/10 rounded-sm p-8 text-center">
               <div className="aspect-[4/3] overflow-hidden rounded-sm mb-6">
@@ -219,7 +218,6 @@ const ProjectsPage = () => {
           "telephone": "(03) 9544 4999"
         }
       })}} />
-    <CalendlyDialog />
     </Layout>
   );
 };

@@ -432,7 +432,6 @@ const DoubleRollerBlindsPage = () => {
             Visit Our Showroom
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
-          </Link>
         </Button>
       </AnimatedSection>
 
@@ -447,12 +446,9 @@ const DoubleRollerBlindsPage = () => {
             Visit our Inspiration Showroom for an immersive design experience, where you can explore the latest trends, customisable options and allow our expert consultants to bring your vision to life. See our double roller blind systems up close and experience the quality of our fabric-wrapped bottom rails firsthand.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button asChild variant="brass" size="lg">
-              <Link to="/showroom">
+            <Button variant="brass" size="lg" onClick={openCalendly}>
                 <MapPin className="w-5 h-5 mr-2" />
                 Book Showroom Visit
-              </Link>
-              </Link>
             </Button>
           </div>
         </div>

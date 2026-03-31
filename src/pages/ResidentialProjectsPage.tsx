@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { useCalendly } from "@/components/CalendlyPopup";
 import LazyImage from "@/components/LazyImage";
 
 interface Project {
@@ -50,8 +49,6 @@ const ResidentialProjectsPage = () => {
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Discover Tiptop Blinds' residential window furnishing projects across Melbourne.");
   }, []);
-
-  const { openCalendly, CalendlyDialog } = useCalendly();
 
   return (
     <Layout>
@@ -136,7 +133,6 @@ const ResidentialProjectsPage = () => {
           "url": "https://tiptopblinds.lovable.app"
         }
       })}} />
-    <CalendlyDialog />
     </Layout>
   );
 };
