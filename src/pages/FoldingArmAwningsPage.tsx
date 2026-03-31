@@ -397,6 +397,7 @@ const FoldingArmAwningsPage = () => {
           <Button asChild variant="outline" size="lg" className="border-white text-white bg-transparent hover:bg-white hover:text-foreground">
             <Link to="/showroom">Visit Our Showroom <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
+            </Link>
           </Button>
         </div>
       </AnimatedSection>
@@ -575,6 +576,7 @@ const FoldingArmAwningsPage = () => {
           <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
             <Link to="/showroom">
             Book a Showroom Visit <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
             </Link>
           </Button>
         </div>

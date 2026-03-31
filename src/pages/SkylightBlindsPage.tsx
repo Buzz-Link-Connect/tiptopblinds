@@ -353,6 +353,7 @@ const SkylightBlindsPage = () => {
             Explore Our Fabric Range
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
+          </Link>
         </Button>
       </DualImageSection>
 
@@ -377,6 +378,7 @@ const SkylightBlindsPage = () => {
               <Link to="/showroom">
                 Book a Showroom Visit
                 <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
               </Link>
             </Button>
             <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
@@ -494,6 +496,7 @@ const SkylightBlindsPage = () => {
               <Link to="/showroom">
                 Visit Our Showroom
                 </Link>
+              </Link>
               </Button>
           </div>
         </div>
