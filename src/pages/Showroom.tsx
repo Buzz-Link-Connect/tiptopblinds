@@ -155,7 +155,7 @@ const Showroom = () => {
           <img
             src={showroomHero}
             alt="Tip Top Blinds designer showroom in Clayton, Melbourne"
-            className="w-full h-auto object-contain"
+            className="w-full h-[50vw] md:h-auto object-cover object-top md:object-contain"
             fetchPriority="high"
           />
         </motion.div>
@@ -184,7 +184,7 @@ const Showroom = () => {
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 text-background/80 text-xs md:text-sm whitespace-nowrap">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-accent shrink-0" />
-                <span>Mon–Fri 9am–5pm &nbsp;|&nbsp; Sun 10am–1pm</span>
+                <span>Mon–Fri 9am–5pm &nbsp;|&nbsp; Sun 9am–1pm</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-accent shrink-0" />
@@ -548,7 +548,7 @@ const Showroom = () => {
                   <div>
                     <p className="font-medium text-foreground">Opening Hours</p>
                     <p className="text-sm text-muted-foreground">Mon–Fri: 9am – 5pm</p>
-                    <p className="text-sm text-muted-foreground">Sunday: 10am – 1pm</p>
+                    <p className="text-sm text-muted-foreground">Sunday: 9am – 1pm</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
