@@ -51,6 +51,7 @@ const AnimatedSection = ({
   imagePosition = "right",
   overlayText = false,
   caption,
+  imageClassName = "",
 }: { 
   children: React.ReactNode; 
   className?: string;
@@ -58,6 +59,7 @@ const AnimatedSection = ({
   imagePosition?: "left" | "right";
   overlayText?: boolean;
   caption?: string;
+  imageClassName?: string;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -116,7 +118,7 @@ const AnimatedSection = ({
                 <motion.img 
                   src={imageUrl} 
                   alt="" 
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
                   style={{ scale }}
                 />
                 <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
@@ -135,7 +137,7 @@ const AnimatedSection = ({
                 <motion.img 
                   src={imageUrl} 
                   alt="" 
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
                   style={{ scale }}
                 />
                 <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
@@ -876,6 +878,7 @@ const SheerCurtainsPage = () => {
         imageUrl="/images/designer-sheer-rods.jpg"
         imagePosition="right"
         className="bg-secondary"
+        imageClassName="object-top"
       >
         <span className="label-uppercase block mb-4">Designer Hardware</span>
         <h2 className="heading-section text-foreground mb-6">
