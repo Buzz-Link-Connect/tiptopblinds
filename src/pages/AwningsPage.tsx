@@ -228,7 +228,7 @@ const AwningsPage = () => {
       <title>Awnings Melbourne | Folding Arm, Zipscreen & Shopfront Awnings | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-[60vh] md:h-[70vh] lg:h-[75vh] flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative h-[50vh] md:h-[55vh] lg:h-[60vh] flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
           <img src={heroAwnings} alt="Stylish awning installation on a Melbourne home" className="hidden md:block w-full h-full object-cover object-center" />
           <img src={heroAwningsMobile} alt="Stylish awning installation on a Melbourne home" className="block md:hidden w-full h-full object-cover object-center" />
