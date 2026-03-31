@@ -318,7 +318,7 @@ const ExternalRoofSystemsPage = () => {
               </div>
             ))}
           </div>
-          <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
+          <Button asChild size="lg" className="bg-transparent border border-white text-white hover:bg-white hover:text-primary">
             <Link to="/contact">Get a Custom Quote <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
         </div>
