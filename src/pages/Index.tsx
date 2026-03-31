@@ -16,8 +16,8 @@ const Index = () => {
     <Layout>
       <HeroSection />
       <TrustIndicators />
-      <FeaturedVideoSection />
       <ProductsOverview />
+      <FeaturedVideoSection />
       <ShowroomSection />
       <WhyChooseUs />
       <TestimonialsSection />

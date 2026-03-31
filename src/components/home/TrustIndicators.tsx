@@ -75,10 +75,10 @@ const TrustIndicators = () => {
               >
                 <feature.icon className="w-5 h-5 md:w-9 md:h-9 text-accent" strokeWidth={1.5} />
               </motion.div>
-              <h3 className="font-serif text-2xl font-medium text-foreground mb-3">
+              <h3 className="font-serif text-sm md:text-2xl font-medium text-foreground mb-1 md:mb-3">
                 {feature.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[240px] mx-auto">
+              <p className="text-xs md:text-sm text-muted-foreground leading-relaxed max-w-[240px] mx-auto hidden md:block">
                 {feature.description}
               </p>
             </motion.div>
