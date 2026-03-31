@@ -344,28 +344,26 @@ const ExternalRoofSystemsPage = () => {
       </AnimatedSection>
 
       {/* Pair with Zip Screens */}
-      <AnimatedSection className="bg-muted/30">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Complete Outdoor Solution</p>
-          <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
-            Pair with zip screens for the ultimate <span className="italic font-extralight">outdoor living experience</span>
-          </h2>
-          <p className="text-muted-foreground leading-relaxed mb-6">
-            Zip screens are attached to your pergola posts. They provide a track or channel guided system that locks a blind in place as it glides up and down the channels. This tensioned blind can be operated manually or fully motorised, creating robust, weather-resistant walls for superior protection from sun, rain and wind, creating the perfect outdoor alfresco room.
-          </p>
-          <p className="text-muted-foreground leading-relaxed mb-8">
-            Choose from a curated selection of Tiptop's retractable roof systems and add zip screen blinds to your pergola. With the click of a button, your roof and walls appear or disappear above you, providing the perfect level of versatility to enjoy a luxe outdoor space — a complete, enclosed outdoor room that adapts to your needs.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg">
-              <Link to="/products/outdoor/alfresco-zip-screens">
-                Explore Zip Screens <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link to="/contact">Get a Free Quote</Link>
-            </Button>
-          </div>
+      <AnimatedSection imageUrl={zipScreensPairing} imagePosition="left" caption="Zip screens paired with retractable roof system">
+        <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Complete Outdoor Solution</p>
+        <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
+          Pair with zip screens for the ultimate <span className="italic font-extralight">outdoor living experience</span>
+        </h2>
+        <p className="text-muted-foreground leading-relaxed mb-6">
+          Zip screens are attached to your pergola posts. They provide a track or channel guided system that locks a blind in place as it glides up and down the channels. This tensioned blind can be operated manually or fully motorised, creating robust, weather-resistant walls for superior protection from sun, rain and wind, creating the perfect outdoor alfresco room.
+        </p>
+        <p className="text-muted-foreground leading-relaxed mb-8">
+          Choose from a curated selection of Tiptop's retractable roof systems and add zip screen blinds to your pergola. With the click of a button, your roof and walls appear or disappear above you, providing the perfect level of versatility to enjoy a luxe outdoor space — a complete, enclosed outdoor room that adapts to your needs.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <Button asChild size="lg">
+            <Link to="/products/outdoor/alfresco-zip-screens">
+              Explore Zip Screens <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link to="/contact">Get a Free Quote</Link>
+          </Button>
         </div>
       </AnimatedSection>
 
