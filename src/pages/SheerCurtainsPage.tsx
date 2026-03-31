@@ -51,6 +51,7 @@ const AnimatedSection = ({
   imagePosition = "right",
   overlayText = false,
   caption,
+  imageClassName = "",
 }: { 
   children: React.ReactNode; 
   className?: string;
