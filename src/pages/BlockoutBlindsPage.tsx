@@ -373,11 +373,9 @@ const BlockoutBlindsPage = () => {
             "5-year warranty on all products",
           ]}
         />
-        <Button asChild variant="premiumOutline">
-          <Link to="/showroom">
+        <Button variant="premiumOutline" onClick={openCalendly}>
             Visit Our Showroom
             <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
         </Button>
       </AnimatedSection>
 

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useCalendly } from "@/components/CalendlyPopup";
 import LazyImage from "@/components/LazyImage";
 
 interface Project {
@@ -50,6 +51,8 @@ const ResidentialProjectsPage = () => {
     if (ogDesc) ogDesc.setAttribute('content', "Discover Tiptop Blinds' residential window furnishing projects across Melbourne.");
   }, []);
 
+  const { openCalendly, CalendlyDialog } = useCalendly();
+
   return (
     <Layout>
 
@@ -64,9 +67,7 @@ const ResidentialProjectsPage = () => {
             Discover how we've added the perfect finishing touch to Melbourne's most beautiful homes with premium window furnishings and outdoor shade solutions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-            <Button asChild variant="brass" size="lg">
-              <Link to="/showroom">Visit Showroom</Link>
-            </Button>
+            <Button variant="brass" size="lg" onClick={openCalendly}>Visit Showroom</Button>
             <Button asChild variant="outline" size="lg">
               <Link to="/contact">Book Consultation</Link>
             </Button>
@@ -133,6 +134,7 @@ const ResidentialProjectsPage = () => {
           "url": "https://tiptopblinds.lovable.app"
         }
       })}} />
+    <CalendlyDialog />
     </Layout>
   );
 };

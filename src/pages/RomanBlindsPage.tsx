@@ -265,11 +265,9 @@ const RomanBlindsPage = () => {
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
               </Button>
-              <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                <Link to="/showroom">
+              <Button variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" onClick={openCalendly}>
                   <MapPin className="w-5 h-5 mr-2" />
                   Visit Our Showroom
-                </Link>
               </Button>
             </motion.div>
 
@@ -341,11 +339,9 @@ const RomanBlindsPage = () => {
         <p className="text-body mb-6">
           Choose a fold style that suits the style of your home — classic or European for contemporary homes, flat style for ultra-modern interiors, or hobbled style for traditional homes. Tiptop's premium range of Roman blind options create the perfect complement for your interior style, with hundreds of fabrics sourced from local and international suppliers.
         </p>
-        <Button asChild variant="premiumOutline">
-          <Link to="/showroom">
+        <Button variant="premiumOutline" onClick={openCalendly}>
             Explore Our Fabric Range
             <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
         </Button>
       </DualImageSection>
 
@@ -477,11 +473,9 @@ const RomanBlindsPage = () => {
         <p className="text-body mb-8">
           Visit our Clayton showroom to explore the full fabric library in person — feel the textures, see the colours in natural light, and compare transparency levels side by side. Our consultants will guide you through the selection process to ensure your Roman blinds perfectly complement your interior design.
         </p>
-        <Button asChild variant="premium">
-          <Link to="/showroom">
+        <Button variant="premium" onClick={openCalendly}>
             Visit Our Showroom
             <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
         </Button>
       </AnimatedSection>
 

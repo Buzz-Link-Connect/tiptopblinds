@@ -427,11 +427,9 @@ const DoubleRollerBlindsPage = () => {
         <p className="text-body mb-8">
           Visit our Clayton showroom to explore the full fabric library in person — feel the textures, see the colours in natural light, and compare transparency levels side by side. Our consultants will guide you through the selection process to ensure your double roller blinds perfectly complement your interior design.
         </p>
-        <Button asChild variant="premium">
-          <Link to="/showroom">
+        <Button variant="premium" onClick={openCalendly}>
             Visit Our Showroom
             <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
         </Button>
       </AnimatedSection>
 

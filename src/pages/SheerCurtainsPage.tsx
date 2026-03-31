@@ -753,8 +753,7 @@ const SheerCurtainsPage = () => {
             Visit the Tiptop Blinds Clayton showroom to see these hem options in full-size and know you are making the right decision for your project.
           </p>
         </div>
-        <Button asChild variant="premiumOutline">
-          <Link to="/showroom">Visit Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        <Button variant="premiumOutline" onClick={openCalendly}>Visit Our Showroom <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
       </DualImageSection>
 
@@ -926,8 +925,7 @@ const SheerCurtainsPage = () => {
             ))}
           </ul>
         </div>
-        <Button asChild variant="premiumOutline">
-          <Link to="/showroom">Discuss Your Window Layout <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        <Button variant="premiumOutline" onClick={openCalendly}>Discuss Your Window Layout <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
       </AnimatedSection>
 
@@ -981,8 +979,7 @@ const SheerCurtainsPage = () => {
         <p className="text-body mb-8">
           A stunning example of this treatment can be viewed at our Clayton showroom, where a fixed white linen S-fold sheer curtain is installed above the reception desk on a raked ceiling — an elegant solution for a challenging architectural feature.
         </p>
-        <Button asChild variant="premiumOutline">
-          <Link to="/showroom">View Our Showroom <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        <Button variant="premiumOutline" onClick={openCalendly}>View Our Showroom <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
       </AnimatedSection>
 
@@ -1024,8 +1021,7 @@ const SheerCurtainsPage = () => {
                   <li>• <strong className="text-foreground">250mm</strong> — Double curtain tracks (sheer + blockout)</li>
                 </ul>
               </div>
-              <Button asChild variant="premium">
-                <Link to="/showroom">Discuss Your Build <ArrowRight className="w-4 h-4 ml-2" /></Link>
+              <Button variant="premium" onClick={openCalendly}>Discuss Your Build <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
             <div className="relative overflow-hidden rounded-sm">
@@ -1079,8 +1075,7 @@ const SheerCurtainsPage = () => {
         <p className="text-body mb-8">
           Access is another important consideration — we are well prepared with scaffolds available for hire. Because no sheer curtain fabric is manufactured wide enough for such long drops, expect to see vertical French seams in your void curtains. When done well, they blend beautifully and add to the tailored, luxurious finish.
         </p>
-        <Button asChild variant="premium">
-          <Link to="/showroom">Plan Your Void Curtains <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        <Button variant="premium" onClick={openCalendly}>Plan Your Void Curtains <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
       </DualImageSection>
 
@@ -1229,8 +1224,7 @@ const SheerCurtainsPage = () => {
         <p className="text-body mb-8">
           When designing recessed pelmets, we recommend leaving a cavity depth of 120mm for S-fold curtains, 200mm if pairing sheer curtains with blockout roller blinds, and 250mm for double curtain tracks with both a sheer and blockout curtain.
         </p>
-        <Button asChild variant="premium">
-          <Link to="/showroom">Discuss Your Build <ArrowRight className="w-4 h-4 ml-2" /></Link>
+        <Button variant="premium" onClick={openCalendly}>Discuss Your Build <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
       </AnimatedSection>
 
@@ -1432,11 +1426,9 @@ const SheerCurtainsPage = () => {
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
               </Button>
-              <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                <Link to="/showroom">
+              <Button variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" onClick={openCalendly}>
                   <MapPin className="w-5 h-5 mr-2" />
                   Visit Clayton Showroom
-                </Link>
               </Button>
             </div>
           </motion.div>
