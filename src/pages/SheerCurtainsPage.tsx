@@ -196,22 +196,49 @@ const DualImageSection = ({
 
   const renderImages = () => (
     <div className="grid grid-cols-2 gap-4">
-      <motion.div className={`relative overflow-hidden rounded-sm aspect-[3/4] ${imageBackground ? 'p-3 bg-muted rounded-md shadow-md' : ''}`} style={{ y: y1 }}>
-        <img src={image1} alt="" className={`${imageBackground ? 'rounded-sm' : ''} w-full h-full object-cover`} />
-        {caption1 && (
-          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
-            <p className="text-xs text-muted-foreground">{caption1}</p>
-          </div>
-        )}
-      </motion.div>
-      <motion.div className={`relative overflow-hidden rounded-sm aspect-[3/4] ${imageBackground ? 'p-3 bg-muted rounded-md shadow-md' : ''}`} style={{ y: y2 }}>
-        <img src={image2} alt="" className={`${imageBackground ? 'rounded-sm' : ''} w-full h-full object-cover`} />
-        {(caption2 || caption) && (
-          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
-            <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
-          </div>
-        )}
-      </motion.div>
+      {imageBackground ? (
+        <>
+          <motion.div className="bg-muted rounded-md shadow-md p-2 md:p-3 aspect-[3/4]" style={{ y: y1 }}>
+            <div className="relative overflow-hidden rounded-sm w-full h-full">
+              <img src={image1} alt="" className="w-full h-full object-cover" />
+              {caption1 && (
+                <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+                  <p className="text-xs text-muted-foreground">{caption1}</p>
+                </div>
+              )}
+            </div>
+          </motion.div>
+          <motion.div className="bg-muted rounded-md shadow-md p-2 md:p-3 aspect-[3/4]" style={{ y: y2 }}>
+            <div className="relative overflow-hidden rounded-sm w-full h-full">
+              <img src={image2} alt="" className="w-full h-full object-cover" />
+              {(caption2 || caption) && (
+                <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+                  <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </>
+      ) : (
+        <>
+          <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
+            <img src={image1} alt="" className="w-full h-full object-cover" />
+            {caption1 && (
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+                <p className="text-xs text-muted-foreground">{caption1}</p>
+              </div>
+            )}
+          </motion.div>
+          <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y2 }}>
+            <img src={image2} alt="" className="w-full h-full object-cover" />
+            {(caption2 || caption) && (
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+                <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
+              </div>
+            )}
+          </motion.div>
+        </>
+      )}
     </div>
   );
 
