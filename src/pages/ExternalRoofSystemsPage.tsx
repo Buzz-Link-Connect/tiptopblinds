@@ -24,6 +24,7 @@ const AnimatedSection = ({
   imagePosition = "right",
   overlayText = false,
   caption,
+  imageClassName = "",
 }: {
   children: React.ReactNode;
   className?: string;
@@ -31,6 +32,7 @@ const AnimatedSection = ({
   imagePosition?: "left" | "right";
   overlayText?: boolean;
   caption?: string;
+  imageClassName?: string;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -52,7 +54,7 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          <img src={imageUrl} alt="" className="w-full h-full object-cover" />
+          <img src={imageUrl} alt="" className={`w-full h-full object-cover ${imageClassName}`} />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8">
@@ -76,7 +78,7 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${imageClassName}`} style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
                     <p className="text-white/90 text-sm font-light tracking-wide">{caption}</p>
@@ -89,7 +91,7 @@ const AnimatedSection = ({
             </div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${imageClassName}`} style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
                     <p className="text-white/90 text-sm font-light tracking-wide">{caption}</p>
@@ -253,7 +255,7 @@ const ExternalRoofSystemsPage = () => {
       </section>
 
       {/* Retractable Roof Systems Intro */}
-      <AnimatedSection imageUrl={retractableRoof} imagePosition="left" caption="Retractable roof system — Melbourne rooftop installation">
+      <AnimatedSection imageUrl={retractableRoof} imagePosition="left" imageClassName="object-top" caption="Retractable roof system — Melbourne rooftop installation">
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Retractable Roofing</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           Choose from our range of <span className="italic font-extralight">retractable roof systems</span>
