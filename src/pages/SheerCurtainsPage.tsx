@@ -113,39 +113,77 @@ const AnimatedSection = ({
         <div className="container mx-auto px-0 lg:px-8">
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center ${imagePosition === "left" ? "lg:flex-row-reverse" : ""}`}>
             {imagePosition === "left" && (
-              <motion.div 
-                className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4] lg:min-h-[500px]"
-                style={{ y }}
-              >
-                <motion.img 
-                  src={imageUrl} 
-                  alt="" 
-                  className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
-                  style={{ scale }}
-                />
-                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
-                  <p className="text-xs text-muted-foreground">{caption || "Sheer Curtains • Melbourne Project"}</p>
-                </div>
-              </motion.div>
+              imageBackground ? (
+                <motion.div 
+                  className="bg-secondary rounded-md shadow-medium p-3 md:p-4 aspect-[4/3] lg:aspect-[3/4] lg:min-h-[500px]"
+                  style={{ y }}
+                >
+                  <div className="relative overflow-hidden rounded-sm w-full h-full">
+                    <motion.img 
+                      src={imageUrl} 
+                      alt="" 
+                      className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
+                      style={{ scale }}
+                    />
+                  </div>
+                  {caption && (
+                    <p className="text-xs text-muted-foreground mt-2 text-center">{caption}</p>
+                  )}
+                </motion.div>
+              ) : (
+                <motion.div 
+                  className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4] lg:min-h-[500px]"
+                  style={{ y }}
+                >
+                  <motion.img 
+                    src={imageUrl} 
+                    alt="" 
+                    className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
+                    style={{ scale }}
+                  />
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                    <p className="text-xs text-muted-foreground">{caption || "Sheer Curtains • Melbourne Project"}</p>
+                  </div>
+                </motion.div>
+              )
             )}
             <div className="px-6 lg:px-0">
               {children}
             </div>
             {imagePosition === "right" && (
-              <motion.div 
-                className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4] lg:min-h-[500px]"
-                style={{ y }}
-              >
-                <motion.img 
-                  src={imageUrl} 
-                  alt="" 
-                  className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
-                  style={{ scale }}
-                />
-                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
-                  <p className="text-xs text-muted-foreground">{caption || "Sheer Curtains • Melbourne Project"}</p>
-                </div>
-              </motion.div>
+              imageBackground ? (
+                <motion.div 
+                  className="bg-secondary rounded-md shadow-medium p-3 md:p-4 aspect-[4/3] lg:aspect-[3/4] lg:min-h-[500px]"
+                  style={{ y }}
+                >
+                  <div className="relative overflow-hidden rounded-sm w-full h-full">
+                    <motion.img 
+                      src={imageUrl} 
+                      alt="" 
+                      className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
+                      style={{ scale }}
+                    />
+                  </div>
+                  {caption && (
+                    <p className="text-xs text-muted-foreground mt-2 text-center">{caption}</p>
+                  )}
+                </motion.div>
+              ) : (
+                <motion.div 
+                  className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4] lg:min-h-[500px]"
+                  style={{ y }}
+                >
+                  <motion.img 
+                    src={imageUrl} 
+                    alt="" 
+                    className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
+                    style={{ scale }}
+                  />
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                    <p className="text-xs text-muted-foreground">{caption || "Sheer Curtains • Melbourne Project"}</p>
+                  </div>
+                </motion.div>
+              )
             )}
           </div>
         </div>
