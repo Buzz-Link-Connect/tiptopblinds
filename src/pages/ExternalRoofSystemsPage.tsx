@@ -12,7 +12,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 // Images — using roof-systems.jpg per brand consistency requirement
 import roofSystemsHero from "@/assets/products/roof-systems.jpg";
 import retractableRoof from "@/assets/roof-systems/retractable-roof.jpg";
-import frameRoofing from "@/assets/roof-systems/frame-roofing-final.png";
+import frameRoofing from "@/assets/roof-systems/frame-roofing.jpg";
 import qualityOutdoor from "@/assets/roof-systems/quality-outdoor.jpg";
 import showroomHeroBanner from "@/assets/showroom/showroom-hero-banner.png";
 
@@ -76,7 +76,7 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover object-top" style={{ scale }} />
+                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
                     <p className="text-white/90 text-sm font-light tracking-wide">{caption}</p>
@@ -148,7 +148,7 @@ const DualImageSection = ({
     >
       <div className="container mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-5 overflow-hidden">
+          <div className="lg:col-span-5">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
               <img src={image1} alt="" className="w-full h-full object-cover" />
             </motion.div>
@@ -275,7 +275,7 @@ const ExternalRoofSystemsPage = () => {
       </AnimatedSection>
 
       {/* FRAME Retractable Roofing */}
-      <AnimatedSection imageUrl={frameRoofing} imagePosition="left" caption="FRAME retractable roofing system">
+      <DualImageSection image1={frameRoofing} image2={qualityOutdoor}>
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">FRAME System</p>
         <h3 className="text-2xl md:text-3xl font-light text-primary mb-4 leading-tight">
           Explore our <span className="italic font-extralight">FRAME</span> retractable roofing
@@ -286,11 +286,11 @@ const ExternalRoofSystemsPage = () => {
         <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
           Designed for seamless integration with existing outdoor structures, the FRAME system's slim profile ensures it complements rather than dominates your architectural aesthetic. The motorised operation allows you to extend or retract coverage in seconds, adapting to Melbourne's rapidly changing weather conditions.
         </p>
-      </AnimatedSection>
+      </DualImageSection>
 
       {/* TERA Retractable Pergola - Overlay */}
       <AnimatedSection
-        imageUrl={qualityOutdoor}
+        imageUrl={retractableRoof}
         imagePosition="left"
         overlayText
       >
