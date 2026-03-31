@@ -15,6 +15,7 @@ import retractableRoof from "@/assets/roof-systems/retractable-roof.jpg";
 import frameRoofing from "@/assets/roof-systems/frame-roofing-cropped.jpg";
 import qualityOutdoor from "@/assets/roof-systems/quality-outdoor.jpg";
 import showroomHeroBanner from "@/assets/showroom/showroom-hero-banner.png";
+import romanPatioAwning from "@/assets/roof-systems/roman-patio-awning.png";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({
@@ -325,7 +326,7 @@ const ExternalRoofSystemsPage = () => {
       </AnimatedSection>
 
       {/* ROMAN Pleated Patio Awning */}
-      <AnimatedSection imageUrl={qualityOutdoor} imagePosition="right" caption="Roman pleated patio awning — residential installation">
+      <AnimatedSection imageUrl={romanPatioAwning} imagePosition="right" caption="Roman pleated patio awning — residential installation">
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">ROMAN System</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           Explore the <span className="italic font-extralight">ROMAN</span> pleated patio awning
