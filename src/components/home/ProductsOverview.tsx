@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 import { motion, Variants } from "framer-motion";
 import LazyImage from "@/components/LazyImage";
 import blindsImage from "@/assets/blinds-living.jpg";
-import curtainsImage from "@/assets/curtains-dining.jpg";
-import shuttersImage from "@/assets/shutters-bedroom.jpg";
-import awningsImage from "@/assets/awnings-outdoor.jpg";
+import curtainsImage from "@/assets/products/curtains-new.jpg";
+import shuttersImage from "@/assets/products/shutters-new.jpg";
+import awningsImage from "@/assets/products/awnings-new.jpg";
 
-import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
-import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg";
-import roofSystemsImg from "@/assets/products/roof-systems.jpg";
+import rollerBlindsImg from "@/assets/products/roller-blinds-new.jpg";
+import outdoorImg from "@/assets/products/outdoor-new.jpg";
+import roofSystemsImg from "@/assets/products/roof-systems-new.jpg";
+import motorisationImg from "@/assets/products/motorisation-new.jpg";
 
 const products = [
   { name: "Indoor", image: blindsImage, slug: "indoor", tagline: "Interior solutions" },
