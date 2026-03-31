@@ -11,6 +11,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 
 // Images
 import heroAwnings from "@/assets/awnings/hero-awnings-legacy.jpg";
+import heroAwningsMobile from "@/assets/awnings/hero-awnings-mobile.jpg";
 import sunProtectionAwning from "@/assets/awnings/sun-protection-awning.jpg";
 import shopfrontAwnings from "@/assets/awnings/shopfront-awnings.jpg";
 import windowAwnings from "@/assets/awnings/window-awnings.jpg";
