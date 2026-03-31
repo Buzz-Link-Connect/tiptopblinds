@@ -561,7 +561,7 @@ const FoldingArmAwningsPage = () => {
       </AnimatedSection>
 
       {/* ── 5. KLIP ── */}
-      <AnimatedSection imageUrl={klipImg} imagePosition="right" caption="KLIP folding arm awning — expansive outdoor shading">
+      <AnimatedSection imageUrl={klipImg} mobileImageUrl={klipMobileImg} imagePosition="right" caption="KLIP folding arm awning — expansive outdoor shading">
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Maximum Coverage</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           KLIP — massive widths up to <span className="italic font-extralight">14 metres</span>
