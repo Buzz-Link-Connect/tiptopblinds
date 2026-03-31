@@ -67,7 +67,9 @@ const ResidentialProjectsPage = () => {
             Discover how we've added the perfect finishing touch to Melbourne's most beautiful homes with premium window furnishings and outdoor shade solutions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-            <Button variant="brass" size="lg" onClick={openCalendly}>Visit Showroom</Button>
+            <Button asChild variant="brass" size="lg">
+              <Link to="/showroom">Visit Showroom</Link>
+            </Button>
             <Button asChild variant="outline" size="lg">
               <Link to="/contact">Book Consultation</Link>
             </Button>

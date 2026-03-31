@@ -558,7 +558,8 @@ const DoubleCurtainsPage = () => {
             Or get a complimentary in-home consultation from our leading designers and receive a free measure & quote with expert product advice.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button variant="brass" size="xl" onClick={openCalendly}>
+            <Button asChild variant="brass" size="xl">
+              <Link to="/showroom">
                 Book a Showroom Visit
                 <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
@@ -684,7 +685,8 @@ const DoubleCurtainsPage = () => {
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>
-            <Button variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" onClick={openCalendly}>
+            <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+              <Link to="/showroom">
                 Visit Our Showroom
               </Button>
           </div>

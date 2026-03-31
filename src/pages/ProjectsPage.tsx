@@ -31,7 +31,9 @@ const ProjectsPage = () => {
             Discover how Tiptop Blinds has transformed commercial and residential spaces across Melbourne with premium window furnishings and outdoor shade solutions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-            <Button variant="brass" size="lg" onClick={openCalendly}>Visit Showroom</Button>
+            <Button asChild variant="brass" size="lg">
+              <Link to="/showroom">Visit Showroom</Link>
+            </Button>
             <Button asChild variant="outline" size="lg">
               <Link to="/contact">Book Consultation</Link>
             </Button>
@@ -146,7 +148,9 @@ const ProjectsPage = () => {
               <p className="text-muted-foreground text-sm mb-6">
                 You will be spoilt for choice with our large and luxurious selection of fabrics, tones, textures, hardware and finishes. Choose from our wide selection of blockout, light filtering, sheer or sunscreen fabrics sourced from local and international suppliers.
               </p>
-              <Button variant="outline" size="sm" onClick={openCalendly}>Explore Our Range</Button>
+              <Button asChild variant="outline" size="sm">
+                <Link to="/showroom">Explore Our Range</Link>
+              </Button>
             </div>
           </div>
         </div>

@@ -265,7 +265,8 @@ const RomanBlindsPage = () => {
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Link>
               </Button>
-              <Button variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10" onClick={openCalendly}>
+              <Button asChild variant="premiumOutline" size="xl" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Link to="/showroom">
                   <MapPin className="w-5 h-5 mr-2" />
                   Visit Our Showroom
               </Button>
@@ -339,7 +340,8 @@ const RomanBlindsPage = () => {
         <p className="text-body mb-6">
           Choose a fold style that suits the style of your home — classic or European for contemporary homes, flat style for ultra-modern interiors, or hobbled style for traditional homes. Tiptop's premium range of Roman blind options create the perfect complement for your interior style, with hundreds of fabrics sourced from local and international suppliers.
         </p>
-        <Button variant="premiumOutline" onClick={openCalendly}>
+        <Button asChild variant="premiumOutline">
+          <Link to="/showroom">
             Explore Our Fabric Range
             <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
@@ -473,7 +475,8 @@ const RomanBlindsPage = () => {
         <p className="text-body mb-8">
           Visit our Clayton showroom to explore the full fabric library in person — feel the textures, see the colours in natural light, and compare transparency levels side by side. Our consultants will guide you through the selection process to ensure your Roman blinds perfectly complement your interior design.
         </p>
-        <Button variant="premium" onClick={openCalendly}>
+        <Button asChild variant="premium">
+          <Link to="/showroom">
             Visit Our Showroom
             <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
@@ -490,7 +493,8 @@ const RomanBlindsPage = () => {
             Visit our Inspiration Showroom for an immersive design experience, where you can explore the latest trends, customisable options and allow our expert consultants to bring your vision to life. See our Roman blind collection up close and experience the quality of our premium fabrics firsthand.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button variant="brass" size="lg" onClick={openCalendly}>
+            <Button asChild variant="brass" size="lg">
+              <Link to="/showroom">
                 <MapPin className="w-5 h-5 mr-2" />
                 Book Showroom Visit
             </Button>
