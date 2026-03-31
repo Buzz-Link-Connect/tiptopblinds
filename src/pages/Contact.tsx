@@ -233,7 +233,7 @@ const Contact = () => {
                 </div>
 
                 {/* File Upload */}
-                <div>
+                <div id="plans-upload">
                   <label className="block text-sm font-medium text-foreground mb-2">
                     Attach Building Plans / Photos{" "}
                     <span className="text-muted-foreground font-normal">(optional)</span>
