@@ -234,15 +234,15 @@ const AwningsPage = () => {
           <img src={heroAwningsMobile} alt="Stylish awning installation on a Melbourne home" className="block md:hidden w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
-        <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
-          <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
+        <motion.div className="absolute bottom-8 md:bottom-12 left-6 md:left-12 z-10" style={{ opacity: heroOpacity }}>
+          <motion.h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-white" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
             Awnings
           </motion.h1>
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease: "easeOut" }} className="mt-8">
-            <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
-              <Link to="/contact">Book Consult</Link>
-            </Button>
-          </motion.div>
+          <motion.nav initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.8, ease: "easeOut" }} className="mt-2 flex items-center gap-2 text-sm text-white/80">
+            <Link to="/" className="hover:text-white transition-colors">Home</Link>
+            <span>·</span>
+            <span className="text-white">Awnings</span>
+          </motion.nav>
         </motion.div>
       </section>
 
