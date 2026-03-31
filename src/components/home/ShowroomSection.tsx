@@ -29,7 +29,7 @@ const consultOptions = [
     description:
       "Building or renovating? Send us your plans and our team will prepare a detailed quote for all your window furnishing needs.",
     cta: "Submit Your Plans",
-    link: "/contact",
+    link: "/contact#plans-upload",
     isCalendly: false,
   },
 ];
