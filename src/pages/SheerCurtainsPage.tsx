@@ -208,7 +208,7 @@ const DualImageSection = ({
               )}
             </div>
           </motion.div>
-          <motion.div className="bg-muted rounded-md shadow-md p-2 md:p-3 aspect-[3/4]" style={{ y: y2 }}>
+          <motion.div className="bg-foreground/20 rounded-md shadow-md p-2 md:p-3 aspect-[3/4]" style={{ y: y2 }}>
             <div className="relative overflow-hidden rounded-sm w-full h-full">
               <img src={image2} alt="" className="w-full h-full object-cover" />
               {(caption2 || caption) && (
