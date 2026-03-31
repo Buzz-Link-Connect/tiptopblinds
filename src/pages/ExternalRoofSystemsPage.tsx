@@ -12,7 +12,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 // Images — using roof-systems.jpg per brand consistency requirement
 import roofSystemsHero from "@/assets/products/roof-systems.jpg";
 import retractableRoof from "@/assets/roof-systems/retractable-roof.jpg";
-import frameRoofing from "@/assets/roof-systems/frame-roofing.jpg";
+import frameRoofing from "@/assets/roof-systems/frame-roofing-cropped.png";
 import qualityOutdoor from "@/assets/roof-systems/quality-outdoor.jpg";
 import showroomHeroBanner from "@/assets/showroom/showroom-hero-banner.png";
 
@@ -150,7 +150,7 @@ const DualImageSection = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-5 overflow-hidden">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-              <img src={image1} alt="" className="w-full h-full object-cover object-[center_75%]" />
+              <img src={image1} alt="" className="w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-4">
@@ -290,7 +290,7 @@ const ExternalRoofSystemsPage = () => {
 
       {/* TERA Retractable Pergola - Overlay */}
       <AnimatedSection
-        imageUrl={retractableRoof}
+        imageUrl={qualityOutdoor}
         imagePosition="left"
         overlayText
       >
