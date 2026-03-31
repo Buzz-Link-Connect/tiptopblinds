@@ -238,11 +238,6 @@ const AwningsPage = () => {
           <motion.h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-white" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
             Awnings
           </motion.h1>
-          <motion.nav initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.8, ease: "easeOut" }} className="mt-2 flex items-center gap-2 text-sm text-white/80">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
-            <span>·</span>
-            <span className="text-white">Awnings</span>
-          </motion.nav>
         </motion.div>
       </section>
 
