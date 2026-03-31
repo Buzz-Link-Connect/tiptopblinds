@@ -1145,7 +1145,7 @@ const SheerCurtainsPage = () => {
         imageUrl={curvedTrack2}
         imagePosition="left"
         caption="Curved & Bent Tracks • Wellington"
-        className="bg-background"
+        className="bg-secondary md:bg-background"
         imageClassName="object-top"
       >
         <span className="label-uppercase block mb-4">2025 Trend</span>
