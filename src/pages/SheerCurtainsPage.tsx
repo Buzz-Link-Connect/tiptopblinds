@@ -194,7 +194,7 @@ const DualImageSection = ({
 
   const renderImages = () => (
     <div className="grid grid-cols-2 gap-4">
-      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] bg-muted" style={{ y: y1 }}>
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] shadow-md ring-1 ring-border" style={{ y: y1 }}>
         <img src={image1} alt="" className="w-full h-full object-cover" />
         {caption1 && (
           <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
@@ -202,7 +202,7 @@ const DualImageSection = ({
           </div>
         )}
       </motion.div>
-      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] bg-muted" style={{ y: y2 }}>
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] shadow-md ring-1 ring-border" style={{ y: y2 }}>
         <img src={image2} alt="" className="w-full h-full object-cover" />
         {(caption2 || caption) && (
           <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
