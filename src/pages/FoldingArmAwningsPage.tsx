@@ -581,7 +581,7 @@ const FoldingArmAwningsPage = () => {
         ]} />
         <div className="mt-6">
           <Button asChild variant="premiumOutline" size="lg">
-            <a href="https://www.shadesystems.com.au/wp-content/uploads/2026/02/KLIP_System_Leaflet.pdf" target="_blank" rel="noopener noreferrer">
+            <a href="/downloads/klip-system-leaflet.pdf" target="_blank" rel="noopener noreferrer" download>
               <Download className="mr-2 h-4 w-4" /> Download KLIP Specifications
             </a>
           </Button>
