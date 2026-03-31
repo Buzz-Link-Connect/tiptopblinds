@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
+import heroMobileImg from "@/assets/hero-mobile.jpg";
 
 const HeroSection = () => {
   const heroRef = useRef(null);
