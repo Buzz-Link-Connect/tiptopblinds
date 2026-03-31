@@ -73,7 +73,7 @@ const TrustIndicators = () => {
                 whileHover={{ scale: 1.1 }}
                 transition={{ type: "spring", stiffness: 400, damping: 10 }}
               >
-                <feature.icon className="w-9 h-9 text-accent" strokeWidth={1.5} />
+                <feature.icon className="w-5 h-5 md:w-9 md:h-9 text-accent" strokeWidth={1.5} />
               </motion.div>
               <h3 className="font-serif text-2xl font-medium text-foreground mb-3">
                 {feature.title}
