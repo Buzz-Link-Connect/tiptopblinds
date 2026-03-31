@@ -77,10 +77,10 @@ const TestimonialsSection = () => {
                 </p>
                 
                 <div className="space-y-1">
-                  <p className="text-primary-foreground font-medium">
+                  <p className="text-primary-foreground font-medium text-sm">
                     {testimonials[currentIndex].author}
                   </p>
-                  <p className="text-primary-foreground/60 text-sm">
+                  <p className="text-primary-foreground/60 text-xs">
                     {testimonials[currentIndex].location} • {testimonials[currentIndex].product}
                   </p>
                 </div>
