@@ -672,7 +672,7 @@ const FoldingArmAwningsPage = () => {
         ]} />
         <div className="mt-6">
           <Button asChild variant="premiumOutline" size="lg">
-            <a href="https://www.rolleaseacmeda.com/docs/default-source/au/folding-arm-awnings/piuma/flyer_awnings_piuma.pdf?sfvrsn=86d7ec3c_20" target="_blank" rel="noopener noreferrer">
+            <a href="/downloads/piuma-folding-arm-awning-flyer.pdf" target="_blank" rel="noopener noreferrer" download>
               <Download className="mr-2 h-4 w-4" /> Download PIUMA Specifications
             </a>
           </Button>
