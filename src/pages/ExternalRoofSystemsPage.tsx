@@ -275,7 +275,7 @@ const ExternalRoofSystemsPage = () => {
       </AnimatedSection>
 
       {/* FRAME Retractable Roofing */}
-      <DualImageSection image1={frameRoofing} image2={qualityOutdoor}>
+      <AnimatedSection imageUrl={frameRoofing} imagePosition="right" caption="FRAME retractable roofing system">
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">FRAME System</p>
         <h3 className="text-2xl md:text-3xl font-light text-primary mb-4 leading-tight">
           Explore our <span className="italic font-extralight">FRAME</span> retractable roofing
@@ -286,7 +286,7 @@ const ExternalRoofSystemsPage = () => {
         <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
           Designed for seamless integration with existing outdoor structures, the FRAME system's slim profile ensures it complements rather than dominates your architectural aesthetic. The motorised operation allows you to extend or retract coverage in seconds, adapting to Melbourne's rapidly changing weather conditions.
         </p>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* TERA Retractable Pergola - Overlay */}
       <AnimatedSection
