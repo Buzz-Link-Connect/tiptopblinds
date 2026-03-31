@@ -54,7 +54,7 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          <img src={imageUrl} alt="" className="w-full h-full object-cover" />
+          <img src={imageUrl} alt="" className={`w-full h-full object-cover ${imageClassName}`} />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8">
