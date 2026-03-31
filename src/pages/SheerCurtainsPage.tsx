@@ -195,11 +195,8 @@ const DualImageSection = ({
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   const imageGrid = (
-    <div className={imageBg ? "grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4" : "grid grid-cols-2 gap-4"}>
-      <motion.div
-        className={`relative overflow-hidden rounded-sm ${imageBg ? "aspect-[4/5] sm:aspect-[5/7]" : "aspect-[3/4]"}`}
-        style={{ y: y1 }}
-      >
+    <div className="grid grid-cols-2 gap-4">
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
         <img src={image1} alt="" className="w-full h-full object-cover" />
         {caption1 && (
           <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
@@ -207,10 +204,7 @@ const DualImageSection = ({
           </div>
         )}
       </motion.div>
-      <motion.div
-        className={`relative overflow-hidden rounded-sm ${imageBg ? "aspect-[4/5] sm:aspect-[5/7]" : "aspect-[3/4]"}`}
-        style={{ y: y2 }}
-      >
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y2 }}>
         <img src={image2} alt="" className="w-full h-full object-cover" />
         {(caption2 || caption) && (
           <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
@@ -223,9 +217,7 @@ const DualImageSection = ({
 
   const renderImages = () =>
     imageBg ? (
-      <div className="w-full max-w-sm sm:max-w-xl lg:max-w-2xl mx-auto lg:mx-0 bg-primary p-4 sm:p-5 rounded-sm shadow-soft">
-        {imageGrid}
-      </div>
+      <div className="bg-primary p-3 sm:p-4 rounded-sm">{imageGrid}</div>
     ) : (
       imageGrid
     );
@@ -240,7 +232,7 @@ const DualImageSection = ({
       transition={{ duration: 0.8 }}
     >
       <div className="container mx-auto px-6 lg:px-8">
-        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start lg:items-center`}>
+        <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
           {imagePosition === "left" && renderImages()}
           <div>{children}</div>
           {imagePosition === "right" && renderImages()}
