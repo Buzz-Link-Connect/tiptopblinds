@@ -681,29 +681,38 @@ const FoldingArmAwningsPage = () => {
 
       {/* ── Special Feature: House of Harvee ── */}
       <motion.section
-        className="section-padding bg-foreground"
+        className="relative min-h-[600px] lg:min-h-[700px] overflow-hidden"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.8 }}
       >
-        <div className="container mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-background/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">House of Harvee × Tiptop Blinds</p>
-              <h2 className="text-3xl md:text-4xl font-light text-background mb-6 leading-tight">
-                Krystal's resort-style <span className="italic font-extralight">alfresco</span>
-              </h2>
-              <p className="text-background/70 leading-relaxed mb-6">
-                Tip Top Blinds collaborated with Krystal from House of Harvee to enhance her resort-style alfresco area. We installed the Piuma folding arm awning in Ricky's Docryl Walnut Stripe fabric, perfectly complementing the space. The awning provides stylish, adjustable shade with durable, high-quality materials, creating a functional and elegant outdoor area that blends comfort and design seamlessly.
-              </p>
-              <Button asChild variant="premiumOutline" size="lg" className="border-background/30 text-background hover:bg-background hover:text-foreground">
-                <Link to="/contact">Book a Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
-              </Button>
+        {/* Video Background */}
+        <div className="absolute inset-0 w-full h-full">
+          <div className="absolute inset-0 w-full h-full [&_iframe]{w-full h-full object-cover}">
+            <div className="w-full h-full" style={{ position: 'relative', overflow: 'hidden' }}>
+              <div style={{ position: 'absolute', top: '50%', left: '50%', width: '177.78vh', height: '100vh', minWidth: '100%', minHeight: '100%', transform: 'translate(-50%, -50%)' }}>
+                <YouTubeEmbed videoId="sJtd-VYawJk" title="House of Harvee x Tiptop Blinds — Piuma folding arm awning" />
+              </div>
             </div>
-            <div className="aspect-[9/16] max-w-sm mx-auto lg:mx-0 lg:ml-auto rounded-sm overflow-hidden">
-              <YouTubeEmbed videoId="sJtd-VYawJk" title="House of Harvee x Tiptop Blinds — Piuma folding arm awning" />
-            </div>
+          </div>
+          {/* Dark overlay for text readability */}
+          <div className="absolute inset-0 bg-foreground/70" />
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 container mx-auto px-6 lg:px-8 py-20 lg:py-28 flex items-center min-h-[600px] lg:min-h-[700px]">
+          <div className="max-w-xl">
+            <p className="text-background/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">House of Harvee × Tiptop Blinds</p>
+            <h2 className="text-3xl md:text-4xl font-light text-background mb-6 leading-tight">
+              Krystal's resort-style <span className="italic font-extralight">alfresco</span>
+            </h2>
+            <p className="text-background/70 leading-relaxed mb-6">
+              Tip Top Blinds collaborated with Krystal from House of Harvee to enhance her resort-style alfresco area. We installed the Piuma folding arm awning in Ricky's Docryl Walnut Stripe fabric, perfectly complementing the space. The awning provides stylish, adjustable shade with durable, high-quality materials, creating a functional and elegant outdoor area that blends comfort and design seamlessly.
+            </p>
+            <Button asChild variant="premiumOutline" size="lg" className="border-background/30 text-background hover:bg-background hover:text-foreground">
+              <Link to="/contact">Book a Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
           </div>
         </div>
       </motion.section>
