@@ -72,7 +72,7 @@ const TestimonialsSection = () => {
                   ))}
                 </div>
                 
-                <p className="font-serif text-2xl md:text-3xl lg:text-4xl text-primary-foreground leading-relaxed mb-8">
+                <p className="font-serif text-lg md:text-xl lg:text-2xl text-primary-foreground leading-relaxed mb-5">
                   "{testimonials[currentIndex].quote}"
                 </p>
                 
