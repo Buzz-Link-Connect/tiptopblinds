@@ -688,16 +688,12 @@ const FoldingArmAwningsPage = () => {
         transition={{ duration: 0.8 }}
       >
         {/* Video Background */}
-        <div className="absolute inset-0 w-full h-full">
-          <div className="absolute inset-0 w-full h-full [&_iframe]{w-full h-full object-cover}">
-            <div className="w-full h-full" style={{ position: 'relative', overflow: 'hidden' }}>
-              <div style={{ position: 'absolute', top: '50%', left: '50%', width: '177.78vh', height: '100vh', minWidth: '100%', minHeight: '100%', transform: 'translate(-50%, -50%)' }}>
-                <YouTubeEmbed videoId="sJtd-VYawJk" title="House of Harvee x Tiptop Blinds — Piuma folding arm awning" />
-              </div>
-            </div>
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
+          <div className="absolute right-0 top-0 h-full" style={{ aspectRatio: '9/16' }}>
+            <YouTubeEmbed videoId="sJtd-VYawJk" title="House of Harvee x Tiptop Blinds — Piuma folding arm awning" className="w-full h-full" />
           </div>
           {/* Dark overlay for text readability */}
-          <div className="absolute inset-0 bg-foreground/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/70 to-foreground/30" />
         </div>
 
         {/* Content */}
