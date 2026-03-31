@@ -665,25 +665,44 @@ const ZipScreensPage = () => {
       </motion.section>
 
       {/* ── 12. ZipScreen as Window Awnings ── */}
-      <AnimatedSection>
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Window Awnings</p>
-          <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
-            ZipScreen blinds as <span className="italic font-extralight">window awnings</span>
-          </h2>
-          <p className="text-muted-foreground leading-relaxed mb-6">
-            ZipScreen blinds aren't just for pergolas—they also work as retractable window awnings for north- and west-facing windows in Melbourne, where late afternoon sun can be intense. Available in manual or motorised options, they provide shade, reduce glare, and maintain control over light and ventilation.
-          </p>
-          <p className="text-muted-foreground leading-relaxed mb-8">
-            Tip Top Blinds' ZipScreen window awnings integrate seamlessly with any façade, with powder-coated cassettes discreetly hiding the blinds when not in use. Recessed pelmets are also available for a fully architectural look. Using advanced hardware and components, these blinds complement façade details while offering a practical, stylish solution for sun protection, tailored to suit any budget or design.
-          </p>
-          <Button asChild size="lg">
-            <Link to="/contact">
-              Get a Free Measure & Quote <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
+      <motion.section
+        className="relative min-h-[70vh] flex items-center overflow-hidden"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+            src="/videos/zipscreen-action.mp4"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/70 to-foreground/30" />
         </div>
-      </AnimatedSection>
+        <div className="relative z-10 container mx-auto px-6 lg:px-8 py-20">
+          <div className="max-w-2xl">
+            <p className="text-white/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Window Awnings</p>
+            <h2 className="text-3xl md:text-4xl font-light text-white mb-6 leading-tight">
+              ZipScreen blinds as <span className="italic font-extralight">window awnings</span>
+            </h2>
+            <p className="text-white/70 leading-relaxed mb-6">
+              ZipScreen blinds aren't just for pergolas—they also work as retractable window awnings for north- and west-facing windows in Melbourne, where late afternoon sun can be intense. Available in manual or motorised options, they provide shade, reduce glare, and maintain control over light and ventilation.
+            </p>
+            <p className="text-white/70 leading-relaxed mb-8">
+              Tip Top Blinds' ZipScreen window awnings integrate seamlessly with any façade, with powder-coated cassettes discreetly hiding the blinds when not in use. Recessed pelmets are also available for a fully architectural look. Using advanced hardware and components, these blinds complement façade details while offering a practical, stylish solution for sun protection, tailored to suit any budget or design.
+            </p>
+            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-foreground">
+              <Link to="/contact">
+                Get a Free Measure & Quote <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </motion.section>
 
       {/* ── Video Carousel ── */}
       <AnimatedSection className="bg-muted/30">
