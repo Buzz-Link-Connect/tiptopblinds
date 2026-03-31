@@ -269,6 +269,7 @@ const RomanBlindsPage = () => {
                 <Link to="/showroom">
                   <MapPin className="w-5 h-5 mr-2" />
                   Visit Our Showroom
+                </Link>
               </Button>
             </motion.div>
 
@@ -344,6 +345,7 @@ const RomanBlindsPage = () => {
           <Link to="/showroom">
             Explore Our Fabric Range
             <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
         </Button>
       </DualImageSection>
 
@@ -479,6 +481,7 @@ const RomanBlindsPage = () => {
           <Link to="/showroom">
             Visit Our Showroom
             <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
         </Button>
       </AnimatedSection>
 
@@ -497,6 +500,7 @@ const RomanBlindsPage = () => {
               <Link to="/showroom">
                 <MapPin className="w-5 h-5 mr-2" />
                 Book Showroom Visit
+              </Link>
             </Button>
           </div>
         </div>

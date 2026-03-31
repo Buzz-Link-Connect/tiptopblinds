@@ -502,6 +502,7 @@ const SheerCurtainsPage = () => {
               <Link to="/showroom">
                 <MapPin className="w-5 h-5 mr-2" />
                 Book Showroom Visit
+              </Link>
             </Button>
           </div>
         </div>
@@ -756,6 +757,7 @@ const SheerCurtainsPage = () => {
         </div>
         <Button asChild variant="premiumOutline">
           <Link to="/showroom">Visit Our Showroom <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
         </Button>
       </DualImageSection>
 
@@ -929,6 +931,7 @@ const SheerCurtainsPage = () => {
         </div>
         <Button asChild variant="premiumOutline">
           <Link to="/showroom">Discuss Your Window Layout <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
         </Button>
       </AnimatedSection>
 
@@ -984,6 +987,7 @@ const SheerCurtainsPage = () => {
         </p>
         <Button asChild variant="premiumOutline">
           <Link to="/showroom">View Our Showroom <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
         </Button>
       </AnimatedSection>
 
@@ -1027,6 +1031,7 @@ const SheerCurtainsPage = () => {
               </div>
               <Button asChild variant="premium">
                 <Link to="/showroom">Discuss Your Build <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
               </Button>
             </div>
             <div className="relative overflow-hidden rounded-sm">
@@ -1082,6 +1087,7 @@ const SheerCurtainsPage = () => {
         </p>
         <Button asChild variant="premium">
           <Link to="/showroom">Plan Your Void Curtains <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
         </Button>
       </DualImageSection>
 
@@ -1232,6 +1238,7 @@ const SheerCurtainsPage = () => {
         </p>
         <Button asChild variant="premium">
           <Link to="/showroom">Discuss Your Build <ArrowRight className="w-4 h-4 ml-2" />
+          </Link>
         </Button>
       </AnimatedSection>
 
@@ -1437,6 +1444,7 @@ const SheerCurtainsPage = () => {
                 <Link to="/showroom">
                   <MapPin className="w-5 h-5 mr-2" />
                   Visit Clayton Showroom
+                </Link>
               </Button>
             </div>
           </motion.div>
