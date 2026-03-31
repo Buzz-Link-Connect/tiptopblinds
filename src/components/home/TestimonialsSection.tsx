@@ -92,7 +92,7 @@ const TestimonialsSection = () => {
           <div className="flex items-center justify-center space-x-4 mt-6">
             <motion.button
               onClick={prevTestimonial}
-              className="p-3 rounded-full border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground/40 transition-colors"
+              className="p-2 rounded-full border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground/40 transition-colors"
               aria-label="Previous testimonial"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
