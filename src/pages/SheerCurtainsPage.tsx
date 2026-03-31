@@ -1140,7 +1140,7 @@ const SheerCurtainsPage = () => {
         image1="/images/bay-stkilda.jpg"
         image2="/images/bay-box-window.jpg"
         imagePosition="right"
-        className="bg-secondary"
+        className="bg-[hsl(72,2%,22%)] text-background"
       >
         <span className="label-uppercase block mb-4">Heritage & Classic Homes</span>
         <h2 className="heading-section text-foreground mb-6">
