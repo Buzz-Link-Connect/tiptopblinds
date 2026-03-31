@@ -155,7 +155,7 @@ const Showroom = () => {
           <img
             src={showroomHero}
             alt="Tip Top Blinds designer showroom in Clayton, Melbourne"
-            className="w-full h-[50vw] md:h-auto object-cover object-top md:object-contain"
+            className="w-full h-auto object-cover object-top"
             fetchPriority="high"
           />
         </motion.div>
