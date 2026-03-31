@@ -217,7 +217,7 @@ const DualImageSection = ({
 
   const renderImages = () =>
     imageBg ? (
-      <div className="bg-primary p-3 sm:p-4 rounded-sm">{imageGrid}</div>
+      <div className="bg-[hsl(0,0%,30%)] p-3 sm:p-4 rounded-sm">{imageGrid}</div>
     ) : (
       imageGrid
     );
