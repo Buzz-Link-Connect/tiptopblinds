@@ -18,7 +18,7 @@ const feng2 = "/images/folding-arm-awnings/feng-2.jpg";
 const shanShowroom = "/images/folding-arm-awnings/shan-showroom.jpg";
 const edge1 = "/images/folding-arm-awnings/edge-1.jpg";
 const edge2 = "/images/folding-arm-awnings/edge-2.jpg";
-const klipImg = "/images/folding-arm-awnings/klip.jpg";
+import klipImg from "@/assets/klip-awning.jpg";
 const showroom4 = "/images/folding-arm-awnings/showroom-4-awnings.jpg";
 const kumo1 = "/images/folding-arm-awnings/kumo-1.jpg";
 const kumo2 = "/images/folding-arm-awnings/kumo-2.jpg";
