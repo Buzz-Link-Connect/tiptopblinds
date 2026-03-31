@@ -173,6 +173,7 @@ const AnimatedSection = ({
   children,
   className = "",
   imageUrl,
+  mobileImageUrl,
   imagePosition = "right",
   overlayText = false,
   caption,
@@ -180,6 +181,7 @@ const AnimatedSection = ({
   children: React.ReactNode;
   className?: string;
   imageUrl?: string;
+  mobileImageUrl?: string;
   imagePosition?: "left" | "right";
   overlayText?: boolean;
   caption?: string;
@@ -204,7 +206,8 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          <img src={imageUrl} alt="" className="w-full h-full object-cover" />
+          {mobileImageUrl && <img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" />}
+          <img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8">
@@ -228,7 +231,8 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                {mobileImageUrl && <motion.img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
+                <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
@@ -241,7 +245,8 @@ const AnimatedSection = ({
             </div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                {mobileImageUrl && <motion.img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
+                <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
@@ -544,6 +549,7 @@ const ZipScreensPage = () => {
       {/* ── 7. ZipScreen Extreme ── */}
       <AnimatedSection
         imageUrl={zipscreenExtremeImg}
+        mobileImageUrl="/images/zipscreens/TipTopBlinds-43.jpg"
         imagePosition="right"
         overlayText
       >
