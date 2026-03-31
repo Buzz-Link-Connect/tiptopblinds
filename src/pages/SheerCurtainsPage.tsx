@@ -59,6 +59,7 @@ const AnimatedSection = ({
   imagePosition?: "left" | "right";
   overlayText?: boolean;
   caption?: string;
+  imageClassName?: string;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
