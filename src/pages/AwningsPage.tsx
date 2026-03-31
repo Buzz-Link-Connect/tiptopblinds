@@ -228,16 +228,21 @@ const AwningsPage = () => {
       <title>Awnings Melbourne | Folding Arm, Zipscreen & Shopfront Awnings | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-[50vh] md:h-[55vh] lg:h-[60vh] flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
           <img src={heroAwnings} alt="Stylish awning installation on a Melbourne home" className="hidden md:block w-full h-full object-cover object-left" />
           <img src={heroAwningsMobile} alt="Stylish awning installation on a Melbourne home" className="block md:hidden w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
-        <motion.div className="absolute bottom-8 md:bottom-12 left-6 md:left-12 z-10" style={{ opacity: heroOpacity }}>
-          <motion.h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-white" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
+        <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
+          <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
             Awnings
           </motion.h1>
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease: "easeOut" }} className="mt-8">
+            <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
+              <Link to="/contact">Book Consult</Link>
+            </Button>
+          </motion.div>
         </motion.div>
       </section>
 
