@@ -66,7 +66,7 @@ const TestimonialsSection = () => {
                 className="absolute"
               >
                 {/* Star Rating */}
-                <div className="flex justify-center gap-1 mb-6">
+                <div className="flex justify-center gap-1 mb-4">
                   {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
                     <Star key={i} className="w-5 h-5 text-accent fill-accent" />
                   ))}
