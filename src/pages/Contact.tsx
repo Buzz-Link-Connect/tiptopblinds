@@ -231,6 +231,56 @@ const Contact = () => {
                     placeholder="Number of windows, room types, any specific requirements..."
                   />
                 </div>
+
+                {/* File Upload */}
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">
+                    Attach Building Plans / Photos{" "}
+                    <span className="text-muted-foreground font-normal">(optional)</span>
+                  </label>
+                  <div
+                    className="border-2 border-dashed border-border rounded-sm p-6 text-center cursor-pointer hover:border-accent/50 transition-colors bg-background"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <Upload className="w-6 h-6 text-muted-foreground mx-auto mb-2" />
+                    <p className="text-sm text-muted-foreground">
+                      Click to upload or drag & drop
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      PDF, JPG, PNG, DWG — up to {MAX_FILE_SIZE_MB}MB each (max {MAX_FILES} files)
+                    </p>
+                  </div>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept={ACCEPTED_FILE_TYPES}
+                    multiple
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+                  {files.length > 0 && (
+                    <ul className="mt-3 space-y-2">
+                      {files.map((file, i) => (
+                        <li key={i} className="flex items-center justify-between bg-secondary rounded-sm px-3 py-2 text-sm">
+                          <span className="flex items-center gap-2 truncate">
+                            <FileText className="w-4 h-4 text-accent flex-shrink-0" />
+                            <span className="truncate">{file.name}</span>
+                            <span className="text-muted-foreground text-xs flex-shrink-0">
+                              ({(file.size / 1024 / 1024).toFixed(1)}MB)
+                            </span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => removeFile(i)}
+                            className="ml-2 text-muted-foreground hover:text-destructive transition-colors flex-shrink-0"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
                 
                 <Button
                   type="submit"
