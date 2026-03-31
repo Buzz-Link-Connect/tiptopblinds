@@ -12,6 +12,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 // Images
 import heroBanner from "@/assets/double-curtains/hero-banner.jpg";
 import blockoutLiningTips from "@/assets/double-curtains/blockout-lining-tips.jpg";
+import blockoutLiningStkilda from "@/assets/double-curtains/blockout-lining-stkilda.jpg";
 import contemporaryHero from "@/assets/double-curtains/contemporary-hero.webp";
 import blockoutFront1 from "@/assets/double-curtains/blockout-front-1.jpg";
 import blockoutFront2 from "@/assets/double-curtains/blockout-front-2.jpg";
