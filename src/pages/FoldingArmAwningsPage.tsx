@@ -314,7 +314,8 @@ const FoldingArmAwningsPage = () => {
               Folding arm awnings <span className="italic font-extralight">at a glance</span>
             </h2>
           </div>
-          <div className="overflow-x-auto">
+          {/* Desktop table */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
                 <tr className="border-b border-border">
@@ -348,6 +349,31 @@ const FoldingArmAwningsPage = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          {/* Mobile cards */}
+          <div className="md:hidden space-y-3">
+            {[
+              { model: "Yuki (Cassette)", width: "500 cm", proj: "300 cm", manual: true, motor: true, notes: "Compact, \"baby brother\" of Kumo" },
+              { model: "Kumo (Cassette)", width: "600 cm", proj: "315 cm", manual: true, motor: true, notes: "Fully enclosed cassette" },
+              { model: "Feng (Cassette)", width: "700 cm", proj: "370 cm", manual: false, motor: true, notes: "Flagship; optional LED" },
+              { model: "Edge (Cassette)", width: "600 cm", proj: "365 cm", manual: true, motor: true, notes: "Architectural finish; optional LED" },
+              { model: "Shan (Cassette)", width: "1000 cm", proj: "400 cm", manual: false, motor: true, notes: "Up to 14 m when coupled" },
+              { model: "Siena (Cassette)", width: "600 cm", proj: "350 cm", manual: false, motor: true, notes: "Slimline cassette design" },
+              { model: "Piuma (Open)", width: "600 cm", proj: "315 cm", manual: true, motor: true, notes: "Sheet metal pelmet" },
+              { model: "Klip (Open)", width: "1400 cm", proj: "415 cm", manual: true, motor: true, notes: "Largest open awning" },
+            ].map((row) => (
+              <div key={row.model} className="bg-background rounded-sm border border-border/50 p-4">
+                <h3 className="font-medium text-foreground mb-2">{row.model}</h3>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm text-muted-foreground">
+                  <span>Max Width</span><span className="text-foreground">{row.width}</span>
+                  <span>Max Projection</span><span className="text-foreground">{row.proj}</span>
+                  <span>Manual</span><span className="text-foreground">{row.manual ? "✔" : "✖"}</span>
+                  <span>Motorised</span><span className="text-foreground">{row.motor ? "✔" : "✖"}</span>
+                </div>
+                <p className="text-xs text-muted-foreground mt-2 italic">{row.notes}</p>
+              </div>
+            ))}
           </div>
         </div>
       </AnimatedSection>
