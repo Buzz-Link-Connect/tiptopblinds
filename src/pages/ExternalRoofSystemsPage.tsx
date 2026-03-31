@@ -16,6 +16,7 @@ import frameRoofing from "@/assets/roof-systems/frame-roofing-cropped.jpg";
 import qualityOutdoor from "@/assets/roof-systems/quality-outdoor.jpg";
 import showroomHeroBanner from "@/assets/showroom/showroom-hero-banner.png";
 import romanPatioAwning from "@/assets/roof-systems/roman-patio-awning.png";
+import zipScreensPairing from "@/assets/roof-systems/zip-screens-pairing.jpg";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({
