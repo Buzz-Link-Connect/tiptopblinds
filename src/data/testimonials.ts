@@ -144,7 +144,7 @@ export const allTestimonials: Testimonial[] = [
 // Get testimonials for homepage carousel (mixed selection)
 export const getHomeTestimonials = (): Testimonial[] => {
   return [
-    allTestimonials[0], // Stacey VH - showroom experience
+    allTestimonials[4], // Andrew Paterson - short & sweet
     allTestimonials[1], // Maria Stevens - full service
     allTestimonials[2], // L M - competitive price
   ];

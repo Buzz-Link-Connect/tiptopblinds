@@ -53,7 +53,7 @@ const TestimonialsSection = () => {
             <Quote className="w-8 h-8 md:w-10 md:h-10 text-accent mx-auto mb-5 opacity-50" />
           </motion.div>
           
-          <div className="relative min-h-[180px] md:min-h-[200px] flex items-center justify-center">
+          <div className="relative min-h-[140px] md:min-h-[160px] flex items-center justify-center">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={currentIndex}
@@ -72,7 +72,7 @@ const TestimonialsSection = () => {
                   ))}
                 </div>
                 
-                <p className="font-serif text-lg md:text-xl lg:text-2xl text-primary-foreground leading-relaxed mb-5">
+                <p className="font-serif text-base md:text-lg lg:text-xl text-primary-foreground leading-relaxed mb-5 line-clamp-5">
                   "{testimonials[currentIndex].quote}"
                 </p>
                 
