@@ -682,6 +682,9 @@ const ZipScreensPage = () => {
               Get a Free Measure & Quote <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
+          <div className="mt-10 aspect-[9/16] max-w-sm mx-auto w-full rounded-sm overflow-hidden">
+            <YouTubeEmbed videoId="PLaoiJZeSfc" title="ZipScreen blinds as window awnings" />
+          </div>
         </div>
       </AnimatedSection>
 
