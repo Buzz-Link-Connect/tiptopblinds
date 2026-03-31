@@ -255,7 +255,7 @@ const ExternalRoofSystemsPage = () => {
       </section>
 
       {/* Retractable Roof Systems Intro */}
-      <AnimatedSection imageUrl={retractableRoof} imagePosition="left" caption="Retractable roof system — Melbourne rooftop installation">
+      <AnimatedSection imageUrl={retractableRoof} imagePosition="left" caption="Retractable roof system — Melbourne rooftop installation" imageClassName="object-top">
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Retractable Roofing</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           Choose from our range of <span className="italic font-extralight">retractable roof systems</span>
