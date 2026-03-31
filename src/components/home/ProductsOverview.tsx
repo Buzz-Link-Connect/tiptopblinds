@@ -2,23 +2,24 @@ import { Link } from "react-router-dom";
 import { motion, Variants } from "framer-motion";
 import LazyImage from "@/components/LazyImage";
 import blindsImage from "@/assets/blinds-living.jpg";
-import curtainsImage from "@/assets/curtains-dining.jpg";
-import shuttersImage from "@/assets/shutters-bedroom.jpg";
-import awningsImage from "@/assets/awnings-outdoor.jpg";
+import curtainsImage from "@/assets/products/curtains-new.jpg";
+import shuttersImage from "@/assets/products/shutters-new.jpg";
+import awningsImage from "@/assets/products/awnings-new.jpg";
 
-import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
-import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg";
-import roofSystemsImg from "@/assets/products/roof-systems.jpg";
+import rollerBlindsImg from "@/assets/products/roller-blinds-new.jpg";
+import outdoorImg from "@/assets/products/outdoor-new.jpg";
+import roofSystemsImg from "@/assets/products/roof-systems-new.jpg";
+import motorisationImg from "@/assets/products/motorisation-new.jpg";
 
 const products = [
   { name: "Indoor", image: blindsImage, slug: "indoor", tagline: "Interior solutions" },
   { name: "Rollers", image: rollerBlindsImg, slug: "blinds/roller-blinds", tagline: "Sleek & versatile" },
-  { name: "Outdoor", image: awningsImage, slug: "outdoor", tagline: "Weather protection" },
+  { name: "Outdoor", image: outdoorImg, slug: "outdoor", tagline: "Weather protection" },
   { name: "Curtains", image: curtainsImage, slug: "curtains", tagline: "Timeless luxury" },
-  { name: "Awnings", image: foldingArmAwningImg, slug: "awnings", tagline: "Alfresco living" },
+  { name: "Awnings", image: awningsImage, slug: "awnings", tagline: "Alfresco living" },
   { name: "Shutters", image: shuttersImage, slug: "shutters", tagline: "Enduring elegance" },
   { name: "Roof Systems", image: roofSystemsImg, slug: "roof-systems", tagline: "Overhead shade" },
-  { name: "Motorisation", image: rollerBlindsImg, slug: "motorisation", tagline: "Smart control" },
+  { name: "Motorisation", image: motorisationImg, slug: "motorisation", tagline: "Smart control" },
 ];
 
 const containerVariants: Variants = {

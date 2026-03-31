@@ -2,9 +2,12 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
+import heroMobileImg from "@/assets/hero-mobile.jpg";
 
 const HeroSection = () => {
   const heroRef = useRef(null);
+  const isMobile = useIsMobile();
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -19,16 +22,26 @@ const HeroSection = () => {
         className="absolute inset-0"
         style={{ scale: heroScale }}
       >
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto object-cover"
-          ref={(el) => { if (el) el.playbackRate = 0.75; }}
-        >
-          <source src="/videos/hero-banner.mp4" type="video/mp4" />
-        </video>
+        {isMobile ? (
+          <>
+            <img
+              src={heroMobileImg}
+              alt="Tip Top Blinds Melbourne"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </>
+        ) : (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto object-cover"
+            ref={(el) => { if (el) el.playbackRate = 0.75; }}
+          >
+            <source src="/videos/hero-banner.mp4" type="video/mp4" />
+          </video>
+        )}
         <div className="absolute inset-0 bg-black/20" />
       </motion.div>
 
@@ -42,7 +55,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, letterSpacing: "0.2em" }}
           transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          Blinds, Curtains & Shutters
+          Blinds, Curtains & Awnings
         </motion.h1>
         <motion.p
           className="text-sm md:text-base text-white/70 tracking-[0.15em] uppercase mt-4"

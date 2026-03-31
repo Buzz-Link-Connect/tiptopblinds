@@ -56,7 +56,7 @@ const TrustIndicators = () => {
     <section className="py-16 md:py-24 bg-secondary">
       <div className="container mx-auto px-6 lg:px-8">
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8"
+          className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-10 lg:gap-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -69,16 +69,16 @@ const TrustIndicators = () => {
               variants={itemVariants}
             >
               <motion.div 
-                className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-accent/10 mb-6"
+                className="inline-flex items-center justify-center w-12 h-12 md:w-20 md:h-20 rounded-full bg-accent/10 mb-2 md:mb-6"
                 whileHover={{ scale: 1.1 }}
                 transition={{ type: "spring", stiffness: 400, damping: 10 }}
               >
-                <feature.icon className="w-9 h-9 text-accent" strokeWidth={1.5} />
+                <feature.icon className="w-5 h-5 md:w-9 md:h-9 text-accent" strokeWidth={1.5} />
               </motion.div>
-              <h3 className="font-serif text-2xl font-medium text-foreground mb-3">
+              <h3 className="font-serif text-sm md:text-2xl font-medium text-foreground mb-1 md:mb-3">
                 {feature.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[240px] mx-auto">
+              <p className="text-xs md:text-sm text-muted-foreground leading-relaxed max-w-[240px] mx-auto hidden md:block">
                 {feature.description}
               </p>
             </motion.div>
