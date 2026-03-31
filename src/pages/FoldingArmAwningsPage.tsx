@@ -18,7 +18,8 @@ const feng2 = "/images/folding-arm-awnings/feng-2.jpg";
 const shanShowroom = "/images/folding-arm-awnings/shan-showroom.jpg";
 const edge1 = "/images/folding-arm-awnings/edge-1.jpg";
 const edge2 = "/images/folding-arm-awnings/edge-2.jpg";
-import klipImg from "@/assets/klip-awning.jpg";
+const klipImg = "/images/folding-arm-awnings/klip.jpg";
+import klipMobileImg from "@/assets/klip-awning.jpg";
 const showroom4 = "/images/folding-arm-awnings/showroom-4-awnings.jpg";
 const kumo1 = "/images/folding-arm-awnings/kumo-1.jpg";
 const kumo2 = "/images/folding-arm-awnings/kumo-2.jpg";
@@ -41,6 +42,7 @@ const AnimatedSection = ({
   children,
   className = "",
   imageUrl,
+  mobileImageUrl,
   imagePosition = "right",
   overlayText = false,
   caption,
@@ -48,6 +50,7 @@ const AnimatedSection = ({
   children: React.ReactNode;
   className?: string;
   imageUrl?: string;
+  mobileImageUrl?: string;
   imagePosition?: "left" | "right";
   overlayText?: boolean;
   caption?: string;
@@ -96,7 +99,8 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                {mobileImageUrl && <motion.img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
+                <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
@@ -109,7 +113,8 @@ const AnimatedSection = ({
             </div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                {mobileImageUrl && <motion.img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
+                <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
@@ -556,7 +561,7 @@ const FoldingArmAwningsPage = () => {
       </AnimatedSection>
 
       {/* ── 5. KLIP ── */}
-      <AnimatedSection imageUrl={klipImg} imagePosition="right" caption="KLIP folding arm awning — expansive outdoor shading">
+      <AnimatedSection imageUrl={klipImg} mobileImageUrl={klipMobileImg} imagePosition="right" caption="KLIP folding arm awning — expansive outdoor shading">
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Maximum Coverage</p>
         <h2 className="text-3xl md:text-4xl font-light text-primary mb-6 leading-tight">
           KLIP — massive widths up to <span className="italic font-extralight">14 metres</span>
