@@ -7,6 +7,7 @@ import heroMobileImg from "@/assets/hero-mobile.jpg";
 
 const HeroSection = () => {
   const heroRef = useRef(null);
+  const isMobile = useIsMobile();
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
