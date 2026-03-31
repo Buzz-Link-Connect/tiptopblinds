@@ -628,27 +628,38 @@ const ZipScreensPage = () => {
 
       {/* ── 11b. Special Video Section ── */}
       <motion.section
-        className="section-padding bg-foreground"
+        className="relative min-h-[600px] lg:min-h-[700px] overflow-hidden"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.8 }}
       >
-        <div className="container mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-background/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Special Feature</p>
-              <h2 className="text-3xl md:text-4xl font-light text-background mb-6 leading-tight">
-                See ZipScreens <span className="italic font-extralight">in action</span>
-              </h2>
-              <p className="text-background/70 leading-relaxed mb-6">
-                Watch how ZipScreen blinds transform outdoor spaces — from full sun exposure to a shaded, comfortable alfresco room in seconds. The smooth, track-guided operation ensures a flawless finish every time.
-              </p>
-              <Button asChild variant="premiumOutline" size="lg" className="border-background/30 text-background hover:bg-background hover:text-foreground">
-                <Link to="/contact">Book a Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
-              </Button>
-            </div>
-            <SpecialFeatureVideo />
+        {/* Video Background */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover"
+            src="/videos/zipscreen-action.mp4"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/70 to-foreground/30" />
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 container mx-auto px-6 lg:px-8 py-20 lg:py-28 flex items-center min-h-[600px] lg:min-h-[700px]">
+          <div className="max-w-xl">
+            <p className="text-background/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Special Feature</p>
+            <h2 className="text-3xl md:text-4xl font-light text-background mb-6 leading-tight">
+              See ZipScreens <span className="italic font-extralight">in action</span>
+            </h2>
+            <p className="text-background/70 leading-relaxed mb-6">
+              Watch how ZipScreen blinds transform outdoor spaces — from full sun exposure to a shaded, comfortable alfresco room in seconds. The smooth, track-guided operation ensures a flawless finish every time.
+            </p>
+            <Button asChild variant="premiumOutline" size="lg" className="border-background/30 text-background hover:bg-background hover:text-foreground">
+              <Link to="/contact">Book a Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
           </div>
         </div>
       </motion.section>
