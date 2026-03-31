@@ -280,7 +280,7 @@ const DoubleCurtainsPage = () => {
         <p className="text-body mb-4">
           <strong>Manual Operation Tip:</strong> If both your double curtains are manual, operate the sheer curtain with a flick stick and the blockout lining with a cord — avoiding the hassle of reaching behind the sheer curtain.
         </p>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── BLOCK 3: BLOCKOUT IN FRONT ── */}
       <AnimatedSection
