@@ -12,7 +12,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 // Images — using roof-systems.jpg per brand consistency requirement
 import roofSystemsHero from "@/assets/products/roof-systems.jpg";
 import retractableRoof from "@/assets/roof-systems/retractable-roof.jpg";
-import frameRoofing from "@/assets/roof-systems/frame-roofing-cropped.png";
+import frameRoofing from "@/assets/roof-systems/frame-roofing-final.png";
 import qualityOutdoor from "@/assets/roof-systems/quality-outdoor.jpg";
 import showroomHeroBanner from "@/assets/showroom/showroom-hero-banner.png";
 
