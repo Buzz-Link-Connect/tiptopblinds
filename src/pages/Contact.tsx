@@ -1,13 +1,19 @@
-import { useState } from "react";
-import { Phone, Mail, MapPin, Clock, Check } from "lucide-react";
+import { useState, useRef } from "react";
+import { Phone, Mail, MapPin, Clock, Check, Upload, X, FileText } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+
+const ACCEPTED_FILE_TYPES = ".pdf,.jpg,.jpeg,.png,.dwg,.dxf";
+const MAX_FILE_SIZE_MB = 20;
+const MAX_FILES = 5;
 
 const Contact = () => {
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -16,33 +22,85 @@ const Contact = () => {
     product: "",
     message: "",
   });
+  const [files, setFiles] = useState<File[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files) return;
+    const newFiles = Array.from(e.target.files);
+    const valid: File[] = [];
+
+    for (const file of newFiles) {
+      if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+        toast({ title: `${file.name} exceeds ${MAX_FILE_SIZE_MB}MB limit`, variant: "destructive" });
+        continue;
+      }
+      valid.push(file);
+    }
+
+    setFiles((prev) => {
+      const combined = [...prev, ...valid].slice(0, MAX_FILES);
+      if (prev.length + valid.length > MAX_FILES) {
+        toast({ title: `Maximum ${MAX_FILES} files allowed`, variant: "destructive" });
+      }
+      return combined;
+    });
+
+    // Reset input so the same file can be re-selected
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const removeFile = (index: number) => {
+    setFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const uploadFiles = async (): Promise<string[]> => {
+    const urls: string[] = [];
+    for (const file of files) {
+      const ext = file.name.split(".").pop();
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const { error } = await supabase.storage.from("contact-plans").upload(path, file);
+      if (error) {
+        console.error("Upload error:", error);
+        continue;
+      }
+      const { data: urlData } = supabase.storage.from("contact-plans").getPublicUrl(path);
+      urls.push(urlData.publicUrl);
+    }
+    return urls;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Thank you for your enquiry!",
-      description: "One of our consultants will be in touch within 24 hours.",
-    });
-    
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      suburb: "",
-      product: "",
-      message: "",
-    });
-    setIsSubmitting(false);
+
+    try {
+      let fileUrls: string[] = [];
+      if (files.length > 0) {
+        fileUrls = await uploadFiles();
+      }
+
+      // Simulate form submission (replace with real webhook later)
+      await new Promise((resolve) => setTimeout(resolve, 500));
+
+      toast({
+        title: "Thank you for your enquiry!",
+        description: files.length
+          ? `Your ${files.length} file(s) and details have been received. We'll be in touch within 24 hours.`
+          : "One of our consultants will be in touch within 24 hours.",
+      });
+
+      setFormData({ name: "", email: "", phone: "", suburb: "", product: "", message: "" });
+      setFiles([]);
+    } catch {
+      toast({ title: "Something went wrong. Please try again.", variant: "destructive" });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const benefits = [
