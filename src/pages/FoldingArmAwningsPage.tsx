@@ -691,7 +691,7 @@ const FoldingArmAwningsPage = () => {
         <div className="absolute inset-0 w-full h-full">
           <div className="absolute inset-0 w-full h-full [&_iframe]{w-full h-full object-cover}">
             <div className="w-full h-full" style={{ position: 'relative', overflow: 'hidden' }}>
-              <div style={{ position: 'absolute', top: '50%', left: '50%', width: '177.78vh', height: '100vh', minWidth: '100%', minHeight: '100%', transform: 'translate(-50%, -50%)' }}>
+              <div style={{ position: 'absolute', bottom: 0, left: '50%', width: '177.78vh', height: '100vh', minWidth: '100%', minHeight: '100%', transform: 'translateX(-50%)' }}>
                 <YouTubeEmbed videoId="sJtd-VYawJk" title="House of Harvee x Tiptop Blinds — Piuma folding arm awning" />
               </div>
             </div>
