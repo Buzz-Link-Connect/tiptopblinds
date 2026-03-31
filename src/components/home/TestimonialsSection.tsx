@@ -35,10 +35,10 @@ const TestimonialsSection = () => {
   };
 
   return (
-    <section className="section-padding bg-primary overflow-hidden">
+    <section className="py-12 md:py-16 bg-primary overflow-hidden">
       <div className="container mx-auto px-6 lg:px-8">
         <motion.div 
-          className="max-w-4xl mx-auto text-center"
+          className="max-w-3xl mx-auto text-center"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -50,10 +50,10 @@ const TestimonialsSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, type: "spring", stiffness: 200 }}
           >
-            <Quote className="w-12 h-12 text-accent mx-auto mb-8 opacity-50" />
+            <Quote className="w-8 h-8 md:w-10 md:h-10 text-accent mx-auto mb-5 opacity-50" />
           </motion.div>
           
-          <div className="relative min-h-[280px] flex items-center justify-center">
+          <div className="relative min-h-[180px] md:min-h-[200px] flex items-center justify-center">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={currentIndex}
@@ -66,21 +66,21 @@ const TestimonialsSection = () => {
                 className="absolute"
               >
                 {/* Star Rating */}
-                <div className="flex justify-center gap-1 mb-6">
+                <div className="flex justify-center gap-1 mb-4">
                   {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-accent fill-accent" />
+                    <Star key={i} className="w-4 h-4 text-accent fill-accent" />
                   ))}
                 </div>
                 
-                <p className="font-serif text-2xl md:text-3xl lg:text-4xl text-primary-foreground leading-relaxed mb-8">
+                <p className="font-serif text-lg md:text-xl lg:text-2xl text-primary-foreground leading-relaxed mb-5">
                   "{testimonials[currentIndex].quote}"
                 </p>
                 
                 <div className="space-y-1">
-                  <p className="text-primary-foreground font-medium">
+                  <p className="text-primary-foreground font-medium text-sm">
                     {testimonials[currentIndex].author}
                   </p>
-                  <p className="text-primary-foreground/60 text-sm">
+                  <p className="text-primary-foreground/60 text-xs">
                     {testimonials[currentIndex].location} • {testimonials[currentIndex].product}
                   </p>
                 </div>
@@ -89,15 +89,15 @@ const TestimonialsSection = () => {
           </div>
 
           {/* Navigation */}
-          <div className="flex items-center justify-center space-x-4 mt-10">
+          <div className="flex items-center justify-center space-x-4 mt-6">
             <motion.button
               onClick={prevTestimonial}
-              className="p-3 rounded-full border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground/40 transition-colors"
+              className="p-2 rounded-full border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground/40 transition-colors"
               aria-label="Previous testimonial"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4" />
             </motion.button>
             
             <div className="flex space-x-2">
@@ -122,12 +122,12 @@ const TestimonialsSection = () => {
             
             <motion.button
               onClick={nextTestimonial}
-              className="p-3 rounded-full border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground/40 transition-colors"
+              className="p-2 rounded-full border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground/40 transition-colors"
               aria-label="Next testimonial"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4" />
             </motion.button>
           </div>
         </motion.div>
