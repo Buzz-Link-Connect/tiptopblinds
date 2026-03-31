@@ -42,6 +42,7 @@ const AnimatedSection = ({
   children,
   className = "",
   imageUrl,
+  mobileImageUrl,
   imagePosition = "right",
   overlayText = false,
   caption,
@@ -49,6 +50,7 @@ const AnimatedSection = ({
   children: React.ReactNode;
   className?: string;
   imageUrl?: string;
+  mobileImageUrl?: string;
   imagePosition?: "left" | "right";
   overlayText?: boolean;
   caption?: string;
