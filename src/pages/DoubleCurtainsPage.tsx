@@ -12,6 +12,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 // Images
 import heroBanner from "@/assets/double-curtains/hero-banner.jpg";
 import blockoutLiningTips from "@/assets/double-curtains/blockout-lining-tips.jpg";
+import blockoutLiningStkilda from "@/assets/double-curtains/blockout-lining-stkilda.jpg";
 import contemporaryHero from "@/assets/double-curtains/contemporary-hero.webp";
 import blockoutFront1 from "@/assets/double-curtains/blockout-front-1.jpg";
 import blockoutFront2 from "@/assets/double-curtains/blockout-front-2.jpg";
@@ -258,11 +259,10 @@ const DoubleCurtainsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 2: CHOOSING BLOCKOUT LININGS ── */}
-      <DualImageSection
-        image1={blockoutFront1}
-        image2={blockoutFront2}
+      <AnimatedSection
+        imageUrl={blockoutLiningStkilda}
         imagePosition="right"
-        caption="Double Curtains • Blockout Linings"
+        caption="St Kilda East • Blockout Linings"
       >
         <span className="label-uppercase block mb-4">Expert Tips</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -280,7 +280,7 @@ const DoubleCurtainsPage = () => {
         <p className="text-body mb-4">
           <strong>Manual Operation Tip:</strong> If both your double curtains are manual, operate the sheer curtain with a flick stick and the blockout lining with a cord — avoiding the hassle of reaching behind the sheer curtain.
         </p>
-      </DualImageSection>
+      </AnimatedSection>
 
       {/* ── BLOCK 3: BLOCKOUT IN FRONT ── */}
       <AnimatedSection
