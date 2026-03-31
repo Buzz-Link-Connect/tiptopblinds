@@ -436,7 +436,8 @@ const MotorisedRollerBlindsPage = () => {
             Experience our complete range of motorised roller blinds at our Clayton showroom. Our expert consultants will demonstrate Acmeda and Somfy motors, smart home integration, and help you choose the perfect fabric and finish for your home.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button variant="brass" size="xl" onClick={openCalendly}>
+            <Button asChild variant="brass" size="xl">
+              <Link to="/showroom">
                 Book a Showroom Visit
                 <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
@@ -509,7 +510,8 @@ const MotorisedRollerBlindsPage = () => {
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>
-            <Button variant="premiumOutline" size="xl" onClick={openCalendly}>
+            <Button asChild variant="premiumOutline" size="xl">
+              <Link to="/showroom">
                 <MapPin className="w-5 h-5 mr-2" />
                 Visit Our Showroom
             </Button>

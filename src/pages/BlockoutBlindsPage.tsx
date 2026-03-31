@@ -373,7 +373,8 @@ const BlockoutBlindsPage = () => {
             "5-year warranty on all products",
           ]}
         />
-        <Button variant="premiumOutline" onClick={openCalendly}>
+        <Button asChild variant="premiumOutline">
+          <Link to="/showroom">
             Visit Our Showroom
             <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
@@ -556,7 +557,8 @@ const BlockoutBlindsPage = () => {
             Get a complimentary in-home consultation from our leading designers and receive a free measure & quote with expert product advice. Discover the best blockout blind solutions for your project.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button variant="brass" size="lg" onClick={openCalendly}>
+            <Button asChild variant="brass" size="lg">
+              <Link to="/showroom">
                 <MapPin className="w-5 h-5 mr-2" />
                 Book Showroom Visit
             </Button>

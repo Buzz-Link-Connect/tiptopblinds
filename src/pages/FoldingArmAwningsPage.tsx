@@ -394,7 +394,8 @@ const FoldingArmAwningsPage = () => {
           <p className="text-white/80 leading-relaxed mb-8">
             The FENG folding arm awning takes centre stage at the entrance of the Tiptop Blinds Clayton showroom in Melbourne. With integrated LED lighting in both the arms and cassette, it creates a striking first impression—an architectural showpiece that immediately captures attention and showcases premium outdoor shade design.
           </p>
-          <Button variant="outline" size="lg" className="border-white text-white bg-transparent hover:bg-white hover:text-foreground" onClick={openCalendly}>Visit Our Showroom <ArrowRight className="ml-2 h-4 w-4" />
+          <Button asChild variant="outline" size="lg" className="border-white text-white bg-transparent hover:bg-white hover:text-foreground">
+            <Link to="/showroom">Visit Our Showroom <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </div>
       </AnimatedSection>
@@ -570,7 +571,8 @@ const FoldingArmAwningsPage = () => {
           <p className="text-white/80 leading-relaxed mb-8">
             At the Tiptop Blinds showroom in Melbourne, four folding arm awnings are on display, each fully motorised for demonstration. Visitors can press a button to watch the awnings extend and retract, experiencing firsthand the size, style, and functionality to help decide which model best suits their outdoor space.
           </p>
-          <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>
+          <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
+            <Link to="/showroom">
             Book a Showroom Visit <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </div>
@@ -885,7 +887,9 @@ const FoldingArmAwningsPage = () => {
             Visit our Clayton showroom to explore our full range of folding arm awnings, or book a complimentary in-home consultation with our outdoor living specialists.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="bg-white text-primary hover:bg-white/90" onClick={openCalendly}>Visit Showroom</Button>
+            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
+              <Link to="/showroom">Visit Showroom</Link>
+            </Button>
             <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
               <Link to="/contact">Book Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
