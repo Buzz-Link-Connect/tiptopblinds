@@ -259,11 +259,10 @@ const DoubleCurtainsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 2: CHOOSING BLOCKOUT LININGS ── */}
-      <DualImageSection
-        image1={blockoutFront1}
-        image2={blockoutFront2}
+      <AnimatedSection
+        imageUrl={blockoutLiningStkilda}
         imagePosition="right"
-        caption="Double Curtains • Blockout Linings"
+        caption="St Kilda East • Blockout Linings"
       >
         <span className="label-uppercase block mb-4">Expert Tips</span>
         <h2 className="heading-section text-foreground mb-6">
