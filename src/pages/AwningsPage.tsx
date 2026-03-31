@@ -10,7 +10,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
 // Images
-import heroAwnings from "@/assets/awnings/hero-awnings.jpg";
+import heroAwnings from "@/assets/awnings/hero-awnings-legacy.jpg";
 import sunProtectionAwning from "@/assets/awnings/sun-protection-awning.jpg";
 import shopfrontAwnings from "@/assets/awnings/shopfront-awnings.jpg";
 import windowAwnings from "@/assets/awnings/window-awnings.jpg";
