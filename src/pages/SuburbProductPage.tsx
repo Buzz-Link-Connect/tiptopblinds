@@ -373,6 +373,14 @@ const SuburbProductPage = () => {
     return <SuburbSheerCurtainsTemplate suburb={suburb} />;
   }
 
+  if (productSlug && SHUTTER_SLUGS.includes(productSlug)) {
+    return <SuburbShuttersTemplate suburb={suburb} />;
+  }
+
+  if (productSlug && AWNING_SLUGS.includes(productSlug)) {
+    return <SuburbAwningsTemplate suburb={suburb} />;
+  }
+
   return (
     <Layout>
       {/* ── HERO — Full-screen parallax like main product pages ── */}
