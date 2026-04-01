@@ -434,6 +434,7 @@ const VideoCarousel = () => {
 
 const SheerCurtainsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
+  const { openPlans, SubmitPlansDialog } = useSubmitPlans();
   const testimonials = getFeaturedTestimonials("curtains");
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
