@@ -95,10 +95,7 @@ const BlogPost = () => {
     }
 
     return () => {
-      const scriptToRemove = document.getElementById('blog-jsonld');
-      if (scriptToRemove) {
-        scriptToRemove.remove();
-      }
+      scripts.forEach(s => s.remove());
     };
   }, [post]);
 
