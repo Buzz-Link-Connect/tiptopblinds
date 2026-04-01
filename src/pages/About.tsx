@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Award, Users, Heart, Ruler } from "lucide-react";
 import Layout from "@/components/layout/Layout";
@@ -29,8 +30,72 @@ const values = [
   },
 ];
 
+const aboutJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tiptopblinds.com.au/#organization",
+      "name": "Tip Top Blinds",
+      "url": "https://tiptopblinds.com.au",
+      "logo": "https://tiptopblinds.com.au/logo.png",
+      "description": "Premium blinds, curtains, shutters and awnings supplier and installer in Melbourne's south-east. Over 15 years of experience in quality window furnishings.",
+      "foundingDate": "1956",
+      "telephone": "(03) 9544 4999",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "46-50 Buckland Street",
+        "addressLocality": "Clayton",
+        "addressRegion": "VIC",
+        "postalCode": "3168",
+        "addressCountry": "AU"
+      },
+      "areaServed": {
+        "@type": "GeoCircle",
+        "geoMidpoint": { "@type": "GeoCoordinates", "latitude": -37.9254, "longitude": 145.1209 },
+        "geoRadius": "30000"
+      },
+      "sameAs": [
+        "https://www.facebook.com/tiptopblinds",
+        "https://www.instagram.com/tiptopblinds"
+      ],
+      "knowsAbout": [
+        "Roller Blinds", "Sheer Curtains", "Plantation Shutters",
+        "Awnings", "Zipscreen Blinds", "Motorised Blinds", "Window Furnishings"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://tiptopblinds.com.au/about/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
+        { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://tiptopblinds.com.au/about" }
+      ]
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://tiptopblinds.com.au/about/#webpage",
+      "url": "https://tiptopblinds.com.au/about",
+      "name": "About Tip Top Blinds — Premium Window Furnishings Melbourne",
+      "description": "Learn about Tip Top Blinds — Melbourne's trusted supplier of premium blinds, curtains, shutters and awnings since 1956. Quality craftsmanship and customer-focused service.",
+      "isPartOf": { "@id": "https://tiptopblinds.com.au/#website" },
+      "about": { "@id": "https://tiptopblinds.com.au/#organization" },
+      "breadcrumb": { "@id": "https://tiptopblinds.com.au/about/#breadcrumb" }
+    }
+  ]
+};
+
 const About = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(aboutJsonLd);
+    script.id = "about-jsonld";
+    document.head.appendChild(script);
+    return () => { document.getElementById("about-jsonld")?.remove(); };
+  }, []);
   return (
     <Layout>
       {/* Hero */}
