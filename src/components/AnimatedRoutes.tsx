@@ -38,6 +38,7 @@ const SuburbPage = lazy(() => import("@/pages/SuburbPage"));
 const SuburbProductPage = lazy(() => import("@/pages/SuburbProductPage"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
+const BlogRedirect = lazy(() => import("@/pages/BlogRedirect"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Showroom = lazy(() => import("@/pages/Showroom"));
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
