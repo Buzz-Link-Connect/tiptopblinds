@@ -178,9 +178,40 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
   </div>
 );
 
+const shuttersJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
+        { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://tiptopblinds.com.au/products" },
+        { "@type": "ListItem", "position": 3, "name": "Shutters", "item": "https://tiptopblinds.com.au/products/shutters" }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "Plantation Shutters Melbourne",
+      "description": "Premium PVC and basswood plantation shutters. Waterproof options for bathrooms, custom made and professionally installed across Melbourne's south-east.",
+      "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "300", "highPrice": "1500", "offerCount": "4" },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+    }
+  ]
+};
+
 const ShuttersPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("shutters");
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(shuttersJsonLd);
+    script.id = "shutters-jsonld";
+    document.head.appendChild(script);
+    return () => { document.getElementById("shutters-jsonld")?.remove(); };
+  }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
