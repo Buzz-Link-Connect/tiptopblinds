@@ -45,11 +45,11 @@ const leadSchema = z.object({
 
 type LeadFormData = z.infer<typeof leadSchema>;
 
-const STORAGE_KEY = "motorised_feb_offer_popup_shown";
+const STORAGE_KEY = "zipscreen_autumn_offer_popup_shown";
 
-// End of February 2026
+// End of May 2026 (before winter)
 const getEndOfOffer = () => {
-  return new Date(2026, 1, 28, 23, 59, 59); // Feb 28, 2026
+  return new Date(2026, 4, 31, 23, 59, 59); // May 31, 2026
 };
 
 const calculateTimeLeft = () => {
