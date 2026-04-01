@@ -38,6 +38,7 @@ const consultOptions = [
 
 const ShowroomSection = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
+  const { openPlans, SubmitPlansDialog } = useSubmitPlans();
 
   return (
     <section className="py-20 md:py-28 bg-background overflow-hidden">
