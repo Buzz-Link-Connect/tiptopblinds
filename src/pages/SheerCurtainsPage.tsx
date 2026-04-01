@@ -4,6 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { useCalendly } from "@/components/CalendlyPopup";
+import { useSubmitPlans } from "@/components/SubmitPlansModal";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
