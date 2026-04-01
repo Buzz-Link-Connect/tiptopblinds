@@ -872,6 +872,20 @@ Visit Tiptop Blinds for the ultimate window furnishing solutions and transform y
     tags: ["energy saving", "insulation", "thermal curtains", "heat retention", "window treatments"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2024/09/window-treatment-melbourne.png",
     readTime: 5,
+    faqs: [
+      {
+        question: "How much energy can window treatments save?",
+        answer: "Windows contribute to up to 30% of residential heating energy use. Energy-saving window treatments like insulated blinds and thermal curtains significantly reduce heat loss and can lower heating and cooling costs substantially."
+      },
+      {
+        question: "What are the best window treatments for insulation?",
+        answer: "Cellular (honeycomb) shades, thermal curtains, double roller blinds, and Roman blinds with thermal linings are the most effective window treatments for insulation, as they create barriers against heat transfer."
+      },
+      {
+        question: "Do blinds help keep a house warm in winter?",
+        answer: "Yes, blinds act as an additional layer of insulation at the window. Blockout blinds, double roller blinds, and Roman blinds with thermal linings are particularly effective at retaining warmth and reducing heating costs in winter."
+      }
+    ],
   },
   {
     slug: "thermal-insulation-how-blinds-and-curtains-enhance-efficiency",
