@@ -1213,37 +1213,47 @@ Visit the [Tiptop Clayton showroom](/showroom) to view the available options and
     metaTitle: "Visit Our Showroom for Window Furnishing Inspiration | Tip Top Blinds",
     metaDescription: "Visit the Tip Top Blinds Clayton showroom – see full-size fabric samples, motorisation displays, plantation shutters, skylight blinds, awnings & more.",
     content: `
-The Tiptop showroom serves as an inspiration centre for window furnishings and is the perfect place for customers renovating or building new homes. Our showroom offers a unique opportunity to see, touch and feel full-size fabric samples of our roller blinds and sheer curtains.
+The Tiptop showroom serves as an inspiration centre for window furnishings and is the perfect place for customers renovating or building new homes and designers who want to explain to their clients what their options are. Our showroom offers a unique opportunity to see, touch and feel the full-size fabric samples of our [roller blinds](/products/blinds/roller-blinds) and [sheer curtains](/products/curtains/sheer-curtains). This allows you to see the colour options, textures, and transparency levels of the fabrics, so you can make the right decision for your home.
 
 ## Motorisation and Remote Control Display
 
-Experiment with our state-of-the-art motorisation systems available for roller blinds, curtains, and external shading solutions. Control your window furnishings from the comfort of your sofa or bed.
+![Showroom motorisation display](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Why-a-Showroom-Visit-is-Essential-for-Your-Next-Building-or-Renovation-Project-tiptop-blinds-melbourne-1.jpg)
+
+One of the highlights of the showroom is our motorisation and remote control display. Here, you can experiment with our state-of-the-art systems, which are available for roller blinds, curtains, and [external shading solutions](/products/outdoor/alfresco-zip-screens). Our systems are easy to use, convenient, and offer a level of comfort that is unmatched. With motorisation, you can control your window furnishings from the comfort of your sofa or bed.
 
 ## Plantation Shutters Display
 
-Our plantation shutters display offers inspiration for choosing the perfect colour. The neutral tones work well with trending colours for bathrooms and kitchens.
+![Plantation shutters display in showroom](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Why-a-Showroom-Visit-is-Essential-for-Your-Next-Building-or-Renovation-Project-tiptop-blinds-melbourne-2.jpg)
+
+Our plantation shutters display offers inspiration for choosing the perfect colour for your project. The neutral tones that are on display in the showroom work well with trending colours for bathrooms and kitchens. This means that you can choose the perfect Dulux colour to complement your existing décor.
 
 ## Skylight Blinds
 
-Our skylight blinds come in both blockout and transparent fabrics, and you can see how they operate over the showroom foyer.
+One of the most exciting features of our showroom is the skylight blinds display. Our skylight blinds come in both blockout and transparent fabrics, and you can see how they operate over the showroom foyer. The blockout fabric is perfect for bedrooms that require a night-time room darkening solution, while the transparent fabrics are ideal for living rooms.
 
 ## Folding Arm Awnings
 
-Our flagship Feng Folding Arm Awning can span up to 7 metres with LED lights that add ambience to your outdoor living space.
+![Showroom external shading solutions](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Why-a-Showroom-Visit-is-Essential-for-Your-Next-Building-or-Renovation-Project-tiptop-blinds-melbourne-3-1-scaled.jpg)
+
+Our flagship Feng [Folding Arm Awning](/products/awnings/folding-arm-awnings) is another highlight of the showroom. This awning can span up to 7 metres and is available in a range of colours and fabrics. When the awning opens, the LED lights turn on to add a touch of romance and ambience to your outdoor living space.
 
 ## Window Awnings
 
-A range of options for blocking the sun before it enters your window, in both traditional and contemporary designs.
+Window awnings are a popular solution for blocking the sun before it enters your window. Our showroom offers a range of options, so you can find the perfect solution for your home. Whether you prefer a traditional or contemporary design, we have an option that will suit your needs.
 
 ## Zipscreen Blinds
 
-Popular for alfresco living, available in clear PVC and mesh fabrics for blocking sun and wind.
+Tiptop [Zipscreen blinds](/products/outdoor/alfresco-zip-screens) are popular for alfresco living spaces, as they offer a convenient way to block out the sun and wind. This is especially important for Melbourne's inclement weather. Our Zipscreen blinds are available in both clear PVC and mesh fabrics, so you can choose the perfect option for your outdoor living space.
 
 ## Roof Systems
 
-Pleated patio shades, Frame, and Tera retractable roof options for residential and commercial applications.
+![Showroom roof systems display](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Why-a-Showroom-Visit-is-Essential-for-Your-Next-Building-or-Renovation-Project-tiptop-blinds-melbourne-4.jpg)
 
-Our showroom is located behind the factory, open every day between 9am and 4pm. Bring your plans, window schedule, moodboard and finishes samples along on your visit.
+We also offer roof system options like pleated patio shades, Frame, and Tera retractable roof options for residential and commercial applications. You can see these options on display in our showroom, and they are sure to inspire you to find the perfect solution for your home or business.
+
+Our showroom is located behind the factory, so you can visit both the showroom and the factory in one trip. This is a unique opportunity to see the products being made and to learn about the manufacturing process.
+
+The [Tiptop Blinds showroom](/showroom) is open every day between 9am and 4pm, and appointments are welcome but not necessary. If you are renovating or building a new home, or if you are a designer who wants to explain options to your clients, we encourage you to bring your plans, window schedule, moodboard and finishes samples along on your visit.
     `,
     author: "The Tiptop Blinds Team",
     publishedAt: "2023-01-20",
