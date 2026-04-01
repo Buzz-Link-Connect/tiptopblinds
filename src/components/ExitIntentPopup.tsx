@@ -156,7 +156,7 @@ const ExitIntentPopup = () => {
                   <img
                     src={promoImage}
                     alt="Save $1,000 on Zipscreen Blinds - Autumn Offer"
-                    className="w-full h-auto object-contain"
+                    className="w-full h-auto object-contain max-h-[35vh] md:max-h-none"
                   />
                 </div>
 
