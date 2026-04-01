@@ -15,7 +15,7 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     leadSource: "Awnings Offer Popup - $1000 Off",
   },
   "zipscreen_offer": {
-    envVar: "GHL_WEBHOOK_AWNINGS",
+    envVar: "GHL_WEBHOOK_ZIPSCREEN",
     tags: ["Zipscreen Offer", "Website Lead", "$1000 Off Promo", "Autumn Offer"],
     leadSource: "Zipscreen Autumn Offer - Save $1,000",
   },
