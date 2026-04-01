@@ -244,9 +244,25 @@ Installation follows a sequence of site survey, measurement, ordering, mounting,
     tags: ["motorised blinds", "smart home", "automation", "energy efficiency"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/modern-living-room-with-motorized-roller-blinds-showcasing-natural-light-and-stylish-decor-fde618f5-11e1-4fc8-be85-bed8845e21f9.jpg",
     readTime: 10,
+    faqs: [
+      {
+        question: "Are motorised roller blinds worth it?",
+        answer: "Yes, motorised roller blinds offer convenience, safety (cordless operation), energy savings through automated scheduling, and smart home integration. Over 75% of roller blinds manufactured by Tip Top Blinds are now motorised."
+      },
+      {
+        question: "How long do motorised blind batteries last?",
+        answer: "Battery-powered motorised blinds typically need recharging every 4-6 months depending on usage frequency. Solar-assisted battery solutions can extend this further while maintaining retrofit simplicity."
+      },
+      {
+        question: "Can motorised blinds work with Alexa and Google Home?",
+        answer: "Yes, motorised roller blinds integrate with Amazon Alexa, Google Assistant, and Apple HomeKit via Wi-Fi, Zigbee, Z-Wave, or Matter protocols, enabling voice control and automated routines."
+      },
+      {
+        question: "How much does it cost to motorise roller blinds?",
+        answer: "Motorising a roller blind costs approximately $250 per blind at Tip Top Blinds, making it an accessible upgrade. Options include battery-powered motors for easy retrofits or wired motors for continuous power."
+      }
+    ],
   },
-  {
-    slug: "ultimate-light-control-top-sheer-roller-blinds-options",
     title: "Ultimate Light Control: Top Sheer Roller Blinds Options",
     excerpt: "Explore sheer roller blinds for ultimate light control – types, benefits, custom solutions and room-by-room recommendations for Melbourne homes.",
     metaTitle: "Sheer Roller Blinds Options for Light Control | Tip Top Blinds Melbourne",
