@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { MapPin, Home, FileText } from "lucide-react";
 import showroomImage from "@/assets/showroom-hero.jpg";
 import { useCalendly } from "@/components/CalendlyPopup";
+import { useSubmitPlans } from "@/components/SubmitPlansModal";
 
 const consultOptions = [
   {
@@ -31,11 +32,13 @@ const consultOptions = [
     cta: "Submit Your Plans",
     link: "/contact#plans-upload",
     isCalendly: false,
+    isPlansUpload: true,
   },
 ];
 
 const ShowroomSection = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
+  const { openPlans, SubmitPlansDialog } = useSubmitPlans();
 
   return (
     <section className="py-20 md:py-28 bg-background overflow-hidden">
@@ -119,6 +122,16 @@ const ShowroomSection = () => {
                     →
                   </span>
                 </button>
+              ) : option.isPlansUpload ? (
+                <button
+                  onClick={openPlans}
+                  className="inline-flex items-center text-xs tracking-[0.15em] uppercase font-medium text-foreground hover:text-accent transition-colors duration-300 group/link"
+                >
+                  {option.cta}
+                  <span className="ml-2 transform group-hover/link:translate-x-1 transition-transform duration-300">
+                    →
+                  </span>
+                </button>
               ) : (
                 <Link
                   to={option.link}
@@ -135,6 +148,7 @@ const ShowroomSection = () => {
         </div>
       </div>
       <CalendlyDialog />
+      <SubmitPlansDialog />
     </section>
   );
 };
