@@ -112,7 +112,7 @@ const ExitIntentPopup = () => {
 
       toast({
         title: "Thank you!",
-        description: "We'll be in touch shortly with your exclusive offer.",
+        description: "We'll be in touch shortly about your Zipscreen Blinds quote.",
       });
 
       form.reset();
