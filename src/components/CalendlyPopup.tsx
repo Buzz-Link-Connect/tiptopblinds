@@ -5,7 +5,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-const CALENDLY_URL = "https://calendly.com/tiptop-blinds";
+const CALENDLY_URL = "https://calendly.com/tiptop-blinds/tiptop-blinds-showroom-visit?back=1&month=2026-04";
 
 interface CalendlyPopupProps {
   open: boolean;
