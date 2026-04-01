@@ -359,9 +359,13 @@ const SuburbProductPage = () => {
     return <Navigate to="/service-areas" replace />;
   }
 
-  // Use dedicated roller blinds template for roller-blinds product
+  // Use dedicated templates for specific products
   if (productSlug === "roller-blinds") {
     return <SuburbRollerBlindsTemplate suburb={suburb} />;
+  }
+
+  if (productSlug === "sheer-curtains") {
+    return <SuburbSheerCurtainsTemplate suburb={suburb} />;
   }
 
   return (
