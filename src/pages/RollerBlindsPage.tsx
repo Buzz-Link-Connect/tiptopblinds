@@ -329,9 +329,40 @@ const VideoCarousel = () => {
   );
 };
 
+const rollerBlindsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
+        { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://tiptopblinds.com.au/products" },
+        { "@type": "ListItem", "position": 3, "name": "Roller Blinds", "item": "https://tiptopblinds.com.au/products/blinds/roller-blinds" }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "Roller Blinds Melbourne",
+      "description": "Premium roller blinds in blockout, sunscreen and light filtering fabrics. Custom made and professionally installed across Melbourne's south-east.",
+      "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "150", "highPrice": "800", "offerCount": "6" },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+    }
+  ]
+};
+
 const RollerBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(rollerBlindsJsonLd);
+    script.id = "roller-blinds-jsonld";
+    document.head.appendChild(script);
+    return () => { document.getElementById("roller-blinds-jsonld")?.remove(); };
+  }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
