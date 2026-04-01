@@ -193,7 +193,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                 <div className="relative bg-muted flex items-center justify-center">
                   <img
                     src={promoImage}
-                    alt="40% Off Motorised Roller Blinds - February Sale"
+                    alt="Save $1,000 on Zipscreen Blinds - Autumn Offer"
                     className="w-full h-auto object-contain"
                   />
                 </div>
