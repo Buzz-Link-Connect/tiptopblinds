@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { Upload, X, FileText } from "lucide-react";
-import confetti from "canvas-confetti";
+
 import {
   Dialog,
   DialogContent,
@@ -139,13 +139,40 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
         description: `Your ${files.length} file(s) and details have been received. We'll be in touch within 24 hours.`,
       });
 
-      // Confetti celebration
-      confetti({
-        particleCount: 120,
-        spread: 80,
-        origin: { y: 0.6 },
-        colors: ["#D4A853", "#1a1a1a", "#ffffff", "#b8962e"],
-      });
+      // Confetti celebration using inline canvas
+      const duration = 2000;
+      const end = Date.now() + duration;
+      const colors = ["#D4A853", "#1a1a1a", "#ffffff", "#b8962e"];
+      const canvas = document.createElement("canvas");
+      canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext("2d")!;
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+      const W = window.innerWidth, H = window.innerHeight;
+      const particles = Array.from({ length: 120 }, () => ({
+        x: W / 2 + (Math.random() - 0.5) * W * 0.8,
+        y: H * 0.6,
+        vx: (Math.random() - 0.5) * 12,
+        vy: -Math.random() * 16 - 4,
+        size: Math.random() * 6 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        rotV: (Math.random() - 0.5) * 10,
+      }));
+      const frame = () => {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.4; p.rot += p.rotV;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (Date.now() < end) requestAnimationFrame(frame);
+        else canvas.remove();
+      };
+      requestAnimationFrame(frame);
 
       setFormData({ name: "", email: "", phone: "", suburb: "", message: "" });
       setFiles([]);
