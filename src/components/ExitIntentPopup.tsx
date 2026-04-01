@@ -150,43 +150,47 @@ const ExitIntentPopup = () => {
                 <X className="w-5 h-5 text-foreground" />
               </button>
 
-              {/* Header */}
-              <div className="relative bg-gradient-to-br from-accent via-accent to-brass p-6 md:p-8 text-accent-foreground">
-                <div className="absolute top-3 left-3 md:top-4 md:left-4">
-                  <Gift className="w-8 h-8 md:w-10 md:h-10 text-primary opacity-80" />
+              <div className="flex flex-col md:grid md:grid-cols-2 gap-0">
+                {/* Promo image side */}
+                <div className="relative bg-muted flex items-center justify-center">
+                  <img
+                    src={promoImage}
+                    alt="Save $1,000 on Zipscreen Blinds - Autumn Offer"
+                    className="w-full h-auto object-contain"
+                  />
                 </div>
-                <div className="text-center pt-4 md:pt-6">
-                  <span className="inline-block px-3 py-1 bg-primary/20 text-primary text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 md:mb-3">
-                    Wait! Before You Go...
-                  </span>
-                  <DialogHeader>
-                    <DialogTitle className="font-serif text-2xl md:text-4xl text-foreground mb-2">
-                      Don't Miss Out!
-                    </DialogTitle>
-                  </DialogHeader>
-                  <p className="mt-2 md:mt-3 text-foreground/80 text-base md:text-lg">
-                    Get a <span className="font-bold text-primary">FREE consultation</span> and exclusive discounts on your window furnishings
-                  </p>
-                </div>
-              </div>
 
-              {/* Benefits */}
-              <div className="bg-muted/50 px-4 md:px-6 py-3 md:py-4">
-                <div className="flex flex-wrap justify-center gap-2 md:gap-4 text-xs md:text-sm">
-                  <span className="flex items-center gap-1.5 text-foreground">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                    Free Measure & Quote
-                  </span>
-                  <span className="flex items-center gap-1.5 text-foreground">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                    Expert Installation
-                  </span>
-                  <span className="flex items-center gap-1.5 text-foreground">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                    5 Year Warranty
-                  </span>
-                </div>
-              </div>
+                {/* Form side */}
+                <div className="p-5 md:p-8 bg-card flex flex-col justify-center">
+                  <DialogHeader className="mb-2 md:mb-3">
+                    <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
+                      Wait! Before You Go...
+                    </span>
+                    <DialogTitle className="font-serif text-lg md:text-2xl text-foreground mb-1">
+                      Save $1,000 on Zipscreen Blinds
+                    </DialogTitle>
+                    <p className="text-muted-foreground text-xs md:text-sm">
+                      Install 2 or more Zipscreen Blinds before winter. Free motors & electrical connection included.
+                    </p>
+                  </DialogHeader>
+
+                  {/* Benefits */}
+                  <div className="bg-muted/50 rounded-lg px-3 py-2 mb-3">
+                    <div className="flex flex-col gap-1.5 text-xs md:text-sm">
+                      <span className="flex items-center gap-1.5 text-foreground">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                        Free Measure & Quote
+                      </span>
+                      <span className="flex items-center gap-1.5 text-foreground">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                        Free Motors & Electrical
+                      </span>
+                      <span className="flex items-center gap-1.5 text-foreground">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                        5 Year Warranty
+                      </span>
+                    </div>
+                  </div>
 
               {/* Form section */}
               <div className="p-5 md:p-6 bg-card">
