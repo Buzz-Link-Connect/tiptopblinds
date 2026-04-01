@@ -29,6 +29,11 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     tags: ["Request a Call Back", "Website Lead", "Hot Lead"],
     leadSource: "Website - Request a Call Back",
   },
+  "plans_upload": {
+    envVar: "GHL_WEBHOOK_PLANS",
+    tags: ["Plans Upload", "Website Lead", "Builder/Renovator"],
+    leadSource: "Website - Submit Your Plans",
+  },
   // Fallback for legacy requests without formType
   "default": {
     envVar: "GHL_WEBHOOK_URL",
