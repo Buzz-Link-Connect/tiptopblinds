@@ -131,7 +131,7 @@ const ExitIntentPopup = () => {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="max-w-[95vw] sm:max-w-lg max-h-[90vh] p-0 overflow-hidden border-0 bg-transparent shadow-none">
+      <DialogContent className="max-w-[95vw] sm:max-w-4xl max-h-[90vh] p-0 overflow-hidden border-0 bg-transparent shadow-none">
         <AnimatePresence>
           {isOpen && (
             <motion.div
