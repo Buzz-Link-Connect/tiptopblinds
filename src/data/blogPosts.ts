@@ -1,3 +1,8 @@
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -12,6 +17,7 @@ export interface BlogPost {
   readTime: number;
   metaTitle?: string;
   metaDescription?: string;
+  faqs?: FaqItem[];
 }
 
 export const blogPosts: BlogPost[] = [
