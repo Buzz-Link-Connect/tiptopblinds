@@ -14,6 +14,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import { useCalendly } from "@/components/CalendlyPopup";
 import SuburbRollerBlindsTemplate from "@/components/suburb-templates/SuburbRollerBlindsTemplate";
+import SuburbSheerCurtainsTemplate from "@/components/suburb-templates/SuburbSheerCurtainsTemplate";
 
 // Premium animated section component with parallax — identical to main product pages
 const AnimatedSection = ({
@@ -358,9 +359,13 @@ const SuburbProductPage = () => {
     return <Navigate to="/service-areas" replace />;
   }
 
-  // Use dedicated roller blinds template for roller-blinds product
+  // Use dedicated templates for specific products
   if (productSlug === "roller-blinds") {
     return <SuburbRollerBlindsTemplate suburb={suburb} />;
+  }
+
+  if (productSlug === "sheer-curtains") {
+    return <SuburbSheerCurtainsTemplate suburb={suburb} />;
   }
 
   return (
