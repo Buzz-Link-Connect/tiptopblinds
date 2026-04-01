@@ -263,6 +263,8 @@ Installation follows a sequence of site survey, measurement, ordering, mounting,
       }
     ],
   },
+  {
+    slug: "ultimate-light-control-top-sheer-roller-blinds-options",
     title: "Ultimate Light Control: Top Sheer Roller Blinds Options",
     excerpt: "Explore sheer roller blinds for ultimate light control – types, benefits, custom solutions and room-by-room recommendations for Melbourne homes.",
     metaTitle: "Sheer Roller Blinds Options for Light Control | Tip Top Blinds Melbourne",
