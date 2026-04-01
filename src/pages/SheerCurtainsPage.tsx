@@ -433,10 +433,41 @@ const VideoCarousel = () => {
   );
 };
 
+const sheerCurtainsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
+        { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://tiptopblinds.com.au/products" },
+        { "@type": "ListItem", "position": 3, "name": "Sheer Curtains", "item": "https://tiptopblinds.com.au/products/curtains/sheer-curtains" }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "Sheer Curtains Melbourne",
+      "description": "Luxury sheer curtains in S-Fold and pencil pleat styles. Premium linen and voile fabrics, custom made and professionally installed across Melbourne.",
+      "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "200", "highPrice": "1200", "offerCount": "5" },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+    }
+  ]
+};
+
 const SheerCurtainsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const { openPlans, SubmitPlansDialog } = useSubmitPlans();
   const testimonials = getFeaturedTestimonials("curtains");
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(sheerCurtainsJsonLd);
+    script.id = "sheer-curtains-jsonld";
+    document.head.appendChild(script);
+    return () => { document.getElementById("sheer-curtains-jsonld")?.remove(); };
+  }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
