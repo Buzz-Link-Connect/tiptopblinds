@@ -321,6 +321,20 @@ Visit our Clayton showroom to explore our full range of sheer roller blinds.
     tags: ["sheer blinds", "roller blinds", "light control", "UV protection"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/sheer-roller-blinds-in-a-bright-living-room-showcasing-light-diffusion-and-modern-decor-dece2572-90d9-4376-9504-a176edeeb709.jpg",
     readTime: 10,
+    faqs: [
+      {
+        question: "What are sheer roller blinds?",
+        answer: "Sheer roller blinds are lightweight, translucent window coverings that filter and diffuse sunlight to create a soft, even glow while preserving daytime views and reducing glare."
+      },
+      {
+        question: "Do sheer roller blinds provide privacy at night?",
+        answer: "Sheer roller blinds provide effective daytime privacy by blurring silhouettes, but at night they become transparent when lights are on. Pairing with a secondary blockout layer delivers complete night-time opacity."
+      },
+      {
+        question: "What types of sheer roller blinds are available?",
+        answer: "Types include dual sheer roller blinds (day/night switching), zebra shades with alternating sheer and opaque bands, motorised sheer roller blinds for remote control, and sunscreen sheer blinds for high UV rejection."
+      }
+    ],
   },
   {
     slug: "patio-awnings-vs-pergola-blinds",
