@@ -1,3 +1,8 @@
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -12,6 +17,7 @@ export interface BlogPost {
   readTime: number;
   metaTitle?: string;
   metaDescription?: string;
+  faqs?: FaqItem[];
 }
 
 export const blogPosts: BlogPost[] = [
@@ -551,6 +557,28 @@ Yes, no matter the thickness and opacity of the sheer curtain fabric, they provi
     tags: ["roller blinds", "sheer curtains", "layering", "interior design", "motorisation", "blockout blinds", "window treatments", "Melbourne"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2024/10/TipTopBlinds-49-1-2a-1.jpg",
     readTime: 15,
+    faqs: [
+      {
+        question: "Can I install sheer curtains and roller blinds together?",
+        answer: "Yes, sheer curtains and block out roller blinds can be installed together. The roller blind is usually mounted inside the reveal of the window or on the architrave, providing privacy and room darkening, while the sheer curtain is installed on a track, as close to the ceiling as possible, creating a stylish and functional layered window treatment."
+      },
+      {
+        question: "Do I need curtains if I have roller blinds?",
+        answer: "Yes, while block out roller blinds offer privacy and room darkening, adding sheer curtains enhances the room's style, softens the aesthetics and improves insulation. Sheer curtains also provide a layered design and daytime privacy making them a valuable addition to block out roller blinds."
+      },
+      {
+        question: "What's the difference between block out and blackout?",
+        answer: "Blackout and block out are interchangeable. They both refer to fabrics that block out 100% of the light providing 100% privacy and light control."
+      },
+      {
+        question: "Can sheer curtains go over existing blinds?",
+        answer: "Yes, sheer curtains can be installed in front of block out roller blinds. The sheer curtain track or rod is mounted as close to the ceiling as possible. The sheer curtains add softness, style and daytime privacy while the existing block out roller blinds provide night time privacy and room darkening."
+      },
+      {
+        question: "Are sheer curtains enough for privacy?",
+        answer: "Yes, no matter the thickness and opacity of the sheer curtain fabric, they provide excellent daytime privacy by obscuring views from outside while allowing natural light in. However, at night when the lights are on indoors, the sheer curtains become transparent. For full privacy, especially in bedrooms and bathrooms, we recommend pairing sheer curtains with block out roller blinds or block out curtains."
+      }
+    ],
   },
   {
     slug: "spring-into-alfresco-living-with-outdoor-awnings-more",
