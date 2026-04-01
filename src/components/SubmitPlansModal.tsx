@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { Upload, X, FileText } from "lucide-react";
-import confetti from "canvas-confetti";
+
 import {
   Dialog,
   DialogContent,
