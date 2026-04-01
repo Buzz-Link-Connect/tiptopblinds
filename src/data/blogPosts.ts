@@ -84,6 +84,24 @@ Visit our Clayton showroom to explore our full range of durable roller blind fab
     tags: ["roller blinds", "durable fabrics", "materials", "maintenance"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/variety-of-durable-roller-blind-fabrics-displayed-in-a-modern-interior-emphasizing-texture-and-color-b06cb2d9-3372-4e7c-88b9-2a4860fe1b13.jpg",
     readTime: 10,
+    faqs: [
+      {
+        question: "What is the most durable material for roller blinds?",
+        answer: "PVC-coated polyester is the most durable roller blind material. It is highly abrasion-resistant, wipeable, and combines strength with easy cleaning, making it ideal for high-traffic areas."
+      },
+      {
+        question: "How long do roller blinds last?",
+        answer: "Quality roller blinds typically last 5-10 years or longer depending on the material, UV exposure, and maintenance. PVC-coated and fiberglass-reinforced fabrics tend to have the longest lifespan."
+      },
+      {
+        question: "How do you clean roller blinds without damaging them?",
+        answer: "Vacuum with a soft brush or use a microfiber duster daily, wipe with mild detergent weekly, blot spills immediately with a neutral cleaner, and inspect edges, seams and mechanisms monthly."
+      },
+      {
+        question: "Are roller blinds suitable for humid areas like bathrooms?",
+        answer: "Yes, woven vinyl and PVC-coated polyester roller blinds are excellent for humid areas. They resist moisture, staining, and biological growth, making them ideal for bathrooms and kitchens."
+      }
+    ],
   },
   {
     slug: "discover-the-benefits-of-blockout-roller-blinds-melbourne",
@@ -145,6 +163,24 @@ Book a free consultation to receive a tailored quote for your Melbourne home.
     tags: ["blockout blinds", "roller blinds", "melbourne", "light control", "energy efficiency"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/modern-living-room-with-blockout-roller-blinds-showcasing-light-control-and-stylish-decor-5284de9f-b862-417e-9226-5a1927f6947d.jpg",
     readTime: 9,
+    faqs: [
+      {
+        question: "What are blockout roller blinds?",
+        answer: "Blockout roller blinds are purpose-built window coverings made from opaque fabrics that block virtually all light (95-100%), providing complete privacy, superior insulation, and UV protection for your home."
+      },
+      {
+        question: "Do blockout blinds keep a room cool?",
+        answer: "Yes, blockout roller blinds improve energy efficiency by adding an insulating layer at the window, reducing solar heat gain in summer and retaining warmth in winter, which helps lower heating and cooling costs."
+      },
+      {
+        question: "What is the difference between blockout and sunscreen blinds?",
+        answer: "Blockout blinds use opaque fabrics that block 95-100% of light and provide complete privacy. Sunscreen blinds use semi-transparent mesh fabrics that filter light and reduce glare while maintaining outward visibility."
+      },
+      {
+        question: "Can blockout blinds be motorised?",
+        answer: "Yes, blockout roller blinds can be fully motorised with smart-home integration supporting Amazon Alexa, Google Assistant, and Apple HomeKit. Options include chain-operated, cordless spring-driven, and motorised systems."
+      }
+    ],
   },
   {
     slug: "discover-the-innovative-features-of-motorised-roller-blinds",
@@ -208,6 +244,24 @@ Installation follows a sequence of site survey, measurement, ordering, mounting,
     tags: ["motorised blinds", "smart home", "automation", "energy efficiency"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/modern-living-room-with-motorized-roller-blinds-showcasing-natural-light-and-stylish-decor-fde618f5-11e1-4fc8-be85-bed8845e21f9.jpg",
     readTime: 10,
+    faqs: [
+      {
+        question: "Are motorised roller blinds worth it?",
+        answer: "Yes, motorised roller blinds offer convenience, safety (cordless operation), energy savings through automated scheduling, and smart home integration. Over 75% of roller blinds manufactured by Tip Top Blinds are now motorised."
+      },
+      {
+        question: "How long do motorised blind batteries last?",
+        answer: "Battery-powered motorised blinds typically need recharging every 4-6 months depending on usage frequency. Solar-assisted battery solutions can extend this further while maintaining retrofit simplicity."
+      },
+      {
+        question: "Can motorised blinds work with Alexa and Google Home?",
+        answer: "Yes, motorised roller blinds integrate with Amazon Alexa, Google Assistant, and Apple HomeKit via Wi-Fi, Zigbee, Z-Wave, or Matter protocols, enabling voice control and automated routines."
+      },
+      {
+        question: "How much does it cost to motorise roller blinds?",
+        answer: "Motorising a roller blind costs approximately $250 per blind at Tip Top Blinds, making it an accessible upgrade. Options include battery-powered motors for easy retrofits or wired motors for continuous power."
+      }
+    ],
   },
   {
     slug: "ultimate-light-control-top-sheer-roller-blinds-options",
@@ -267,6 +321,20 @@ Visit our Clayton showroom to explore our full range of sheer roller blinds.
     tags: ["sheer blinds", "roller blinds", "light control", "UV protection"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/sheer-roller-blinds-in-a-bright-living-room-showcasing-light-diffusion-and-modern-decor-dece2572-90d9-4376-9504-a176edeeb709.jpg",
     readTime: 10,
+    faqs: [
+      {
+        question: "What are sheer roller blinds?",
+        answer: "Sheer roller blinds are lightweight, translucent window coverings that filter and diffuse sunlight to create a soft, even glow while preserving daytime views and reducing glare."
+      },
+      {
+        question: "Do sheer roller blinds provide privacy at night?",
+        answer: "Sheer roller blinds provide effective daytime privacy by blurring silhouettes, but at night they become transparent when lights are on. Pairing with a secondary blockout layer delivers complete night-time opacity."
+      },
+      {
+        question: "What types of sheer roller blinds are available?",
+        answer: "Types include dual sheer roller blinds (day/night switching), zebra shades with alternating sheer and opaque bands, motorised sheer roller blinds for remote control, and sunscreen sheer blinds for high UV rejection."
+      }
+    ],
   },
   {
     slug: "patio-awnings-vs-pergola-blinds",
@@ -328,6 +396,20 @@ Come check out our range at the Tiptop Blinds Clayton showroom or call us to boo
     tags: ["awnings", "pergola blinds", "outdoor living", "melbourne"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/01/Patio-Awnings.jpg",
     readTime: 5,
+    faqs: [
+      {
+        question: "What is the difference between patio awnings and pergola blinds?",
+        answer: "Patio awnings are retractable covers attached to a wall that provide flexible shade and sun protection. Pergola blinds are vertical or horizontal shading solutions installed within a pergola structure, offering greater privacy and all-weather protection."
+      },
+      {
+        question: "Are patio awnings good for Melbourne weather?",
+        answer: "Patio awnings are excellent for sunny days and light rain in Melbourne. For harsh weather including strong winds and heavy rain, pergola blinds offer more durable all-weather protection."
+      },
+      {
+        question: "Can pergola blinds be used year-round?",
+        answer: "Yes, pergola blinds provide complete protection against wind, rain, and cold breezes, making them suitable for year-round usage in Melbourne's variable climate."
+      }
+    ],
   },
   {
     slug: "top-benefits-of-outdoor-window-awnings-for-melbourne-homes",
@@ -737,6 +819,20 @@ Visit our state-of-the-art showroom in Clayton to explore our blackout solutions
     tags: ["blackout blinds", "sleep", "privacy", "energy efficiency", "UV protection"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2024/09/431055_52_Ercildoune_Street_171-scaled.jpg",
     readTime: 5,
+    faqs: [
+      {
+        question: "Do blackout blinds help you sleep better?",
+        answer: "Yes, blackout blinds block virtually all external light, creating a dark, restful environment that helps regulate your body's internal clock. They are especially beneficial for shift workers and light sleepers."
+      },
+      {
+        question: "Do blackout blinds reduce noise?",
+        answer: "Yes, blockout blinds contribute to noise reduction by adding an extra layer of dense fabric that helps muffle external sounds, creating a quieter sleeping environment."
+      },
+      {
+        question: "Are blackout blinds energy efficient?",
+        answer: "Yes, blackout blinds help maintain consistent indoor temperatures by preventing sunlight from entering rooms, reducing the need for both heating and cooling and lowering energy bills."
+      }
+    ],
   },
   {
     slug: "energy-saving-window-treatments-for-maximum-heat-retention",
@@ -776,6 +872,20 @@ Visit Tiptop Blinds for the ultimate window furnishing solutions and transform y
     tags: ["energy saving", "insulation", "thermal curtains", "heat retention", "window treatments"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2024/09/window-treatment-melbourne.png",
     readTime: 5,
+    faqs: [
+      {
+        question: "How much energy can window treatments save?",
+        answer: "Windows contribute to up to 30% of residential heating energy use. Energy-saving window treatments like insulated blinds and thermal curtains significantly reduce heat loss and can lower heating and cooling costs substantially."
+      },
+      {
+        question: "What are the best window treatments for insulation?",
+        answer: "Cellular (honeycomb) shades, thermal curtains, double roller blinds, and Roman blinds with thermal linings are the most effective window treatments for insulation, as they create barriers against heat transfer."
+      },
+      {
+        question: "Do blinds help keep a house warm in winter?",
+        answer: "Yes, blinds act as an additional layer of insulation at the window. Blockout blinds, double roller blinds, and Roman blinds with thermal linings are particularly effective at retaining warmth and reducing heating costs in winter."
+      }
+    ],
   },
   {
     slug: "thermal-insulation-how-blinds-and-curtains-enhance-efficiency",
@@ -943,6 +1053,20 @@ Book a consultation or visit our showroom to explore the range of motorised solu
     tags: ["motorised blinds", "smart home", "automation", "Alexa", "Google Home"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2024/05/Toi.jpg",
     readTime: 6,
+    faqs: [
+      {
+        question: "Can motorised blinds be controlled by voice?",
+        answer: "Yes, motorised blinds integrate with Amazon Alexa, Google Home, and other smart home systems. You can control them with voice commands like 'lower bedroom blinds 50%' through Somfy or Alpha motors."
+      },
+      {
+        question: "Do motorised blinds need electricity?",
+        answer: "Motorised blinds can be either hardwired into your home's electrical system or battery-operated. Battery-powered options need recharging every 4-6 months and are ideal for retrofitting existing homes."
+      },
+      {
+        question: "Are motorised blinds safe for children?",
+        answer: "Yes, motorised blinds are cordless, eliminating the strangulation hazard posed by chains and cords. They also feature obstacle detection and slow start/stop profiles for added safety."
+      }
+    ],
   },
   {
     slug: "maximizing-outdoor-living-the-alfresco-zip-screen-revolution",
@@ -985,6 +1109,20 @@ Contact us to explore how we can bring the Alfresco zip screen revolution to you
     tags: ["zip screens", "alfresco", "outdoor living", "winter dining", "melbourne"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2024/05/TipTopBlinds-50.jpg",
     readTime: 5,
+    faqs: [
+      {
+        question: "What are alfresco zip screens?",
+        answer: "Alfresco zip screens are track-guided outdoor blinds that create tensioned walls protecting against sun, rain, and wind. They can be manually operated or fully motorised, transforming patios and terraces into year-round living spaces."
+      },
+      {
+        question: "Can you use zip screens in winter?",
+        answer: "Yes, alfresco zip screens provide excellent insulation and weather protection, making them ideal for winter alfresco dining. When paired with outdoor heaters and ambient lighting, they create a cosy outdoor space year-round."
+      },
+      {
+        question: "Are zip screens made in Australia?",
+        answer: "Yes, Tip Top Blinds' zip screens are supplied directly from their factory in Melbourne, ensuring the highest quality and Australian manufacturing excellence."
+      }
+    ],
   },
   {
     slug: "transforming-light-the-art-and-science-behind-tiptop-blinds",
