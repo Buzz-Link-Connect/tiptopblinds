@@ -14,6 +14,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import { useCalendly } from "@/components/CalendlyPopup";
 import SuburbRollerBlindsTemplate from "@/components/suburb-templates/SuburbRollerBlindsTemplate";
+import SuburbSheerCurtainsTemplate from "@/components/suburb-templates/SuburbSheerCurtainsTemplate";
 
 // Premium animated section component with parallax — identical to main product pages
 const AnimatedSection = ({
