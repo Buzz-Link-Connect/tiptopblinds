@@ -291,7 +291,15 @@ const handler = async (req: Request): Promise<Response> => {
           form_type: formType,
           message: sanitizedData.message,
           ...(leadData.fileUrls && leadData.fileUrls.length > 0
-            ? { file_urls: leadData.fileUrls.join(", ") }
+            ? {
+                file_urls: leadData.fileUrls.join(", "),
+                file_urls_html: leadData.fileUrls
+                  .map(
+                    (url) =>
+                      `<img src="${url}" alt="Uploaded file" style="display:block;max-width:100%;width:600px;height:auto;border:0;outline:none;text-decoration:none;margin-bottom:10px;" />`
+                  )
+                  .join(""),
+              }
             : {}),
         },
         tags: webhookConfig.tags,
