@@ -88,7 +88,7 @@ const ExitIntentPopup = () => {
         email: data.email,
         phone: data.phone,
         suburb: null,
-        source_page: "Exit Intent Popup",
+        source_page: "Exit Intent - Zipscreen Autumn Offer",
       });
 
       if (error) throw error;
