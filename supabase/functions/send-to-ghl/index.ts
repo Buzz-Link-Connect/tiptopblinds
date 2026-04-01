@@ -7,8 +7,8 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-// Form types and their corresponding webhook environment variables
-const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSource: string }> = {
+// Form types with delivery method: "api" uses Contacts API (tags work), "webhook" uses inbound webhook
+const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSource: string; method?: "api" | "webhook" }> = {
   "awnings_offer": {
     envVar: "GHL_WEBHOOK_AWNINGS",
     tags: ["Awnings Offer", "Website Lead", "$1000 Off Promo"],
@@ -18,6 +18,7 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     envVar: "GHL_WEBHOOK_ZIPSCREEN",
     tags: ["Zipscreen Offer", "Website Lead", "$1000 Off Promo", "Autumn Offer"],
     leadSource: "Zipscreen Autumn Offer - Save $1,000",
+    method: "api",
   },
   "exit_intent": {
     envVar: "GHL_WEBHOOK_EXIT_INTENT",
@@ -28,6 +29,7 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     envVar: "GHL_WEBHOOK_ZIPSCREEN",
     tags: ["Exit Intent", "Website Lead", "Zipscreen Offer", "$1000 Off Promo", "Autumn Offer"],
     leadSource: "Exit Intent - Zipscreen Autumn Offer",
+    method: "api",
   },
   "brochure": {
     envVar: "GHL_WEBHOOK_BROCHURE",
@@ -278,43 +280,81 @@ const handler = async (req: Request): Promise<Response> => {
       timestamp: new Date().toISOString(),
     });
 
-    // Send to GoHighLevel webhook
-    const ghlResponse = await fetch(webhookUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        // Standard GHL contact fields (use lowercase for better compatibility)
-        first_name: sanitizedData.name.split(" ")[0],
-        last_name: sanitizedData.name.split(" ").slice(1).join(" ") || "",
-        full_name: sanitizedData.name,
-        email: sanitizedData.email || undefined,
-        phone: sanitizedData.phone,
-        // Source field for GHL attribution
-        source: webhookConfig.leadSource,
-        // Custom fields
-        customField: {
-          suburb: sanitizedData.suburb,
-          source_page: sanitizedData.sourcePage,
-          lead_source: webhookConfig.leadSource,
-          form_type: formType,
-          message: sanitizedData.message,
-          ...(leadData.fileUrls && leadData.fileUrls.length > 0
-            ? {
-                file_urls: leadData.fileUrls.join(", "),
-                file_urls_html: leadData.fileUrls
-                  .map(
-                    (url) =>
-                      `<img src="${url}" alt="Uploaded file" style="display:block;max-width:100%;width:600px;height:auto;border:0;outline:none;text-decoration:none;margin-bottom:10px;" />`
-                  )
-                  .join(""),
-              }
-            : {}),
+    // Determine delivery method
+    const useApi = webhookConfig.method === "api";
+    let ghlResponse: Response;
+
+    if (useApi) {
+      // Use GHL Contacts API directly — tags are applied reliably
+      const apiKey = Deno.env.get("GHL_API_KEY");
+      const locationId = Deno.env.get("GHL_LOCATION_ID");
+
+      if (!apiKey || !locationId) {
+        console.error("Missing GHL_API_KEY or GHL_LOCATION_ID for API delivery");
+        return new Response(
+          JSON.stringify({ error: "Service temporarily unavailable" }),
+          { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
+        );
+      }
+
+      ghlResponse = await fetch("https://services.leadconnectorhq.com/contacts/upsert", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          Version: "2021-07-28",
+          "Content-Type": "application/json",
         },
-        tags: webhookConfig.tags,
-      }),
-    });
+        body: JSON.stringify({
+          locationId,
+          firstName: sanitizedData.name.split(" ")[0],
+          lastName: sanitizedData.name.split(" ").slice(1).join(" ") || "",
+          name: sanitizedData.name,
+          email: sanitizedData.email || undefined,
+          phone: sanitizedData.phone || undefined,
+          tags: webhookConfig.tags,
+          source: webhookConfig.leadSource,
+          customFields: [
+            ...(sanitizedData.suburb ? [{ key: "suburb", field_value: sanitizedData.suburb }] : []),
+            { key: "source_page", field_value: sanitizedData.sourcePage },
+            { key: "form_type", field_value: formType },
+            ...(sanitizedData.message ? [{ key: "message", field_value: sanitizedData.message }] : []),
+          ],
+        }),
+      });
+    } else {
+      // Use webhook delivery (existing behaviour)
+      ghlResponse = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          first_name: sanitizedData.name.split(" ")[0],
+          last_name: sanitizedData.name.split(" ").slice(1).join(" ") || "",
+          full_name: sanitizedData.name,
+          email: sanitizedData.email || undefined,
+          phone: sanitizedData.phone,
+          source: webhookConfig.leadSource,
+          customField: {
+            suburb: sanitizedData.suburb,
+            source_page: sanitizedData.sourcePage,
+            lead_source: webhookConfig.leadSource,
+            form_type: formType,
+            message: sanitizedData.message,
+            ...(leadData.fileUrls && leadData.fileUrls.length > 0
+              ? {
+                  file_urls: leadData.fileUrls.join(", "),
+                  file_urls_html: leadData.fileUrls
+                    .map(
+                      (url) =>
+                        `<img src="${url}" alt="Uploaded file" style="display:block;max-width:100%;width:600px;height:auto;border:0;outline:none;text-decoration:none;margin-bottom:10px;" />`
+                    )
+                    .join(""),
+                }
+              : {}),
+          },
+          tags: webhookConfig.tags,
+        }),
+      });
+    }
 
     if (!ghlResponse.ok) {
       const errorText = await ghlResponse.text();
