@@ -122,6 +122,16 @@ const ShowroomSection = () => {
                     →
                   </span>
                 </button>
+              ) : option.isPlansUpload ? (
+                <button
+                  onClick={openPlans}
+                  className="inline-flex items-center text-xs tracking-[0.15em] uppercase font-medium text-foreground hover:text-accent transition-colors duration-300 group/link"
+                >
+                  {option.cta}
+                  <span className="ml-2 transform group-hover/link:translate-x-1 transition-transform duration-300">
+                    →
+                  </span>
+                </button>
               ) : (
                 <Link
                   to={option.link}
