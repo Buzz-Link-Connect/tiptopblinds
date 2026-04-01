@@ -142,8 +142,8 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
             suburb: null,
             sourcePage: "Zipscreen Autumn Offer - Save $1,000",
             formType: "zipscreen_offer",
-            website: (document.getElementById("motorised-website") as HTMLInputElement)?.value || "",
-            company: (document.getElementById("motorised-company") as HTMLInputElement)?.value || "",
+            website: (document.getElementById("zipscreen-website") as HTMLInputElement)?.value || "",
+            company: (document.getElementById("zipscreen-company") as HTMLInputElement)?.value || "",
           },
         })
         .catch(console.error);
