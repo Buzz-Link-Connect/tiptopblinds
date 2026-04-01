@@ -38,6 +38,7 @@ const SuburbPage = lazy(() => import("@/pages/SuburbPage"));
 const SuburbProductPage = lazy(() => import("@/pages/SuburbProductPage"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
+const BlogRedirect = lazy(() => import("@/pages/BlogRedirect"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Showroom = lazy(() => import("@/pages/Showroom"));
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
@@ -97,6 +98,30 @@ const AnimatedRoutes = () => {
           <Route path="/service-areas/:suburb/:product" element={<LazyPage><SuburbProductPage /></LazyPage>} />
           <Route path="/blog" element={<LazyPage><Blog /></LazyPage>} />
           <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
+          
+          {/* Redirects for old WordPress root-level blog URLs to preserve SEO */}
+          <Route path="/top-materials-for-roller-blinds-that-last-through-daily-wear" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/discover-the-benefits-of-blockout-roller-blinds-melbourne" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/discover-the-innovative-features-of-motorised-roller-blinds" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/ultimate-light-control-top-sheer-roller-blinds-options" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/patio-awnings-vs-pergola-blinds" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/top-benefits-of-outdoor-window-awnings-for-melbourne-homes" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/translucent-blinds-the-fine-balance-between-light-and-privacy" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/spring-into-alfresco-living-with-outdoor-awnings-more" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/beyond-the-shade-awnings-that-redefine-outdoor-living" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/sheer-blinds-for-enhancing-natural-light" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/why-blackout-blinds-are-your-best-bet-for-rest" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/energy-saving-window-treatments-for-maximum-heat-retention" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/thermal-insulation-how-blinds-and-curtains-enhance-efficiency" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/window-treatment-trends-elevate-your-home-decor" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/smart-living-transform-your-home-with-motorised-window-treatments" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/maximizing-outdoor-living-the-alfresco-zip-screen-revolution" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/transforming-light-the-art-and-science-behind-tiptop-blinds" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/what-are-the-popular-options-for-blinds" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/choosing-the-right-blinds" element={<LazyPage><BlogRedirect /></LazyPage>} />
+          <Route path="/transform-your-bathroom-shutters" element={<LazyPage><BlogRedirect /></LazyPage>} />
+
           <Route path="*" element={<LazyPage><NotFound /></LazyPage>} />
         </Routes>
       </AnimatePresence>
