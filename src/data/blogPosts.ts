@@ -396,9 +396,21 @@ Come check out our range at the Tiptop Blinds Clayton showroom or call us to boo
     tags: ["awnings", "pergola blinds", "outdoor living", "melbourne"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/01/Patio-Awnings.jpg",
     readTime: 5,
+    faqs: [
+      {
+        question: "What is the difference between patio awnings and pergola blinds?",
+        answer: "Patio awnings are retractable covers attached to a wall that provide flexible shade and sun protection. Pergola blinds are vertical or horizontal shading solutions installed within a pergola structure, offering greater privacy and all-weather protection."
+      },
+      {
+        question: "Are patio awnings good for Melbourne weather?",
+        answer: "Patio awnings are excellent for sunny days and light rain in Melbourne. For harsh weather including strong winds and heavy rain, pergola blinds offer more durable all-weather protection."
+      },
+      {
+        question: "Can pergola blinds be used year-round?",
+        answer: "Yes, pergola blinds provide complete protection against wind, rain, and cold breezes, making them suitable for year-round usage in Melbourne's variable climate."
+      }
+    ],
   },
-  {
-    slug: "top-benefits-of-outdoor-window-awnings-for-melbourne-homes",
     title: "Top Benefits of Outdoor Window Awnings for Melbourne Homes",
     excerpt: "Discover the top benefits of installing outdoor window awnings for your Melbourne home – from energy efficiency to UV protection.",
     metaTitle: "Outdoor Window Awnings Melbourne: Top Benefits | Tip Top Blinds",
