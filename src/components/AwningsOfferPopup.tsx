@@ -150,7 +150,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
 
       toast({
         title: "Thank you!",
-        description: "We'll be in touch shortly about your motorised blinds quote.",
+        description: "We'll be in touch shortly about your Zipscreen Blinds quote.",
       });
 
       form.reset();
