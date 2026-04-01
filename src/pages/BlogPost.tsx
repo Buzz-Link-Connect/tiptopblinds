@@ -147,40 +147,82 @@ const BlogPost = () => {
             {/* Content */}
             <article className="prose prose-lg max-w-none">
               {post.content.split('\n').map((paragraph, index) => {
-                if (paragraph.startsWith('## ')) {
+                const trimmed = paragraph.trim();
+                if (trimmed === '') return null;
+
+                // Image: ![alt](url)
+                const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+                if (imgMatch) {
+                  return (
+                    <div key={index} className="my-8 rounded-sm overflow-hidden">
+                      <img src={imgMatch[2]} alt={imgMatch[1]} className="w-full h-auto object-cover rounded-sm" loading="lazy" />
+                    </div>
+                  );
+                }
+
+                if (trimmed.startsWith('## ')) {
                   return (
                     <h2 key={index} className="heading-section text-foreground mt-12 mb-6">
-                      {paragraph.replace('## ', '')}
+                      {trimmed.replace('## ', '')}
                     </h2>
                   );
                 }
-                if (paragraph.startsWith('### ')) {
+                if (trimmed.startsWith('### ')) {
                   return (
                     <h3 key={index} className="font-serif text-xl font-medium text-foreground mt-8 mb-4">
-                      {paragraph.replace('### ', '')}
+                      {trimmed.replace('### ', '')}
                     </h3>
                   );
                 }
-                if (paragraph.startsWith('**') && paragraph.endsWith('**')) {
+                if (trimmed.startsWith('**') && trimmed.endsWith('**')) {
                   return (
                     <p key={index} className="font-semibold text-foreground mb-4">
-                      {paragraph.replace(/\*\*/g, '')}
+                      {trimmed.replace(/\*\*/g, '')}
                     </p>
                   );
                 }
-                if (paragraph.startsWith('- ')) {
+                if (trimmed.startsWith('- ')) {
                   return (
                     <li key={index} className="text-body ml-6 mb-2">
-                      {paragraph.replace('- ', '')}
+                      {trimmed.replace('- ', '')}
                     </li>
                   );
                 }
-                if (paragraph.trim() === '') {
-                  return null;
-                }
+
+                // Render inline links and bold within paragraphs
+                const renderInlineMarkdown = (text: string) => {
+                  const parts: React.ReactNode[] = [];
+                  // Match [text](url) and **bold**
+                  const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+                  let lastIndex = 0;
+                  let match;
+                  while ((match = regex.exec(text)) !== null) {
+                    if (match.index > lastIndex) {
+                      parts.push(text.slice(lastIndex, match.index));
+                    }
+                    if (match[1] && match[2]) {
+                      // Link
+                      const href = match[2].startsWith('/') ? match[2] : match[2];
+                      parts.push(
+                        <a key={match.index} href={href} className="text-accent hover:underline" target={href.startsWith('/') ? undefined : '_blank'} rel={href.startsWith('/') ? undefined : 'noopener noreferrer'}>
+                          {match[1]}
+                        </a>
+                      );
+                    } else if (match[3]) {
+                      // Bold
+                      parts.push(<strong key={match.index}>{match[3]}</strong>);
+                    }
+                    lastIndex = match.index + match[0].length;
+                  }
+                  if (lastIndex < text.length) {
+                    parts.push(text.slice(lastIndex));
+                  }
+                  return parts.length > 0 ? parts : text;
+                };
+
                 return (
                   <p key={index} className="text-body mb-6">
-                    {paragraph}
+                    {renderInlineMarkdown(trimmed)}
                   </p>
                 );
               })}
