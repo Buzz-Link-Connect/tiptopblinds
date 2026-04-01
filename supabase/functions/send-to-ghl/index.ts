@@ -290,6 +290,9 @@ const handler = async (req: Request): Promise<Response> => {
           lead_source: webhookConfig.leadSource,
           form_type: formType,
           message: sanitizedData.message,
+          ...(leadData.fileUrls && leadData.fileUrls.length > 0
+            ? { file_urls: leadData.fileUrls.join(", ") }
+            : {}),
         },
         tags: webhookConfig.tags,
       }),
