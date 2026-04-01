@@ -190,11 +190,14 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
 
               <div className="flex flex-col md:grid md:grid-cols-2 gap-0">
                 {/* Promo image side */}
-                <div className="relative bg-muted flex items-center justify-center">
-                  <img
+                <div className="relative bg-muted flex items-center justify-center overflow-hidden">
+                  <motion.img
                     src={promoImage}
                     alt="Save $1,000 on Zipscreen Blinds - Autumn Offer"
                     className="w-full h-auto object-contain max-h-[35vh] md:max-h-none"
+                    initial={{ scale: 1.15, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
                   />
                 </div>
 
