@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { X, Gift, ArrowRight } from "lucide-react";
+import { X, ArrowRight, Clock } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
+import promoImage from "@/assets/zipscreen-autumn-offer.jpg";
 
 const leadSchema = z.object({
   name: z
@@ -87,7 +88,7 @@ const ExitIntentPopup = () => {
         email: data.email,
         phone: data.phone,
         suburb: null,
-        source_page: "Exit Intent Popup",
+        source_page: "Exit Intent - Zipscreen Autumn Offer",
       });
 
       if (error) throw error;
@@ -100,8 +101,8 @@ const ExitIntentPopup = () => {
             email: data.email,
             phone: data.phone,
             suburb: null,
-            sourcePage: "Exit Intent Popup - Special Offer",
-            formType: "exit_intent",
+            sourcePage: "Exit Intent - Zipscreen Autumn Offer",
+            formType: "exit_intent_zipscreen",
             // Honeypot fields
             website: (document.getElementById("exit-website") as HTMLInputElement)?.value || "",
             company: (document.getElementById("exit-company") as HTMLInputElement)?.value || "",
@@ -111,7 +112,7 @@ const ExitIntentPopup = () => {
 
       toast({
         title: "Thank you!",
-        description: "We'll be in touch shortly with your exclusive offer.",
+        description: "We'll be in touch shortly about your Zipscreen Blinds quote.",
       });
 
       form.reset();
@@ -130,7 +131,7 @@ const ExitIntentPopup = () => {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="max-w-[95vw] sm:max-w-lg max-h-[90vh] p-0 overflow-hidden border-0 bg-transparent shadow-none">
+      <DialogContent className="max-w-[95vw] sm:max-w-4xl max-h-[90vh] p-0 overflow-hidden border-0 bg-transparent shadow-none">
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -149,133 +150,116 @@ const ExitIntentPopup = () => {
                 <X className="w-5 h-5 text-foreground" />
               </button>
 
-              {/* Header */}
-              <div className="relative bg-gradient-to-br from-accent via-accent to-brass p-6 md:p-8 text-accent-foreground">
-                <div className="absolute top-3 left-3 md:top-4 md:left-4">
-                  <Gift className="w-8 h-8 md:w-10 md:h-10 text-primary opacity-80" />
+              <div className="flex flex-col md:grid md:grid-cols-2 gap-0">
+                {/* Promo image side */}
+                <div className="relative bg-muted flex items-center justify-center">
+                  <img
+                    src={promoImage}
+                    alt="Save $1,000 on Zipscreen Blinds - Autumn Offer"
+                    className="w-full h-auto object-contain"
+                  />
                 </div>
-                <div className="text-center pt-4 md:pt-6">
-                  <span className="inline-block px-3 py-1 bg-primary/20 text-primary text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 md:mb-3">
-                    Wait! Before You Go...
-                  </span>
-                  <DialogHeader>
-                    <DialogTitle className="font-serif text-2xl md:text-4xl text-foreground mb-2">
-                      Don't Miss Out!
+
+                {/* Form side */}
+                <div className="p-5 md:p-8 bg-card flex flex-col justify-center">
+                  <DialogHeader className="mb-2 md:mb-3">
+                    <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
+                      Wait! Before You Go...
+                    </span>
+                    <DialogTitle className="font-serif text-lg md:text-2xl text-foreground mb-1">
+                      Save $1,000 on Zipscreen Blinds
                     </DialogTitle>
+                    <p className="text-muted-foreground text-xs md:text-sm">
+                      Install 2 or more Zipscreen Blinds before winter. Free motors & electrical connection included.
+                    </p>
                   </DialogHeader>
-                  <p className="mt-2 md:mt-3 text-foreground/80 text-base md:text-lg">
-                    Get a <span className="font-bold text-primary">FREE consultation</span> and exclusive discounts on your window furnishings
+
+                  {/* Benefits */}
+                  <div className="bg-muted/50 rounded-lg px-3 py-2 mb-3">
+                    <div className="flex flex-col gap-1.5 text-xs md:text-sm">
+                      <span className="flex items-center gap-1.5 text-foreground">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                        Free Measure & Quote
+                      </span>
+                      <span className="flex items-center gap-1.5 text-foreground">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                        Free Motors & Electrical
+                      </span>
+                      <span className="flex items-center gap-1.5 text-foreground">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                        5 Year Warranty
+                      </span>
+                    </div>
+                  </div>
+
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs">Name</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Your name" {...field} disabled={isSubmitting} className="h-9" />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs">Email</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="your@email.com" {...field} disabled={isSubmitting} className="h-9" />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs">Phone</FormLabel>
+                            <FormControl>
+                              <Input type="tel" placeholder="0412 345 678" {...field} disabled={isSubmitting} className="h-9" />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button type="submit" variant="premium" className="w-full h-10 text-sm mt-1" disabled={isSubmitting}>
+                        {isSubmitting ? "Processing..." : (
+                          <>
+                            Claim Your $1,000 Saving
+                            <ArrowRight className="w-4 h-4 ml-2" />
+                          </>
+                        )}
+                      </Button>
+                      {/* Honeypot fields */}
+                      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
+                        <input type="text" id="exit-website" name="website" tabIndex={-1} autoComplete="off" />
+                        <input type="text" id="exit-company" name="company" tabIndex={-1} autoComplete="off" />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setIsOpen(false)}
+                        className="w-full text-[10px] md:text-xs text-muted-foreground hover:text-foreground transition-colors pt-1"
+                      >
+                        No thanks, I'll continue browsing
+                      </button>
+                    </form>
+                  </Form>
+
+                  <p className="text-[8px] md:text-[9px] text-muted-foreground text-center mt-3">
+                    *Terms & conditions apply. Minimum 2 Zipscreen Blinds required. Offer ends 31 May 2026.
                   </p>
                 </div>
-              </div>
-
-              {/* Benefits */}
-              <div className="bg-muted/50 px-4 md:px-6 py-3 md:py-4">
-                <div className="flex flex-wrap justify-center gap-2 md:gap-4 text-xs md:text-sm">
-                  <span className="flex items-center gap-1.5 text-foreground">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                    Free Measure & Quote
-                  </span>
-                  <span className="flex items-center gap-1.5 text-foreground">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                    Expert Installation
-                  </span>
-                  <span className="flex items-center gap-1.5 text-foreground">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                    5 Year Warranty
-                  </span>
-                </div>
-              </div>
-
-              {/* Form section */}
-              <div className="p-5 md:p-6 bg-card">
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2.5 md:space-y-3">
-                    <FormField
-                      control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-xs md:text-sm">Name</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="Your name"
-                              {...field}
-                              disabled={isSubmitting}
-                              className="h-10 md:h-11"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-xs md:text-sm">Email</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="email"
-                              placeholder="your@email.com"
-                              {...field}
-                              disabled={isSubmitting}
-                              className="h-10 md:h-11"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-xs md:text-sm">Phone</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="tel"
-                              placeholder="0412 345 678"
-                              {...field}
-                              disabled={isSubmitting}
-                              className="h-10 md:h-11"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <Button
-                      type="submit"
-                      variant="premium"
-                      className="w-full h-11 md:h-12 text-sm md:text-base mt-1 md:mt-2"
-                      disabled={isSubmitting}
-                    >
-                      {isSubmitting ? (
-                        "Processing..."
-                      ) : (
-                        <>
-                          Get My Free Quote
-                          <ArrowRight className="w-4 h-4 ml-2" />
-                        </>
-                      )}
-                    </Button>
-                    {/* Honeypot fields - hidden from users, filled by bots */}
-                    <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
-                      <input type="text" id="exit-website" name="website" tabIndex={-1} autoComplete="off" />
-                      <input type="text" id="exit-company" name="company" tabIndex={-1} autoComplete="off" />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setIsOpen(false)}
-                      className="w-full text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors pt-1 md:pt-2"
-                    >
-                      No thanks, I'll pay full price
-                    </button>
-                  </form>
-                </Form>
               </div>
             </motion.div>
           )}
