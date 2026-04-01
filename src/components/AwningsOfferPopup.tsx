@@ -127,7 +127,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
         name: data.name,
         email: data.email,
         phone: data.phone,
-        suburb: null,
+        suburb: "",
         source_page: "Zipscreen Autumn Offer Popup",
       });
 
