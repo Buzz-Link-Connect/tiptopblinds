@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { X, Gift, ArrowRight } from "lucide-react";
+import { X, ArrowRight, Clock } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
+import promoImage from "@/assets/zipscreen-autumn-offer.jpg";
 
 const leadSchema = z.object({
   name: z
