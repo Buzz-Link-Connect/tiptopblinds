@@ -7,8 +7,8 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-// Form types and their corresponding webhook environment variables
-const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSource: string }> = {
+// Form types with delivery method: "api" uses Contacts API (tags work), "webhook" uses inbound webhook
+const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSource: string; method?: "api" | "webhook" }> = {
   "awnings_offer": {
     envVar: "GHL_WEBHOOK_AWNINGS",
     tags: ["Awnings Offer", "Website Lead", "$1000 Off Promo"],
@@ -18,6 +18,7 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     envVar: "GHL_WEBHOOK_ZIPSCREEN",
     tags: ["Zipscreen Offer", "Website Lead", "$1000 Off Promo", "Autumn Offer"],
     leadSource: "Zipscreen Autumn Offer - Save $1,000",
+    method: "api",
   },
   "exit_intent": {
     envVar: "GHL_WEBHOOK_EXIT_INTENT",
@@ -28,6 +29,7 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     envVar: "GHL_WEBHOOK_ZIPSCREEN",
     tags: ["Exit Intent", "Website Lead", "Zipscreen Offer", "$1000 Off Promo", "Autumn Offer"],
     leadSource: "Exit Intent - Zipscreen Autumn Offer",
+    method: "api",
   },
   "brochure": {
     envVar: "GHL_WEBHOOK_BROCHURE",
