@@ -299,8 +299,8 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                       </Button>
                       {/* Honeypot fields */}
                       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
-                        <input type="text" id="motorised-website" name="website" tabIndex={-1} autoComplete="off" />
-                        <input type="text" id="motorised-company" name="company" tabIndex={-1} autoComplete="off" />
+                        <input type="text" id="zipscreen-website" name="website" tabIndex={-1} autoComplete="off" />
+                        <input type="text" id="zipscreen-company" name="company" tabIndex={-1} autoComplete="off" />
                       </div>
                       <button
                         type="button"
