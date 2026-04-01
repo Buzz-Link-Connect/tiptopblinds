@@ -15,6 +15,11 @@ import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import { useCalendly } from "@/components/CalendlyPopup";
 import SuburbRollerBlindsTemplate from "@/components/suburb-templates/SuburbRollerBlindsTemplate";
 import SuburbSheerCurtainsTemplate from "@/components/suburb-templates/SuburbSheerCurtainsTemplate";
+import SuburbShuttersTemplate from "@/components/suburb-templates/SuburbShuttersTemplate";
+import SuburbAwningsTemplate from "@/components/suburb-templates/SuburbAwningsTemplate";
+
+const SHUTTER_SLUGS = ["basswood-shutters", "pvc-shutters", "aluminium-shutters", "bifold-shutters", "sliding-shutters", "specialty-shape-shutters"];
+const AWNING_SLUGS = ["folding-arm-awnings", "straight-drop-awnings", "pivot-arm-awnings", "motorised-awnings"];
 
 // Premium animated section component with parallax — identical to main product pages
 const AnimatedSection = ({
@@ -366,6 +371,14 @@ const SuburbProductPage = () => {
 
   if (productSlug === "sheer-curtains") {
     return <SuburbSheerCurtainsTemplate suburb={suburb} />;
+  }
+
+  if (productSlug && SHUTTER_SLUGS.includes(productSlug)) {
+    return <SuburbShuttersTemplate suburb={suburb} />;
+  }
+
+  if (productSlug && AWNING_SLUGS.includes(productSlug)) {
+    return <SuburbAwningsTemplate suburb={suburb} />;
   }
 
   return (
