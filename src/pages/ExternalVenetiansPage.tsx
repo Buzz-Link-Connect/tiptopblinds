@@ -5,7 +5,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
@@ -166,9 +166,16 @@ const DualImageSection = ({
   );
 };
 
+const externalVenetiansJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Outdoor", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "External Venetians", "item": "https://tiptopblinds.com.au/products/outdoor/external-venetians" }] }, { "@type": "Product", "name": "External Venetian Blinds Melbourne", "description": "External venetian blinds for superior sun control and energy efficiency. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1500", "highPrice": "5000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+
 const ExternalVenetiansPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("blinds");
+
+  useEffect(() => {
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(externalVenetiansJsonLd); s.id = "external-venetians-jsonld"; document.head.appendChild(s);
+    return () => { document.getElementById("external-venetians-jsonld")?.remove(); };
+  }, []);
 
   return (
     <Layout>

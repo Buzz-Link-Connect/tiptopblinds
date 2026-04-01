@@ -269,9 +269,16 @@ const VideoCarousel = () => {
   );
 };
 
+const sheerRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Sheer Roller Blinds", "item": "https://tiptopblinds.com.au/products/blinds/sheer-roller-blinds" }] }, { "@type": "Product", "name": "Sheer Roller Blinds Melbourne", "description": "Light filtering sheer roller blinds for soft diffused light. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "200", "highPrice": "800" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+
 const SheerRollerBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
+
+  useEffect(() => {
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(sheerRollerBlindsJsonLd); s.id = "sheer-roller-jsonld"; document.head.appendChild(s);
+    return () => { document.getElementById("sheer-roller-jsonld")?.remove(); };
+  }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,

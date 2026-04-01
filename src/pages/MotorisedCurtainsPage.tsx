@@ -5,7 +5,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
@@ -176,9 +176,16 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
   </div>
 );
 
+const motorisedCurtainsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Motorisation", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Motorised Curtains", "item": "https://tiptopblinds.com.au/products/motorisation/motorised-curtains" }] }, { "@type": "Product", "name": "Motorised Curtains Melbourne", "description": "Smart motorised curtain tracks with home automation integration. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "500", "highPrice": "2000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+
 const MotorisedCurtainsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("curtains");
+
+  useEffect(() => {
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(motorisedCurtainsJsonLd); s.id = "motorised-curtains-jsonld"; document.head.appendChild(s);
+    return () => { document.getElementById("motorised-curtains-jsonld")?.remove(); };
+  }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,

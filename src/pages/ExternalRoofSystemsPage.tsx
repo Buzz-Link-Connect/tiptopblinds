@@ -5,7 +5,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
@@ -171,9 +171,16 @@ const DualImageSection = ({
   );
 };
 
+const externalRoofJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Outdoor", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "External Roof Systems", "item": "https://tiptopblinds.com.au/products/outdoor/external-roof-systems" }] }, { "@type": "Product", "name": "External Roof Systems Melbourne", "description": "Retractable roof systems and pergola covers for outdoor living. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "3000", "highPrice": "15000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+
 const ExternalRoofSystemsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("awnings");
+
+  useEffect(() => {
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(externalRoofJsonLd); s.id = "external-roof-jsonld"; document.head.appendChild(s);
+    return () => { document.getElementById("external-roof-jsonld")?.remove(); };
+  }, []);
 
   return (
     <Layout>
