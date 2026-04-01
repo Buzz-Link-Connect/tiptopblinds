@@ -929,6 +929,7 @@ const RollerBlindsPage = () => {
           </motion.div>
         </div>
       </section>
+      <SuburbLinksSection productSlug="roller-blinds" productName="Roller Blinds" />
       <CalendlyDialog />
     </Layout>
   );

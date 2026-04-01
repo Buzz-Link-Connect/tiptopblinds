@@ -1521,6 +1521,7 @@ const SheerCurtainsPage = () => {
           </motion.div>
         </div>
       </section>
+      <SuburbLinksSection productSlug="sheer-curtains" productName="Sheer Curtains" />
       <CalendlyDialog />
       <SubmitPlansDialog />
     </Layout>

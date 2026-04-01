@@ -531,6 +531,7 @@ const ShuttersPage = () => {
           }),
         }}
       />
+      <SuburbLinksSection productSlug="shutters" productName="Shutters" />
       <CalendlyDialog />
     </Layout>
   );

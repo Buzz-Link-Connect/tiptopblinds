@@ -526,6 +526,7 @@ const AwningsPage = () => {
           }),
         }}
       />
+      <SuburbLinksSection productSlug="awnings" productName="Awnings" />
       <CalendlyDialog />
     </Layout>
   );
