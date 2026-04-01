@@ -84,6 +84,24 @@ Visit our Clayton showroom to explore our full range of durable roller blind fab
     tags: ["roller blinds", "durable fabrics", "materials", "maintenance"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/variety-of-durable-roller-blind-fabrics-displayed-in-a-modern-interior-emphasizing-texture-and-color-b06cb2d9-3372-4e7c-88b9-2a4860fe1b13.jpg",
     readTime: 10,
+    faqs: [
+      {
+        question: "What is the most durable material for roller blinds?",
+        answer: "PVC-coated polyester is the most durable roller blind material. It is highly abrasion-resistant, wipeable, and combines strength with easy cleaning, making it ideal for high-traffic areas."
+      },
+      {
+        question: "How long do roller blinds last?",
+        answer: "Quality roller blinds typically last 5-10 years or longer depending on the material, UV exposure, and maintenance. PVC-coated and fiberglass-reinforced fabrics tend to have the longest lifespan."
+      },
+      {
+        question: "How do you clean roller blinds without damaging them?",
+        answer: "Vacuum with a soft brush or use a microfiber duster daily, wipe with mild detergent weekly, blot spills immediately with a neutral cleaner, and inspect edges, seams and mechanisms monthly."
+      },
+      {
+        question: "Are roller blinds suitable for humid areas like bathrooms?",
+        answer: "Yes, woven vinyl and PVC-coated polyester roller blinds are excellent for humid areas. They resist moisture, staining, and biological growth, making them ideal for bathrooms and kitchens."
+      }
+    ],
   },
   {
     slug: "discover-the-benefits-of-blockout-roller-blinds-melbourne",
