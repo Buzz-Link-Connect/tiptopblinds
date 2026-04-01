@@ -11,6 +11,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import SuburbLinksSection from "@/components/SuburbLinksSection";
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
 import sheerCurtainsWhite from "@/assets/sheer-curtains-white.png";
 import showroomHero from "@/assets/showroom-hero.jpg";

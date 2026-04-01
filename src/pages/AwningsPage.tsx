@@ -8,6 +8,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import SuburbLinksSection from "@/components/SuburbLinksSection";
 
 // Images
 import heroAwnings from "@/assets/awnings/hero-awnings-legacy.jpg";
