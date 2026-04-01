@@ -14,10 +14,20 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     tags: ["Awnings Offer", "Website Lead", "$1000 Off Promo"],
     leadSource: "Awnings Offer Popup - $1000 Off",
   },
+  "zipscreen_offer": {
+    envVar: "GHL_WEBHOOK_AWNINGS",
+    tags: ["Zipscreen Offer", "Website Lead", "$1000 Off Promo", "Autumn Offer"],
+    leadSource: "Zipscreen Autumn Offer - Save $1,000",
+  },
   "exit_intent": {
     envVar: "GHL_WEBHOOK_EXIT_INTENT",
     tags: ["Exit Intent", "Website Lead", "Special Offer"],
     leadSource: "Exit Intent Popup - Special Offer",
+  },
+  "exit_intent_zipscreen": {
+    envVar: "GHL_WEBHOOK_EXIT_INTENT",
+    tags: ["Exit Intent", "Website Lead", "Zipscreen Offer", "$1000 Off Promo", "Autumn Offer"],
+    leadSource: "Exit Intent - Zipscreen Autumn Offer",
   },
   "brochure": {
     envVar: "GHL_WEBHOOK_BROCHURE",
@@ -51,7 +61,7 @@ const LeadSchema = z.object({
   message: z.string().trim().max(1000, "Message too long").optional().or(z.literal("")),
   sourcePage: z.string().trim().max(500, "Source page too long").optional().or(z.literal("")),
   fileUrls: z.array(z.string().url()).max(10).optional(),
-  formType: z.enum(["awnings_offer", "exit_intent", "brochure", "callback", "plans_upload", "default"]).optional(),
+  formType: z.enum(["awnings_offer", "zipscreen_offer", "exit_intent", "exit_intent_zipscreen", "brochure", "callback", "plans_upload", "default"]).optional(),
   // Honeypot fields - must be empty for legitimate submissions
   website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
   company: z.string().max(0, "Bot detected").optional().or(z.literal("")),
