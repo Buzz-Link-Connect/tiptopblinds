@@ -128,7 +128,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
         email: data.email,
         phone: data.phone,
         suburb: null,
-        source_page: "Motorised Feb Sale Popup",
+        source_page: "Zipscreen Autumn Offer Popup",
       });
 
       if (error) throw error;
