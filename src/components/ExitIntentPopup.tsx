@@ -192,95 +192,74 @@ const ExitIntentPopup = () => {
                     </div>
                   </div>
 
-              {/* Form section */}
-              <div className="p-5 md:p-6 bg-card">
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2.5 md:space-y-3">
-                    <FormField
-                      control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-xs md:text-sm">Name</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="Your name"
-                              {...field}
-                              disabled={isSubmitting}
-                              className="h-10 md:h-11"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-xs md:text-sm">Email</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="email"
-                              placeholder="your@email.com"
-                              {...field}
-                              disabled={isSubmitting}
-                              className="h-10 md:h-11"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-xs md:text-sm">Phone</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="tel"
-                              placeholder="0412 345 678"
-                              {...field}
-                              disabled={isSubmitting}
-                              className="h-10 md:h-11"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <Button
-                      type="submit"
-                      variant="premium"
-                      className="w-full h-11 md:h-12 text-sm md:text-base mt-1 md:mt-2"
-                      disabled={isSubmitting}
-                    >
-                      {isSubmitting ? (
-                        "Processing..."
-                      ) : (
-                        <>
-                          Get My Free Quote
-                          <ArrowRight className="w-4 h-4 ml-2" />
-                        </>
-                      )}
-                    </Button>
-                    {/* Honeypot fields - hidden from users, filled by bots */}
-                    <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
-                      <input type="text" id="exit-website" name="website" tabIndex={-1} autoComplete="off" />
-                      <input type="text" id="exit-company" name="company" tabIndex={-1} autoComplete="off" />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setIsOpen(false)}
-                      className="w-full text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors pt-1 md:pt-2"
-                    >
-                      No thanks, I'll pay full price
-                    </button>
-                  </form>
-                </Form>
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs">Name</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Your name" {...field} disabled={isSubmitting} className="h-9" />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs">Email</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="your@email.com" {...field} disabled={isSubmitting} className="h-9" />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs">Phone</FormLabel>
+                            <FormControl>
+                              <Input type="tel" placeholder="0412 345 678" {...field} disabled={isSubmitting} className="h-9" />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button type="submit" variant="premium" className="w-full h-10 text-sm mt-1" disabled={isSubmitting}>
+                        {isSubmitting ? "Processing..." : (
+                          <>
+                            Claim Your $1,000 Saving
+                            <ArrowRight className="w-4 h-4 ml-2" />
+                          </>
+                        )}
+                      </Button>
+                      {/* Honeypot fields */}
+                      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
+                        <input type="text" id="exit-website" name="website" tabIndex={-1} autoComplete="off" />
+                        <input type="text" id="exit-company" name="company" tabIndex={-1} autoComplete="off" />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setIsOpen(false)}
+                        className="w-full text-[10px] md:text-xs text-muted-foreground hover:text-foreground transition-colors pt-1"
+                      >
+                        No thanks, I'll continue browsing
+                      </button>
+                    </form>
+                  </Form>
+
+                  <p className="text-[8px] md:text-[9px] text-muted-foreground text-center mt-3">
+                    *Terms & conditions apply. Minimum 2 Zipscreen Blinds required. Offer ends 31 May 2026.
+                  </p>
+                </div>
               </div>
             </motion.div>
           )}
