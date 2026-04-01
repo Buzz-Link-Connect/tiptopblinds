@@ -59,17 +59,40 @@ const BlogPost = () => {
       }
     };
 
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'blog-jsonld';
-    script.textContent = JSON.stringify(jsonLd);
+    const scripts: HTMLScriptElement[] = [];
 
-    const existingScript = document.getElementById('blog-jsonld');
-    if (existingScript) {
-      existingScript.remove();
+    const articleScript = document.createElement('script');
+    articleScript.type = 'application/ld+json';
+    articleScript.id = 'blog-jsonld';
+    articleScript.textContent = JSON.stringify(jsonLd);
+    const existingArticle = document.getElementById('blog-jsonld');
+    if (existingArticle) existingArticle.remove();
+    document.head.appendChild(articleScript);
+    scripts.push(articleScript);
+
+    // FAQ schema if post has FAQs
+    if (post.faqs && post.faqs.length > 0) {
+      const faqSchema = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": post.faqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      };
+      const faqScript = document.createElement('script');
+      faqScript.type = 'application/ld+json';
+      faqScript.id = 'blog-faq-jsonld';
+      faqScript.textContent = JSON.stringify(faqSchema);
+      const existingFaq = document.getElementById('blog-faq-jsonld');
+      if (existingFaq) existingFaq.remove();
+      document.head.appendChild(faqScript);
+      scripts.push(faqScript);
     }
-
-    document.head.appendChild(script);
 
     return () => {
       const scriptToRemove = document.getElementById('blog-jsonld');
