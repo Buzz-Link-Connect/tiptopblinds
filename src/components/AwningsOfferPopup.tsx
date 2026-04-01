@@ -292,7 +292,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                       <Button type="submit" variant="premium" className="w-full h-10 text-sm mt-1" disabled={isSubmitting}>
                         {isSubmitting ? "Processing..." : (
                           <>
-                            Claim 40% Off
+                            Claim Your $1,000 Saving
                             <ArrowRight className="w-4 h-4 ml-2" />
                           </>
                         )}
