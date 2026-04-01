@@ -50,7 +50,7 @@ const LeadSchema = z.object({
   suburb: z.string().trim().max(100, "Suburb too long").optional().or(z.literal("")),
   message: z.string().trim().max(1000, "Message too long").optional().or(z.literal("")),
   sourcePage: z.string().trim().max(500, "Source page too long").optional().or(z.literal("")),
-  formType: z.enum(["awnings_offer", "exit_intent", "brochure", "callback", "default"]).optional(),
+  formType: z.enum(["awnings_offer", "exit_intent", "brochure", "callback", "plans_upload", "default"]).optional(),
   // Honeypot fields - must be empty for legitimate submissions
   website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
   company: z.string().max(0, "Bot detected").optional().or(z.literal("")),
