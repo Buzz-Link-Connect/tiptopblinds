@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { MapPin, Home, FileText } from "lucide-react";
 import showroomImage from "@/assets/showroom-hero.jpg";
 import { useCalendly } from "@/components/CalendlyPopup";
+import { useSubmitPlans } from "@/components/SubmitPlansModal";
 
 const consultOptions = [
   {
