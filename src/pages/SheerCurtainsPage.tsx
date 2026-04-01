@@ -1521,6 +1521,7 @@ const SheerCurtainsPage = () => {
         </div>
       </section>
       <CalendlyDialog />
+      <SubmitPlansDialog />
     </Layout>
   );
 };
