@@ -1103,7 +1103,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
       {/* ── BROCHURE LEAD CAPTURE ── */}
       <section className="section-padding bg-secondary">
         <div className="container mx-auto px-6 lg:px-8 max-w-2xl">
-          <BrochureLeadCapture variant="inline" />
+          <BrochureLeadCapture />
         </div>
       </section>
 
