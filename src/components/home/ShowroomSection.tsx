@@ -148,6 +148,7 @@ const ShowroomSection = () => {
         </div>
       </div>
       <CalendlyDialog />
+      <SubmitPlansDialog />
     </section>
   );
 };
