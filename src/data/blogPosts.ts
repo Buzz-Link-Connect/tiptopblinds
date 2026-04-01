@@ -411,6 +411,8 @@ Come check out our range at the Tiptop Blinds Clayton showroom or call us to boo
       }
     ],
   },
+  {
+    slug: "top-benefits-of-outdoor-window-awnings-for-melbourne-homes",
     title: "Top Benefits of Outdoor Window Awnings for Melbourne Homes",
     excerpt: "Discover the top benefits of installing outdoor window awnings for your Melbourne home – from energy efficiency to UV protection.",
     metaTitle: "Outdoor Window Awnings Melbourne: Top Benefits | Tip Top Blinds",
