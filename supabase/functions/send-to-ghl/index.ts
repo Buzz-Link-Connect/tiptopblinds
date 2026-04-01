@@ -25,7 +25,7 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     leadSource: "Exit Intent Popup - Special Offer",
   },
   "exit_intent_zipscreen": {
-    envVar: "GHL_WEBHOOK_EXIT_INTENT",
+    envVar: "GHL_WEBHOOK_ZIPSCREEN",
     tags: ["Exit Intent", "Website Lead", "Zipscreen Offer", "$1000 Off Promo", "Autumn Offer"],
     leadSource: "Exit Intent - Zipscreen Autumn Offer",
   },
