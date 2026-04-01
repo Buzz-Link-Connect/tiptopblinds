@@ -163,6 +163,24 @@ Book a free consultation to receive a tailored quote for your Melbourne home.
     tags: ["blockout blinds", "roller blinds", "melbourne", "light control", "energy efficiency"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/modern-living-room-with-blockout-roller-blinds-showcasing-light-control-and-stylish-decor-5284de9f-b862-417e-9226-5a1927f6947d.jpg",
     readTime: 9,
+    faqs: [
+      {
+        question: "What are blockout roller blinds?",
+        answer: "Blockout roller blinds are purpose-built window coverings made from opaque fabrics that block virtually all light (95-100%), providing complete privacy, superior insulation, and UV protection for your home."
+      },
+      {
+        question: "Do blockout blinds keep a room cool?",
+        answer: "Yes, blockout roller blinds improve energy efficiency by adding an insulating layer at the window, reducing solar heat gain in summer and retaining warmth in winter, which helps lower heating and cooling costs."
+      },
+      {
+        question: "What is the difference between blockout and sunscreen blinds?",
+        answer: "Blockout blinds use opaque fabrics that block 95-100% of light and provide complete privacy. Sunscreen blinds use semi-transparent mesh fabrics that filter light and reduce glare while maintaining outward visibility."
+      },
+      {
+        question: "Can blockout blinds be motorised?",
+        answer: "Yes, blockout roller blinds can be fully motorised with smart-home integration supporting Amazon Alexa, Google Assistant, and Apple HomeKit. Options include chain-operated, cordless spring-driven, and motorised systems."
+      }
+    ],
   },
   {
     slug: "discover-the-innovative-features-of-motorised-roller-blinds",
