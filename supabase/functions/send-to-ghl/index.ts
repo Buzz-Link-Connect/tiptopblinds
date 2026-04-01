@@ -14,10 +14,20 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     tags: ["Awnings Offer", "Website Lead", "$1000 Off Promo"],
     leadSource: "Awnings Offer Popup - $1000 Off",
   },
+  "zipscreen_offer": {
+    envVar: "GHL_WEBHOOK_AWNINGS",
+    tags: ["Zipscreen Offer", "Website Lead", "$1000 Off Promo", "Autumn Offer"],
+    leadSource: "Zipscreen Autumn Offer - Save $1,000",
+  },
   "exit_intent": {
     envVar: "GHL_WEBHOOK_EXIT_INTENT",
     tags: ["Exit Intent", "Website Lead", "Special Offer"],
     leadSource: "Exit Intent Popup - Special Offer",
+  },
+  "exit_intent_zipscreen": {
+    envVar: "GHL_WEBHOOK_EXIT_INTENT",
+    tags: ["Exit Intent", "Website Lead", "Zipscreen Offer", "$1000 Off Promo", "Autumn Offer"],
+    leadSource: "Exit Intent - Zipscreen Autumn Offer",
   },
   "brochure": {
     envVar: "GHL_WEBHOOK_BROCHURE",
