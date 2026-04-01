@@ -548,10 +548,10 @@ const SheerCurtainsPage = () => {
         <p className="text-body mb-8">
           At Tiptop Blinds, we source hundreds of white sheer curtain fabrics, with each range typically including three white tones: a pearl or vanilla shade for a soft off-white look, a crisp chalk white, and a bright snow white. We usually recommend choosing a subdued white to avoid harsh contrast and to promote a calm, restful space.
         </p>
-        <Link to="/contact#plans-upload" className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent/80 transition-colors cursor-pointer group">
+        <button onClick={openPlans} className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent/80 transition-colors cursor-pointer group">
           <Upload className="w-4 h-4 group-hover:scale-110 transition-transform" />
           <span className="underline underline-offset-2">Upload your plans for a free quote</span>
-        </Link>
+        </button>
       </AnimatedSection>
 
       {/* ── SHOWROOM CTA ── */}
