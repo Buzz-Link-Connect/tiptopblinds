@@ -202,13 +202,13 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                 <div className="p-5 md:p-8 bg-card flex flex-col justify-center">
                   <DialogHeader className="mb-2 md:mb-3">
                     <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
-                      February Sale
+                      Autumn Offer
                     </span>
                     <DialogTitle className="font-serif text-lg md:text-2xl text-foreground mb-1">
-                      40% Off Motorised Roller Blinds
+                      Save $1,000 on Zipscreen Blinds
                     </DialogTitle>
                     <p className="text-muted-foreground text-xs md:text-sm">
-                      Battery operated roller blinds only. Get a free measure & quote today.
+                      Install 2 or more Zipscreen Blinds before winter. Free motors & electrical connection included.
                     </p>
                   </DialogHeader>
 
