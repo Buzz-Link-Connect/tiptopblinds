@@ -1053,6 +1053,20 @@ Book a consultation or visit our showroom to explore the range of motorised solu
     tags: ["motorised blinds", "smart home", "automation", "Alexa", "Google Home"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2024/05/Toi.jpg",
     readTime: 6,
+    faqs: [
+      {
+        question: "Can motorised blinds be controlled by voice?",
+        answer: "Yes, motorised blinds integrate with Amazon Alexa, Google Home, and other smart home systems. You can control them with voice commands like 'lower bedroom blinds 50%' through Somfy or Alpha motors."
+      },
+      {
+        question: "Do motorised blinds need electricity?",
+        answer: "Motorised blinds can be either hardwired into your home's electrical system or battery-operated. Battery-powered options need recharging every 4-6 months and are ideal for retrofitting existing homes."
+      },
+      {
+        question: "Are motorised blinds safe for children?",
+        answer: "Yes, motorised blinds are cordless, eliminating the strangulation hazard posed by chains and cords. They also feature obstacle detection and slow start/stop profiles for added safety."
+      }
+    ],
   },
   {
     slug: "maximizing-outdoor-living-the-alfresco-zip-screen-revolution",
