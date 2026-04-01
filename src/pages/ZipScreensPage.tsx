@@ -324,9 +324,40 @@ const DualImageSection = ({
   );
 };
 
+const zipScreensJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
+        { "@type": "ListItem", "position": 2, "name": "Outdoor", "item": "https://tiptopblinds.com.au/products" },
+        { "@type": "ListItem", "position": 3, "name": "Zipscreen Blinds", "item": "https://tiptopblinds.com.au/products/outdoor/zipscreens" }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "Zipscreen Blinds Melbourne",
+      "description": "Premium Zipscreen outdoor blinds with wind-rated zip track system. UV protection, motorisation options, custom made and installed across Melbourne.",
+      "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1000", "highPrice": "4000", "offerCount": "5" },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+    }
+  ]
+};
+
 const ZipScreensPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("awnings");
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(zipScreensJsonLd);
+    script.id = "zipscreens-jsonld";
+    document.head.appendChild(script);
+    return () => { document.getElementById("zipscreens-jsonld")?.remove(); };
+  }, []);
 
   return (
     <Layout>
