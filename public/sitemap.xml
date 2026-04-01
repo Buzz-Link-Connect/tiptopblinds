@@ -143,8 +143,9 @@
   <url><loc>https://tiptopblinds.com.au/service-areas/parkdale</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 
+
   <!-- ============================================== -->
-  <!-- SUBURB + PRODUCT PAGES (37 suburbs x 24 products = 888 pages) -->
+  <!-- SUBURB + PRODUCT PAGES (33 suburbs x 24 products = 792 pages) -->
   <!-- ============================================== -->
 
   <!-- Clayton (24 products) -->
@@ -225,83 +226,83 @@
   <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
-  <!-- Glen Waverley (24 products) -->
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <!-- Oakleigh South (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/oakleigh-south/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
-  <!-- Dandenong (24 products) -->
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <!-- Huntingdale (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/huntingdale/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
-  <!-- Bentleigh (24 products) -->
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <!-- Springvale (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
   <!-- Mulgrave (24 products) -->
   <url><loc>https://tiptopblinds.com.au/service-areas/mulgrave/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -329,6 +330,162 @@
   <url><loc>https://tiptopblinds.com.au/service-areas/mulgrave/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tiptopblinds.com.au/service-areas/mulgrave/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
+  <!-- Notting Hill (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/notting-hill/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Glen Waverley (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/glen-waverley/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Mount Waverley (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mount-waverley/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Springvale South (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/springvale-south/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Wheelers Hill (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/wheelers-hill/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Syndal (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/syndal/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
   <!-- Chadstone (24 products) -->
   <url><loc>https://tiptopblinds.com.au/service-areas/chadstone/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tiptopblinds.com.au/service-areas/chadstone/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -355,6 +512,240 @@
   <url><loc>https://tiptopblinds.com.au/service-areas/chadstone/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tiptopblinds.com.au/service-areas/chadstone/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
+  <!-- Ashwood (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashwood/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Burwood (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Burwood East (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/burwood-east/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Ashburton (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ashburton/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Dandenong (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Dandenong North (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/dandenong-north/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Noble Park (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Noble Park North (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/noble-park-north/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Keysborough (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/keysborough/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
   <!-- Moorabbin (24 products) -->
   <url><loc>https://tiptopblinds.com.au/service-areas/moorabbin/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tiptopblinds.com.au/service-areas/moorabbin/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -380,6 +771,136 @@
   <url><loc>https://tiptopblinds.com.au/service-areas/moorabbin/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tiptopblinds.com.au/service-areas/moorabbin/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tiptopblinds.com.au/service-areas/moorabbin/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Bentleigh (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Bentleigh East (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/bentleigh-east/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Ormond (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/ormond/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Mckinnon (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mckinnon/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Highett (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/highett/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
   <!-- Cheltenham (24 products) -->
   <url><loc>https://tiptopblinds.com.au/service-areas/cheltenham/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -433,8 +954,56 @@
   <url><loc>https://tiptopblinds.com.au/service-areas/mentone/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://tiptopblinds.com.au/service-areas/mentone/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
-  <!-- Note: Additional suburbs follow the same pattern -->
-  <!-- Remaining suburbs: oakleigh-south, huntingdale, springvale, springvale-south, mount-waverley, wheelers-hill, notting-hill, syndal, ashwood, burwood, burwood-east, ashburton, dandenong-north, noble-park, noble-park-north, keysborough, bentleigh-east, ormond, mckinnon, highett, parkdale, mordialloc -->
-  <!-- Each has 24 products following the same URL pattern -->
+  <!-- Parkdale (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/parkdale/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+
+  <!-- Mordialloc (24 products) -->
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/roller-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/venetian-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/vertical-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/blockout-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/s-fold-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/pvc-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/aluminium-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/bifold-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/sliding-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/specialty-shape-shutters</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/folding-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/straight-drop-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/pivot-arm-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/motorised-awnings</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://tiptopblinds.com.au/service-areas/mordialloc/cafe-blinds</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 
 </urlset>
