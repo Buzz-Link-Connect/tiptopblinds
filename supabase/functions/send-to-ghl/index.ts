@@ -57,7 +57,7 @@ const LeadSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name too long"),
   email: z.string().trim().email("Invalid email format").max(255, "Email too long").optional().or(z.literal("")),
   phone: z.string().trim().max(20, "Phone too long").regex(/^[\d\s\-+()]*$/, "Invalid phone format").optional().or(z.literal("")),
-  suburb: z.string().trim().max(100, "Suburb too long").optional().or(z.literal("")),
+  suburb: z.string().trim().max(100, "Suburb too long").optional().or(z.literal("")).nullable(),
   message: z.string().trim().max(1000, "Message too long").optional().or(z.literal("")),
   sourcePage: z.string().trim().max(500, "Source page too long").optional().or(z.literal("")),
   fileUrls: z.array(z.string().url()).max(10).optional(),
