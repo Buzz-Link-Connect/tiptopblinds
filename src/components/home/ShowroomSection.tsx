@@ -32,6 +32,7 @@ const consultOptions = [
     cta: "Submit Your Plans",
     link: "/contact#plans-upload",
     isCalendly: false,
+    isPlansUpload: true,
   },
 ];
 
