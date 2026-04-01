@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { Upload, X, FileText } from "lucide-react";
+import confetti from "canvas-confetti";
 import {
   Dialog,
   DialogContent,
@@ -136,6 +137,14 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
       toast({
         title: "Plans submitted successfully!",
         description: `Your ${files.length} file(s) and details have been received. We'll be in touch within 24 hours.`,
+      });
+
+      // Confetti celebration
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ["#D4A853", "#1a1a1a", "#ffffff", "#b8962e"],
       });
 
       setFormData({ name: "", email: "", phone: "", suburb: "", message: "" });
