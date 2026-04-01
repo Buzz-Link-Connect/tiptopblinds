@@ -1109,6 +1109,20 @@ Contact us to explore how we can bring the Alfresco zip screen revolution to you
     tags: ["zip screens", "alfresco", "outdoor living", "winter dining", "melbourne"],
     image: "https://tiptopblinds.com.au/wp-content/uploads/2024/05/TipTopBlinds-50.jpg",
     readTime: 5,
+    faqs: [
+      {
+        question: "What are alfresco zip screens?",
+        answer: "Alfresco zip screens are track-guided outdoor blinds that create tensioned walls protecting against sun, rain, and wind. They can be manually operated or fully motorised, transforming patios and terraces into year-round living spaces."
+      },
+      {
+        question: "Can you use zip screens in winter?",
+        answer: "Yes, alfresco zip screens provide excellent insulation and weather protection, making them ideal for winter alfresco dining. When paired with outdoor heaters and ambient lighting, they create a cosy outdoor space year-round."
+      },
+      {
+        question: "Are zip screens made in Australia?",
+        answer: "Yes, Tip Top Blinds' zip screens are supplied directly from their factory in Melbourne, ensuring the highest quality and Australian manufacturing excellence."
+      }
+    ],
   },
   {
     slug: "transforming-light-the-art-and-science-behind-tiptop-blinds",
