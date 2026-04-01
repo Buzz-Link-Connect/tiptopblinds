@@ -177,9 +177,16 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
   </div>
 );
 
+const motorisedOutdoorJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Outdoor", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Motorised Outdoor Blinds", "item": "https://tiptopblinds.com.au/products/outdoor/motorised-outdoor-blinds" }] }, { "@type": "Product", "name": "Motorised Outdoor Blinds Melbourne", "description": "Motorised outdoor blinds with weather sensors and smart home integration. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "800", "highPrice": "4000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+
 const MotorisedOutdoorBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
+
+  useEffect(() => {
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(motorisedOutdoorJsonLd); s.id = "motorised-outdoor-jsonld"; document.head.appendChild(s);
+    return () => { document.getElementById("motorised-outdoor-jsonld")?.remove(); };
+  }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,

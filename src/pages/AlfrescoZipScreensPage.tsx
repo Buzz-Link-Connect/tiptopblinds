@@ -170,9 +170,16 @@ const DualImageSection = ({
   );
 };
 
+const alfrescoJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Outdoor", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Alfresco Zip Screens", "item": "https://tiptopblinds.com.au/products/outdoor/alfresco-zip-screens" }] }, { "@type": "Product", "name": "Alfresco Zip Screens Melbourne", "description": "Premium alfresco zip screen blinds for outdoor entertaining areas. Wind-rated and custom installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1200", "highPrice": "5000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+
 const AlfrescoZipScreensPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("awnings");
+
+  useEffect(() => {
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(alfrescoJsonLd); s.id = "alfresco-jsonld"; document.head.appendChild(s);
+    return () => { document.getElementById("alfresco-jsonld")?.remove(); };
+  }, []);
 
   return (
     <Layout>

@@ -176,9 +176,16 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
   </div>
 );
 
+const motorisedRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Motorisation", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Motorised Roller Blinds", "item": "https://tiptopblinds.com.au/products/motorisation/motorised-roller-blinds" }] }, { "@type": "Product", "name": "Motorised Roller Blinds Melbourne", "description": "Smart motorised roller blinds with Somfy motors and home automation integration. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "400", "highPrice": "1500" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+
 const MotorisedRollerBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
+
+  useEffect(() => {
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(motorisedRollerBlindsJsonLd); s.id = "motorised-roller-jsonld"; document.head.appendChild(s);
+    return () => { document.getElementById("motorised-roller-jsonld")?.remove(); };
+  }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,

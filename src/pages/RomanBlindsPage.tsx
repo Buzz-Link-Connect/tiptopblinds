@@ -196,9 +196,16 @@ const SpecBox = ({ title, items }: { title: string; items: string[] }) => (
   </div>
 );
 
+const romanBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Roman Blinds", "item": "https://tiptopblinds.com.au/products/blinds/roman-blinds" }] }, { "@type": "Product", "name": "Roman Blinds Melbourne", "description": "Elegant Roman blinds in premium fabrics. Soft fold and flat fold styles, custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "250", "highPrice": "1000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+
 const RomanBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
+
+  useEffect(() => {
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(romanBlindsJsonLd); s.id = "roman-jsonld"; document.head.appendChild(s);
+    return () => { document.getElementById("roman-jsonld")?.remove(); };
+  }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,

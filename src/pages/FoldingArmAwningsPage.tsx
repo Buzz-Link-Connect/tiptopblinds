@@ -204,9 +204,16 @@ const SpecBand = ({ specs }: { specs: string[] }) => (
   </div>
 );
 
+const foldingArmJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Awnings", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Folding Arm Awnings", "item": "https://tiptopblinds.com.au/products/awnings/folding-arm-awnings" }] }, { "@type": "Product", "name": "Folding Arm Awnings Melbourne", "description": "Premium folding arm awnings for patios and decks. Motorised options with wind sensors, custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "2000", "highPrice": "8000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+
 const FoldingArmAwningsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("awnings");
+
+  useEffect(() => {
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(foldingArmJsonLd); s.id = "folding-arm-jsonld"; document.head.appendChild(s);
+    return () => { document.getElementById("folding-arm-jsonld")?.remove(); };
+  }, []);
 
   const faqs = [
     {
