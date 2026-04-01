@@ -29,6 +29,11 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     tags: ["Request a Call Back", "Website Lead", "Hot Lead"],
     leadSource: "Website - Request a Call Back",
   },
+  "plans_upload": {
+    envVar: "GHL_WEBHOOK_PLANS",
+    tags: ["Plans Upload", "Website Lead", "Builder/Renovator"],
+    leadSource: "Website - Submit Your Plans",
+  },
   // Fallback for legacy requests without formType
   "default": {
     envVar: "GHL_WEBHOOK_URL",
@@ -45,7 +50,8 @@ const LeadSchema = z.object({
   suburb: z.string().trim().max(100, "Suburb too long").optional().or(z.literal("")),
   message: z.string().trim().max(1000, "Message too long").optional().or(z.literal("")),
   sourcePage: z.string().trim().max(500, "Source page too long").optional().or(z.literal("")),
-  formType: z.enum(["awnings_offer", "exit_intent", "brochure", "callback", "default"]).optional(),
+  fileUrls: z.array(z.string().url()).max(10).optional(),
+  formType: z.enum(["awnings_offer", "exit_intent", "brochure", "callback", "plans_upload", "default"]).optional(),
   // Honeypot fields - must be empty for legitimate submissions
   website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
   company: z.string().max(0, "Bot detected").optional().or(z.literal("")),
@@ -284,6 +290,9 @@ const handler = async (req: Request): Promise<Response> => {
           lead_source: webhookConfig.leadSource,
           form_type: formType,
           message: sanitizedData.message,
+          ...(leadData.fileUrls && leadData.fileUrls.length > 0
+            ? { file_urls: leadData.fileUrls.join(", ") }
+            : {}),
         },
         tags: webhookConfig.tags,
       }),

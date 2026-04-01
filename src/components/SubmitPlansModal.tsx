@@ -115,20 +115,23 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
     try {
       const fileUrls = await uploadFiles();
 
-      // Send to GHL webhook
-      const payload = {
-        type: "plans_upload",
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        suburb: formData.suburb,
-        message: formData.message,
-        fileUrls,
-      };
-
-      await supabase.functions.invoke("send-to-ghl", {
-        body: payload,
+      // Send to Buzzlink CRM via edge function
+      const { error } = await supabase.functions.invoke("send-to-ghl", {
+        body: {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          suburb: formData.suburb,
+          message: formData.message,
+          formType: "plans_upload",
+          sourcePage: window.location.pathname,
+          fileUrls,
+        },
       });
+
+      if (error) {
+        console.error("CRM sync error:", error);
+      }
 
       toast({
         title: "Plans submitted successfully!",
