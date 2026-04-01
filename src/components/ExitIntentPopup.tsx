@@ -101,8 +101,8 @@ const ExitIntentPopup = () => {
             email: data.email,
             phone: data.phone,
             suburb: null,
-            sourcePage: "Exit Intent Popup - Special Offer",
-            formType: "exit_intent",
+            sourcePage: "Exit Intent - Zipscreen Autumn Offer",
+            formType: "exit_intent_zipscreen",
             // Honeypot fields
             website: (document.getElementById("exit-website") as HTMLInputElement)?.value || "",
             company: (document.getElementById("exit-company") as HTMLInputElement)?.value || "",
