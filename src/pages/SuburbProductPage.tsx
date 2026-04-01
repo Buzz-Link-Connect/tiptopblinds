@@ -358,6 +358,11 @@ const SuburbProductPage = () => {
     return <Navigate to="/service-areas" replace />;
   }
 
+  // Use dedicated roller blinds template for roller-blinds product
+  if (productSlug === "roller-blinds") {
+    return <SuburbRollerBlindsTemplate suburb={suburb} />;
+  }
+
   return (
     <Layout>
       {/* ── HERO — Full-screen parallax like main product pages ── */}
