@@ -22,7 +22,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
-import promoImage from "@/assets/motorised-feb-sale.png";
+import promoImage from "@/assets/zipscreen-autumn-offer.jpg";
 
 const leadSchema = z.object({
   name: z
@@ -45,11 +45,11 @@ const leadSchema = z.object({
 
 type LeadFormData = z.infer<typeof leadSchema>;
 
-const STORAGE_KEY = "motorised_feb_offer_popup_shown";
+const STORAGE_KEY = "zipscreen_autumn_offer_popup_shown";
 
-// End of February 2026
+// End of May 2026 (before winter)
 const getEndOfOffer = () => {
-  return new Date(2026, 1, 28, 23, 59, 59); // Feb 28, 2026
+  return new Date(2026, 4, 31, 23, 59, 59); // May 31, 2026
 };
 
 const calculateTimeLeft = () => {
@@ -128,7 +128,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
         email: data.email,
         phone: data.phone,
         suburb: null,
-        source_page: "Motorised Feb Sale Popup",
+        source_page: "Zipscreen Autumn Offer Popup",
       });
 
       if (error) throw error;
@@ -140,17 +140,17 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
             email: data.email,
             phone: data.phone,
             suburb: null,
-            sourcePage: "Motorised Feb Sale - 40% Off",
-            formType: "motorised_offer",
-            website: (document.getElementById("motorised-website") as HTMLInputElement)?.value || "",
-            company: (document.getElementById("motorised-company") as HTMLInputElement)?.value || "",
+            sourcePage: "Zipscreen Autumn Offer - Save $1,000",
+            formType: "zipscreen_offer",
+            website: (document.getElementById("zipscreen-website") as HTMLInputElement)?.value || "",
+            company: (document.getElementById("zipscreen-company") as HTMLInputElement)?.value || "",
           },
         })
         .catch(console.error);
 
       toast({
         title: "Thank you!",
-        description: "We'll be in touch shortly about your motorised blinds quote.",
+        description: "We'll be in touch shortly about your Zipscreen Blinds quote.",
       });
 
       form.reset();
@@ -193,7 +193,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                 <div className="relative bg-muted flex items-center justify-center">
                   <img
                     src={promoImage}
-                    alt="40% Off Motorised Roller Blinds - February Sale"
+                    alt="Save $1,000 on Zipscreen Blinds - Autumn Offer"
                     className="w-full h-auto object-contain"
                   />
                 </div>
@@ -202,13 +202,13 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                 <div className="p-5 md:p-8 bg-card flex flex-col justify-center">
                   <DialogHeader className="mb-2 md:mb-3">
                     <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
-                      February Sale
+                      Autumn Offer
                     </span>
                     <DialogTitle className="font-serif text-lg md:text-2xl text-foreground mb-1">
-                      40% Off Motorised Roller Blinds
+                      Save $1,000 on Zipscreen Blinds
                     </DialogTitle>
                     <p className="text-muted-foreground text-xs md:text-sm">
-                      Battery operated roller blinds only. Get a free measure & quote today.
+                      Install 2 or more Zipscreen Blinds before winter. Free motors & electrical connection included.
                     </p>
                   </DialogHeader>
 
@@ -217,7 +217,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                     <div className="flex items-center justify-center gap-2 mb-1.5 md:mb-2">
                       <Clock className="w-3 h-3 md:w-3.5 md:h-3.5 text-primary" />
                       <span className="text-[9px] md:text-[10px] font-medium uppercase tracking-wider text-primary">
-                        Offer Ends 28 February
+                        Offer Ends 31 May
                       </span>
                     </div>
                     <div className="grid grid-cols-4 gap-1 md:gap-1.5 text-center">
@@ -292,15 +292,15 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                       <Button type="submit" variant="premium" className="w-full h-10 text-sm mt-1" disabled={isSubmitting}>
                         {isSubmitting ? "Processing..." : (
                           <>
-                            Claim 40% Off
+                            Claim Your $1,000 Saving
                             <ArrowRight className="w-4 h-4 ml-2" />
                           </>
                         )}
                       </Button>
                       {/* Honeypot fields */}
                       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, overflow: "hidden" }}>
-                        <input type="text" id="motorised-website" name="website" tabIndex={-1} autoComplete="off" />
-                        <input type="text" id="motorised-company" name="company" tabIndex={-1} autoComplete="off" />
+                        <input type="text" id="zipscreen-website" name="website" tabIndex={-1} autoComplete="off" />
+                        <input type="text" id="zipscreen-company" name="company" tabIndex={-1} autoComplete="off" />
                       </div>
                       <button
                         type="button"
@@ -313,7 +313,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                   </Form>
 
                   <p className="text-[8px] md:text-[9px] text-muted-foreground text-center mt-3">
-                    *Terms & conditions apply. Battery operated roller blinds only. Offer ends 28 February 2026.
+                    *Terms & conditions apply. Minimum 2 Zipscreen Blinds required. Offer ends 31 May 2026.
                   </p>
                 </div>
               </div>

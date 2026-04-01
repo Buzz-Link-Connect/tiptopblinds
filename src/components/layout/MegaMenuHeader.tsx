@@ -125,7 +125,7 @@ const MegaMenuHeader = () => {
           onClick={() => setShowOfferPopup(true)}
           className="text-xs sm:text-sm font-semibold uppercase tracking-wide hover:underline"
         >
-          🔥 Limited Time: 40% Off Motorisation Sale — Shop Now
+          🔥 Save $1,000 on Zipscreen Blinds — Install Before Winter
         </button>
       </div>
 
