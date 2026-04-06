@@ -232,9 +232,9 @@ const DoubleRollerBlindsPage = () => {
       <title>Double Roller Blinds Melbourne | Dual Day & Night Blinds | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img src={heroDoubleRollerBlinds} alt="Double roller blinds in a modern Melbourne home" className="w-full h-full object-cover" />
+          <img src={heroDoubleRollerBlinds} alt="Double roller blinds in a modern Melbourne home" className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
