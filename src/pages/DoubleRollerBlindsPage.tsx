@@ -340,8 +340,8 @@ const DoubleRollerBlindsPage = () => {
 
       {/* ── BLOCK 4: PERFECT FIT & MOTORISATION ── */}
       <DualImageSection
-        image1={motorisedRollerBlinds}
-        image2={lightFilteringRollerBlinds}
+        image1={qualityProductsMelbourne}
+        image2={newBlindsMelbourne2}
         imagePosition="right"
         caption="Motorised Double Roller Blinds"
       >
