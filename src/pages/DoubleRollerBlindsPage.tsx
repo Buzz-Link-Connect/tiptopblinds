@@ -18,6 +18,7 @@ import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.
 import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds.jpg";
 import duoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
 import heroBannerFallback from "@/assets/roller-blinds/hero-banner.jpg";
+import heroDoubleRollerBlinds from "@/assets/double-roller-blinds/hero-double-roller-blinds.jpg";
 
 // Double roller blind images from live site
 import qualityBlindsMelbourne from "@/assets/double-roller-blinds/quality-blinds-melbourne.jpg";
