@@ -18,6 +18,7 @@ import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.
 import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds.jpg";
 import duoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
 import heroBannerFallback from "@/assets/roller-blinds/hero-banner.jpg";
+import heroDoubleRollerBlinds from "@/assets/double-roller-blinds/hero-double-roller-blinds.jpg";
 
 // Double roller blind images from live site
 import qualityBlindsMelbourne from "@/assets/double-roller-blinds/quality-blinds-melbourne.jpg";
@@ -233,7 +234,7 @@ const DoubleRollerBlindsPage = () => {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img src={doubleRollerBlinds} alt="Double roller blinds in a modern Melbourne home" className="w-full h-full object-cover" />
+          <img src={heroDoubleRollerBlinds} alt="Double roller blinds in a modern Melbourne home" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
