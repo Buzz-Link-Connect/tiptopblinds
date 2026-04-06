@@ -11,15 +11,20 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
-// Roller blind images
-import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds.jpg";
-import sunscreenRollerBlinds from "@/assets/roller-blinds/sunscreen-roller-blinds.jpg";
+// Roller blind images (generic)
 import motorisedRollerBlinds from "@/assets/roller-blinds/motorised-roller-blinds.jpg";
 import lightFilteringRollerBlinds from "@/assets/roller-blinds/light-filtering-roller-blinds.jpg";
 import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.jpg";
 import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds.jpg";
 import duoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
 import heroBannerFallback from "@/assets/roller-blinds/hero-banner.jpg";
+
+// Double roller blind images from live site
+import qualityBlindsMelbourne from "@/assets/double-roller-blinds/quality-blinds-melbourne.jpg";
+import contemporaryDesignMelbourne from "@/assets/double-roller-blinds/contemporary-design-melbourne.jpg";
+import qualityProductsMelbourne from "@/assets/double-roller-blinds/quality-products-melbourne.jpg";
+import newBlindsMelbourne from "@/assets/double-roller-blinds/new-blinds-melbourne.jpg";
+import newBlindsMelbourne2 from "@/assets/double-roller-blinds/new-blinds-melbourne-2.jpg";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({
@@ -245,7 +250,7 @@ const DoubleRollerBlindsPage = () => {
 
       {/* ── BLOCK 1: COMBINE THE BEST OF BOTH WORLDS ── */}
       <AnimatedSection
-        imageUrl={duoComboSheers}
+        imageUrl={qualityBlindsMelbourne}
         imagePosition="right"
         caption="Double Roller Blinds • Melbourne Residence"
       >
@@ -280,7 +285,7 @@ const DoubleRollerBlindsPage = () => {
 
       {/* ── BLOCK 2: EFFORTLESS LIGHT & PRIVACY CONTROL ── */}
       <AnimatedSection
-        imageUrl={sunscreenRollerBlinds}
+        imageUrl={contemporaryDesignMelbourne}
         imagePosition="left"
         className="bg-secondary"
         caption="Double Roller Blinds • Light Control"
@@ -308,7 +313,7 @@ const DoubleRollerBlindsPage = () => {
 
       {/* ── BLOCK 3: ECO-FRIENDLY & SUSTAINABLE ── */}
       <AnimatedSection
-        imageUrl={blockoutRollerBlinds}
+        imageUrl={newBlindsMelbourne}
         imagePosition="right"
         caption="Double Roller Blinds • Energy Efficient"
       >
@@ -335,8 +340,8 @@ const DoubleRollerBlindsPage = () => {
 
       {/* ── BLOCK 4: PERFECT FIT & MOTORISATION ── */}
       <DualImageSection
-        image1={motorisedRollerBlinds}
-        image2={lightFilteringRollerBlinds}
+        image1={qualityProductsMelbourne}
+        image2={newBlindsMelbourne2}
         imagePosition="right"
         caption="Motorised Double Roller Blinds"
       >
@@ -463,8 +468,8 @@ const DoubleRollerBlindsPage = () => {
 
       {/* ── BLOCK 7: RELATED PRODUCTS ── */}
       <DualImageSection
-        image1={duoComboSheers}
-        image2={blockoutRollerBlinds}
+        image1={qualityBlindsMelbourne}
+        image2={contemporaryDesignMelbourne}
         imagePosition="right"
         caption="Double Roller Blinds & Sheer Curtains"
       >
