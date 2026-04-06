@@ -101,20 +101,6 @@ const AnimatedSection = ({
     );
   }
 
-  useEffect(() => {
-    document.title = "Skylight Blinds Melbourne | Custom Skylight Solutions | Tip Top Blinds";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Custom skylight blinds for Melbourne homes. Motorised & manual options. Block heat & glare. Free measure & quote. Professional installation.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Skylight Blinds Melbourne | Custom Skylight Solutions | Tip Top Blinds");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Custom skylight blinds for Melbourne homes. Motorised & manual options. Block heat & glare. Free measure & quote. Professional installation.");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/skylight-blinds");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
-  }, []);
 
   return (
     <motion.section
@@ -215,6 +201,21 @@ const skylightBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@
 const SkylightBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
+
+  useEffect(() => {
+    document.title = "Skylight Blinds Melbourne | Custom Skylight Solutions | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Custom skylight blinds for Melbourne homes. Motorised & manual options. Block heat & glare. Free measure & quote. Professional installation.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Skylight Blinds Melbourne | Custom Skylight Solutions | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Custom skylight blinds for Melbourne homes. Motorised & manual options. Block heat & glare. Free measure & quote. Professional installation.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/skylight-blinds");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   useEffect(() => {
     const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(skylightBlindsJsonLd); s.id = "skylight-jsonld"; document.head.appendChild(s);

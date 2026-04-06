@@ -102,20 +102,6 @@ const AnimatedSection = ({
     );
   }
 
-  useEffect(() => {
-    document.title = "Blockout Blinds Melbourne | Complete Light Control | Tip Top Blinds";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Premium blockout blinds for Melbourne homes. Total darkness for bedrooms & media rooms. Custom made, professionally installed. Free measure & quote.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Blockout Blinds Melbourne | Complete Light Control | Tip Top Blinds");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Premium blockout blinds for Melbourne homes. Total darkness for bedrooms & media rooms. Custom made, professionally installed. Free measure & quote.");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/blockout-blinds");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
-  }, []);
 
   return (
     <motion.section
@@ -288,6 +274,21 @@ const blockoutBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@
 const BlockoutBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
+
+  useEffect(() => {
+    document.title = "Blockout Blinds Melbourne | Complete Light Control | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Premium blockout blinds for Melbourne homes. Total darkness for bedrooms & media rooms. Custom made, professionally installed. Free measure & quote.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Blockout Blinds Melbourne | Complete Light Control | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Premium blockout blinds for Melbourne homes. Total darkness for bedrooms & media rooms. Custom made, professionally installed. Free measure & quote.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/blockout-blinds");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   useEffect(() => {
     const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(blockoutBlindsJsonLd); s.id = "blockout-jsonld"; document.head.appendChild(s);

@@ -107,20 +107,6 @@ const AnimatedSection = ({
     );
   }
 
-  useEffect(() => {
-    document.title = "External Roof Systems Melbourne | Pergola Blinds | Tip Top Blinds";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "External roof systems and pergola blinds for Melbourne outdoor areas. Weather protection. Custom made. Free measure & quote.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "External Roof Systems Melbourne | Pergola Blinds | Tip Top Blinds");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "External roof systems and pergola blinds for Melbourne outdoor areas. Weather protection. Custom made. Free measure & quote.");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/outdoor/external-roof-systems");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
-  }, []);
 
   return (
     <motion.section
@@ -191,6 +177,21 @@ const externalRoofJsonLd = { "@context": "https://schema.org", "@graph": [{ "@ty
 const ExternalRoofSystemsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const featuredTestimonials = getFeaturedTestimonials("awnings");
+
+  useEffect(() => {
+    document.title = "External Roof Systems Melbourne | Pergola Blinds | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "External roof systems and pergola blinds for Melbourne outdoor areas. Weather protection. Custom made. Free measure & quote.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "External Roof Systems Melbourne | Pergola Blinds | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "External roof systems and pergola blinds for Melbourne outdoor areas. Weather protection. Custom made. Free measure & quote.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/outdoor/external-roof-systems");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   useEffect(() => {
     const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(externalRoofJsonLd); s.id = "external-roof-jsonld"; document.head.appendChild(s);
