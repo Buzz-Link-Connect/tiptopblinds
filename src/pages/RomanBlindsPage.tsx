@@ -173,13 +173,6 @@ const DualImageSection = ({
   );
 };
 
-// Trust indicator badge
-const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ className?: string }>; text: string }) => (
-  <div className="flex items-center gap-2 text-primary-foreground/90">
-    <Icon className="w-5 h-5 text-accent" />
-    <span className="text-sm font-medium">{text}</span>
-  </div>
-);
 
 // Spec box component
 const SpecBox = ({ title, items }: { title: string; items: string[] }) => (
