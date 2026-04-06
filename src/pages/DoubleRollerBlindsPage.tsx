@@ -11,15 +11,20 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
-// Roller blind images
-import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds.jpg";
-import sunscreenRollerBlinds from "@/assets/roller-blinds/sunscreen-roller-blinds.jpg";
+// Roller blind images (generic)
 import motorisedRollerBlinds from "@/assets/roller-blinds/motorised-roller-blinds.jpg";
 import lightFilteringRollerBlinds from "@/assets/roller-blinds/light-filtering-roller-blinds.jpg";
 import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.jpg";
 import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds.jpg";
 import duoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
 import heroBannerFallback from "@/assets/roller-blinds/hero-banner.jpg";
+
+// Double roller blind images from live site
+import qualityBlindsMelbourne from "@/assets/double-roller-blinds/quality-blinds-melbourne.jpg";
+import contemporaryDesignMelbourne from "@/assets/double-roller-blinds/contemporary-design-melbourne.jpg";
+import qualityProductsMelbourne from "@/assets/double-roller-blinds/quality-products-melbourne.jpg";
+import newBlindsMelbourne from "@/assets/double-roller-blinds/new-blinds-melbourne.jpg";
+import newBlindsMelbourne2 from "@/assets/double-roller-blinds/new-blinds-melbourne-2.jpg";
 
 // Premium animated section component with parallax
 const AnimatedSection = ({
