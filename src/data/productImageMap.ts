@@ -44,6 +44,11 @@ import productsRoman from "@/assets/products/roman-blinds.jpg";
 import productsPlantation from "@/assets/products/plantation-shutters.jpg";
 import productsFoldingArm from "@/assets/products/folding-arm-awning.jpg";
 
+// Venetian blinds
+import venetianWindowCovers from "@/assets/venetian-blinds/venetian-blinds-window-covers.jpg";
+import venetianQualityProducts from "@/assets/venetian-blinds/venetian-blinds-quality-products.jpg";
+import venetianQualityBlinds from "@/assets/venetian-blinds/venetian-blinds-quality-blinds.jpg";
+
 // Other assets
 import showroomHero from "@/assets/showroom-hero.jpg";
 import blindsLiving from "@/assets/blinds-living.jpg";
