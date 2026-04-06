@@ -101,12 +101,13 @@ const productImageMap: Record<string, ProductImageSet> = {
     caption2: "Vertical Blinds • Sliding Door Installation",
   },
   "roman-blinds": {
-    hero: productsRoman,
-    section1: productsRoman,
-    section2: curtainsDining,
+    hero: romanWilliamstown1,
+    section1: romanWilliamstown1,
+    section2: romanWellington,
+    section3: romanWilliamstown2,
     showroom: showroomHero,
-    caption1: "Roman Blinds • Melbourne Home",
-    caption2: "Custom Roman Blinds • Dining Area",
+    caption1: "Roman Blinds • Williamstown Residence",
+    caption2: "Roman Blinds • Wellington Project",
   },
   "honeycomb-blinds": {
     hero: blindsLiving,
