@@ -101,6 +101,21 @@ const AnimatedSection = ({
     );
   }
 
+  useEffect(() => {
+    document.title = "Awnings Melbourne | Window & Outdoor Awnings | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Awnings Melbourne | Window & Outdoor Awnings | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/awnings");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <motion.section
       ref={ref}

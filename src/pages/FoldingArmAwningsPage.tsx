@@ -128,6 +128,21 @@ const AnimatedSection = ({
     );
   }
 
+  useEffect(() => {
+    document.title = "Folding Arm Awnings Melbourne | Retractable Awnings | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Premium folding arm awnings for Melbourne outdoor spaces. Retractable, motorised options. Free measure & quote. Professional installation.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Folding Arm Awnings Melbourne | Retractable Awnings | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Premium folding arm awnings for Melbourne outdoor spaces. Retractable, motorised options. Free measure & quote. Professional installation.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/awnings/folding-arm-awnings");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <motion.section
       ref={ref}

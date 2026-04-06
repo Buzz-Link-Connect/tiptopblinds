@@ -102,6 +102,21 @@ const AnimatedSection = ({
     );
   }
 
+  useEffect(() => {
+    document.title = "Roman Blinds Melbourne | Custom Fabric Blinds | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Elegant roman blinds custom made for Melbourne homes. Wide fabric range, professional installation. Free measure & quote. Call (03) 9544 4999.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Roman Blinds Melbourne | Custom Fabric Blinds | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Elegant roman blinds custom made for Melbourne homes. Wide fabric range, professional installation. Free measure & quote. Call (03) 9544 4999.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/curtains/roman-blinds");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <motion.section
       ref={ref}

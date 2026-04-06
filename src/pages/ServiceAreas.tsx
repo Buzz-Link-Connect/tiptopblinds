@@ -6,6 +6,21 @@ import { serviceRegions } from "@/data/serviceAreas";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 
 const ServiceAreas = () => {
+  useEffect(() => {
+    document.title = "Service Areas Melbourne | Window Furnishing Installation | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Tip Top Blinds serves all Melbourne suburbs. Free measure & quote across south-east Melbourne. Professional installation guaranteed.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Service Areas Melbourne | Window Furnishing Installation | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Tip Top Blinds serves all Melbourne suburbs. Free measure & quote across south-east Melbourne. Professional installation guaranteed.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/service-areas");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <Layout>
       {/* Hero */}

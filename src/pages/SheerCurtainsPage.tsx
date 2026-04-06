@@ -193,6 +193,21 @@ const AnimatedSection = ({
     );
   }
   
+  useEffect(() => {
+    document.title = "Sheer Curtains Melbourne | S-Fold & Pencil Pleat | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Elegant sheer curtains for Melbourne homes. S-fold, pencil pleat & linen options. Custom made & professionally installed. Free measure & quote.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Sheer Curtains Melbourne | S-Fold & Pencil Pleat | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Elegant sheer curtains for Melbourne homes. S-fold, pencil pleat & linen options. Custom made & professionally installed. Free measure & quote.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/curtains/sheer-curtains");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <motion.section 
       ref={ref}
