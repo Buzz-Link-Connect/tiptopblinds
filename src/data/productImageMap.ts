@@ -75,8 +75,9 @@ const productImageMap: Record<string, ProductImageSet> = {
   },
   "venetian-blinds": {
     hero: productsVenetian,
-    section1: blindsLiving,
-    section2: productsVenetian,
+    section1: venetianWindowCovers,
+    section2: venetianQualityProducts,
+    section3: venetianQualityBlinds,
     showroom: showroomHero,
     caption1: "Venetian Blinds • Melbourne Home",
     caption2: "Timber Venetian Blinds • Living Area",
