@@ -313,7 +313,7 @@ const DoubleRollerBlindsPage = () => {
 
       {/* ── BLOCK 3: ECO-FRIENDLY & SUSTAINABLE ── */}
       <AnimatedSection
-        imageUrl={blockoutRollerBlinds}
+        imageUrl={newBlindsMelbourne}
         imagePosition="right"
         caption="Double Roller Blinds • Energy Efficient"
       >
