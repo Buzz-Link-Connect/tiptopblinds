@@ -101,20 +101,6 @@ const AnimatedSection = ({
     );
   }
 
-  useEffect(() => {
-    document.title = "Awnings Melbourne | Window & Outdoor Awnings | Tip Top Blinds";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Awnings Melbourne | Window & Outdoor Awnings | Tip Top Blinds");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/awnings");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
-  }, []);
 
   return (
     <motion.section
@@ -268,6 +254,22 @@ const AwningsPage = () => {
       a: "With proper care, our awnings are built to last 10–15 years or more. We use premium UV-resistant acrylic fabrics and powder-coated aluminium hardware. All awnings come with a 5-year warranty covering both materials and installation. Regular cleaning and retraction during severe weather will maximise their lifespan.",
     },
   ];
+
+
+  useEffect(() => {
+    document.title = "Awnings Melbourne | Window & Outdoor Awnings | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Awnings Melbourne | Window & Outdoor Awnings | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/awnings");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   return (
     <Layout>
