@@ -285,7 +285,7 @@ const DoubleRollerBlindsPage = () => {
 
       {/* ── BLOCK 2: EFFORTLESS LIGHT & PRIVACY CONTROL ── */}
       <AnimatedSection
-        imageUrl={sunscreenRollerBlinds}
+        imageUrl={contemporaryDesignMelbourne}
         imagePosition="left"
         className="bg-secondary"
         caption="Double Roller Blinds • Light Control"
