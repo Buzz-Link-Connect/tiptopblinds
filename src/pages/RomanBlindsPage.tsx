@@ -15,7 +15,7 @@ import romanWellington from "@/assets/roman-blinds/roman-blinds-wellington.jpg";
 import romanWilliamstown2 from "@/assets/roman-blinds/roman-blinds-williamstown-2.jpg";
 import choosingFabric from "@/assets/roman-blinds/choosing-fabric.jpg";
 // Keep some sheer curtain images for secondary/supplementary sections
-import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
+import heroBanner from "@/assets/roman-blinds/hero-roman-blinds.jpg";
 import doubleCurtains1 from "@/assets/sheer-curtains/double-curtains-1.jpg";
 import recessedPelmet1 from "@/assets/sheer-curtains/recessed-pelmet-1.jpg";
 import bayWindow1 from "@/assets/sheer-curtains/bay-window-1.jpg";
