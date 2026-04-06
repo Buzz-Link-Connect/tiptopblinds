@@ -250,7 +250,7 @@ const DoubleRollerBlindsPage = () => {
 
       {/* ── BLOCK 1: COMBINE THE BEST OF BOTH WORLDS ── */}
       <AnimatedSection
-        imageUrl={duoComboSheers}
+        imageUrl={qualityBlindsMelbourne}
         imagePosition="right"
         caption="Double Roller Blinds • Melbourne Residence"
       >
