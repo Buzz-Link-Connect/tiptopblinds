@@ -261,7 +261,7 @@ const ExternalRoofSystemsPage = () => {
       />
 
       {/* ── HERO ── */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}>
           <img src={roofSystemsHero} alt="External retractable roof systems Melbourne" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/20" />

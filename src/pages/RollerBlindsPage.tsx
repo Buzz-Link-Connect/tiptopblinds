@@ -393,7 +393,7 @@ const RollerBlindsPage = () => {
       <title>Roller Blinds Melbourne | Blockout, Sunscreen & Motorised | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
+      <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
         <motion.div
           className="absolute inset-0"
           initial={{ scale: 1.08 }}

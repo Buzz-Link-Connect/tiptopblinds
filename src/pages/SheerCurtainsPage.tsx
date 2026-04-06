@@ -495,7 +495,7 @@ const SheerCurtainsPage = () => {
   return (
     <Layout>
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div 
           className="absolute inset-0"
           initial={{ scale: 1.08 }}
