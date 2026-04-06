@@ -49,6 +49,11 @@ import venetianWindowCovers from "@/assets/venetian-blinds/venetian-blinds-windo
 import venetianQualityProducts from "@/assets/venetian-blinds/venetian-blinds-quality-products.jpg";
 import venetianQualityBlinds from "@/assets/venetian-blinds/venetian-blinds-quality-blinds.jpg";
 
+// Roman blinds
+import romanWilliamstown1 from "@/assets/roman-blinds/roman-blinds-williamstown-1.jpg";
+import romanWellington from "@/assets/roman-blinds/roman-blinds-wellington.jpg";
+import romanWilliamstown2 from "@/assets/roman-blinds/roman-blinds-williamstown-2.jpg";
+
 // Other assets
 import showroomHero from "@/assets/showroom-hero.jpg";
 import blindsLiving from "@/assets/blinds-living.jpg";
