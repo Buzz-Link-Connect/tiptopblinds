@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 import Layout from "@/components/layout/Layout";
@@ -16,9 +17,10 @@ const ServiceAreas = () => {
     if (ogDesc) ogDesc.setAttribute('content', "Tip Top Blinds serves all Melbourne suburbs. Free measure & quote across south-east Melbourne. Professional installation guaranteed.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/service-areas");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.id = "service-areas-jsonld";
+    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Service Areas","item":"https://tiptopblinds.com.au/service-areas"}]},{"@type":"WebPage","name":"Service Areas Melbourne","description":"Tip Top Blinds serves all Melbourne suburbs with free measure and quote.","url":"https://tiptopblinds.com.au/service-areas","isPartOf":{"@id":"https://tiptopblinds.com.au/#website"},"about":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business"}}]});
+    document.head.appendChild(s);
+    return () => { document.getElementById("service-areas-jsonld")?.remove(); document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne"; };
   }, []);
 
   return (

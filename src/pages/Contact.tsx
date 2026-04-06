@@ -1,4 +1,4 @@
-import { useState, useRef } , useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Phone, Mail, MapPin, Clock, Check, Upload, X, FileText } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -120,9 +120,10 @@ const Contact = () => {
     if (ogDesc) ogDesc.setAttribute('content', "Contact Tip Top Blinds for a free measure & quote. Visit our Clayton showroom or call (03) 9544 4999. Serving all Melbourne suburbs.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/contact");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.id = "contact-jsonld";
+    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://tiptopblinds.com.au/contact"}]},{"@type":"ContactPage","name":"Contact Tip Top Blinds","description":"Contact us for a free measure and quote on blinds, curtains, shutters and awnings in Melbourne.","url":"https://tiptopblinds.com.au/contact","mainEntity":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business","name":"Tip Top Blinds","telephone":"(03) 9544 4999","email":"info@tiptopblinds.com.au","address":{"@type":"PostalAddress","streetAddress":"46-50 Buckland Street","addressLocality":"Clayton","addressRegion":"VIC","postalCode":"3168","addressCountry":"AU"}}}]});
+    document.head.appendChild(s);
+    return () => { document.getElementById("contact-jsonld")?.remove(); document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne"; };
   }, []);
 
   return (
