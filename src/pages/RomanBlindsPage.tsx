@@ -358,7 +358,7 @@ const RomanBlindsPage = () => {
 
       {/* ── BLOCK 3: ADD INSTANT WOW-FACTOR ── */}
       <AnimatedSection
-        imageUrl={linenBlend1}
+        imageUrl={romanWilliamstown2}
         imagePosition="right"
         caption="Roman Blinds • Living Room"
       >
