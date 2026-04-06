@@ -44,6 +44,16 @@ import productsRoman from "@/assets/products/roman-blinds.jpg";
 import productsPlantation from "@/assets/products/plantation-shutters.jpg";
 import productsFoldingArm from "@/assets/products/folding-arm-awning.jpg";
 
+// Venetian blinds
+import venetianWindowCovers from "@/assets/venetian-blinds/venetian-blinds-window-covers.jpg";
+import venetianQualityProducts from "@/assets/venetian-blinds/venetian-blinds-quality-products.jpg";
+import venetianQualityBlinds from "@/assets/venetian-blinds/venetian-blinds-quality-blinds.jpg";
+
+// Roman blinds
+import romanWilliamstown1 from "@/assets/roman-blinds/roman-blinds-williamstown-1.jpg";
+import romanWellington from "@/assets/roman-blinds/roman-blinds-wellington.jpg";
+import romanWilliamstown2 from "@/assets/roman-blinds/roman-blinds-williamstown-2.jpg";
+
 // Other assets
 import showroomHero from "@/assets/showroom-hero.jpg";
 import blindsLiving from "@/assets/blinds-living.jpg";
@@ -75,8 +85,9 @@ const productImageMap: Record<string, ProductImageSet> = {
   },
   "venetian-blinds": {
     hero: productsVenetian,
-    section1: blindsLiving,
-    section2: productsVenetian,
+    section1: venetianWindowCovers,
+    section2: venetianQualityProducts,
+    section3: venetianQualityBlinds,
     showroom: showroomHero,
     caption1: "Venetian Blinds • Melbourne Home",
     caption2: "Timber Venetian Blinds • Living Area",
@@ -90,12 +101,13 @@ const productImageMap: Record<string, ProductImageSet> = {
     caption2: "Vertical Blinds • Sliding Door Installation",
   },
   "roman-blinds": {
-    hero: productsRoman,
-    section1: productsRoman,
-    section2: curtainsDining,
+    hero: romanWilliamstown1,
+    section1: romanWilliamstown1,
+    section2: romanWellington,
+    section3: romanWilliamstown2,
     showroom: showroomHero,
-    caption1: "Roman Blinds • Melbourne Home",
-    caption2: "Custom Roman Blinds • Dining Area",
+    caption1: "Roman Blinds • Williamstown Residence",
+    caption2: "Roman Blinds • Wellington Project",
   },
   "honeycomb-blinds": {
     hero: blindsLiving,

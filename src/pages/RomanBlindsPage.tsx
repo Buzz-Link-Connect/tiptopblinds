@@ -9,14 +9,14 @@ import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
-// Reuse sheer curtain images as requested
-import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
-import sfoldErcildoune from "@/assets/sheer-curtains/sfold-ercildoune.jpg";
+// Roman blinds images from live site
+import romanWilliamstown1 from "@/assets/roman-blinds/roman-blinds-williamstown-1.jpg";
+import romanWellington from "@/assets/roman-blinds/roman-blinds-wellington.jpg";
+import romanWilliamstown2 from "@/assets/roman-blinds/roman-blinds-williamstown-2.jpg";
 import choosingFabric from "@/assets/roman-blinds/choosing-fabric.jpg";
-import linenAlbertPark from "@/assets/sheer-curtains/linen-albert-park.jpg";
+// Keep some sheer curtain images for secondary/supplementary sections
+import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
 import doubleCurtains1 from "@/assets/sheer-curtains/double-curtains-1.jpg";
-import linenBlend1 from "@/assets/sheer-curtains/linen-blend-1.jpg";
-import linenBlend2 from "@/assets/sheer-curtains/linen-blend-2.jpg";
 import recessedPelmet1 from "@/assets/sheer-curtains/recessed-pelmet-1.jpg";
 import bayWindow1 from "@/assets/sheer-curtains/bay-window-1.jpg";
 import commercialSheers from "@/assets/sheer-curtains/commercial-sheers.jpg";
@@ -297,7 +297,7 @@ const RomanBlindsPage = () => {
 
       {/* ── BLOCK 1: ADD A CONTEMPORARY FEEL ── */}
       <AnimatedSection
-        imageUrl={sfoldErcildoune}
+        imageUrl={romanWilliamstown1}
         imagePosition="right"
         caption="Roman Blinds • Williamstown Residence"
       >
@@ -358,7 +358,7 @@ const RomanBlindsPage = () => {
 
       {/* ── BLOCK 3: ADD INSTANT WOW-FACTOR ── */}
       <AnimatedSection
-        imageUrl={linenBlend1}
+        imageUrl={romanWilliamstown2}
         imagePosition="right"
         caption="Roman Blinds • Living Room"
       >
@@ -445,7 +445,7 @@ const RomanBlindsPage = () => {
               </Button>
             </div>
             <div className="relative overflow-hidden rounded-sm aspect-[3/4]">
-              <img src={linenBlend2} alt="Motorised Roman blinds" className="w-full h-full object-cover" />
+              <img src={romanWellington} alt="Motorised Roman blinds" className="w-full h-full object-cover" />
               <div className="flex items-center justify-center gap-8 absolute bottom-0 left-0 right-0 bg-primary/80 backdrop-blur-sm p-6 text-primary-foreground/80">
                 <div className="text-center">
                   <p className="text-3xl font-serif font-medium text-accent">1,500+</p>
