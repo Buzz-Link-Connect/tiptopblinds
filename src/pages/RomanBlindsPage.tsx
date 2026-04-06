@@ -297,7 +297,7 @@ const RomanBlindsPage = () => {
 
       {/* ── BLOCK 1: ADD A CONTEMPORARY FEEL ── */}
       <AnimatedSection
-        imageUrl={sfoldErcildoune}
+        imageUrl={romanWilliamstown1}
         imagePosition="right"
         caption="Roman Blinds • Williamstown Residence"
       >
