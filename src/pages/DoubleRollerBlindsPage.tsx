@@ -108,20 +108,6 @@ const AnimatedSection = ({
     );
   }
 
-  useEffect(() => {
-    document.title = "Double Roller Blinds Melbourne | Dual Day & Night | Tip Top Blinds";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Double roller blinds combining sheer & blockout in one system. Custom made in Melbourne. Free measure & quote. Professional installation.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Double Roller Blinds Melbourne | Dual Day & Night | Tip Top Blinds");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Double roller blinds combining sheer & blockout in one system. Custom made in Melbourne. Free measure & quote. Professional installation.");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/double-roller-blinds");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
-  }, []);
 
   return (
     <motion.section
@@ -227,6 +213,21 @@ const doubleRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [
 const DoubleRollerBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
+
+  useEffect(() => {
+    document.title = "Double Roller Blinds Melbourne | Dual Day & Night | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Double roller blinds combining sheer & blockout in one system. Custom made in Melbourne. Free measure & quote. Professional installation.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Double Roller Blinds Melbourne | Dual Day & Night | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Double roller blinds combining sheer & blockout in one system. Custom made in Melbourne. Free measure & quote. Professional installation.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/double-roller-blinds");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   useEffect(() => {
     const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(doubleRollerBlindsJsonLd); s.id = "double-roller-jsonld"; document.head.appendChild(s);

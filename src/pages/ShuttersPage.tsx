@@ -99,20 +99,6 @@ const AnimatedSection = ({
     );
   }
 
-  useEffect(() => {
-    document.title = "Plantation Shutters Melbourne | Custom Shutters | Tip Top Blinds";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Premium plantation shutters for Melbourne homes. Waterproof bathroom options. Custom made & professionally installed. Free measure & quote.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Plantation Shutters Melbourne | Custom Shutters | Tip Top Blinds");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Premium plantation shutters for Melbourne homes. Waterproof bathroom options. Custom made & professionally installed. Free measure & quote.");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/shutters");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
-  }, []);
 
   return (
     <motion.section
@@ -266,6 +252,22 @@ const ShuttersPage = () => {
       a: "All Tiptop Blinds shutters come with our comprehensive 5-year warranty, covering manufacturing defects and ensuring your investment is protected.",
     },
   ];
+
+
+  useEffect(() => {
+    document.title = "Plantation Shutters Melbourne | Custom Shutters | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Premium plantation shutters for Melbourne homes. Waterproof bathroom options. Custom made & professionally installed. Free measure & quote.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Plantation Shutters Melbourne | Custom Shutters | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Premium plantation shutters for Melbourne homes. Waterproof bathroom options. Custom made & professionally installed. Free measure & quote.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/shutters");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   return (
     <Layout>

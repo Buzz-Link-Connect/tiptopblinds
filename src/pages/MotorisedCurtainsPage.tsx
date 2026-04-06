@@ -97,20 +97,6 @@ const AnimatedSection = ({
     );
   }
 
-  useEffect(() => {
-    document.title = "Motorised Curtains Melbourne | Electric Curtain Tracks | Tip Top Blinds";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Electric motorised curtains for Melbourne homes. Smart home compatible. Whisper-quiet operation. Free measure & quote. Professional installation.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Motorised Curtains Melbourne | Electric Curtain Tracks | Tip Top Blinds");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Electric motorised curtains for Melbourne homes. Smart home compatible. Whisper-quiet operation. Free measure & quote. Professional installation.");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/motorisation/motorised-curtains");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
-  }, []);
 
   return (
     <motion.section
@@ -240,6 +226,22 @@ const MotorisedCurtainsPage = () => {
       a: "Modern Alpha and Somfy motors are extremely quiet, producing minimal noise during operation. They're designed for residential use and won't disturb your daily activities or sleep — perfect for bedrooms and living areas.",
     },
   ];
+
+
+  useEffect(() => {
+    document.title = "Motorised Curtains Melbourne | Electric Curtain Tracks | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Electric motorised curtains for Melbourne homes. Smart home compatible. Whisper-quiet operation. Free measure & quote. Professional installation.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Motorised Curtains Melbourne | Electric Curtain Tracks | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Electric motorised curtains for Melbourne homes. Smart home compatible. Whisper-quiet operation. Free measure & quote. Professional installation.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/motorisation/motorised-curtains");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   return (
     <Layout>

@@ -164,20 +164,6 @@ const AnimatedSection = ({
     );
   }
 
-  useEffect(() => {
-    document.title = "Roller Blinds Melbourne | Custom Sunscreen & Blockout | Tip Top Blinds";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Premium roller blinds in Melbourne. Custom sunscreen, blockout & light filtering options. Free measure & quote. Professional installation. Call (03) 9544 4999.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Roller Blinds Melbourne | Custom Sunscreen & Blockout | Tip Top Blinds");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Premium roller blinds in Melbourne. Custom sunscreen, blockout & light filtering options. Free measure & quote. Professional installation. Call (03) 9544 4999.");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/roller-blinds");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
-  }, []);
 
   return (
     <motion.section
@@ -369,6 +355,21 @@ const rollerBlindsJsonLd = {
 const RollerBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
+
+  useEffect(() => {
+    document.title = "Roller Blinds Melbourne | Custom Sunscreen & Blockout | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Premium roller blinds in Melbourne. Custom sunscreen, blockout & light filtering options. Free measure & quote. Professional installation. Call (03) 9544 4999.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Roller Blinds Melbourne | Custom Sunscreen & Blockout | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Premium roller blinds in Melbourne. Custom sunscreen, blockout & light filtering options. Free measure & quote. Professional installation. Call (03) 9544 4999.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/roller-blinds");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   useEffect(() => {
     const script = document.createElement("script");
