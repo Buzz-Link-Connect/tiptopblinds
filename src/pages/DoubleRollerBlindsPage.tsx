@@ -468,8 +468,8 @@ const DoubleRollerBlindsPage = () => {
 
       {/* ── BLOCK 7: RELATED PRODUCTS ── */}
       <DualImageSection
-        image1={duoComboSheers}
-        image2={blockoutRollerBlinds}
+        image1={qualityBlindsMelbourne}
+        image2={contemporaryDesignMelbourne}
         imagePosition="right"
         caption="Double Roller Blinds & Sheer Curtains"
       >
