@@ -34,9 +34,10 @@ const Gallery = () => {
     if (ogDesc) ogDesc.setAttribute('content', "Browse our gallery of blinds, curtains, shutters & awnings installations across Melbourne homes. Get inspired for your next project.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/gallery");
-    return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
-    };
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.id = "gallery-jsonld";
+    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Gallery","item":"https://tiptopblinds.com.au/gallery"}]},{"@type":"WebPage","name":"Gallery | Window Furnishing Inspiration","description":"Browse our gallery of premium blinds, curtains, shutters and awnings installations across Melbourne homes.","url":"https://tiptopblinds.com.au/gallery","isPartOf":{"@id":"https://tiptopblinds.com.au/#website"}}]});
+    document.head.appendChild(s);
+    return () => { document.getElementById("gallery-jsonld")?.remove(); document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne"; };
   }, []);
 
   return (
