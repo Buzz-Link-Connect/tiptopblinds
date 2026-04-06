@@ -106,6 +106,21 @@ const AnimatedSection = ({
     );
   }
 
+  useEffect(() => {
+    document.title = "Alfresco Zip Screens Melbourne | Outdoor Blinds | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Alfresco zip screens for Melbourne patios & outdoor areas. Wind-rated, UV protection. Custom made. Free measure & quote.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Alfresco Zip Screens Melbourne | Outdoor Blinds | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Alfresco zip screens for Melbourne patios & outdoor areas. Wind-rated, UV protection. Custom made. Free measure & quote.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/outdoor/alfresco-zip-screens");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <motion.section
       ref={ref}
@@ -245,7 +260,7 @@ const AlfrescoZipScreensPage = () => {
       />
 
       {/* ── HERO ── */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}>
           <img src={zipscreenAwning} alt="Alfresco zip screens Melbourne" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/20" />

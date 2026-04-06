@@ -7,6 +7,21 @@ import { allTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 
 const Testimonials = () => {
+  useEffect(() => {
+    document.title = "Customer Reviews | 5-Star Rated | Tip Top Blinds Melbourne";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Read verified customer reviews of Tip Top Blinds Melbourne. 5-star rated on Google. See why Melbourne homeowners trust us.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Customer Reviews | 5-Star Rated | Tip Top Blinds Melbourne");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Read verified customer reviews of Tip Top Blinds Melbourne. 5-star rated on Google. See why Melbourne homeowners trust us.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/testimonials");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <Layout>
       {/* Hero */}

@@ -102,6 +102,21 @@ const AnimatedSection = ({
     );
   }
 
+  useEffect(() => {
+    document.title = "Blockout Blinds Melbourne | Complete Light Control | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Premium blockout blinds for Melbourne homes. Total darkness for bedrooms & media rooms. Custom made, professionally installed. Free measure & quote.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Blockout Blinds Melbourne | Complete Light Control | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Premium blockout blinds for Melbourne homes. Total darkness for bedrooms & media rooms. Custom made, professionally installed. Free measure & quote.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/blockout-blinds");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <motion.section
       ref={ref}
@@ -293,7 +308,7 @@ const BlockoutBlindsPage = () => {
       <title>Blockout Blinds Melbourne | Blackout Roller Blinds | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
           <img src={blockoutRollerBlinds} alt="Premium blockout blinds in a modern Melbourne bedroom" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/20" />

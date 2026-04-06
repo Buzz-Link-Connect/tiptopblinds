@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Scale } from "lucide-react";
 import Layout from "@/components/layout/Layout";
@@ -10,6 +10,21 @@ import AwningsOfferPopup from "@/components/AwningsOfferPopup";
 
 const Products = () => {
   const [isCompareOpen, setIsCompareOpen] = useState(false);
+
+  useEffect(() => {
+    document.title = "Window Furnishings | Blinds, Curtains, Shutters & Awnings | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Browse our complete range of premium window furnishings. Blinds, curtains, shutters & awnings. Custom made in Melbourne. Free measure & quote.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Window Furnishings | Blinds, Curtains, Shutters & Awnings | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Browse our complete range of premium window furnishings. Blinds, curtains, shutters & awnings. Custom made in Melbourne. Free measure & quote.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   return (
     <Layout>

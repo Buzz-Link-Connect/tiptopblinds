@@ -101,6 +101,21 @@ const AnimatedSection = ({
     );
   }
 
+  useEffect(() => {
+    document.title = "Awnings Melbourne | Window & Outdoor Awnings | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Awnings Melbourne | Window & Outdoor Awnings | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/awnings");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <motion.section
       ref={ref}
@@ -260,7 +275,7 @@ const AwningsPage = () => {
       <title>Awnings Melbourne | Folding Arm, Zipscreen & Shopfront Awnings | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.25 }} animate={{ scale: 1 }} transition={{ duration: 25, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
           <img src={heroAwnings} alt="Stylish awning installation on a Melbourne home" className="hidden md:block w-full h-full object-cover object-left" />
           <img src={heroAwningsMobile} alt="Stylish awning installation on a Melbourne home" className="block md:hidden w-full h-full object-cover object-center" />

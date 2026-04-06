@@ -143,6 +143,21 @@ const Showroom = () => {
     { id: "qi4THVYcVJg", title: "Motorised Systems" },
   ];
 
+  useEffect(() => {
+    document.title = "Showroom Clayton | Visit Our Window Furnishing Display | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Visit our Clayton showroom to see and feel our full range of blinds, curtains, shutters & awnings. Open 6 days. Free parking.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Showroom Clayton | Visit Our Window Furnishing Display | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Visit our Clayton showroom to see and feel our full range of blinds, curtains, shutters & awnings. Open 6 days. Free parking.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/showroom");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <Layout>
       {/* Hero Image — full width, matching other pages */}

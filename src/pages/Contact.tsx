@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef } , useEffect } from "react";
 import { Phone, Mail, MapPin, Clock, Check, Upload, X, FileText } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -109,6 +109,21 @@ const Contact = () => {
     "Accurate measurements",
     "Competitive pricing",
   ];
+
+  useEffect(() => {
+    document.title = "Contact Us | Free Measure & Quote | Tip Top Blinds Melbourne";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Contact Tip Top Blinds for a free measure & quote. Visit our Clayton showroom or call (03) 9544 4999. Serving all Melbourne suburbs.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Contact Us | Free Measure & Quote | Tip Top Blinds Melbourne");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Contact Tip Top Blinds for a free measure & quote. Visit our Clayton showroom or call (03) 9544 4999. Serving all Melbourne suburbs.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/contact");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   return (
     <Layout>

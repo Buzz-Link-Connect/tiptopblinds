@@ -128,6 +128,21 @@ const AnimatedSection = ({
     );
   }
 
+  useEffect(() => {
+    document.title = "Folding Arm Awnings Melbourne | Retractable Awnings | Tip Top Blinds";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Premium folding arm awnings for Melbourne outdoor spaces. Retractable, motorised options. Free measure & quote. Professional installation.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Folding Arm Awnings Melbourne | Retractable Awnings | Tip Top Blinds");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Premium folding arm awnings for Melbourne outdoor spaces. Retractable, motorised options. Free measure & quote. Professional installation.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/awnings/folding-arm-awnings");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
+
   return (
     <motion.section
       ref={ref}
@@ -272,7 +287,7 @@ const FoldingArmAwningsPage = () => {
       />
 
       {/* ── HERO ── */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}>
           <img src={heroBanner} alt="Folding arm awnings Melbourne — premium retractable outdoor shading" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/20" />

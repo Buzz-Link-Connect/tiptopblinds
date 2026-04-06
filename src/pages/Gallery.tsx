@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo } , useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
@@ -23,6 +23,21 @@ const Gallery = () => {
     if (activeCategory === "All") return galleryImages;
     return galleryImages.filter(img => img.category === activeCategory);
   }, [activeCategory]);
+
+  useEffect(() => {
+    document.title = "Gallery | Window Furnishing Inspiration | Tip Top Blinds Melbourne";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', "Browse our gallery of blinds, curtains, shutters & awnings installations across Melbourne homes. Get inspired for your next project.");
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', "Gallery | Window Furnishing Inspiration | Tip Top Blinds Melbourne");
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', "Browse our gallery of blinds, curtains, shutters & awnings installations across Melbourne homes. Get inspired for your next project.");
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/gallery");
+    return () => {
+      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+    };
+  }, []);
 
   return (
     <Layout>
