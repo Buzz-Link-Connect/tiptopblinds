@@ -3,7 +3,13 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AwningsOfferPopup from "@/components/AwningsOfferPopup";
+import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
 import logo from "@/assets/logo.png";
+
+const announcements = [
+  { id: "zipscreen", text: "🔥 Save $1,000 on Zipscreen Blinds — Install Before Winter", popup: "zipscreen" as const },
+  { id: "motorised", text: "⚡ 40% Off Motorised Roller Blinds — Limited Time Only", popup: "motorised" as const },
+];
 
 // Navigation structure based on customer feedback
 const topNavLinks = [
@@ -70,9 +76,18 @@ const MegaMenuHeader = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileActiveCategory, setMobileActiveCategory] = useState<string | null>(null);
   const [showOfferPopup, setShowOfferPopup] = useState(false);
+  const [showMotorisedPopup, setShowMotorisedPopup] = useState(false);
+  const [announcementIndex, setAnnouncementIndex] = useState(0);
   const location = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAnnouncementIndex((i) => (i + 1) % announcements.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -119,18 +134,27 @@ const MegaMenuHeader = () => {
           : "bg-background/95 backdrop-blur-sm"
       }`}
     >
-      {/* Announcement Bar */}
-      <div className="bg-secondary text-foreground text-center py-2 px-4">
-        <button
-          onClick={() => setShowOfferPopup(true)}
-          className="text-xs sm:text-sm font-semibold uppercase tracking-wide hover:underline"
-        >
-          🔥 Save $1,000 on Zipscreen Blinds — Install Before Winter
-        </button>
+      {/* Rotating Announcement Bar */}
+      <div className="bg-secondary text-foreground text-center py-2 px-4 relative overflow-hidden h-9">
+        {announcements.map((ann, i) => (
+          <button
+            key={ann.id}
+            onClick={() => {
+              if (ann.popup === "zipscreen") setShowOfferPopup(true);
+              else setShowMotorisedPopup(true);
+            }}
+            className={`text-xs sm:text-sm font-semibold uppercase tracking-wide hover:underline absolute inset-0 flex items-center justify-center transition-all duration-500 ${
+              i === announcementIndex ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+            }`}
+          >
+            {ann.text}
+          </button>
+        ))}
       </div>
 
-      {/* Offer Popup triggered from announcement bar */}
+      {/* Offer Popups triggered from announcement bar */}
       <AwningsOfferPopup showOnLoad={false} externalOpen={showOfferPopup} onExternalOpenChange={setShowOfferPopup} />
+      <MotorisedBlindsOfferPopup showOnLoad={false} externalOpen={showMotorisedPopup} onExternalOpenChange={setShowMotorisedPopup} />
 
       {/* Top Row - Utility Navigation */}
       <div className="border-b border-border/50">
