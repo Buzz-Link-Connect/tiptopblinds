@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
+import AwningsOfferPopup from "@/components/AwningsOfferPopup";
 
 // Images
 import heroBannerImg from "@/assets/zipscreens/hero-banner.jpg";
@@ -947,6 +948,7 @@ const ZipScreensPage = () => {
         </div>
       </section>
       <CalendlyDialog />
+      <AwningsOfferPopup triggerDelay={3000} />
     </Layout>
   );
 };

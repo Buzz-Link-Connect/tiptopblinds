@@ -97,7 +97,7 @@ const AnimatedSection = ({
     );
   }
 
-
+import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
   return (
     <motion.section
       ref={ref}
@@ -562,6 +562,7 @@ const MotorisedRollerBlindsPage = () => {
         }}
       />
       <CalendlyDialog />
+      <MotorisedBlindsOfferPopup triggerDelay={3000} />
     </Layout>
   );
 };
