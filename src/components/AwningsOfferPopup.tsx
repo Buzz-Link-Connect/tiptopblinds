@@ -49,7 +49,7 @@ const STORAGE_KEY = "zipscreen_autumn_offer_popup_shown";
 
 // End of May 2026 (before winter)
 const getEndOfOffer = () => {
-  return new Date(2026, 3, 30, 23, 59, 59); // April 30, 2026
+  return new Date(2026, 4, 31, 23, 59, 59); // May 31, 2026
 };
 
 const calculateTimeLeft = () => {
