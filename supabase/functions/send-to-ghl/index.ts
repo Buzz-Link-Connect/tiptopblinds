@@ -31,6 +31,12 @@ const WEBHOOK_CONFIG: Record<string, { envVar: string; tags: string[]; leadSourc
     leadSource: "Exit Intent - Zipscreen Autumn Offer",
     method: "api",
   },
+  "motorised_blinds_offer": {
+    envVar: "GHL_WEBHOOK_URL",
+    tags: ["Motorised Blinds Offer", "Website Lead", "40% Off Promo"],
+    leadSource: "Motorised Roller Blinds - 40% Off Offer",
+    method: "api",
+  },
   "brochure": {
     envVar: "GHL_WEBHOOK_BROCHURE",
     tags: ["Brochure Download", "Website Lead"],
@@ -63,7 +69,7 @@ const LeadSchema = z.object({
   message: z.string().trim().max(1000, "Message too long").optional().or(z.literal("")),
   sourcePage: z.string().trim().max(500, "Source page too long").optional().or(z.literal("")),
   fileUrls: z.array(z.string().url()).max(10).optional(),
-  formType: z.enum(["awnings_offer", "zipscreen_offer", "exit_intent", "exit_intent_zipscreen", "brochure", "callback", "plans_upload", "default"]).optional(),
+  formType: z.enum(["awnings_offer", "zipscreen_offer", "exit_intent", "exit_intent_zipscreen", "motorised_blinds_offer", "brochure", "callback", "plans_upload", "default"]).optional(),
   // Honeypot fields - must be empty for legitimate submissions
   website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
   company: z.string().max(0, "Bot detected").optional().or(z.literal("")),
