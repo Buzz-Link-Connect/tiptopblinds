@@ -83,6 +83,12 @@ const MegaMenuHeader = () => {
   const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const interval = setInterval(() => {
+      setAnnouncementIndex((i) => (i + 1) % announcements.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
