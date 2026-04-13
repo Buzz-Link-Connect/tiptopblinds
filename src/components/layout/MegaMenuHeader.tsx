@@ -76,6 +76,8 @@ const MegaMenuHeader = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileActiveCategory, setMobileActiveCategory] = useState<string | null>(null);
   const [showOfferPopup, setShowOfferPopup] = useState(false);
+  const [showMotorisedPopup, setShowMotorisedPopup] = useState(false);
+  const [announcementIndex, setAnnouncementIndex] = useState(0);
   const location = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<number | null>(null);
