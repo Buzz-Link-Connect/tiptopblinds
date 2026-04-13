@@ -22,7 +22,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
-import promoImage from "@/assets/motorised-blinds-offer.jpg";
+import promoImage from "@/assets/motorised-blinds-offer.png";
 
 const leadSchema = z.object({
   name: z
