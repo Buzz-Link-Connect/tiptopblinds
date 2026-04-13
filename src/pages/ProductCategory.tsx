@@ -195,8 +195,8 @@ const ProductCategory = () => {
         </div>
       </section>
 
-      {/* Awnings Offer Popup - show immediately on awnings page, with delay on others */}
-      <AwningsOfferPopup triggerDelay={isAwningsPage ? 2000 : 5000} />
+
+
     </Layout>
   );
 };
