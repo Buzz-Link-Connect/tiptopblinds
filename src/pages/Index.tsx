@@ -9,7 +9,7 @@ import WhyChooseUs from "@/components/home/WhyChooseUs";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import RecentBlogPosts from "@/components/home/RecentBlogPosts";
 import CTASection from "@/components/home/CTASection";
-import AwningsOfferPopup from "@/components/AwningsOfferPopup";
+
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 
 const homepageJsonLd = {
@@ -124,7 +124,7 @@ const Index = () => {
       <TestimonialsSection />
       <RecentBlogPosts />
       <CTASection />
-      <AwningsOfferPopup />
+      
       <ExitIntentPopup />
     </Layout>
   );

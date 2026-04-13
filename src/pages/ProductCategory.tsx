@@ -4,7 +4,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import VideoPlaceholder from "@/components/VideoPlaceholder";
 import { getProductBySlug } from "@/data/products";
-import AwningsOfferPopup from "@/components/AwningsOfferPopup";
+
 
 // Product gallery images
 import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
