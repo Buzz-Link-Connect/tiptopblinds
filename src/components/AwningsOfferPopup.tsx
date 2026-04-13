@@ -49,7 +49,7 @@ const STORAGE_KEY = "zipscreen_autumn_offer_popup_shown";
 
 // End of May 2026 (before winter)
 const getEndOfOffer = () => {
-  return new Date(2026, 4, 31, 23, 59, 59); // May 31, 2026
+  return new Date(2026, 3, 30, 23, 59, 59); // April 30, 2026
 };
 
 const calculateTimeLeft = () => {
@@ -220,7 +220,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                     <div className="flex items-center justify-center gap-2 mb-1.5 md:mb-2">
                       <Clock className="w-3 h-3 md:w-3.5 md:h-3.5 text-primary" />
                       <span className="text-[9px] md:text-[10px] font-medium uppercase tracking-wider text-primary">
-                        Offer Ends 31 May
+                        Offer Ends 30 April
                       </span>
                     </div>
                     <div className="grid grid-cols-4 gap-1 md:gap-1.5 text-center">
@@ -316,7 +316,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                   </Form>
 
                   <p className="text-[8px] md:text-[9px] text-muted-foreground text-center mt-3">
-                    *Terms & conditions apply. Minimum 2 Zipscreen Blinds required. Offer ends 31 May 2026.
+                    *Terms & conditions apply. Minimum 2 Zipscreen Blinds required. Offer ends 30 April 2026.
                   </p>
                 </div>
               </div>
