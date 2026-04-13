@@ -8,6 +8,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
 
 // Images
 import heroConvenience from "@/assets/motorised-blinds/hero-convenience.jpg";
@@ -97,7 +98,7 @@ const AnimatedSection = ({
     );
   }
 
-import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
+
   return (
     <motion.section
       ref={ref}
