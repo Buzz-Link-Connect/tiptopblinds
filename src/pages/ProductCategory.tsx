@@ -4,7 +4,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import VideoPlaceholder from "@/components/VideoPlaceholder";
 import { getProductBySlug } from "@/data/products";
-import AwningsOfferPopup from "@/components/AwningsOfferPopup";
+
 
 // Product gallery images
 import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
@@ -195,8 +195,8 @@ const ProductCategory = () => {
         </div>
       </section>
 
-      {/* Awnings Offer Popup - show immediately on awnings page, with delay on others */}
-      <AwningsOfferPopup triggerDelay={isAwningsPage ? 2000 : 5000} />
+
+
     </Layout>
   );
 };
