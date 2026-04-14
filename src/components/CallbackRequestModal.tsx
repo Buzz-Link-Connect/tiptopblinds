@@ -87,6 +87,13 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
         console.error("GHL sync error:", ghlError);
       }
 
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'form_submission',
+        form_name: 'callback_request',
+        form_location: window.location.pathname,
+      });
+
       setIsSuccess(true);
       
       // Reset after showing success

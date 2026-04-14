@@ -152,6 +152,13 @@ const MotorisedBlindsOfferPopup = ({
         })
         .catch(console.error);
 
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'form_submission',
+        form_name: 'motorised_blinds_offer',
+        form_location: window.location.pathname,
+      });
+
       toast({
         title: "Thank you!",
         description: "We'll be in touch shortly about your motorised roller blinds quote.",

@@ -148,6 +148,13 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
         })
         .catch(console.error);
 
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'form_submission',
+        form_name: 'zipscreen_offer',
+        form_location: window.location.pathname,
+      });
+
       toast({
         title: "Thank you!",
         description: "We'll be in touch shortly about your Zipscreen Blinds quote.",

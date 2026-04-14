@@ -110,6 +110,13 @@ const ExitIntentPopup = () => {
         })
         .catch(console.error);
 
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'form_submission',
+        form_name: 'exit_intent_zipscreen',
+        form_location: window.location.pathname,
+      });
+
       toast({
         title: "Thank you!",
         description: "We'll be in touch shortly about your Zipscreen Blinds quote.",
