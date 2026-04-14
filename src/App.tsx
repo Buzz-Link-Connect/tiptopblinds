@@ -8,7 +8,25 @@ import AnimatedRoutes from "./components/AnimatedRoutes";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+const App = () => {
+  useEffect(() => {
+    const handleTelClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement).closest('a[href^="tel:"]');
+      if (anchor) {
+        const phoneNumber = (anchor as HTMLAnchorElement).href.replace('tel:', '');
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'phone_click',
+          phone_number: phoneNumber,
+          click_location: window.location.pathname,
+        });
+      }
+    };
+    document.addEventListener('click', handleTelClick);
+    return () => document.removeEventListener('click', handleTelClick);
+  }, []);
+
+  return (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
