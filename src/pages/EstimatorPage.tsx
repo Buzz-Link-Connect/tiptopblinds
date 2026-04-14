@@ -137,6 +137,13 @@ const EstimatorPage = () => {
         console.warn('Estimator line items insert failed:', lineItemsError);
       }
 
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'form_submission',
+        form_name: 'estimator_lead',
+        form_location: window.location.pathname,
+      });
+
       // Move to results step
       nextStep();
     } catch (error) {

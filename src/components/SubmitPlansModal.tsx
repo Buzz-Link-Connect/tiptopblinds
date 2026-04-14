@@ -134,6 +134,13 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
         console.error("CRM sync error:", error);
       }
 
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'form_submission',
+        form_name: 'submit_plans',
+        form_location: window.location.pathname,
+      });
+
       toast({
         title: "Plans submitted successfully!",
         description: `Your ${files.length} file(s) and details have been received. We'll be in touch within 24 hours.`,

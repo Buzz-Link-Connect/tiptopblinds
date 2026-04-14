@@ -87,6 +87,13 @@ const Contact = () => {
       // Simulate form submission (replace with real webhook later)
       await new Promise((resolve) => setTimeout(resolve, 500));
 
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'form_submission',
+        form_name: 'contact_enquiry',
+        form_location: window.location.pathname,
+      });
+
       toast({
         title: "Thank you for your enquiry!",
         description: files.length

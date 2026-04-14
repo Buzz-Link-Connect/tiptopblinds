@@ -114,6 +114,13 @@ const BrochureLeadCapture = ({
           console.error("GHL sync failed:", err);
         });
 
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'form_submission',
+        form_name: 'brochure_download',
+        form_location: window.location.pathname,
+      });
+
       // Success - trigger download
       toast({
         title: "Thank you!",

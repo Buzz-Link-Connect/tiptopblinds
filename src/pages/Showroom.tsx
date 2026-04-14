@@ -52,6 +52,13 @@ const Showroom = () => {
     e.preventDefault();
     setIsSubmitting(true);
     await new Promise(resolve => setTimeout(resolve, 1000));
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'form_submission',
+      form_name: 'showroom_booking',
+      form_location: window.location.pathname,
+    });
+
     toast({
       title: "Showroom visit booked!",
       description: "We'll confirm your appointment within 24 hours.",
