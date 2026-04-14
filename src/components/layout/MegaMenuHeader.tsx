@@ -29,7 +29,7 @@ const productMenuCategories = [
       { name: "Roller Blinds", slug: "blinds/roller-blinds" },
       { name: "Double Roller Blinds", slug: "blinds/double-roller-blinds" },
       
-      { name: "Blockout Roller Blinds", slug: "blinds/blockout-blinds" },
+      
       { name: "Roman Blinds", slug: "curtains/roman-blinds" },
       { name: "Skylight Blinds", slug: "blinds/skylight-blinds" },
     ],
