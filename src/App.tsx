@@ -31,8 +31,8 @@ const App = () => {
         });
       }
     };
-    document.addEventListener('click', handleTelClick);
-    return () => document.removeEventListener('click', handleTelClick);
+    document.addEventListener('click', handleLinkClick);
+    return () => document.removeEventListener('click', handleLinkClick);
   }, []);
 
   return (
