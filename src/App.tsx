@@ -10,14 +10,23 @@ const queryClient = new QueryClient();
 
 const App = () => {
   useEffect(() => {
-    const handleTelClick = (e: MouseEvent) => {
-      const anchor = (e.target as HTMLElement).closest('a[href^="tel:"]');
-      if (anchor) {
-        const phoneNumber = (anchor as HTMLAnchorElement).href.replace('tel:', '');
+    const handleLinkClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const telAnchor = target.closest('a[href^="tel:"]');
+      if (telAnchor) {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: 'phone_click',
-          phone_number: phoneNumber,
+          phone_number: (telAnchor as HTMLAnchorElement).href.replace('tel:', ''),
+          click_location: window.location.pathname,
+        });
+      }
+      const mailAnchor = target.closest('a[href^="mailto:"]');
+      if (mailAnchor) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'email_click',
+          email_address: (mailAnchor as HTMLAnchorElement).href.replace('mailto:', ''),
           click_location: window.location.pathname,
         });
       }
