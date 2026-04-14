@@ -24,21 +24,27 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4">
               <a
-                href="#"
+                href="https://www.facebook.com/tiptopblinds"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-primary-foreground/60 hover:text-accent transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="w-5 h-5" />
               </a>
               <a
-                href="#"
+                href="https://www.instagram.com/tiptopblinds"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-primary-foreground/60 hover:text-accent transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="w-5 h-5" />
               </a>
               <a
-                href="#"
+                href="https://au.linkedin.com/company/tiptop-blinds"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-primary-foreground/60 hover:text-accent transition-colors"
                 aria-label="LinkedIn"
               >
