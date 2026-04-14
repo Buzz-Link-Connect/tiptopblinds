@@ -30,6 +30,16 @@ const App = () => {
           click_location: window.location.pathname,
         });
       }
+      const anchor = target.closest('a') as HTMLAnchorElement | null;
+      if (anchor && anchor.href && anchor.hostname && anchor.hostname !== window.location.hostname && !anchor.href.startsWith('tel:') && !anchor.href.startsWith('mailto:')) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'outbound_click',
+          outbound_url: anchor.href,
+          outbound_text: anchor.textContent?.trim() || '',
+          click_location: window.location.pathname,
+        });
+      }
     };
     document.addEventListener('click', handleLinkClick);
     return () => document.removeEventListener('click', handleLinkClick);
