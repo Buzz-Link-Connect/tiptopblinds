@@ -13,7 +13,7 @@ const announcements = [
 
 // Navigation structure based on customer feedback
 const topNavLinks = [
-  { name: "Gallery", path: "/gallery" },
+  // { name: "Gallery", path: "/gallery" }, // Temporarily hidden until images are re-uploaded
   { name: "Projects", path: "/projects" },
   { name: "Service Areas", path: "/service-areas" },
   { name: "Testimonials", path: "/testimonials" },
