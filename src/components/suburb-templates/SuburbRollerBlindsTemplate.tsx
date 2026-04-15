@@ -662,7 +662,7 @@ const SuburbRollerBlindsTemplate = ({ suburb }: SuburbRollerBlindsTemplateProps)
                 "The bestseller – Linesque by Shaw",
               ]}
               downloadLabel="Download Linesque by Shaw Spec Sheet"
-              downloadUrl="https://shawblindfabrics.com/linesque-blackout"
+              downloadUrl="/brochure.pdf"
             />
             <Button asChild variant="premiumOutline">
               <Link to="/contact">
