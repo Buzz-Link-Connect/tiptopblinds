@@ -1,0 +1,1 @@
+CREATE POLICY "Temp anon upload gallery" ON storage.objects FOR INSERT WITH CHECK (bucket_id = 'gallery-images');
