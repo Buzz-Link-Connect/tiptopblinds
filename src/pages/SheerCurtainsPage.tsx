@@ -652,7 +652,7 @@ const SheerCurtainsPage = () => {
                 Because it's a natural fibre, linen costs more to produce than linen-look polyester or blended fabrics. We recommend pairing linen curtains with a motorised blockout roller blind or lining to protect them and extend their life, particularly on north- or west-facing windows in Melbourne where constant sun exposure can bleach the fabric.
               </p>
               <Button asChild variant="premiumOutline">
-                <Link to="/products/curtains">
+                <Link to="/products/curtains/sheer-curtains">
                   View All Curtain Options
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
@@ -845,7 +845,7 @@ const SheerCurtainsPage = () => {
           ))}
         </div>
         <Button asChild variant="premium">
-          <Link to="/products/curtains">
+          <Link to="/products/curtains/sheer-curtains">
             Discuss Your Style Options
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
@@ -1013,7 +1013,7 @@ const SheerCurtainsPage = () => {
           At Tiptop Blinds, you can choose from single or double decorative curtain rods, so it's easy to layer sheer curtains with blockouts. The Vanda range of decorative rods, known for their quality and design, is on display in our Clayton showroom.
         </p>
         <Button asChild variant="premium">
-          <Link to="/products/curtains">View All Curtains <ArrowRight className="w-4 h-4 ml-2" /></Link>
+          <Link to="/products/curtains/sheer-curtains">View All Curtains <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
       </AnimatedSection>
 
@@ -1176,7 +1176,7 @@ const SheerCurtainsPage = () => {
           Black is also available for motorised curtain tracks, offering both function and style without compromise. In the right setting, simply choosing a black curtain track over a white one can elevate the entire room — introducing a high-end, designer aesthetic that feels intentional, tailored, and remarkably refined.
         </p>
         <Button asChild variant="premiumOutline">
-          <Link to="/products/curtains">Explore Track Options <ArrowRight className="w-4 h-4 ml-2" /></Link>
+          <Link to="/products/curtains/sheer-curtains">Explore Track Options <ArrowRight className="w-4 h-4 ml-2" /></Link>
         </Button>
       </AnimatedSection>
 

@@ -661,7 +661,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           Because it's a natural fibre, linen costs more than linen-look polyester. We recommend pairing linen curtains with a motorised blockout roller blind to protect them and extend their life, particularly on north- or west-facing windows in {suburb.name}.
         </p>
         <Button asChild variant="premiumOutline">
-          <Link to="/products/curtains">
+          <Link to="/products/curtains/sheer-curtains">
             View All Curtain Options
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
