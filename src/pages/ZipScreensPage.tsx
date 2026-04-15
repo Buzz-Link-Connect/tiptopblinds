@@ -692,7 +692,7 @@ const ZipScreensPage = () => {
             className="w-full h-full object-cover"
             src="/videos/zipscreen-action.mp4"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/70 via-50% to-foreground/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/95 via-foreground/80 via-40% to-foreground/20" />
         </div>
 
         {/* Content */}
