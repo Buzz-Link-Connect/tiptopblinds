@@ -428,7 +428,7 @@ const FoldingArmAwningsPage = () => {
         ]} />
         <div className="mt-6">
           <Button asChild variant="premiumOutline" size="lg">
-            <a href="https://www.shadesystems.com.au/wp-content/uploads/2026/02/Feng_FAA.pdf" target="_blank" rel="noopener noreferrer">
+            <a href="/downloads/feng-folding-arm-awning-specs.pdf" target="_blank" rel="noopener noreferrer" download>
               <Download className="mr-2 h-4 w-4" /> Download FENG Specifications
             </a>
           </Button>
@@ -491,7 +491,7 @@ const FoldingArmAwningsPage = () => {
         ]} />
         <div className="mt-6">
           <Button asChild variant="premiumOutline" size="lg">
-            <a href="https://au.shadelab.com/prodotto/shan/" target="_blank" rel="noopener noreferrer">
+            <a href="/downloads/shan-folding-arm-awning-specs.pdf" target="_blank" rel="noopener noreferrer" download>
               <Download className="mr-2 h-4 w-4" /> Download SHAN Specifications
             </a>
           </Button>
@@ -551,7 +551,7 @@ const FoldingArmAwningsPage = () => {
         ]} />
         <div className="mt-6">
           <Button asChild variant="premiumOutline" size="lg">
-            <a href="https://www.shadesystems.com.au/wp-content/uploads/2026/02/Edge_FAA-1.pdf" target="_blank" rel="noopener noreferrer">
+            <a href="/downloads/edge-folding-arm-awning-specs.pdf" target="_blank" rel="noopener noreferrer" download>
               <Download className="mr-2 h-4 w-4" /> Download EDGE Specifications
             </a>
           </Button>
