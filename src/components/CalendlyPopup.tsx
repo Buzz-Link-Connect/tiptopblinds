@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Dialog,
   DialogContent,
@@ -17,12 +18,23 @@ const CalendlyPopup = ({ open, onOpenChange }: CalendlyPopupProps) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl w-[95vw] h-[85vh] sm:h-[80vh] p-0 overflow-hidden rounded-lg [&>button]:top-2 [&>button]:right-2 [&>button]:z-10 [&>button]:bg-background/80 [&>button]:rounded-full [&>button]:p-1.5">
         <DialogTitle className="sr-only">Book a Showroom Visit</DialogTitle>
-        <iframe
-          src={CALENDLY_URL}
-          title="Book a Showroom Visit"
-          className="w-full h-full border-0"
-          loading="lazy"
-        />
+        <div className="flex flex-col h-full">
+          <iframe
+            src={CALENDLY_URL}
+            title="Book a Showroom Visit"
+            className="w-full flex-1 border-0"
+            loading="lazy"
+          />
+          <div className="px-4 py-3 border-t border-border bg-secondary/30 text-center">
+            <Link
+              to="/showroom"
+              onClick={() => onOpenChange(false)}
+              className="text-sm tracking-wider uppercase text-foreground/70 hover:text-accent transition-colors duration-300"
+            >
+              Explore Our Showroom →
+            </Link>
+          </div>
+        </div>
       </DialogContent>
     </Dialog>
   );
