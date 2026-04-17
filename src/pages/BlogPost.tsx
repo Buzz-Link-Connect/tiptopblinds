@@ -187,11 +187,20 @@ const BlogPost = () => {
           <div className="max-w-3xl mx-auto">
             {/* Featured Image */}
             <div className="aspect-video bg-muted rounded-sm overflow-hidden mb-12">
-              <img 
-                src={post.image} 
-                alt={post.title}
-                className="w-full h-full object-cover"
-              />
+              <picture>
+                {post.image.startsWith('/blog/') && post.image.endsWith('.jpg') && (
+                  <source srcSet={post.image.replace(/\.jpg$/, '.webp')} type="image/webp" />
+                )}
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  width={1600}
+                  height={900}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              </picture>
             </div>
 
             {/* Content */}
