@@ -1,15 +1,49 @@
 import { useState, useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
+import type { ResponsivePicture } from "@/components/ResponsiveImage";
 
 interface LazyImageProps {
-  src: string;
+  /**
+   * Either a string URL (public path, vite-bundled import, or external URL)
+   * OR a `vite-imagetools` Picture object from `import x from './x.jpg?responsive'`.
+   */
+  src: string | ResponsivePicture;
   alt: string;
   className?: string;
   placeholderClassName?: string;
   onClick?: () => void;
+  /** Sizes attribute for the responsive `<source>`. Defaults to '100vw'. */
+  sizes?: string;
+  /**
+   * Width breakpoints used to construct a srcSet for `/public` images that
+   * have pre-generated `-Nw.webp` siblings. Defaults to [640, 1024, 1600].
+   */
+  widths?: number[];
 }
 
-const LazyImage = ({ src, alt, className, placeholderClassName, onClick }: LazyImageProps) => {
+const DEFAULT_WIDTHS = [640, 1024, 1600];
+
+/**
+ * Build a WebP srcSet for a `/public` image whose responsive WebP siblings have
+ * been pre-generated as `<basename>-<width>w.webp` (see scripts/build-blog-webp).
+ * Returns null when the URL doesn't qualify (external, data:, no extension).
+ */
+const buildPublicWebpSrcSet = (src: string, widths: number[]): string | null => {
+  if (!src.startsWith("/")) return null;
+  if (!/\.(jpe?g|png|webp)$/i.test(src)) return null;
+  const base = src.replace(/\.(jpe?g|png|webp)$/i, "");
+  return widths.map((w) => `${base}-${w}w.webp ${w}w`).join(", ");
+};
+
+const LazyImage = ({
+  src,
+  alt,
+  className,
+  placeholderClassName,
+  onClick,
+  sizes = "100vw",
+  widths = DEFAULT_WIDTHS,
+}: LazyImageProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -36,8 +70,19 @@ const LazyImage = ({ src, alt, className, placeholderClassName, onClick }: LazyI
     return () => observer.disconnect();
   }, []);
 
+  // Resolve src into either a Picture object or a plain URL.
+  const isPicture = typeof src !== "string";
+  const fallbackSrc = isPicture ? src.img.src : src;
+  const pictureSources = isPicture ? Object.entries(src.sources) : null;
+  const publicWebpSrcSet =
+    !isPicture && typeof src === "string" ? buildPublicWebpSrcSet(src, widths) : null;
+
   return (
-    <div ref={imgRef} className={cn("relative overflow-hidden", placeholderClassName)} onClick={onClick}>
+    <div
+      ref={imgRef}
+      className={cn("relative overflow-hidden", placeholderClassName)}
+      onClick={onClick}
+    >
       {/* Elegant shimmer placeholder */}
       <div
         className={cn(
@@ -45,21 +90,30 @@ const LazyImage = ({ src, alt, className, placeholderClassName, onClick }: LazyI
           isLoaded || hasError ? "opacity-0 pointer-events-none" : "opacity-100 animate-shimmer"
         )}
       />
-      
+
       {/* Actual image - only loads when in view */}
       {isInView && (
-        <img
-          src={src}
-          alt={alt}
-          className={cn(
-            "block transition-opacity duration-700 ease-out",
-            isLoaded ? "opacity-100 animate-ken-burns" : "opacity-0 scale-[1.12]",
-            className
+        <picture>
+          {pictureSources?.map(([type, srcSet]) => (
+            <source key={type} type={`image/${type}`} sizes={sizes} srcSet={srcSet} />
+          ))}
+          {publicWebpSrcSet && (
+            <source type="image/webp" sizes={sizes} srcSet={publicWebpSrcSet} />
           )}
-          onLoad={() => setIsLoaded(true)}
-          onError={() => setHasError(true)}
-          loading="lazy"
-        />
+          <img
+            src={fallbackSrc}
+            alt={alt}
+            className={cn(
+              "block transition-opacity duration-700 ease-out",
+              isLoaded ? "opacity-100 animate-ken-burns" : "opacity-0 scale-[1.12]",
+              className
+            )}
+            onLoad={() => setIsLoaded(true)}
+            onError={() => setHasError(true)}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       )}
     </div>
   );
