@@ -97,11 +97,12 @@ const Gallery = () => {
                 onClick={() => setSelectedImage(index)}
                 className="group relative aspect-[4/3] overflow-hidden rounded-sm cursor-pointer bg-muted"
               >
-                <img
+                <LazyImage
                   src={image.src}
                   alt={image.alt}
-                  loading="lazy"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  placeholderClassName="absolute inset-0 w-full h-full"
                 />
                 <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors duration-300" />
                 <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
