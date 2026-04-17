@@ -8,15 +8,17 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 
 // Product images for detail pages
-import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
-import venetianBlindsImg from "@/assets/products/venetian-blinds.jpg";
-import romanBlindsImg from "@/assets/products/roman-blinds.jpg";
-import sheerCurtainsImg from "@/assets/products/sheer-curtains.jpg";
-import plantationShuttersImg from "@/assets/products/plantation-shutters.jpg";
-import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg";
+import rollerBlindsImg from "@/assets/products/roller-blinds.jpg?responsive";
+import venetianBlindsImg from "@/assets/products/venetian-blinds.jpg?responsive";
+import romanBlindsImg from "@/assets/products/roman-blinds.jpg?responsive";
+import sheerCurtainsImg from "@/assets/products/sheer-curtains.jpg?responsive";
+import plantationShuttersImg from "@/assets/products/plantation-shutters.jpg?responsive";
+import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg?responsive";
+import LazyImage from "@/components/LazyImage";
+import type { ResponsivePicture } from "@/components/ResponsiveImage";
 
 // Map sub-products to their specific images
-const subProductImages: Record<string, string> = {
+const subProductImages: Record<string, ResponsivePicture> = {
   // Blinds
   "roller-blinds": rollerBlindsImg,
   "venetian-blinds": venetianBlindsImg,
