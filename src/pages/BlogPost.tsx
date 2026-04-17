@@ -173,10 +173,19 @@ const BlogPost = () => {
                 // Image: ![alt](url)
                 const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
                 if (imgMatch) {
+                  const alt = imgMatch[1] || post.title;
                   return (
-                    <div key={index} className="my-8 rounded-sm overflow-hidden">
-                      <img src={imgMatch[2]} alt={imgMatch[1]} className="w-full h-auto object-cover rounded-sm" loading="lazy" />
-                    </div>
+                    <figure key={index} className="my-6 md:my-10 rounded-sm overflow-hidden bg-muted">
+                      <img
+                        src={imgMatch[2]}
+                        alt={alt}
+                        width={1600}
+                        height={1067}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-auto max-h-[80vh] object-contain md:object-cover rounded-sm"
+                      />
+                    </figure>
                   );
                 }
 
@@ -188,11 +197,11 @@ const BlogPost = () => {
                   return (
                     <div
                       key={index}
-                      className={`my-8 mx-auto rounded-sm overflow-hidden bg-black ${isShort ? "max-w-[360px] aspect-[9/16]" : "w-full aspect-video"}`}
+                      className={`my-8 mx-auto rounded-sm overflow-hidden bg-black ${isShort ? "max-w-[280px] sm:max-w-[320px] aspect-[9/16]" : "w-full aspect-video"}`}
                     >
                       <iframe
                         src={`https://www.youtube.com/embed/${videoId}`}
-                        title="YouTube video"
+                        title={`${post.title} – video`}
                         loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
