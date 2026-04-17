@@ -60,6 +60,8 @@ const ProductDetail = () => {
   }
 
   const productImage = subProductImages[subProduct.slug] || categoryData.image;
+  const productImageSrc =
+    typeof productImage === "string" ? productImage : productImage.img.src;
   const testimonials = getFeaturedTestimonials(category);
 
   return (
@@ -68,7 +70,7 @@ const ProductDetail = () => {
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="absolute inset-0">
           <img
-            src={productImage}
+            src={productImageSrc}
             alt={subProduct.name}
             className="w-full h-full object-cover"
           />
@@ -106,10 +108,12 @@ const ProductDetail = () => {
 
               {/* Product Image */}
               <div className="mb-12 rounded-sm overflow-hidden">
-                <img
+                <LazyImage
                   src={productImage}
                   alt={subProduct.name}
                   className="w-full aspect-video object-cover"
+                  placeholderClassName="w-full aspect-video"
+                  sizes="(min-width: 1024px) 66vw, 100vw"
                 />
               </div>
               
