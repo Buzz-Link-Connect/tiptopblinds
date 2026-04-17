@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import heroMobileImg from "@/assets/hero-mobile.jpg";
+import heroMobilePicture from "@/assets/hero-mobile.jpg?responsive";
+import ResponsiveImage from "@/components/ResponsiveImage";
 
 const HeroSection = () => {
   const heroRef = useRef(null);
@@ -23,13 +24,14 @@ const HeroSection = () => {
         style={{ scale: heroScale }}
       >
         {isMobile ? (
-          <>
-            <img
-              src={heroMobileImg}
-              alt="Tip Top Blinds Melbourne"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          </>
+          <ResponsiveImage
+            picture={heroMobilePicture}
+            alt="Tip Top Blinds Melbourne"
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
         ) : (
           <video
             autoPlay

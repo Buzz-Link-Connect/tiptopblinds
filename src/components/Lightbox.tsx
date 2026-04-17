@@ -111,11 +111,27 @@ const Lightbox = ({ images, currentIndex, onClose, onNavigate }: LightboxProps) 
           className="relative max-w-[90vw] max-h-[85vh] flex flex-col items-center"
           onClick={(e) => e.stopPropagation()}
         >
-          <img
-            src={currentImage.src}
-            alt={currentImage.alt}
-            className="max-w-full max-h-[75vh] object-contain rounded-sm"
-          />
+          <picture>
+            {currentImage.src.startsWith("/") &&
+              /\.(jpe?g|png|webp)$/i.test(currentImage.src) && (
+                <source
+                  type="image/webp"
+                  sizes="90vw"
+                  srcSet={[640, 1024, 1600]
+                    .map((w) => {
+                      const base = currentImage.src.replace(/\.(jpe?g|png|webp)$/i, "");
+                      return `${base}-${w}w.webp ${w}w`;
+                    })
+                    .join(", ")}
+                />
+              )}
+            <img
+              src={currentImage.src}
+              alt={currentImage.alt}
+              className="max-w-full max-h-[75vh] object-contain rounded-sm"
+              decoding="async"
+            />
+          </picture>
           
           {/* Caption */}
           <div className="mt-4 text-center">
