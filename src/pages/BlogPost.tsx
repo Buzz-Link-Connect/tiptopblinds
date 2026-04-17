@@ -204,17 +204,24 @@ const BlogPost = () => {
                 const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
                 if (imgMatch) {
                   const alt = imgMatch[1] || post.title;
+                  const src = imgMatch[2];
+                  const webpSrc = src.startsWith('/blog/') && src.endsWith('.jpg')
+                    ? src.replace(/\.jpg$/, '.webp')
+                    : null;
                   return (
                     <figure key={index} className="my-6 md:my-10 rounded-sm overflow-hidden bg-muted">
-                      <img
-                        src={imgMatch[2]}
-                        alt={alt}
-                        width={1600}
-                        height={1067}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-auto max-h-[80vh] object-contain md:object-cover rounded-sm"
-                      />
+                      <picture>
+                        {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+                        <img
+                          src={src}
+                          alt={alt}
+                          width={1600}
+                          height={1067}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-auto max-h-[80vh] object-contain md:object-cover rounded-sm"
+                        />
+                      </picture>
                     </figure>
                   );
                 }
