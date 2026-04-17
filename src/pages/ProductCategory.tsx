@@ -3,18 +3,20 @@ import { ArrowRight, Check } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import VideoPlaceholder from "@/components/VideoPlaceholder";
+import LazyImage from "@/components/LazyImage";
+import type { ResponsivePicture } from "@/components/ResponsiveImage";
 import { getProductBySlug } from "@/data/products";
 
 
 // Product gallery images
-import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
-import venetianBlindsImg from "@/assets/products/venetian-blinds.jpg";
-import romanBlindsImg from "@/assets/products/roman-blinds.jpg";
-import sheerCurtainsImg from "@/assets/products/sheer-curtains.jpg";
-import plantationShuttersImg from "@/assets/products/plantation-shutters.jpg";
-import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg";
+import rollerBlindsImg from "@/assets/products/roller-blinds.jpg?responsive";
+import venetianBlindsImg from "@/assets/products/venetian-blinds.jpg?responsive";
+import romanBlindsImg from "@/assets/products/roman-blinds.jpg?responsive";
+import sheerCurtainsImg from "@/assets/products/sheer-curtains.jpg?responsive";
+import plantationShuttersImg from "@/assets/products/plantation-shutters.jpg?responsive";
+import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg?responsive";
 
-const productGalleryImages: Record<string, string[]> = {
+const productGalleryImages: Record<string, ResponsivePicture[]> = {
   blinds: [rollerBlindsImg, venetianBlindsImg, romanBlindsImg],
   curtains: [sheerCurtainsImg, romanBlindsImg, rollerBlindsImg],
   shutters: [plantationShuttersImg, venetianBlindsImg, sheerCurtainsImg],
@@ -165,10 +167,12 @@ const ProductCategory = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {galleryImages.map((image, index) => (
                 <div key={index} className="aspect-[4/3] overflow-hidden rounded-sm">
-                  <img
+                  <LazyImage
                     src={image}
                     alt={`${product.name} installation example ${index + 1}`}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                    placeholderClassName="w-full h-full"
+                    sizes="(min-width: 768px) 33vw, 100vw"
                   />
                 </div>
               ))}

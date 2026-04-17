@@ -11,7 +11,7 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import SuburbLinksSection from "@/components/SuburbLinksSection";
 
 // Images
-import heroBanner from "@/assets/shutters/hero-banner.jpg";
+import heroBanner from "@/assets/shutters/hero-banner.jpg?responsive";
 import bathroom1 from "@/assets/shutters/bathroom-1.jpg";
 import bathroom2 from "@/assets/shutters/bathroom-2.jpg";
 import colourOptions1 from "@/assets/shutters/colour-options-1.jpg";
@@ -277,7 +277,12 @@ const ShuttersPage = () => {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img src={heroBanner} alt="Premium plantation shutters in a modern Melbourne bathroom" className="w-full h-full object-cover" />
+          <picture className="block w-full h-full">
+            {Object.entries(heroBanner.sources).map(([type, srcSet]) => (
+              <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
+            ))}
+            <img src={heroBanner.img.src} width={heroBanner.img.w} height={heroBanner.img.h} alt="Premium plantation shutters in a modern Melbourne bathroom" className="w-full h-full object-cover" fetchPriority="high" />
+          </picture>
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
@@ -294,7 +299,7 @@ const ShuttersPage = () => {
 
       {/* ── BLOCK 1: LIGHT & PRIVACY ── */}
       <AnimatedSection
-        imageUrl={heroBanner}
+        imageUrl={heroBanner.img.src}
         imagePosition="left"
         caption="Plantation Shutters • Melbourne Residence"
       >

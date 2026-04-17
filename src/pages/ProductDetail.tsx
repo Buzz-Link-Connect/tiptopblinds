@@ -8,15 +8,17 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 
 // Product images for detail pages
-import rollerBlindsImg from "@/assets/products/roller-blinds.jpg";
-import venetianBlindsImg from "@/assets/products/venetian-blinds.jpg";
-import romanBlindsImg from "@/assets/products/roman-blinds.jpg";
-import sheerCurtainsImg from "@/assets/products/sheer-curtains.jpg";
-import plantationShuttersImg from "@/assets/products/plantation-shutters.jpg";
-import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg";
+import rollerBlindsImg from "@/assets/products/roller-blinds.jpg?responsive";
+import venetianBlindsImg from "@/assets/products/venetian-blinds.jpg?responsive";
+import romanBlindsImg from "@/assets/products/roman-blinds.jpg?responsive";
+import sheerCurtainsImg from "@/assets/products/sheer-curtains.jpg?responsive";
+import plantationShuttersImg from "@/assets/products/plantation-shutters.jpg?responsive";
+import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg?responsive";
+import LazyImage from "@/components/LazyImage";
+import type { ResponsivePicture } from "@/components/ResponsiveImage";
 
 // Map sub-products to their specific images
-const subProductImages: Record<string, string> = {
+const subProductImages: Record<string, ResponsivePicture> = {
   // Blinds
   "roller-blinds": rollerBlindsImg,
   "venetian-blinds": venetianBlindsImg,
@@ -58,6 +60,8 @@ const ProductDetail = () => {
   }
 
   const productImage = subProductImages[subProduct.slug] || categoryData.image;
+  const productImageSrc =
+    typeof productImage === "string" ? productImage : productImage.img.src;
   const testimonials = getFeaturedTestimonials(category);
 
   return (
@@ -66,7 +70,7 @@ const ProductDetail = () => {
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="absolute inset-0">
           <img
-            src={productImage}
+            src={productImageSrc}
             alt={subProduct.name}
             className="w-full h-full object-cover"
           />
@@ -104,10 +108,12 @@ const ProductDetail = () => {
 
               {/* Product Image */}
               <div className="mb-12 rounded-sm overflow-hidden">
-                <img
+                <LazyImage
                   src={productImage}
                   alt={subProduct.name}
                   className="w-full aspect-video object-cover"
+                  placeholderClassName="w-full aspect-video"
+                  sizes="(min-width: 1024px) 66vw, 100vw"
                 />
               </div>
               

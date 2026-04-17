@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { MapPin, Home, FileText } from "lucide-react";
-import showroomImage from "@/assets/showroom-hero.jpg";
+import showroomImage from "@/assets/showroom-hero.jpg?responsive";
 import { useCalendly } from "@/components/CalendlyPopup";
 import { useSubmitPlans } from "@/components/SubmitPlansModal";
 
@@ -66,15 +66,26 @@ const ShowroomSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <motion.img
-            src={showroomImage}
-            alt="Tip Top Blinds designer showroom in Clayton"
-            className="w-full h-full object-cover"
+          <motion.picture
             initial={{ scale: 1.15 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.8, ease: [0.25, 0.1, 0.25, 1] }}
-          />
+            className="block w-full h-full"
+          >
+            {Object.entries(showroomImage.sources).map(([type, srcSet]) => (
+              <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
+            ))}
+            <img
+              src={showroomImage.img.src}
+              width={showroomImage.img.w}
+              height={showroomImage.img.h}
+              alt="Tip Top Blinds designer showroom in Clayton"
+              className="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          </motion.picture>
           <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--charcoal))/0.3] via-transparent to-transparent" />
           <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6">
             <span className="text-white/70 text-xs md:text-sm tracking-wider uppercase drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">

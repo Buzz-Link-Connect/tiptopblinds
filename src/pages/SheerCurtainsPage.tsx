@@ -12,7 +12,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import SuburbLinksSection from "@/components/SuburbLinksSection";
-import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
+import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg?responsive";
 import sheerCurtainsWhite from "@/assets/sheer-curtains-white.png";
 import showroomHero from "@/assets/showroom-hero.jpg";
 import linenSheers from "@/assets/linen-sheers.jpeg";
@@ -504,11 +504,19 @@ const SheerCurtainsPage = () => {
           transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}
           style={{ scale: heroScale }}
         >
-          <img 
-            src={heroBanner} 
-            alt="Elegant sheer curtains in a modern Australian home" 
-            className="w-full h-full object-cover"
-          />
+          <picture className="block w-full h-full">
+            {Object.entries(heroBanner.sources).map(([type, srcSet]) => (
+              <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
+            ))}
+            <img
+              src={heroBanner.img.src}
+              width={heroBanner.img.w}
+              height={heroBanner.img.h}
+              alt="Elegant sheer curtains in a modern Australian home"
+              className="w-full h-full object-cover"
+              fetchPriority="high"
+            />
+          </picture>
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         
