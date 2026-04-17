@@ -116,7 +116,7 @@ Visit our Clayton showroom to explore our full range of durable roller blind fab
     updatedAt: "2025-12-15",
     category: "Product Insights",
     tags: ["roller blinds", "durable fabrics", "materials", "maintenance"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/variety-of-durable-roller-blind-fabrics-displayed-in-a-modern-interior-emphasizing-texture-and-color-b06cb2d9-3372-4e7c-88b9-2a4860fe1b13.jpg",
+    image: imgRollerBlindsHero,
     readTime: 10,
     faqs: [
       {
@@ -195,7 +195,7 @@ Book a free consultation to receive a tailored quote for your Melbourne home.
     updatedAt: "2025-12-10",
     category: "Buying Guides",
     tags: ["blockout blinds", "roller blinds", "melbourne", "light control", "energy efficiency"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/modern-living-room-with-blockout-roller-blinds-showcasing-light-control-and-stylish-decor-5284de9f-b862-417e-9226-5a1927f6947d.jpg",
+    image: imgBlockoutRoller,
     readTime: 9,
     faqs: [
       {
@@ -276,7 +276,7 @@ Installation follows a sequence of site survey, measurement, ordering, mounting,
     updatedAt: "2025-12-05",
     category: "Technology",
     tags: ["motorised blinds", "smart home", "automation", "energy efficiency"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/modern-living-room-with-motorized-roller-blinds-showcasing-natural-light-and-stylish-decor-fde618f5-11e1-4fc8-be85-bed8845e21f9.jpg",
+    image: imgMotorisedRoller,
     readTime: 10,
     faqs: [
       {
@@ -353,7 +353,7 @@ Visit our Clayton showroom to explore our full range of sheer roller blinds.
     updatedAt: "2025-12-01",
     category: "Product Insights",
     tags: ["sheer blinds", "roller blinds", "light control", "UV protection"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2025/12/sheer-roller-blinds-in-a-bright-living-room-showcasing-light-diffusion-and-modern-decor-dece2572-90d9-4376-9504-a176edeeb709.jpg",
+    image: imgSheerRoller,
     readTime: 10,
     faqs: [
       {
@@ -428,7 +428,7 @@ Come check out our range at the Tiptop Blinds Clayton showroom or call us to boo
     updatedAt: "2025-01-20",
     category: "Outdoor Living",
     tags: ["awnings", "pergola blinds", "outdoor living", "melbourne"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2025/01/Patio-Awnings.jpg",
+    image: imgFoldingArmAwning,
     readTime: 5,
     faqs: [
       {
@@ -485,7 +485,7 @@ Explore Tip Top Blinds' range of premium outdoor window awnings Melbourne reside
     updatedAt: "2025-01-15",
     category: "Outdoor Living",
     tags: ["awnings", "outdoor", "melbourne", "energy efficiency", "UV protection"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2025/01/outside-window-awnings-melbourne.png",
+    image: imgWindowAwning,
     readTime: 4,
   },
   {
@@ -534,7 +534,7 @@ Explore our collection at Tiptop Blinds to find the perfect match for your space
     updatedAt: "2024-12-18",
     category: "Product Insights",
     tags: ["translucent blinds", "light filtering", "privacy", "energy efficiency"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/12/blockout-slide-img.jpg",
+    image: imgBlockoutRollerBerwick,
     readTime: 5,
   },
   {
@@ -715,7 +715,7 @@ Yes, no matter the thickness and opacity of the sheer curtain fabric, they provi
     updatedAt: "2024-10-15",
     category: "Design Inspiration",
     tags: ["roller blinds", "sheer curtains", "layering", "interior design", "motorisation", "blockout blinds", "window treatments", "Melbourne"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/10/TipTopBlinds-49-1-2a-1.jpg",
+    image: imgDuoComboSheers,
     readTime: 15,
     faqs: [
       {
@@ -776,7 +776,7 @@ Visit our state-of-the-art showroom to explore our full range of external blinds
     updatedAt: "2024-09-25",
     category: "Outdoor Living",
     tags: ["outdoor awnings", "alfresco", "zip screens", "folding arm awnings", "external venetians"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/09/TipTopBlinds-7-1.jpg",
+    image: imgAwningsHero,
     readTime: 6,
   },
   {
@@ -811,7 +811,7 @@ Visit our Clayton showroom to find the perfect solution for your outdoor space.
     updatedAt: "2024-09-20",
     category: "Outdoor Living",
     tags: ["awnings", "folding arm awnings", "zip screens", "retractable roof", "outdoor living"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/09/external-collections-large-windows-tiptop-blinds-melbourne.jpg",
+    image: imgZipscreenAwning,
     readTime: 5,
   },
   {
@@ -852,7 +852,7 @@ Visit our Clayton showroom to explore our extensive range of sheer and light-fil
     updatedAt: "2024-09-18",
     category: "Design Inspiration",
     tags: ["sheer blinds", "natural light", "privacy", "light filtering"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/09/595-Wellington-012-2b-1-scaled.jpg",
+    image: imgSheerCurtainsHero,
     readTime: 4,
   },
   {
@@ -895,7 +895,7 @@ Visit our state-of-the-art showroom in Clayton to explore our blackout solutions
     updatedAt: "2024-09-15",
     category: "Buying Guides",
     tags: ["blackout blinds", "sleep", "privacy", "energy efficiency", "UV protection"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/09/431055_52_Ercildoune_Street_171-scaled.jpg",
+    image: imgBlockoutRoller,
     readTime: 5,
     faqs: [
       {
@@ -948,7 +948,7 @@ Visit Tiptop Blinds for the ultimate window furnishing solutions and transform y
     updatedAt: "2024-09-12",
     category: "Energy Efficiency",
     tags: ["energy saving", "insulation", "thermal curtains", "heat retention", "window treatments"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/09/window-treatment-melbourne.png",
+    image: imgDoubleCurtains,
     readTime: 5,
     faqs: [
       {
@@ -1014,7 +1014,7 @@ Book a free measure and quote today to explore our wide range of thermal insulat
     updatedAt: "2024-09-10",
     category: "Energy Efficiency",
     tags: ["thermal insulation", "energy efficiency", "blinds", "curtains", "motorisation"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/09/TipTopBlinds-7-scaled.jpg",
+    image: imgBlockoutCurtains,
     readTime: 6,
   },
   {
@@ -1075,7 +1075,7 @@ Visit our Tiptop Blinds Clayton showroom for inspiration and expert guidance.
     updatedAt: "2024-05-25",
     category: "Design Inspiration",
     tags: ["window trends", "2025 trends", "curtains", "sheer curtains", "roller blinds", "shutters"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/05/52A-Molesworth-107-1.jpg",
+    image: imgSheerMolesworth,
     readTime: 10,
   },
   {
@@ -1129,7 +1129,7 @@ Book a consultation or visit our showroom to explore the range of motorised solu
     updatedAt: "2024-05-20",
     category: "Technology",
     tags: ["motorised blinds", "smart home", "automation", "Alexa", "Google Home"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/05/Toi.jpg",
+    image: imgMotorisedAutomated,
     readTime: 6,
     faqs: [
       {
@@ -1185,7 +1185,7 @@ Contact us to explore how we can bring the Alfresco zip screen revolution to you
     updatedAt: "2024-05-15",
     category: "Outdoor Living",
     tags: ["zip screens", "alfresco", "outdoor living", "winter dining", "melbourne"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/05/TipTopBlinds-50.jpg",
+    image: imgZipscreenHero,
     readTime: 5,
     faqs: [
       {
@@ -1238,7 +1238,7 @@ Our design experts provide personalised consultations to guide you towards the p
     updatedAt: "2024-05-10",
     category: "Design Inspiration",
     tags: ["light control", "interior design", "window treatments", "melbourne"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2024/05/11-Ercildoune-004-2-scaled.jpg",
+    image: imgSheerErcildoune,
     readTime: 6,
   },
   {
@@ -1252,25 +1252,25 @@ Window furnishings play an important role in setting the tone and mood of any ro
 
 ## Double Roller Blinds
 
-![Double roller blinds in a modern bedroom](https://tiptopblinds.com.au/wp-content/uploads/2023/01/privacy-room-darkening-what-are-the-popular-options-tiptop-blinds-melbourne-3.jpg)
+![Double roller blinds in a modern bedroom](${imgDoubleRoller})
 
 Tiptop Blinds offers a range of options for customers renovating or building new homes and for architects and interior designers specifying window furnishings for their clients. One of the most cost-effective and popular options available is the double roller blind. Double roller blinds are two blinds on one bracket, with a sheer roller blind in the front and a blockout roller blind behind it. This allows for privacy during the day and complete room darkening at night. A variety of fabrics, including contemporary colors, textures, and linen-looking fabrics, are available for viewing at the Tiptop Clayton showroom. Choosing the right fabric can turn a simple double roller blind into a sophisticated window furnishing option.
 
 ## Sheer Curtains and Blockout Roller Blinds
 
-![Sheer curtains with blockout roller blinds combination](https://tiptopblinds.com.au/wp-content/uploads/2023/01/privacy-room-darkening-what-are-the-popular-options-tiptop-blinds-melbourne-4.jpg)
+![Sheer curtains with blockout roller blinds combination](${imgDuoComboSheers})
 
 Another popular choice for window furnishings in bedrooms, living spaces, and home offices is the combination of sheer curtains and blockout roller blinds. The sheer curtain adds softness, warmth, and elegance to the space, while the blockout roller blind provides privacy and complete room darkening when needed. This option is more affordable than the double curtain, which is a sheer curtain with a lined curtain behind it.
 
 ## Double Curtains
 
-![Elegant double curtains in a living room](https://tiptopblinds.com.au/wp-content/uploads/2023/01/privacy-room-darkening-what-are-the-popular-options-tiptop-blinds-melbourne-6.jpg)
+![Elegant double curtains in a living room](${imgDoubleCurtains})
 
 Double curtains offer more room darkening and complete blockout of the sun and light. They are also more elegant, making the room feel like a luxurious hotel. However, they are more expensive than the sheer curtains and blockout roller blinds combination.
 
 ## Making the Right Choice
 
-![Room darkening options comparison](https://tiptopblinds.com.au/wp-content/uploads/2023/01/privacy-room-darkening-what-are-the-popular-options-tiptop-blinds-melbourne-2.jpg)
+![Room darkening options comparison](${imgBlockoutCurtains})
 
 When considering the benefits of each option, it is important to take into account the desired ambiance, functionality, and budget. The sheer curtains and blockout roller blinds combination is a good choice for those who are looking for a balance between affordability and functionality, while double curtains are better for those who prioritize room darkening and seeking a high-end finish.
 
@@ -1281,7 +1281,7 @@ Visit the [Tiptop Clayton showroom](/showroom) to view the available options and
     updatedAt: "2023-01-25",
     category: "Buying Guides",
     tags: ["privacy", "room darkening", "double roller blinds", "double curtains", "sheer curtains"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2023/01/privacy-room-darkening-what-are-the-popular-options-tiptop-blinds-melbourne.jpg",
+    image: imgDoubleRoller,
     readTime: 4,
   },
   {
@@ -1295,13 +1295,13 @@ The Tiptop showroom serves as an inspiration centre for window furnishings and i
 
 ## Motorisation and Remote Control Display
 
-![Showroom motorisation display](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Why-a-Showroom-Visit-is-Essential-for-Your-Next-Building-or-Renovation-Project-tiptop-blinds-melbourne-1.jpg)
+![Showroom motorisation display](${imgMotorisedConvenience})
 
 One of the highlights of the showroom is our motorisation and remote control display. Here, you can experiment with our state-of-the-art systems, which are available for roller blinds, curtains, and [external shading solutions](/products/outdoor/alfresco-zip-screens). Our systems are easy to use, convenient, and offer a level of comfort that is unmatched. With motorisation, you can control your window furnishings from the comfort of your sofa or bed.
 
 ## Plantation Shutters Display
 
-![Plantation shutters display in showroom](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Why-a-Showroom-Visit-is-Essential-for-Your-Next-Building-or-Renovation-Project-tiptop-blinds-melbourne-2.jpg)
+![Plantation shutters display in showroom](${imgShowroomShutters})
 
 Our plantation shutters display offers inspiration for choosing the perfect colour for your project. The neutral tones that are on display in the showroom work well with trending colours for bathrooms and kitchens. This means that you can choose the perfect Dulux colour to complement your existing décor.
 
@@ -1311,7 +1311,7 @@ One of the most exciting features of our showroom is the skylight blinds display
 
 ## Folding Arm Awnings
 
-![Showroom external shading solutions](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Why-a-Showroom-Visit-is-Essential-for-Your-Next-Building-or-Renovation-Project-tiptop-blinds-melbourne-3-1-scaled.jpg)
+![Showroom external shading solutions](${imgShowroomFAA})
 
 Our flagship Feng [Folding Arm Awning](/products/awnings/folding-arm-awnings) is another highlight of the showroom. This awning can span up to 7 metres and is available in a range of colours and fabrics. When the awning opens, the LED lights turn on to add a touch of romance and ambience to your outdoor living space.
 
@@ -1325,7 +1325,7 @@ Tiptop [Zipscreen blinds](/products/outdoor/alfresco-zip-screens) are popular fo
 
 ## Roof Systems
 
-![Showroom roof systems display](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Why-a-Showroom-Visit-is-Essential-for-Your-Next-Building-or-Renovation-Project-tiptop-blinds-melbourne-4.jpg)
+![Showroom roof systems display](${imgShowroomZipscreen})
 
 We also offer roof system options like pleated patio shades, Frame, and Tera retractable roof options for residential and commercial applications. You can see these options on display in our showroom, and they are sure to inspire you to find the perfect solution for your home or business.
 
@@ -1338,7 +1338,7 @@ The [Tiptop Blinds showroom](/showroom) is open every day between 9am and 4pm, a
     updatedAt: "2023-01-20",
     category: "Showroom",
     tags: ["showroom", "renovation", "building", "window furnishings", "consultation"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2023/01/Why-a-Showroom-Visit-is-Essential-for-Your-Next-Building-or-Renovation-Project-tiptop-blinds-melbourne-6.jpg",
+    image: imgShowroomRoller,
     readTime: 4,
   },
   {
@@ -1350,7 +1350,7 @@ The [Tiptop Blinds showroom](/showroom) is open every day between 9am and 4pm, a
     content: `
 Plantation shutters have become a popular option for window furnishings in bathrooms due to their durability and versatility. Here are your reasons for using plantation shutters in your bathroom.
 
-![Plantation shutters behind a freestanding bath](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Transform-Your-Bathroom-with-Plantation-Shutters-Tiptop-Blinds-Melbourne-1.jpg)
+![Plantation shutters behind a freestanding bath](${imgShuttersBathroom})
 
 ## Why Choose Plantation Shutters for Your Bathroom?
 
@@ -1360,13 +1360,13 @@ One of the key benefits of using plantation shutters in a bathroom is that they 
 
 ### Custom Colour Matching
 
-![Custom painted plantation shutters](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Transform-Your-Bathroom-with-Plantation-Shutters-Tiptop-Blinds-Melbourne-3-scaled.jpg)
+![Custom painted plantation shutters](${imgShuttersColour})
 
 At [Tiptop Blinds](/), we understand the importance of making sure your plantation shutters seamlessly integrate into your bathroom space. That's why we offer a paint-to-match service, where customers can choose any Dulux paint colour and we will paint the shutters to match the wall or floor tiles of your bathroom.
 
 ### Versatile Privacy Control
 
-![Plantation shutters privacy control](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Transform-Your-Bathroom-with-Plantation-Shutters-Tiptop-Blinds-Melbourne-2.jpg)
+![Plantation shutters privacy control](${imgShuttersBathroom2})
 
 Plantation shutters can be fully opened or tilted at any angle to allow the desired amount of light into the room while maintaining privacy, which is especially important in a bathroom. When the bath is installed in close proximity to the window, Tiptop uses special magnets to install the plantation shutters so that they can be removed for ease of cleaning.
 
@@ -1376,7 +1376,7 @@ When the bath is installed close to the window, we use special magnets to instal
 
 ## Visit Our Showroom
 
-![Showroom plantation shutters display](https://tiptopblinds.com.au/wp-content/uploads/2023/01/Transform-Your-Bathroom-with-Plantation-Shutters-Tiptop-Blinds-Melbourne-4-1-scaled.jpg)
+![Showroom plantation shutters display](${imgShowroomShutters})
 
 In our [showroom](/showroom), visitors can view our painted plantation shutters in traditional white, dove grey, and Monument and bring in their mood boards, tiles, and bathroom finishes to see what might work for their project. We offer a range of options to help you create the perfect look for your bathroom and ensure that your plantation shutters are tailored to your individual needs.
 
@@ -1389,7 +1389,7 @@ So why not [visit our showroom today](/showroom) and see for yourself the range 
     updatedAt: "2023-01-15",
     category: "Product Insights",
     tags: ["plantation shutters", "bathroom", "PVC shutters", "privacy", "moisture resistant"],
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2023/01/Transform-Your-Bathroom-with-Plantation-Shutters-Tiptop-Blinds-Melbourne-7-2.jpg",
+    image: imgShuttersHero,
     readTime: 3,
   },
 ];
