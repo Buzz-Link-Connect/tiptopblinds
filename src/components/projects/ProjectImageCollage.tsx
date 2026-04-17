@@ -6,6 +6,7 @@ export interface CollageImage {
   alt: string;
   /** "landscape" = full width or paired; "portrait" = grouped smaller */
   orientation?: "landscape" | "portrait";
+  aspectRatio?: string;
 }
 
 interface ProjectImageCollageProps {
@@ -68,7 +69,7 @@ const ProjectImageCollage = ({ images }: ProjectImageCollageProps) => {
                 src={img.src}
                 alt={img.alt}
                 className="w-full h-auto object-contain"
-                placeholderClassName="w-full"
+                placeholderClassName={`w-full ${img.aspectRatio ?? (img.orientation === "portrait" ? "aspect-[2/3]" : "aspect-[3/2]")}`}
               />
             </div>
           ))}
