@@ -544,7 +544,7 @@ It provides very precise control over how much light enters your space, making i
 
 [Roller blinds](/products/blinds/roller-blinds) are ideal for blocking the sun during summer and retaining warmth in winter. Block-out roller blinds provide thermal insulation in all seasons. In summer, they stop the heat from entering the room, keeping temperatures low. In winter, they create a barrier between the window and the home, trapping the cold temperatures, keeping the interiors warm. This helps keep energy bills low while at the same time stopping the UV rays from damaging furniture and flooring. Although made from sheer fabric, sheer curtains create a barrier between the sun's harmful rays and the interiors, creating a layer of protection during the day.
 
-![Roller blinds with sheer curtains](https://tiptopblinds.com.au/wp-content/uploads/2024/12/roller-blinds-with-sheer-curtains.png)
+![Energy efficient sheer curtains and roller blinds in a Berwick home](/blog/blog-rs2-berwick-29.jpg)
 
 ### Unmatched Aesthetic Versatility
 
@@ -556,17 +556,29 @@ This combination is not trend-based but rather a practical and durable choice fo
 
 ## Mastering the Look: A Guide to Selection and Style
 
+![Layered sheer curtains and roller blinds at 13a Telford project](/blog/blog-rs2-telford-1.jpg)
+
 The perfect combination needs some planning and attention to detail. Here are some tips to make sure your window treatment looks nicely put together and classy:
 
 ### Choosing Your Fabrics
 
 Roller blinds come in a variety of materials – from block-out (blackout) fabrics for bedroom use to light-filtering options for the living spaces. Pair these with [sheer curtains](/products/curtains/sheer-curtains) in flowing, lightweight fabrics for a soft, dreamy aesthetic. Whether the sheer curtains are made from linen fabrics, linen blends, or polyesters that look like linen, they add a layer of soft furnishing to the interiors. Our recommendation is to go with a linen blend fabric that has approximately 50% linen and a remainder of polyester and cotton, as this will give you a contemporary, organic look and feel, and depending on the range you select, you might get the lovely gentle creases coveted by linen lovers. If you are on a budget or simply prefer the goody-goody look that polyester fabrics are known for, we have a huge selection of fabrics for you to choose from. For those wanting a 100% linen fabric for their sheer curtains, the sky is the limit, and we can recommend a vast range of linens in various opacities, colours, textures, and crease levels.
 
+![Linen sheer curtain detail – Berwick project](/blog/blog-rs2-berwick-36.jpg)
+
+![Sheer curtain texture and drape – Berwick project](/blog/blog-rs2-berwick-38.jpg)
+
+![Light-filtering sheer curtains – Berwick project](/blog/blog-rs2-berwick-5.jpg)
+
 ### Coordinating Colours and Textures
 
 Choose roller blinds and transparent fabrics that complement your decor. White and beige is a classic, but any colour can give it a contemporary look if done right. With popular colors being shades of white, neutral earthy tones of flax, parchment, oatmeal, and warm greys, sheer curtains tend to blend in and tie together the colors of the other furniture pieces in the room, such as flooring, carpets, sofas, rugs, and beds. Customers can match their roller blinds to the wall paint color so that when the roller blind is down and covered by a sheer curtain, it looks like a continuation of the wall. They can also choose a colored textured fabric to match their sheer curtain for a touch of sophistication. For a seamless, minimalist, and integrated aesthetic, choose a roller blind fabric in a shade of white to match your walls. The sheer curtain fabric colour does not have to match the roller blind, and you can go for a fabric with a subtle shade of beige, oatmeal, or grey to coordinate with the carpet or other flooring type. For a more designer look, we recommend layering tones and textures and opting for a roller blind that matches the colour and texture of the sheer curtain fabric.
 
-![Blockout roller blinds with sheer curtains coordinated colours](https://tiptopblinds.com.au/wp-content/uploads/2024/12/blockout-roller-blinds-with-sheer-curtains-2.jpg)
+![Coordinated colours and textures – St Kilda East residence](/blog/blog-rs2-stkilda-9.jpg)
+
+![Layered tonal palette – St Kilda East residence](/blog/blog-rs2-stkilda-8.jpg)
+
+![Designer fabric pairing – St Kilda East residence](/blog/blog-rs2-stkilda-7.jpg)
 
 ### Perfecting the Finish: Pleats, Hems, and Layering
 
@@ -576,33 +588,37 @@ Mount roller blinds within a window for a smooth, finished appearance; outside m
 
 Ensure you understand that these natural fabrics will absorb the air's moisture, making them drape more on warm, humid days and shrink when temperatures drop. We strongly recommend puddling these curtains so that these changes are not noticeable when the seasons change. We also urge you to consider the orientation of the windows you are looking at furnishing, as north and west orientations get strong afternoon and evening sun in Melbourne, and this will cause linen fabrics to fade and disintegrate over time. If you are determined to install pure linen sheer curtains on such windows, add a [blockout roller blind](/products/blinds/blockout-blinds) and lower it in the afternoons, especially in spring and summer.
 
+![Puddled sheer curtain finish – Mount Eliza residence](/blog/blog-rs2-mteliza-35.jpg)
+
 ## A Room-by-Room Application Guide
 
 ### Bedrooms: Creating the Ultimate Sanctuary
 
 Match block-out roller blinds with sheer curtains for a cosy retreat that blocks light at night and filters it gently by day. If you want that bedroom to have a designer touch and feel cozy and luxurious yet relaxing, sheer curtains and blockout roller blinds will help achieve the design brief. Motorizing either just the block out roller blind for $250, or both the blackout roller blind and the sheer curtain will add a level of luxury, as you will not have to step out of bed to open or close your window treatments. Manually operating your sheer curtain using a clear PVC flick stick will get you out of bed, but it's not too difficult or time-consuming.
 
+![Bedroom sanctuary with layered window treatments – Berwick](/blog/blog-rs2-berwick-23.jpg)
+
+![Cosy bedroom with sheer curtains and blockout blinds – Berwick](/blog/blog-rs2-berwick-24.jpg)
+
+![Master bedroom layered finish – Berwick](/blog/blog-rs2-berwick-26.jpg)
+
+![Designer bedroom window treatment – Berwick](/blog/blog-rs2-berwick-25.jpg)
+
 ### Living & Dining Spaces: Balancing Ambiance and Function
 
 Roller blinds are ideal for a light-filtering effect with sheer curtains; bright yet private for an entertaining space. Sheer curtains and [blockout roller blinds](/products/blinds/blockout-blinds) for living & dining spaces, and home offices. Sheer curtains will soften the space, add a backdrop and finishing touch to the other soft furnishing in the room, such as the sofa, rug, coffee table, and cushions, and most importantly diffuse the sunlight and give you daytime privacy. Shades of white and off white remain popular as they add a freshness and open up the space, making it feel bigger and airier. Warm earthy tones of oatmeal, mushroom, and light coffee shades are taking centre stage in 2025 with interior designers selecting these tones for almost every project. Cool greys with a blue tone are less popular than they were 5 years ago, but light shades of warm greys continue to sell as they work well with tile, carpet, kitchen, and even outdoor paint colour selections of new builds and renovations. For customers looking for an elevated roller blind fabric to coordinate with these sheer curtain tones and textures, we recommend looking at ranges called Linesque, Palm Beach, Sanctuary, Balmoral, Nishi and Antigua as these have stunning patterns with 3D style textures in beautiful colours that work with contemporary colour palettes popular with Melbourne home designers.
-
-![Sheer curtains and blockout roller blinds for bedrooms](https://tiptopblinds.com.au/wp-content/uploads/2024/12/blockout-roller-blinds-with-sheer-curtains-3-707x1024.jpg)
-
-![Sheer curtains and blockout roller blinds](https://tiptopblinds.com.au/wp-content/uploads/2025/10/TipTopBlinds_MountEliza-17.jpg)
 
 ### Bathrooms & Ensuites: A Touch of Spa-like Luxury
 
 Sheer curtains and blockout roller blinds add a luxury touch to bathrooms and ensuites. Recently, the combination of sheer curtains and block-out roller blinds in luxury master suites, particularly behind freestanding bathtubs, has become a trending design feature in new builds and renovations across Melbourne. This pairing offers a harmonious blend of sophisticated aesthetics, daytime privacy provided by the sheer curtains, nighttime privacy offered by the blackout roller blinds, and a softness and elegance to this otherwise cold space with harsh finishes. Usually made from polyester fabrics that can withstand the humidity in wet areas, and can be washed when necessary, sheer curtains should be considered by those wanting to add a design touch to their bathrooms, enhancing the room's functionality but also elevating its visual appeal, contributing to a spa-like ambience. Block-out roller blinds are necessary in such spaces, where utmost privacy is required. When down, behind the sheer curtain, these roller blinds offer complete privacy and light control, essential for evening relaxation or morning routines. Motorizing these roller blinds ensures quick and easy operation.
 
-![Blockout roller blinds with sheer curtains in bathroom](https://tiptopblinds.com.au/wp-content/uploads/2024/12/blockout-roller-blinds-with-sheer-curtains-4.jpg)
+![Spa-like bathroom with layered window treatments – Berwick](/blog/blog-rs2-berwick-30.jpg)
 
-![Blockout roller blinds with sheer curtains spa-like bathroom](https://tiptopblinds.com.au/wp-content/uploads/2024/12/blockout-roller-blinds-with-sheer-curtains-5.jpg)
+![Ensuite with sheer curtains and blockout blinds – Berwick](/blog/blog-rs2-berwick-35.jpg)
 
 ### Home Offices: Style Meets Productivity
 
 Reduce glare using roller blinds and create a stylish, effective workspace with sheer curtains.
-
-![Roller blinds with sheer curtains in home office](https://tiptopblinds.com.au/wp-content/uploads/2024/12/roller-blinds-with-sheer-curtains-1.webp)
 
 ## Beyond the Basics: Key Practical Considerations
 
