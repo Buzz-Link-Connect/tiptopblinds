@@ -191,6 +191,15 @@ const BlogPost = () => {
                 {post.image.startsWith('/blog/') && post.image.endsWith('.jpg') && (
                   <source srcSet={post.image.replace(/\.jpg$/, '.webp')} type="image/webp" />
                 )}
+                {post.image.startsWith('/blog/') && post.image.endsWith('.webp') && (
+                  <source
+                    type="image/webp"
+                    sizes="(min-width: 1024px) 768px, 100vw"
+                    srcSet={[640, 1024, 1600]
+                      .map(w => `${post.image.replace(/\.webp$/, `-${w}w.webp`)} ${w}w`)
+                      .join(', ')}
+                  />
+                )}
                 <img
                   src={post.image}
                   alt={post.title}
@@ -214,13 +223,28 @@ const BlogPost = () => {
                 if (imgMatch) {
                   const alt = imgMatch[1] || post.title;
                   const src = imgMatch[2];
-                  const webpSrc = src.startsWith('/blog/') && src.endsWith('.jpg')
+                  const webpFromJpg = src.startsWith('/blog/') && src.endsWith('.jpg')
                     ? src.replace(/\.jpg$/, '.webp')
+                    : null;
+                  const responsiveBase = src.startsWith('/blog/') && src.endsWith('.webp')
+                    ? src.replace(/\.webp$/, '')
+                    : (webpFromJpg ? webpFromJpg.replace(/\.webp$/, '') : null);
+                  const webpSrcSet = responsiveBase
+                    ? [640, 1024, 1600].map(w => `${responsiveBase}-${w}w.webp ${w}w`).join(', ')
                     : null;
                   return (
                     <figure key={index} className="my-6 md:my-10 rounded-sm overflow-hidden bg-muted">
                       <picture>
-                        {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+                        {webpSrcSet && (
+                          <source
+                            type="image/webp"
+                            sizes="(min-width: 1024px) 768px, 100vw"
+                            srcSet={webpSrcSet}
+                          />
+                        )}
+                        {webpFromJpg && !webpSrcSet && (
+                          <source srcSet={webpFromJpg} type="image/webp" />
+                        )}
                         <img
                           src={src}
                           alt={alt}
