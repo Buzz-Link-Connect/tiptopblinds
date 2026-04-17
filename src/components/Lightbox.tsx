@@ -113,6 +113,9 @@ const Lightbox = ({ images, currentIndex, onClose, onNavigate }: LightboxProps) 
         >
           <picture>
             {currentImage.src.startsWith("/") &&
+              !currentImage.src.startsWith("/src/") &&
+              !currentImage.src.startsWith("/@") &&
+              !currentImage.src.startsWith("/node_modules/") &&
               /\.(jpe?g|png|webp)$/i.test(currentImage.src) && (
                 <source
                   type="image/webp"
