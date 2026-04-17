@@ -15,7 +15,7 @@ interface Project {
 const residentialProjects: Project[] = [
   {
     title: "13a Telford Highett",
-    image: "https://www.dropbox.com/scl/fi/cvki0cpr1vd1gjdnfojlq/13a-Telford-8.jpg?rlkey=m6nswo0h9rf5fbxaafsqf61x0&st=ebq73sq6&raw=1",
+    image: "/projects/13a-telford-highett/13a-telford-8.jpg",
     description: "A boutique development of two high-end, contemporary townhouses featuring premium S-fold sheer curtains, double curtain systems and refined window furnishings throughout.",
     href: "/projects/residential/13a-telford-highett",
   },

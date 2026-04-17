@@ -6,50 +6,48 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import ProjectImageCollage, { CollageImage } from "@/components/projects/ProjectImageCollage";
 
-// Dropbox direct-image helper: convert ?dl=0 → ?raw=1
-const dbx = (url: string) => url.replace(/\?dl=0$/, "?raw=1").replace("&dl=0", "&raw=1");
-
-const HERO = dbx("https://www.dropbox.com/scl/fi/cvki0cpr1vd1gjdnfojlq/13a-Telford-8.jpg?rlkey=m6nswo0h9rf5fbxaafsqf61x0&st=ebq73sq6&dl=0");
+const IMG = "/projects/13a-telford-highett";
+const HERO = `${IMG}/13a-telford-8.jpg`;
 
 const facadeImages: CollageImage[] = [
-  { src: dbx("https://www.dropbox.com/scl/fi/fovhtkxwejjxx09wbdaoq/13a-Telford-7.jpg?rlkey=gg562a8zvz3b27jhmuujjxev6&st=5gsq8pxa&dl=0"), alt: "13a Telford façade view", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/h9rz5znklbri2xucw1ekv/13a-Telford-9.jpg?rlkey=od90foabawc1c4xaifdxm6a2c&st=h55wnnkt&dl=0"), alt: "Sheer curtains visible from the street", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/meb2cal8rr4pbqyr1hj7p/13a-Telford-6.jpg?rlkey=sy9s8dcyg9k99wln594qjbtug&st=xxuskb3a&dl=0"), alt: "Front entry detail", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-7.jpg`, alt: "13a Telford façade view", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-9.jpg`, alt: "Sheer curtains visible from the street", orientation: "portrait" },
+  { src: `${IMG}/13a-telford-6.jpg`, alt: "Front entry detail", orientation: "portrait" },
 ];
 
 const livingImages: CollageImage[] = [
-  { src: dbx("https://www.dropbox.com/scl/fi/hamo111nquo4kvgbe5zs1/13a-Telford-16.jpg?rlkey=cf6gscc0cm5uzmls2z5pjt132&st=g3n72rss&dl=0"), alt: "Open-plan living with S-fold sheer curtains", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/vlitnvcjkoypnk7mizo7w/13a-Telford-18.jpg?rlkey=q8nq5mhirq2qke6h1bdg83qd8&st=f755zuk5&dl=0"), alt: "Living area with black aluminium windows", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/r7l57hh1xzp7ng7wrwvav/13a-Telford-15.jpg?rlkey=f46pkuu4kzf52wmv9a6aq4p6g&st=fphblze9&dl=0"), alt: "Dining area sheer curtain detail", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/kz7meqelafnjasue6gqul/13a-Telford-12.jpg?rlkey=3kj6zcv4spod08wth3u2oma7i&st=pue1tnly&dl=0"), alt: "Kitchen with diffused natural light", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/nbw18wxxzo2a79toxrnhl/13a-Telford-13.jpg?rlkey=v68r92c2xd97zkj6kzpc2z75j&st=7pfr21mz&dl=0"), alt: "Living detail", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/fyekuwiplc3j8qcbwsnkj/13a-Telford-10.jpg?rlkey=muvobjv5syctad7lu4xuera2j&st=02m0v0b3&dl=0"), alt: "Joinery and curtain stack", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/ngfizqsrrccxh2adj0a4o/13a-Telford-17.jpg?rlkey=7sqmj2obquefnddrunlu5gyh2&st=g7krmufa&dl=0"), alt: "Living perspective", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/bvfw16viumcv163optrh3/13a-Telford-20.jpg?rlkey=0uahsa6a7kq85ivwrosa4djvu&st=nz7vowfm&dl=0"), alt: "Open-plan area overview", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-16.jpg`, alt: "Open-plan living with S-fold sheer curtains", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-18.jpg`, alt: "Living area with black aluminium windows", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-15.jpg`, alt: "Dining area sheer curtain detail", orientation: "portrait" },
+  { src: `${IMG}/13a-telford-13.jpg`, alt: "Living detail", orientation: "portrait" },
+  { src: `${IMG}/13a-telford-10.jpg`, alt: "Joinery and curtain stack", orientation: "portrait" },
+  { src: `${IMG}/13a-telford-12.jpg`, alt: "Kitchen with diffused natural light", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-17.jpg`, alt: "Living perspective", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-20.jpg`, alt: "Open-plan area overview", orientation: "portrait" },
 ];
 
 const masterImages: CollageImage[] = [
-  { src: dbx("https://www.dropbox.com/scl/fi/k1hxz6u0hyry1kcaplp1h/13a-Telford-26.jpg?rlkey=xshd66dd49ne9d3udeq802f5p&st=8uqxjqmt&dl=0"), alt: "Master bedroom double curtain system", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/18v3wl8y5450u58tcr35d/13a-Telford-27.jpg?rlkey=43ee8t8c2qgmsa1d38xnygvom&st=kyqerigb&dl=0"), alt: "Master suite sheer + blockout detail", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/lklywiovu3ygk9u9dii5t/13a-Telford-25.jpg?rlkey=n7subrbv8vw8p1tlox83xk330&st=ylauxnl8&dl=0"), alt: "Master bedroom interior", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-26.jpg`, alt: "Master bedroom double curtain system", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-27.jpg`, alt: "Master suite sheer + blockout detail", orientation: "portrait" },
+  { src: `${IMG}/13a-telford-25.jpg`, alt: "Master bedroom interior", orientation: "portrait" },
 ];
 
 const consistencyImages: CollageImage[] = [
-  { src: dbx("https://www.dropbox.com/scl/fi/5k7mbslb6c9klpdqmy1yg/13a-Telford-30.jpg?rlkey=g3etgyymlzuuvuvzfelk3f6ln&st=ojqjm3gg&dl=0"), alt: "Bedroom with wall-to-wall sheer curtain", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/eai8ozbpw48e4htj9rqiz/13a-Telford-28.jpg?rlkey=6ft21d435ugxxb1d7hjsko14h&st=64ewoxs8&dl=0"), alt: "Retreat space sheer curtain", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/ctfrxno15oemchz53aq6t/13a-Telford-1.jpg?rlkey=6o9w8xz1og7rubi2un4go0zir&st=oygaam74&dl=0"), alt: "Bedroom with highlight window and sheer", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-30.jpg`, alt: "Bedroom with wall-to-wall sheer curtain", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-28.jpg`, alt: "Retreat space sheer curtain", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-1.jpg`, alt: "Bedroom with highlight window and sheer", orientation: "landscape" },
 ];
 
 const bathroomImages: CollageImage[] = [
-  { src: dbx("https://www.dropbox.com/scl/fi/2ncrc80myyhy5ungypndn/13a-Telford-5.jpg?rlkey=o6mdqhp1w8gkhypw8ox0a2wnx&st=3nz2l3aw&dl=0"), alt: "Bathroom finishes", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/1dwjkjjv9hhp61hiunn6h/13a-Telford-4.jpg?rlkey=4kis82ksohzqpict5j7buukjs&st=mqpd8sw1&dl=0"), alt: "Wet area design detail", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/g0rwao8eqi0vxinhzihns/13a-Telford-22.jpg?rlkey=6zl1caydrpupt8mirx7430p2p&st=qx91zu8m&dl=0"), alt: "Bathroom fixtures", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/84xzyb9r6hi8akcarmfh5/13a-Telford-29.jpg?rlkey=65fwyrrnxkh6aathlyytdb38b&st=hhutbhvk&dl=0"), alt: "Bathroom interior", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-5.jpg`, alt: "Bathroom finishes", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-4.jpg`, alt: "Wet area design detail", orientation: "portrait" },
+  { src: `${IMG}/13a-telford-22.jpg`, alt: "Bathroom fixtures", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-29.jpg`, alt: "Bathroom interior", orientation: "landscape" },
 ];
 
 const outdoorImages: CollageImage[] = [
-  { src: dbx("https://www.dropbox.com/scl/fi/esaxt8xqc7eqw0sos4bi7/13a-Telford-32.jpg?rlkey=uaefgvxn8wt2rcpv0rt9460ey&st=n8v74uon&dl=0"), alt: "Covered alfresco area", orientation: "landscape" },
-  { src: dbx("https://www.dropbox.com/scl/fi/kn6olgfpn4mmqkeh815g1/13a-Telford-34.jpg?rlkey=7ug6ecwh6ppr7ne4ljw2arbiw&st=y4zho24l&dl=0"), alt: "Garden and outdoor entertaining", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-32.jpg`, alt: "Covered alfresco area", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-34.jpg`, alt: "Garden and outdoor entertaining", orientation: "landscape" },
 ];
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
