@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
 import { motion, Variants } from "framer-motion";
 import LazyImage from "@/components/LazyImage";
-import blindsImage from "@/assets/blinds-living.jpg";
-import curtainsImage from "@/assets/products/curtains-new.jpg";
-import shuttersImage from "@/assets/products/shutters-new.jpg";
-import awningsImage from "@/assets/products/awnings-new.jpg";
+import blindsImage from "@/assets/blinds-living.jpg?responsive";
+import curtainsImage from "@/assets/products/curtains-new.jpg?responsive";
+import shuttersImage from "@/assets/products/shutters-new.jpg?responsive";
+import awningsImage from "@/assets/products/awnings-new.jpg?responsive";
 
-import rollerBlindsImg from "@/assets/products/roller-blinds-new.jpg";
-import outdoorImg from "@/assets/products/outdoor-new.jpg";
-import roofSystemsImg from "@/assets/products/roof-systems-new.jpg";
-import motorisationImg from "@/assets/products/motorisation-new.jpg";
+import rollerBlindsImg from "@/assets/products/roller-blinds-new.jpg?responsive";
+import outdoorImg from "@/assets/products/outdoor-new.jpg?responsive";
+import roofSystemsImg from "@/assets/products/roof-systems-new.jpg?responsive";
+import motorisationImg from "@/assets/products/motorisation-new.jpg?responsive";
 
 const products = [
   { name: "Indoor", image: blindsImage, slug: "indoor", tagline: "Interior solutions" },
@@ -93,6 +93,7 @@ const ProductsOverview = () => {
                     alt={product.name}
                     className="w-full h-full object-cover"
                     placeholderClassName="w-full h-full"
+                    sizes="(min-width: 768px) 25vw, 50vw"
                   />
                 </motion.div>
 
