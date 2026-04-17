@@ -159,7 +159,7 @@ const BlogPost = () => {
             <p className="text-body-lg mb-8">
               {post.excerpt}
             </p>
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
               <span className="flex items-center gap-2">
                 <User className="w-4 h-4" />
                 {post.author}
