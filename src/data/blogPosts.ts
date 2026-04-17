@@ -31,6 +31,7 @@ import imgShowroomShutters from "@/assets/showroom/plantation-shutters-display.p
 import imgShowroomFAA from "@/assets/showroom/folding-arm-awnings-display.jpg";
 import imgShowroomZipscreen from "@/assets/zipscreens/zipscreen-alfresco.png";
 import imgShowroomFabric from "@/assets/showroom/fabric-library.png";
+import imgRollerSheerBedroom from "@/assets/blog/roller-blinds-sheer-curtains-bedroom.jpg";
 
 export interface FaqItem {
   question: string;
@@ -713,7 +714,7 @@ Yes, no matter the thickness and opacity of the sheer curtain fabric, they provi
     updatedAt: "2024-10-15",
     category: "Design Inspiration",
     tags: ["roller blinds", "sheer curtains", "layering", "interior design", "motorisation", "blockout blinds", "window treatments", "Melbourne"],
-    image: imgDuoComboSheers,
+    image: imgRollerSheerBedroom,
     readTime: 15,
     faqs: [
       {
