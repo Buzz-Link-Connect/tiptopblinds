@@ -24,8 +24,8 @@ import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds-new.
 import duoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
 
 // Fallback images for large files that couldn't be downloaded
-import heroBannerFallback from "@/assets/roller-blinds/hero-banner-new.jpg";
-import heroMobile from "@/assets/roller-blinds/hero-mobile.jpg";
+import heroBannerFallback from "@/assets/roller-blinds/hero-banner-new.jpg?responsive";
+import heroMobile from "@/assets/roller-blinds/hero-mobile.jpg?responsive";
 import showroomHero from "@/assets/showroom-hero.jpg";
 import productRollerBlinds from "@/assets/products/roller-blinds.jpg";
 
@@ -403,17 +403,33 @@ const RollerBlindsPage = () => {
           style={{ scale: heroScale }}
         >
           {/* Desktop hero */}
-          <img
-            src={heroBannerFallback}
-            alt="Premium roller blinds in a modern Melbourne home with window seat"
-            className="hidden md:block w-full h-full object-cover object-center"
-          />
+          <picture className="hidden md:block w-full h-full">
+            {Object.entries(heroBannerFallback.sources).map(([type, srcSet]) => (
+              <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
+            ))}
+            <img
+              src={heroBannerFallback.img.src}
+              width={heroBannerFallback.img.w}
+              height={heroBannerFallback.img.h}
+              alt="Premium roller blinds in a modern Melbourne home with window seat"
+              className="w-full h-full object-cover object-center"
+              fetchPriority="high"
+            />
+          </picture>
           {/* Mobile hero - shows full image */}
-          <img
-            src={heroMobile}
-            alt="Sunscreen roller blind in a modern dining room"
-            className="block md:hidden w-full h-full object-contain object-center"
-          />
+          <picture className="block md:hidden w-full h-full">
+            {Object.entries(heroMobile.sources).map(([type, srcSet]) => (
+              <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
+            ))}
+            <img
+              src={heroMobile.img.src}
+              width={heroMobile.img.w}
+              height={heroMobile.img.h}
+              alt="Sunscreen roller blind in a modern dining room"
+              className="w-full h-full object-contain object-center"
+              fetchPriority="high"
+            />
+          </picture>
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
 
