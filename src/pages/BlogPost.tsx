@@ -31,17 +31,43 @@ const BlogPost = () => {
       ogDescription.setAttribute('content', post.excerpt);
     }
 
+    const canonicalUrl = `https://tiptopblinds.com.au/blog/${post.slug}`;
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) {
-      ogUrl.setAttribute('content', `https://tiptopblinds.com.au/blog/${post.slug}`);
+      ogUrl.setAttribute('content', canonicalUrl);
     }
+
+    // og:image
+    const ogImageAbs = post.image.startsWith('http') ? post.image : `https://tiptopblinds.com.au${post.image}`;
+    let ogImage = document.querySelector('meta[property="og:image"]');
+    if (!ogImage) {
+      ogImage = document.createElement('meta');
+      ogImage.setAttribute('property', 'og:image');
+      document.head.appendChild(ogImage);
+    }
+    ogImage.setAttribute('content', ogImageAbs);
+
+    // Canonical link
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalUrl);
+
+    // Collect all images referenced in the post body for SEO
+    const bodyImageMatches = Array.from(post.content.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)).map(m => m[1]);
+    const absoluteImage = (src: string) => src.startsWith('http') ? src : `https://tiptopblinds.com.au${src}`;
+    const articleImages = [post.image, ...bodyImageMatches].map(absoluteImage);
 
     // JSON-LD for Article
     const jsonLd = {
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": post.title,
-      "description": post.excerpt,
+      "description": post.metaDescription || post.excerpt,
+      "image": articleImages,
       "author": {
         "@type": "Person",
         "name": post.author
@@ -51,7 +77,11 @@ const BlogPost = () => {
       "publisher": {
         "@type": "Organization",
         "name": "Tip Top Blinds",
-        "url": "https://tiptopblinds.com.au"
+        "url": "https://tiptopblinds.com.au",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://tiptopblinds.com.au/logo.png"
+        }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -129,7 +159,7 @@ const BlogPost = () => {
             <p className="text-body-lg mb-8">
               {post.excerpt}
             </p>
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
               <span className="flex items-center gap-2">
                 <User className="w-4 h-4" />
                 {post.author}
@@ -173,10 +203,19 @@ const BlogPost = () => {
                 // Image: ![alt](url)
                 const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
                 if (imgMatch) {
+                  const alt = imgMatch[1] || post.title;
                   return (
-                    <div key={index} className="my-8 rounded-sm overflow-hidden">
-                      <img src={imgMatch[2]} alt={imgMatch[1]} className="w-full h-auto object-cover rounded-sm" loading="lazy" />
-                    </div>
+                    <figure key={index} className="my-6 md:my-10 rounded-sm overflow-hidden bg-muted">
+                      <img
+                        src={imgMatch[2]}
+                        alt={alt}
+                        width={1600}
+                        height={1067}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-auto max-h-[80vh] object-contain md:object-cover rounded-sm"
+                      />
+                    </figure>
                   );
                 }
 
@@ -188,11 +227,11 @@ const BlogPost = () => {
                   return (
                     <div
                       key={index}
-                      className={`my-8 mx-auto rounded-sm overflow-hidden bg-black ${isShort ? "max-w-[360px] aspect-[9/16]" : "w-full aspect-video"}`}
+                      className={`my-8 mx-auto rounded-sm overflow-hidden bg-black ${isShort ? "max-w-[280px] sm:max-w-[320px] aspect-[9/16]" : "w-full aspect-video"}`}
                     >
                       <iframe
                         src={`https://www.youtube.com/embed/${videoId}`}
-                        title="YouTube video"
+                        title={`${post.title} – video`}
                         loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
@@ -285,7 +324,7 @@ const BlogPost = () => {
             </div>
 
             {/* Share */}
-            <div className="mt-8 flex items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <span className="text-sm text-muted-foreground">Share this article:</span>
               <a
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://tiptopblinds.com.au/blog/${post.slug}`)}`}
