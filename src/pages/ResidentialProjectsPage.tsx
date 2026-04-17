@@ -9,9 +9,16 @@ interface Project {
   title: string;
   image: string;
   description: string;
+  href?: string;
 }
 
 const residentialProjects: Project[] = [
+  {
+    title: "13a Telford Highett",
+    image: "https://www.dropbox.com/scl/fi/cvki0cpr1vd1gjdnfojlq/13a-Telford-8.jpg?rlkey=m6nswo0h9rf5fbxaafsqf61x0&st=ebq73sq6&raw=1",
+    description: "A boutique development of two high-end, contemporary townhouses featuring premium S-fold sheer curtains, double curtain systems and refined window furnishings throughout.",
+    href: "/projects/residential/13a-telford-highett",
+  },
   {
     title: "Berwick Beauty",
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/05/TipTopBlinds_Berwick-7-scaled.jpg",
@@ -78,21 +85,32 @@ const ResidentialProjectsPage = () => {
       <section className="section-padding">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {residentialProjects.map((project, index) => (
-              <div key={index} className="group bg-secondary rounded-sm overflow-hidden">
-                <div className="aspect-[16/10] overflow-hidden">
-                  <LazyImage
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+            {residentialProjects.map((project, index) => {
+              const cardInner = (
+                <>
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <LazyImage
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h2 className="text-xl font-semibold text-foreground mb-3">{project.title}</h2>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{project.description}</p>
+                  </div>
+                </>
+              );
+              return project.href ? (
+                <Link key={index} to={project.href} className="group bg-secondary rounded-sm overflow-hidden block">
+                  {cardInner}
+                </Link>
+              ) : (
+                <div key={index} className="group bg-secondary rounded-sm overflow-hidden">
+                  {cardInner}
                 </div>
-                <div className="p-6">
-                  <h2 className="text-xl font-semibold text-foreground mb-3">{project.title}</h2>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{project.description}</p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

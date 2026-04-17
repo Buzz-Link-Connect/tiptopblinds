@@ -44,6 +44,7 @@ const Showroom = lazy(() => import("@/pages/Showroom"));
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
 const CommercialProjectsPage = lazy(() => import("@/pages/CommercialProjectsPage"));
 const ResidentialProjectsPage = lazy(() => import("@/pages/ResidentialProjectsPage"));
+const TelfordHighettPage = lazy(() => import("@/pages/projects/TelfordHighettPage"));
 
 const LazyPage = ({ children }: { children: React.ReactNode }) => (
   <PageTransition>
@@ -93,6 +94,8 @@ const AnimatedRoutes = () => {
           <Route path="/projects" element={<LazyPage><ProjectsPage /></LazyPage>} />
           <Route path="/projects/commercial" element={<LazyPage><CommercialProjectsPage /></LazyPage>} />
           <Route path="/projects/residential" element={<LazyPage><ResidentialProjectsPage /></LazyPage>} />
+          <Route path="/projects/residential/13a-telford-highett" element={<LazyPage><TelfordHighettPage /></LazyPage>} />
+          <Route path="/13a-telford-highett" element={<LazyPage><TelfordHighettPage /></LazyPage>} />
           <Route path="/service-areas" element={<LazyPage><ServiceAreas /></LazyPage>} />
           <Route path="/service-areas/:suburb" element={<LazyPage><SuburbPage /></LazyPage>} />
           <Route path="/service-areas/:suburb/:product" element={<LazyPage><SuburbProductPage /></LazyPage>} />
