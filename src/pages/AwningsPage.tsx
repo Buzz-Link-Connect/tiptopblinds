@@ -11,8 +11,8 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import SuburbLinksSection from "@/components/SuburbLinksSection";
 
 // Images
-import heroAwnings from "@/assets/awnings/hero-awnings-legacy.jpg";
-import heroAwningsMobile from "@/assets/awnings/hero-awnings-mobile.jpg";
+import heroAwnings from "@/assets/awnings/hero-awnings-legacy.jpg?responsive";
+import heroAwningsMobile from "@/assets/awnings/hero-awnings-mobile.jpg?responsive";
 import sunProtectionAwning from "@/assets/awnings/sun-protection-awning.jpg";
 import shopfrontAwnings from "@/assets/awnings/shopfront-awnings.jpg";
 import windowAwnings from "@/assets/awnings/window-awnings.jpg";
@@ -279,8 +279,18 @@ const AwningsPage = () => {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.25 }} animate={{ scale: 1 }} transition={{ duration: 25, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img src={heroAwnings} alt="Stylish awning installation on a Melbourne home" className="hidden md:block w-full h-full object-cover object-left" />
-          <img src={heroAwningsMobile} alt="Stylish awning installation on a Melbourne home" className="block md:hidden w-full h-full object-cover object-center" />
+          <picture className="hidden md:block w-full h-full">
+            {Object.entries(heroAwnings.sources).map(([type, srcSet]) => (
+              <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
+            ))}
+            <img src={heroAwnings.img.src} width={heroAwnings.img.w} height={heroAwnings.img.h} alt="Stylish awning installation on a Melbourne home" className="w-full h-full object-cover object-left" fetchPriority="high" />
+          </picture>
+          <picture className="block md:hidden w-full h-full">
+            {Object.entries(heroAwningsMobile.sources).map(([type, srcSet]) => (
+              <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
+            ))}
+            <img src={heroAwningsMobile.img.src} width={heroAwningsMobile.img.w} height={heroAwningsMobile.img.h} alt="Stylish awning installation on a Melbourne home" className="w-full h-full object-cover object-center" fetchPriority="high" />
+          </picture>
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
@@ -297,7 +307,7 @@ const AwningsPage = () => {
 
       {/* ── BLOCK 1: ARCHITECTURAL STYLE ── */}
       <AnimatedSection
-        imageUrl={heroAwnings}
+        imageUrl={heroAwnings.img.src}
         imagePosition="left"
         caption="External Awning • Melbourne Residence"
       >
