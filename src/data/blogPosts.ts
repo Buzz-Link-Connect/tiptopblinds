@@ -514,11 +514,13 @@ Explore our collection at Tiptop Blinds to find the perfect match for your space
 
 Your window treatments play a major role in defining the look and feel of your interiors, especially when it comes to creating a modern, stylish home. Roller blinds paired with sheer curtains are one of the most popular combinations. Let's see how to achieve the perfect balance for your space by pairing blinds with sheer curtains.
 
+![Sheer curtains layered with roller blinds in a Berwick home](/blog/blog-roller-sheer-berwick-4.jpg)
+
+![Blockout roller blind paired with sheer curtains in a Berwick bedroom](/blog/blog-roller-sheer-berwick-9.jpg)
+
 Sheer curtains are lightweight, semi-transparent fabric panels that soften the natural light entering a room while providing daytime privacy. Blockout roller blinds are solid fabric blinds that completely block out light and provide full privacy when lowered. When used together, sheer curtains and blockout roller blinds create a layered window treatment that is both stylish and highly functional.
 
-![Blockout roller blinds with sheer curtains](https://tiptopblinds.com.au/wp-content/uploads/2025/10/blockout-roller-blinds-with-sheer-curtains-6.jpg)
-
-![Sheer curtains and roller blinds in St Kilda East residence](https://tiptopblinds.com.au/wp-content/uploads/2025/08/StKildaEastResidence-9.jpg.webp)
+![Layered roller blinds and sheer curtains in a contemporary living room](/blog/blog-roller-sheer-dickens-32.jpg)
 
 ## Why This Combination is the Designer's Choice
 
