@@ -36,12 +36,18 @@ const BlogPost = () => {
       ogUrl.setAttribute('content', `https://tiptopblinds.com.au/blog/${post.slug}`);
     }
 
+    // Collect all images referenced in the post body for SEO
+    const bodyImageMatches = Array.from(post.content.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)).map(m => m[1]);
+    const absoluteImage = (src: string) => src.startsWith('http') ? src : `https://tiptopblinds.com.au${src}`;
+    const articleImages = [post.image, ...bodyImageMatches].map(absoluteImage);
+
     // JSON-LD for Article
     const jsonLd = {
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": post.title,
-      "description": post.excerpt,
+      "description": post.metaDescription || post.excerpt,
+      "image": articleImages,
       "author": {
         "@type": "Person",
         "name": post.author
@@ -51,7 +57,11 @@ const BlogPost = () => {
       "publisher": {
         "@type": "Organization",
         "name": "Tip Top Blinds",
-        "url": "https://tiptopblinds.com.au"
+        "url": "https://tiptopblinds.com.au",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://tiptopblinds.com.au/logo.png"
+        }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
