@@ -52,7 +52,7 @@ const LazyImage = ({ src, alt, className, placeholderClassName, onClick }: LazyI
           src={src}
           alt={alt}
           className={cn(
-            "transition-opacity duration-700 ease-out",
+            "block transition-opacity duration-700 ease-out",
             isLoaded ? "opacity-100 animate-ken-burns" : "opacity-0 scale-[1.12]",
             className
           )}
