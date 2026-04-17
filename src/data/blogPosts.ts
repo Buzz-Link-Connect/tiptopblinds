@@ -1,3 +1,37 @@
+// Local product images — replace broken WordPress-hosted URLs
+import imgRollerBlindsHero from "@/assets/roller-blinds/hero-banner-new.jpg";
+import imgBlockoutRoller from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
+import imgBlockoutRollerBerwick from "@/assets/roller-blinds/blockout-roller-blinds-berwick.jpg";
+import imgMotorisedRoller from "@/assets/roller-blinds/motorised-roller-blinds.jpg";
+import imgSheerRoller from "@/assets/roller-blinds/light-filtering-roller-blinds.jpg";
+import imgDuoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
+import imgDoubleRoller from "@/assets/roller-blinds/double-roller-blinds-new.jpg";
+import imgSunscreenRoller from "@/assets/roller-blinds/sunscreen-roller-blinds-new.jpg";
+import imgFoldingArmAwning from "@/assets/awnings/folding-arm-awnings.jpg";
+import imgWindowAwning from "@/assets/awnings/window-awnings.jpg";
+import imgAwningsHero from "@/assets/awnings/hero-awnings.jpg";
+import imgSunProtectionAwning from "@/assets/awnings/sun-protection-awning.jpg";
+import imgZipscreenAwning from "@/assets/awnings/zipscreen-awning.jpg";
+import imgSheerCurtainsHero from "@/assets/sheer-curtains/hero-banner.jpg";
+import imgSheerErcildoune from "@/assets/sheer-curtains/sfold-ercildoune.jpg";
+import imgSheerAlbertPark from "@/assets/sheer-curtains/linen-albert-park.jpg";
+import imgSheerMolesworth from "@/assets/sheer-curtains/linen-look-molesworth.jpg";
+import imgDoubleCurtains from "@/assets/sheer-curtains/double-curtains-1.jpg";
+import imgBlockoutCurtains from "@/assets/sheer-curtains/blockout-curtains-1.jpg";
+import imgShuttersHero from "@/assets/shutters/hero-banner.jpg";
+import imgShuttersBathroom from "@/assets/shutters/bathroom-1.jpg";
+import imgShuttersBathroom2 from "@/assets/shutters/bathroom-2.jpg";
+import imgShuttersColour from "@/assets/shutters/colour-options-1.jpg";
+import imgShuttersColour2 from "@/assets/shutters/colour-options-2.jpg";
+import imgMotorisedAutomated from "@/assets/motorised-blinds/automated-blinds.jpg";
+import imgMotorisedConvenience from "@/assets/motorised-blinds/hero-convenience.jpg";
+import imgZipscreenHero from "@/assets/zipscreens/hero-banner.jpg";
+import imgShowroomRoller from "@/assets/showroom/roller-blinds-showroom.jpg";
+import imgShowroomShutters from "@/assets/showroom/plantation-shutters-display.png";
+import imgShowroomFAA from "@/assets/showroom/folding-arm-awnings-display.jpg";
+import imgShowroomZipscreen from "@/assets/zipscreens/zipscreen-alfresco.png";
+import imgShowroomFabric from "@/assets/showroom/fabric-library.png";
+
 export interface FaqItem {
   question: string;
   answer: string;
