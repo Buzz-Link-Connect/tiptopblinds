@@ -630,7 +630,11 @@ While sheer curtains add style and ambience to the space, they take up space, wi
 
 Sheer curtains and block-out roller blinds can be manufactured from budget-friendly fabrics, making them the perfect duo to furnish the windows in a new build or renovation without going over budget. Depending on their size, roller blinds from builder's range fabrics can cost between $100 and $350.00. Sheer curtains for a standard bedroom spanning 3 meters start at approximately $700. All of our prices include an on-site measure and installation. For customers wanting high-end fabrics for their roller blinds and sheer curtains, our Clayton showroom is the perfect place to visit for inspiration, offering an immersive experience where customers learn about the options for each window in their home.
 
+![Affordable luxury layered window treatment – Berwick](/blog/blog-rs2-berwick-19.jpg)
+
 ### The Smart Home Upgrade: Motorisation
+
+@[youtube](6MLlAQAyE3o)
 
 Both sheer curtains and roller blinds can be motorized. These products can be hardwired into the electrical system of the home or battery operated, requiring the customer to charge the product once in four to six months, depending on how often they are used. Motorizing the roller blind costs only $250, making it an irresistible upgrade for many customers. When a roller blind is motorized, it eliminates the need to install a chain, which must be fixed into the wall or window architrave by law. This is attractive to customers worried about the safety hazard posed by a chain, or those preferring not to see the chains on their blinds. Motorizing sheer curtains is becoming more popular, although the price for this luxury is not accessible to everyone. Unlike roller blinds where the motor is inserted in the tube, the mechanism for motorizing a sheer curtain requires both a curtain motor and a motorised track, making this more expensive. At Tip Top Blinds, we work with an electrician specializing in window furnishings and offer the service of organizing the motorization of any product you select.
 
@@ -639,6 +643,16 @@ Over the past three years, as many as 75% of the roller blinds manufactured by T
 ## Get the Perfect Look with Tiptop Blinds
 
 At [Tiptop Blinds](https://tiptopblinds.com.au/), we specialise in delivering window treatment solutions that serve both style and function. We have it all, from the slim look of roller blinds to the soft elegance of sheer curtains. Pairing roller blinds with sheer curtains will definitely make your home feel bright, warm, and just what you need. Our prediction is that sheer curtains with blockout roller blinds will remain Melbourne's top window furnishing choice, offering a stylish, functional, and affordable solution that suits all spaces—from bedrooms to bathrooms. Book a visit to the [Tiptop Blinds Clayton showroom](/showroom) for inspiration or get in touch and our consultants will come to you.
+
+![Tip Top Blinds Clayton showroom](/blog/blog-rs2-showroom-4.jpg)
+
+![Tip Top Blinds showroom display](/blog/blog-rs2-showroom-8.jpg)
+
+![Tip Top Blinds showroom curtain & blind displays](/blog/blog-rs2-showroom-12.jpg)
+
+![Tip Top Blinds showroom interior](/blog/blog-rs2-showroom-10.jpg)
+
+![Tip Top Blinds showroom layered window treatments](/blog/blog-rs2-showroom-13.jpg)
 
 ## Frequently Asked Questions
 
