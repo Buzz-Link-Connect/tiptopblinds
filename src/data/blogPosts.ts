@@ -526,9 +526,19 @@ Sheer curtains are lightweight, semi-transparent fabric panels that soften the n
 
 The pairing of blinds with sheer curtains is not just about making your windows look appealing. It's about creating a flexible and compatible design suitable for life's changing demands. Here's why this pairing remains a favourite with homeowners:
 
+![Roller blinds layered with sheer curtains in a Mount Eliza home](/blog/blog-roller-sheer-mount-eliza-44.jpg)
+
 ### Ultimate Control Over Light and Privacy
 
 It provides very precise control over how much light enters your space, making it ideal to block harsh sunlight or ensure absolute darkness when desired. On the other hand, sheer curtains will soften natural light and give a warm invitation. They offer you unparalleled flexibility, so you can be in a different degree of light and privacy at every moment of the day. Roller blinds with sheer curtains allow for complete privacy when lowered, while sheer curtains allow you to have some privacy in the daytime without letting light out. While [sheer curtains](/products/curtains/sheer-curtains) provide complete daytime privacy, they are ineffective at night when it is dark outside and the lights are on in the home.
+
+@[youtube-short](MAfb0S1yFE4)
+
+![Layered roller blinds and sheer curtains – Dickens Street project](/blog/blog-roller-sheer-dickens-146.jpg)
+
+![Sheer curtains paired with blockout roller blinds – Dickens Street](/blog/blog-roller-sheer-dickens-78.jpg)
+
+![Designer window treatment combination – Dickens Street](/blog/blog-roller-sheer-dickens-169.jpg)
 
 ### Superior Insulation and Energy Efficiency
 

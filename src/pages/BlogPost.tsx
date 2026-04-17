@@ -180,6 +180,28 @@ const BlogPost = () => {
                   );
                 }
 
+                // YouTube embed: @[youtube](VIDEO_ID) or @[youtube-short](VIDEO_ID)
+                const ytMatch = trimmed.match(/^@\[(youtube|youtube-short)\]\(([^)]+)\)$/);
+                if (ytMatch) {
+                  const isShort = ytMatch[1] === "youtube-short";
+                  const videoId = ytMatch[2];
+                  return (
+                    <div
+                      key={index}
+                      className={`my-8 mx-auto rounded-sm overflow-hidden bg-black ${isShort ? "max-w-[360px] aspect-[9/16]" : "w-full aspect-video"}`}
+                    >
+                      <iframe
+                        src={`https://www.youtube.com/embed/${videoId}`}
+                        title="YouTube video"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-full border-0"
+                      />
+                    </div>
+                  );
+                }
+
                 if (trimmed.startsWith('## ')) {
                   return (
                     <h2 key={index} className="heading-section text-foreground mt-12 mb-6">
