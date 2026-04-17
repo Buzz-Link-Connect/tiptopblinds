@@ -30,6 +30,11 @@ const DEFAULT_WIDTHS = [640, 1024, 1600];
  */
 const buildPublicWebpSrcSet = (src: string, widths: number[]): string | null => {
   if (!src.startsWith("/")) return null;
+  // Skip Vite module paths and other dev-server namespaces — these are NOT
+  // real /public files, so the synthesised `-640w.webp` siblings don't exist.
+  if (src.startsWith("/src/") || src.startsWith("/@") || src.startsWith("/node_modules/")) {
+    return null;
+  }
   if (!/\.(jpe?g|png|webp)$/i.test(src)) return null;
   const base = src.replace(/\.(jpe?g|png|webp)$/i, "");
   return widths.map((w) => `${base}-${w}w.webp ${w}w`).join(", ");
