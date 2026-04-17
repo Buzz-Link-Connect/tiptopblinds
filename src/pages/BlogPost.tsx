@@ -31,10 +31,30 @@ const BlogPost = () => {
       ogDescription.setAttribute('content', post.excerpt);
     }
 
+    const canonicalUrl = `https://tiptopblinds.com.au/blog/${post.slug}`;
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) {
-      ogUrl.setAttribute('content', `https://tiptopblinds.com.au/blog/${post.slug}`);
+      ogUrl.setAttribute('content', canonicalUrl);
     }
+
+    // og:image
+    const ogImageAbs = post.image.startsWith('http') ? post.image : `https://tiptopblinds.com.au${post.image}`;
+    let ogImage = document.querySelector('meta[property="og:image"]');
+    if (!ogImage) {
+      ogImage = document.createElement('meta');
+      ogImage.setAttribute('property', 'og:image');
+      document.head.appendChild(ogImage);
+    }
+    ogImage.setAttribute('content', ogImageAbs);
+
+    // Canonical link
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalUrl);
 
     // Collect all images referenced in the post body for SEO
     const bodyImageMatches = Array.from(post.content.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)).map(m => m[1]);
