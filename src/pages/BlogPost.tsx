@@ -324,7 +324,7 @@ const BlogPost = () => {
             </div>
 
             {/* Share */}
-            <div className="mt-8 flex items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <span className="text-sm text-muted-foreground">Share this article:</span>
               <a
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://tiptopblinds.com.au/blog/${post.slug}`)}`}
