@@ -299,7 +299,7 @@ const ShuttersPage = () => {
 
       {/* ── BLOCK 1: LIGHT & PRIVACY ── */}
       <AnimatedSection
-        imageUrl={heroBanner}
+        imageUrl={heroBanner.img.src}
         imagePosition="left"
         caption="Plantation Shutters • Melbourne Residence"
       >
