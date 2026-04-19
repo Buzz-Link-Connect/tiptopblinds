@@ -40,7 +40,7 @@ const Header = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
-    // { name: "Gallery", path: "/gallery" }, // Temporarily hidden until images are re-uploaded
+    { name: "Gallery", path: "/gallery" },
     { name: "Service Areas", path: "/service-areas" },
     { name: "Blog", path: "/blog" },
     { name: "Testimonials", path: "/testimonials" },
