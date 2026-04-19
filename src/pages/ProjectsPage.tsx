@@ -37,6 +37,16 @@ const projects: ProjectCard[] = [
     alt: "Malvern VIC — Edwardian home renovation by Tiptop Blinds",
     href: "/projects/malvern",
   },
+  {
+    slug: "kew",
+    name: "Kew VIC",
+    location: "Kew VIC",
+    description:
+      "A bold RAIA short-listed residence by architect Bojan Simic — motorised S-fold linen sheers, 6-metre void curtains, and a seamless indoor-outdoor connection throughout.",
+    image: "/projects/kew/hero.jpg",
+    alt: "Kew VIC — RAIA short-listed residence by Tiptop Blinds",
+    href: "/projects/kew",
+  },
 ];
 
 const ProjectsPage = () => {
