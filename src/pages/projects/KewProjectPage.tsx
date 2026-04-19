@@ -114,7 +114,7 @@ const KewProjectPage = () => {
           <div className="max-w-[800px] mx-auto text-center">
             <SectionHeading>Kew House by Architect – A Sculptural Statement in Family Living</SectionHeading>
             <Body>
-              Q House by architect Bojan Simic is a bold, design-led residence where form, light and lifestyle converge. This RAIA short-listed home unfolds across a dynamic split-level layout, centred around a striking poolside entertaining zone. Expanses of glazing, refined materiality and sculptural geometry define the home's identity—balancing intimate retreats with grand, open-plan living that celebrates volume, light and connection to the outdoors.
+              Kew House by architect Bojan Simic is a bold, design-led residence where form, light and lifestyle converge. This RAIA short-listed home unfolds across a dynamic split-level layout, centred around a striking poolside entertaining zone. Expanses of glazing, refined materiality and sculptural geometry define the home's identity—balancing intimate retreats with grand, open-plan living that celebrates volume, light and connection to the outdoors.
             </Body>
             <Body>Window Furnishings by Tiptop Blinds</Body>
             <Body>
