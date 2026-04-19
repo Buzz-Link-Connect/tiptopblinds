@@ -5,10 +5,11 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import LazyImage from "@/components/LazyImage";
 import Lightbox from "@/components/Lightbox";
-import { galleryImages, galleryCategories } from "@/data/galleryImages";
+import { galleryImages, galleryCategories, curtainSubcategories, type CurtainSubcategory } from "@/data/galleryImages";
 
 const Gallery = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [activeSubcategory, setActiveSubcategory] = useState<CurtainSubcategory | "All">("All");
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
   const categoryCounts = useMemo(() => {
@@ -19,10 +20,23 @@ const Gallery = () => {
     return counts;
   }, []);
 
+  const subcategoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {
+      All: galleryImages.filter(img => img.category === "Curtains").length,
+    };
+    curtainSubcategories.forEach(sub => {
+      counts[sub] = galleryImages.filter(img => img.category === "Curtains" && img.subcategory === sub).length;
+    });
+    return counts;
+  }, []);
+
   const filteredImages = useMemo(() => {
     if (activeCategory === "All") return galleryImages;
+    if (activeCategory === "Curtains" && activeSubcategory !== "All") {
+      return galleryImages.filter(img => img.category === "Curtains" && img.subcategory === activeSubcategory);
+    }
     return galleryImages.filter(img => img.category === activeCategory);
-  }, [activeCategory]);
+  }, [activeCategory, activeSubcategory]);
 
   useEffect(() => {
     document.title = "Gallery | Window Furnishing Inspiration | Tip Top Blinds Melbourne";
