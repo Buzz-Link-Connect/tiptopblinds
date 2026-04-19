@@ -57,7 +57,7 @@ const Body = ({ children }: { children: React.ReactNode }) => (
   </motion.p>
 );
 
-const HyattProjectPage = () => {
+const HighettProjectPage = () => {
   useEffect(() => {
     document.title = "Highett Project VIC 3190 | Boutique Townhouse Development | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -200,7 +200,7 @@ const HyattProjectPage = () => {
         "name": "Highett Project",
         "description": "A boutique two-townhouse development in Highett VIC 3190 featuring premium S-fold sheer curtains, double curtain systems and refined window furnishings throughout.",
         "image": HERO,
-        "url": "https://tiptopblinds.com.au/hyatt-project",
+        "url": "https://tiptopblinds.com.au/projects/highett",
         "author": { "@type": "Organization", "name": "Tiptop Blinds" },
         "contentLocation": {
           "@type": "Place",
@@ -218,4 +218,4 @@ const HyattProjectPage = () => {
   );
 };
 
-export default HyattProjectPage;
+export default HighettProjectPage;

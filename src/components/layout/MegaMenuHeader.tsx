@@ -14,8 +14,7 @@ const announcements = [
 // Navigation structure based on customer feedback
 const topNavLinks = [
   // { name: "Gallery", path: "/gallery" }, // Temporarily hidden until images are re-uploaded
-  // { name: "Projects", path: "/projects" }, // Temporarily hidden — replaced by Highett Project
-  { name: "Highett Project", path: "/hyatt-project" },
+  { name: "Projects", path: "/projects" },
   { name: "Service Areas", path: "/service-areas" },
   { name: "Testimonials", path: "/testimonials" },
   { name: "Showroom", path: "/showroom", highlight: true },
