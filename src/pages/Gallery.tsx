@@ -5,10 +5,11 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import LazyImage from "@/components/LazyImage";
 import Lightbox from "@/components/Lightbox";
-import { galleryImages, galleryCategories } from "@/data/galleryImages";
+import { galleryImages, galleryCategories, curtainSubcategories, type CurtainSubcategory } from "@/data/galleryImages";
 
 const Gallery = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [activeSubcategory, setActiveSubcategory] = useState<CurtainSubcategory | "All">("All");
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
   const categoryCounts = useMemo(() => {
@@ -19,10 +20,23 @@ const Gallery = () => {
     return counts;
   }, []);
 
+  const subcategoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {
+      All: galleryImages.filter(img => img.category === "Curtains").length,
+    };
+    curtainSubcategories.forEach(sub => {
+      counts[sub] = galleryImages.filter(img => img.category === "Curtains" && img.subcategory === sub).length;
+    });
+    return counts;
+  }, []);
+
   const filteredImages = useMemo(() => {
     if (activeCategory === "All") return galleryImages;
+    if (activeCategory === "Curtains" && activeSubcategory !== "All") {
+      return galleryImages.filter(img => img.category === "Curtains" && img.subcategory === activeSubcategory);
+    }
     return galleryImages.filter(img => img.category === activeCategory);
-  }, [activeCategory]);
+  }, [activeCategory, activeSubcategory]);
 
   useEffect(() => {
     document.title = "Gallery | Window Furnishing Inspiration | Tip Top Blinds Melbourne";
@@ -65,6 +79,7 @@ const Gallery = () => {
                 key={category}
                 onClick={() => {
                   setActiveCategory(category);
+                  setActiveSubcategory("All");
                   setSelectedImage(null);
                 }}
                 className={`px-6 py-2 text-sm font-medium rounded-sm transition-colors ${
@@ -84,6 +99,31 @@ const Gallery = () => {
               </button>
             ))}
           </div>
+
+          {/* Curtains sub-filter */}
+          {activeCategory === "Curtains" && (
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              {(["All", ...curtainSubcategories] as const).map((sub) => (
+                <button
+                  key={sub}
+                  onClick={() => {
+                    setActiveSubcategory(sub);
+                    setSelectedImage(null);
+                  }}
+                  className={`px-4 py-1.5 text-xs font-medium rounded-sm border transition-colors ${
+                    activeSubcategory === sub
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-border bg-background text-muted-foreground hover:bg-muted"
+                  }`}
+                >
+                  {sub}
+                  <span className="ml-1.5 text-[10px] opacity-70">
+                    {subcategoryCounts[sub] ?? 0}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
