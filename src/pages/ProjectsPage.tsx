@@ -27,6 +27,16 @@ const projects: ProjectCard[] = [
     alt: "Highett VIC 3190 — boutique townhouse development by Tiptop Blinds",
     href: "/projects/highett",
   },
+  {
+    slug: "malvern",
+    name: "Malvern VIC",
+    location: "Malvern VIC",
+    description:
+      "A grand double-fronted Edwardian home where heritage charm meets considered renovation — timber plantation shutters, S-fold sheers, and tailored pinch-pleat curtains throughout.",
+    image: "/projects/malvern/52A-Molesworth-118.jpg",
+    alt: "Malvern VIC — Edwardian home renovation by Tiptop Blinds",
+    href: "/projects/malvern",
+  },
 ];
 
 const ProjectsPage = () => {
