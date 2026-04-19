@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import ProjectImageCollage, { CollageImage } from "@/components/projects/ProjectImageCollage";
@@ -89,6 +89,10 @@ const MalvernProjectPage = () => {
       {/* INTRO */}
       <section className="section-padding">
         <div className="container mx-auto px-6 lg:px-8">
+          <Link to="/projects" className="inline-flex items-center text-sm label-uppercase text-muted-foreground hover:text-foreground transition-colors mb-8">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Projects
+          </Link>
           <div className="max-w-[800px] mx-auto text-center">
             <Body>
               A grand, double-fronted Edwardian set behind a lush, established garden—this home balances timeless street appeal with a carefully considered renovation. Tiptop Blinds' role was to honour the heritage façade while layering softness and function throughout the interiors.
