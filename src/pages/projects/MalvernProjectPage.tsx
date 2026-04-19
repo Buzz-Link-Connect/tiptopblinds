@@ -29,11 +29,11 @@ const Highlight = ({ children }: { children: React.ReactNode }) => (
 
 const Body = ({ children }: { children: React.ReactNode }) => (
   <motion.p
-    initial={{ opacity: 0, y: 16 }}
+    initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.6 }}
-    className="text-body text-muted-foreground leading-relaxed"
+    className="text-body text-foreground mb-6"
   >
     {children}
   </motion.p>
@@ -102,38 +102,48 @@ const MalvernProjectPage = () => {
 
   return (
     <Layout>
-      {/* Full-width hero — natural aspect ratio, no cropping */}
-      <section className="pt-24 md:pt-28 bg-background">
+      {/* HERO — matches Highett */}
+      <section className="relative w-full overflow-hidden h-[60vh] md:h-[85vh]">
         <img
           src={HERO}
-          alt="Malvern VIC Edwardian home — exterior facade by Tiptop Blinds"
-          className="w-full h-auto block"
-          fetchPriority="high"
+          alt="The Malvern Project — Edwardian heritage home in Malvern VIC"
+          className="absolute inset-0 w-full h-full object-cover"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/30" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="container mx-auto px-6 lg:px-8 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <span className="label-uppercase block mb-4 text-white/80">
+                Residential Project · Malvern VIC
+              </span>
+              <h1 className="heading-display text-white">The Malvern Project</h1>
+            </motion.div>
+          </div>
+        </div>
       </section>
 
-      {/* Back link + Intro */}
-      <section className="py-12 md:py-20">
-        <div className="container mx-auto px-6 lg:px-8 max-w-3xl">
-          <Link
-            to="/projects"
-            className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Projects
-          </Link>
-          <span className="label-uppercase block mb-4 text-muted-foreground">
-            Residential Project · Malvern VIC
-          </span>
-          <h1 className="heading-display text-foreground mb-8 tracking-tight">
-            The Malvern Project
-          </h1>
-          <Body>
-            A grand, double-fronted Edwardian set behind a lush, established garden—this home
-            balances timeless street appeal with a carefully considered renovation. Tiptop
-            Blinds' role was to honour the heritage façade while layering softness and function
-            throughout the interiors.
-          </Body>
+      {/* INTRO */}
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="max-w-[800px] mx-auto text-center">
+            <Link
+              to="/projects"
+              className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Projects
+            </Link>
+            <Body>
+              A grand, double-fronted Edwardian set behind a lush, established garden—this home
+              balances timeless street appeal with a carefully considered renovation. Tiptop
+              Blinds' role was to honour the heritage façade while layering softness and function
+              throughout the interiors.
+            </Body>
+          </div>
         </div>
       </section>
 
