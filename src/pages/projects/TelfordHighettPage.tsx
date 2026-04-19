@@ -74,15 +74,61 @@ const Body = ({ children }: { children: React.ReactNode }) => (
   </motion.p>
 );
 
+const PAGE_URL = "https://tiptopblinds.com.au/projects/residential/13a-telford-highett";
+const PAGE_TITLE = "13a Telford Highett Townhouse Project | Sheer Curtains Highett | Tiptop Blinds";
+const PAGE_DESC = "Explore 13a Telford Highett — a boutique two-townhouse project in Highett, Melbourne, featuring S-fold sheer curtains, double curtain systems and tailored blockout solutions by Tiptop Blinds.";
+const PAGE_KEYWORDS = "Highett townhouse project, sheer curtains Highett, S-fold curtains Melbourne, double curtain system, blockout curtains, window furnishings Bayside, Tiptop Blinds projects, residential window treatments Melbourne";
+const HERO_FULL = `https://tiptopblinds.com.au${HERO}`;
+
+const setMeta = (selector: string, attr: string, value: string) => {
+  let el = document.querySelector(selector) as HTMLMetaElement | HTMLLinkElement | null;
+  if (!el) {
+    if (selector.startsWith('link')) {
+      el = document.createElement('link');
+      const relMatch = selector.match(/rel="([^"]+)"/);
+      if (relMatch) (el as HTMLLinkElement).rel = relMatch[1];
+    } else {
+      el = document.createElement('meta');
+      const nameMatch = selector.match(/name="([^"]+)"/);
+      const propMatch = selector.match(/property="([^"]+)"/);
+      if (nameMatch) (el as HTMLMetaElement).name = nameMatch[1];
+      if (propMatch) (el as HTMLMetaElement).setAttribute('property', propMatch[1]);
+    }
+    document.head.appendChild(el);
+  }
+  el.setAttribute(attr, value);
+};
+
 const TelfordHighettPage = () => {
   useEffect(() => {
-    document.title = "13a Telford Highett | Boutique Townhouse Project | Tiptop Blinds";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "13a Telford Highett — a boutique two-townhouse development showcasing premium S-fold sheer curtains, double curtain systems and refined window furnishings by Tiptop Blinds.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "13a Telford Highett | Tiptop Blinds Project");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "A premium boutique townhouse development in Highett featuring tailored sheer curtains, double curtain systems and refined window furnishings throughout.");
+    document.title = PAGE_TITLE;
+    setMeta('meta[name="description"]', 'content', PAGE_DESC);
+    setMeta('meta[name="keywords"]', 'content', PAGE_KEYWORDS);
+    setMeta('meta[name="robots"]', 'content', 'index, follow, max-image-preview:large, max-snippet:-1');
+    setMeta('meta[name="author"]', 'content', 'Tiptop Blinds');
+    setMeta('link[rel="canonical"]', 'href', PAGE_URL);
+
+    // Open Graph
+    setMeta('meta[property="og:type"]', 'content', 'article');
+    setMeta('meta[property="og:title"]', 'content', PAGE_TITLE);
+    setMeta('meta[property="og:description"]', 'content', PAGE_DESC);
+    setMeta('meta[property="og:url"]', 'content', PAGE_URL);
+    setMeta('meta[property="og:image"]', 'content', HERO_FULL);
+    setMeta('meta[property="og:image:alt"]', 'content', '13a Telford Highett boutique townhouse with sheer curtains');
+    setMeta('meta[property="og:site_name"]', 'content', 'Tiptop Blinds');
+    setMeta('meta[property="og:locale"]', 'content', 'en_AU');
+
+    // Twitter
+    setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
+    setMeta('meta[name="twitter:title"]', 'content', PAGE_TITLE);
+    setMeta('meta[name="twitter:description"]', 'content', PAGE_DESC);
+    setMeta('meta[name="twitter:image"]', 'content', HERO_FULL);
+
+    // Geo
+    setMeta('meta[name="geo.region"]', 'content', 'AU-VIC');
+    setMeta('meta[name="geo.placename"]', 'content', 'Highett, Melbourne');
+    setMeta('meta[name="geo.position"]', 'content', '-37.9447;145.0419');
+    setMeta('meta[name="ICBM"]', 'content', '-37.9447, 145.0419');
   }, []);
 
   return (
@@ -260,15 +306,106 @@ const TelfordHighettPage = () => {
         </div>
       </section>
 
-      {/* JSON-LD */}
+      {/* JSON-LD: Multi-entity graph for SEO + AEO */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "CreativeWork",
-        "name": "13a Telford Highett",
-        "description": "A boutique two-townhouse development in Highett featuring premium S-fold sheer curtains, double curtain systems and refined window furnishings throughout.",
-        "image": HERO,
-        "url": "https://tiptopblinds.lovable.app/projects/residential/13a-telford-highett",
-        "author": { "@type": "Organization", "name": "Tiptop Blinds" }
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": `${PAGE_URL}#article`,
+            "headline": "13a Telford Highett — Boutique Townhouse Project",
+            "description": PAGE_DESC,
+            "image": [HERO_FULL],
+            "datePublished": "2024-09-01",
+            "dateModified": "2026-04-19",
+            "author": { "@type": "Organization", "name": "Tiptop Blinds", "url": "https://tiptopblinds.com.au" },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Tiptop Blinds",
+              "logo": { "@type": "ImageObject", "url": "https://tiptopblinds.com.au/logo.png" }
+            },
+            "mainEntityOfPage": { "@type": "WebPage", "@id": PAGE_URL },
+            "about": ["Sheer Curtains", "Double Curtain Systems", "S-fold Curtains", "Blockout Curtains", "Window Furnishings"],
+            "keywords": PAGE_KEYWORDS,
+            "articleSection": "Residential Projects",
+            "locationCreated": {
+              "@type": "Place",
+              "name": "Highett, Victoria",
+              "address": { "@type": "PostalAddress", "addressLocality": "Highett", "addressRegion": "VIC", "addressCountry": "AU" }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": `${PAGE_URL}#breadcrumb`,
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au/" },
+              { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tiptopblinds.com.au/projects" },
+              { "@type": "ListItem", "position": 3, "name": "Residential", "item": "https://tiptopblinds.com.au/projects/residential" },
+              { "@type": "ListItem", "position": 4, "name": "13a Telford Highett", "item": PAGE_URL }
+            ]
+          },
+          {
+            "@type": "ImageGallery",
+            "@id": `${PAGE_URL}#gallery`,
+            "name": "13a Telford Highett — Project Gallery",
+            "description": "Sheer curtains, double curtain systems and architectural window furnishings throughout a boutique two-townhouse development in Highett.",
+            "image": [
+              ...facadeImages, ...livingImages, ...masterImages,
+              ...consistencyImages, ...bathroomImages, ...outdoorImages
+            ].map(img => ({
+              "@type": "ImageObject",
+              "contentUrl": `https://tiptopblinds.com.au${img.src}`,
+              "description": img.alt
+            }))
+          },
+          {
+            "@type": "FAQPage",
+            "@id": `${PAGE_URL}#faq`,
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What window furnishings were used at 13a Telford Highett?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The project features wall-to-wall S-fold sheer curtains throughout the living areas and bedrooms, double curtain systems (sheer plus blockout) in the master suites, and a single lined curtain solution in a bedroom with fluted glass for a clean, consistent finish." }
+              },
+              {
+                "@type": "Question",
+                "name": "What is a double curtain system?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A double curtain system uses two tracks: a sheer curtain at the front for daytime privacy and softness, and a blockout lining curtain behind it for room darkening at night. During the day the lining stacks neatly behind the sheer to keep the window unobstructed." }
+              },
+              {
+                "@type": "Question",
+                "name": "Why are S-fold sheer curtains used in modern townhouses?",
+                "acceptedAnswer": { "@type": "Answer", "text": "S-fold sheers create uniform, architectural waves that recess seamlessly into joinery. They diffuse natural light, soften black aluminium window frames, and visually enhance the height and width of open-plan living spaces." }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Tiptop Blinds work on developer and townhouse projects in Melbourne?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tiptop Blinds regularly supplies and installs premium window furnishings for boutique developments, townhouses and custom homes across Melbourne's south-east and bayside suburbs including Highett, Hampton, Brighton, Sandringham and Bentleigh." }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is 13a Telford located?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The 13a Telford project is a boutique two-townhouse development located in Highett, Victoria, in Melbourne's bayside region." }
+              }
+            ]
+          },
+          {
+            "@type": "Service",
+            "@id": `${PAGE_URL}#service`,
+            "serviceType": "Residential Window Furnishing Installation",
+            "provider": { "@type": "LocalBusiness", "name": "Tiptop Blinds", "url": "https://tiptopblinds.com.au", "telephone": "(03) 9544 4999" },
+            "areaServed": { "@type": "Place", "name": "Highett, Melbourne, VIC" },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Project Window Furnishings",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "S-fold Sheer Curtains" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Double Curtain Systems" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Blockout Roller Blinds" } }
+              ]
+            }
+          }
+        ]
       })}} />
     </Layout>
   );
