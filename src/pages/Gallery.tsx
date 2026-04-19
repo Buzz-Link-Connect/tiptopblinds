@@ -79,6 +79,7 @@ const Gallery = () => {
                 key={category}
                 onClick={() => {
                   setActiveCategory(category);
+                  setActiveSubcategory("All");
                   setSelectedImage(null);
                 }}
                 className={`px-6 py-2 text-sm font-medium rounded-sm transition-colors ${
@@ -98,6 +99,31 @@ const Gallery = () => {
               </button>
             ))}
           </div>
+
+          {/* Curtains sub-filter */}
+          {activeCategory === "Curtains" && (
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              {(["All", ...curtainSubcategories] as const).map((sub) => (
+                <button
+                  key={sub}
+                  onClick={() => {
+                    setActiveSubcategory(sub);
+                    setSelectedImage(null);
+                  }}
+                  className={`px-4 py-1.5 text-xs font-medium rounded-sm border transition-colors ${
+                    activeSubcategory === sub
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-border bg-background text-muted-foreground hover:bg-muted"
+                  }`}
+                >
+                  {sub}
+                  <span className="ml-1.5 text-[10px] opacity-70">
+                    {subcategoryCounts[sub] ?? 0}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
