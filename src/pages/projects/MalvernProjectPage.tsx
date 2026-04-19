@@ -29,11 +29,11 @@ const Highlight = ({ children }: { children: React.ReactNode }) => (
 
 const Body = ({ children }: { children: React.ReactNode }) => (
   <motion.p
-    initial={{ opacity: 0, y: 16 }}
+    initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.6 }}
-    className="text-body text-muted-foreground leading-relaxed"
+    className="text-body text-foreground mb-6"
   >
     {children}
   </motion.p>
