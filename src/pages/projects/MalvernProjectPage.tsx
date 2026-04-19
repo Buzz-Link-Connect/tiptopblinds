@@ -137,12 +137,13 @@ const MalvernProjectPage = () => {
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Projects
             </Link>
-          <Body>
-            A grand, double-fronted Edwardian set behind a lush, established garden—this home
-            balances timeless street appeal with a carefully considered renovation. Tiptop
-            Blinds' role was to honour the heritage façade while layering softness and function
-            throughout the interiors.
-          </Body>
+            <Body>
+              A grand, double-fronted Edwardian set behind a lush, established garden—this home
+              balances timeless street appeal with a carefully considered renovation. Tiptop
+              Blinds' role was to honour the heritage façade while layering softness and function
+              throughout the interiors.
+            </Body>
+          </div>
         </div>
       </section>
 
