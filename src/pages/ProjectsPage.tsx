@@ -27,6 +27,16 @@ const projects: ProjectCard[] = [
     alt: "Highett VIC 3190 — boutique townhouse development by Tiptop Blinds",
     href: "/projects/highett",
   },
+  {
+    slug: "malvern",
+    name: "Malvern VIC",
+    location: "Malvern VIC",
+    description:
+      "A grand double-fronted Edwardian home where heritage charm meets considered renovation — timber plantation shutters, S-fold sheers, and tailored pinch-pleat curtains throughout.",
+    image: "/projects/malvern/52A-Molesworth-118.jpg",
+    alt: "Malvern VIC — Edwardian home renovation by Tiptop Blinds",
+    href: "/projects/malvern",
+  },
 ];
 
 const ProjectsPage = () => {
@@ -76,11 +86,13 @@ const ProjectsPage = () => {
               >
                 <Link to={project.href} className="block">
                   <div className="overflow-hidden rounded-sm bg-secondary">
-                    <div className="aspect-[4/3] overflow-hidden">
-                      <LazyImage
+                    <div className="md:aspect-[4/3] md:overflow-hidden">
+                      <img
                         src={project.image}
                         alt={project.alt}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-auto md:h-full md:object-cover transition-transform duration-700 ease-out md:group-hover:scale-[1.04] block"
                       />
                     </div>
                     <div className="p-6 md:p-8 bg-background border border-t-0 border-border">
