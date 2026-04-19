@@ -45,7 +45,7 @@ const SubHeading = ({ children }: { children: React.ReactNode }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.6 }}
-    className="text-2xl md:text-3xl font-light text-foreground mb-6 tracking-tight"
+    className="heading-section text-foreground mb-6"
   >
     {children}
   </motion.h3>
