@@ -62,166 +62,29 @@ const Contact = () => {
                 Request a Consultation
               </h2>
               
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                      Name *
-                    </label>
-                    <Input
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="bg-background"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-                      Phone *
-                    </label>
-                    <Input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                      className="bg-background"
-                    />
-                  </div>
-                </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                      Email *
-                    </label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="bg-background"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="suburb" className="block text-sm font-medium text-foreground mb-2">
-                      Suburb
-                    </label>
-                    <Input
-                      id="suburb"
-                      name="suburb"
-                      value={formData.suburb}
-                      onChange={handleChange}
-                      className="bg-background"
-                    />
-                  </div>
-                </div>
-                
-                <div>
-                  <label htmlFor="product" className="block text-sm font-medium text-foreground mb-2">
-                    Product Interest
-                  </label>
-                  <select
-                    id="product"
-                    name="product"
-                    value={formData.product}
-                    onChange={handleChange}
-                    className="w-full h-10 px-3 rounded-sm border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                  >
-                    <option value="">Select a product</option>
-                    <option value="blinds">Blinds</option>
-                    <option value="curtains">Curtains</option>
-                    <option value="shutters">Shutters</option>
-                    <option value="awnings">Awnings</option>
-                    <option value="multiple">Multiple Products</option>
-                    <option value="unsure">Not Sure Yet</option>
-                  </select>
-                </div>
-                
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                    Tell us about your project
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={4}
-                    className="bg-background"
-                    placeholder="Number of windows, room types, any specific requirements..."
-                  />
-                </div>
+              <div className="rounded-sm overflow-hidden bg-background border border-border">
+                <iframe
+                  src="https://link.tiptopblinds.co/widget/form/eFXJ1mQ90nIU05ujtdGA"
+                  style={{ width: "100%", height: "1078px", border: "none", borderRadius: "4px" }}
+                  id="inline-eFXJ1mQ90nIU05ujtdGA"
+                  data-layout="{'id':'INLINE'}"
+                  data-trigger-type="alwaysShow"
+                  data-trigger-value=""
+                  data-activation-type="alwaysActivated"
+                  data-activation-value=""
+                  data-deactivation-type="neverDeactivate"
+                  data-deactivation-value=""
+                  data-form-name="B-008-CUF. Contact Us Form (on the website)"
+                  data-height="1078"
+                  data-layout-iframe-id="inline-eFXJ1mQ90nIU05ujtdGA"
+                  data-form-id="eFXJ1mQ90nIU05ujtdGA"
+                  title="B-008-CUF. Contact Us Form (on the website)"
+                />
+              </div>
 
-                {/* File Upload */}
-                <div id="plans-upload">
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Attach Building Plans / Photos{" "}
-                    <span className="text-muted-foreground font-normal">(optional)</span>
-                  </label>
-                  <div
-                    className="border-2 border-dashed border-border rounded-sm p-6 text-center cursor-pointer hover:border-accent/50 transition-colors bg-background"
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    <Upload className="w-6 h-6 text-muted-foreground mx-auto mb-2" />
-                    <p className="text-sm text-muted-foreground">
-                      Click to upload or drag & drop
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      PDF, JPG, PNG, DWG — up to {MAX_FILE_SIZE_MB}MB each (max {MAX_FILES} files)
-                    </p>
-                  </div>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept={ACCEPTED_FILE_TYPES}
-                    multiple
-                    onChange={handleFileChange}
-                    className="hidden"
-                  />
-                  {files.length > 0 && (
-                    <ul className="mt-3 space-y-2">
-                      {files.map((file, i) => (
-                        <li key={i} className="flex items-center justify-between bg-secondary rounded-sm px-3 py-2 text-sm">
-                          <span className="flex items-center gap-2 truncate">
-                            <FileText className="w-4 h-4 text-accent flex-shrink-0" />
-                            <span className="truncate">{file.name}</span>
-                            <span className="text-muted-foreground text-xs flex-shrink-0">
-                              ({(file.size / 1024 / 1024).toFixed(1)}MB)
-                            </span>
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => removeFile(i)}
-                            className="ml-2 text-muted-foreground hover:text-destructive transition-colors flex-shrink-0"
-                          >
-                            <X className="w-4 h-4" />
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-                
-                <Button
-                  type="submit"
-                  variant="brass"
-                  size="xl"
-                  className="w-full"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Submitting..." : "Book My Free Measure & Quote"}
-                </Button>
-                
-                <p className="text-xs text-muted-foreground text-center">
-                  By submitting this form, you agree to be contacted regarding your enquiry.
-                </p>
-              </form>
+              <p className="text-xs text-muted-foreground text-center mt-4">
+                By submitting this form, you agree to be contacted regarding your enquiry.
+              </p>
             </div>
 
             {/* Contact Info */}
