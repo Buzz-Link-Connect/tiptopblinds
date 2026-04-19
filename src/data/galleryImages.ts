@@ -124,7 +124,7 @@ import motOutdoor3 from "@/assets/motorised-outdoor/outdoor-window-covers.jpg";
 import motOutdoor4 from "@/assets/motorised-outdoor/quality-outdoor.jpg";
 import motOutdoor5 from "@/assets/motorised-outdoor/window-covers-outdoor.jpg";
 
-export type CurtainSubcategory = "Sheer" | "Double" | "Blockout" | "Roman";
+export type CurtainSubcategory = "Sheer" | "Double" | "Blockout";
 
 export interface GalleryImage {
   src: string;
@@ -133,7 +133,7 @@ export interface GalleryImage {
   subcategory?: CurtainSubcategory;
 }
 
-export const curtainSubcategories: CurtainSubcategory[] = ["Sheer", "Double", "Blockout", "Roman"];
+export const curtainSubcategories: CurtainSubcategory[] = ["Sheer", "Double", "Blockout"];
 
 export const galleryImages: GalleryImage[] = [
   // ===== BLINDS =====
