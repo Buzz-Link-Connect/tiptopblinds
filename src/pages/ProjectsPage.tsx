@@ -47,6 +47,16 @@ const projects: ProjectCard[] = [
     alt: "Kew VIC — RAIA short-listed residence by Tiptop Blinds",
     href: "/projects/kew",
   },
+  {
+    slug: "mount-eliza",
+    name: "Mount Eliza VIC",
+    location: "Mount Eliza VIC",
+    description:
+      "A light-filled coastal home by Sky Architect Studio — layered S-fold sheers, motorised blockout blinds, and precision detailing across every window.",
+    image: "/projects/mount-eliza/hero.jpg",
+    alt: "Mount Eliza VIC — coastal residence by Sky Architect Studio with Tiptop Blinds window furnishings",
+    href: "/projects/mount-eliza",
+  },
 ];
 
 const ProjectsPage = () => {
