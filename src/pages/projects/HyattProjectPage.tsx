@@ -11,7 +11,7 @@ const IMG = "/projects/13a-telford-highett";
 const HERO = `${IMG}/13a-telford-8.jpg`;
 
 const facadeImages: CollageImage[] = [
-  { src: `${IMG}/13a-telford-7.jpg`, alt: "Hyatt Project façade view", orientation: "landscape" },
+  { src: `${IMG}/13a-telford-7.jpg`, alt: "Highett Project façade view — Highett VIC 3190", orientation: "landscape" },
   { src: `${IMG}/13a-telford-9.jpg`, alt: "Sheer curtains visible from the street", orientation: "portrait" },
   { src: `${IMG}/13a-telford-6.jpg`, alt: "Front entry detail", orientation: "portrait" },
 ];
@@ -59,13 +59,13 @@ const Body = ({ children }: { children: React.ReactNode }) => (
 
 const HyattProjectPage = () => {
   useEffect(() => {
-    document.title = "Hyatt Project | Boutique Townhouse Development | Tiptop Blinds";
+    document.title = "Highett Project VIC 3190 | Boutique Townhouse Development | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Hyatt Project — a boutique two-townhouse development showcasing premium S-fold sheer curtains, double curtain systems and refined window furnishings by Tiptop Blinds.");
+    if (metaDesc) metaDesc.setAttribute('content', "Highett Project (Highett VIC 3190) — a boutique two-townhouse development showcasing premium S-fold sheer curtains, double curtain systems and refined window furnishings by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Hyatt Project | Tiptop Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Highett Project VIC 3190 | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "A premium boutique townhouse development featuring tailored sheer curtains, double curtain systems and refined window furnishings throughout.");
+    if (ogDesc) ogDesc.setAttribute('content', "A premium boutique townhouse development in Highett VIC 3190 featuring tailored sheer curtains, double curtain systems and refined window furnishings throughout.");
   }, []);
 
   return (
@@ -74,7 +74,7 @@ const HyattProjectPage = () => {
       <section className="relative w-full overflow-hidden h-[60vh] md:h-[85vh]">
         <img
           src={HERO}
-          alt="Hyatt Project — boutique townhouse development"
+          alt="Highett Project — boutique townhouse development in Highett VIC 3190"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/30" />
@@ -85,8 +85,8 @@ const HyattProjectPage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <span className="label-uppercase block mb-4 text-white/80">Residential Project</span>
-              <h1 className="heading-display text-white">Hyatt Project</h1>
+              <span className="label-uppercase block mb-4 text-white/80">Residential Project · Highett VIC 3190</span>
+              <h1 className="heading-display text-white">Highett Project</h1>
             </motion.div>
           </div>
         </div>
@@ -112,7 +112,7 @@ const HyattProjectPage = () => {
           <div className="max-w-[800px] mx-auto">
             <YouTubeEmbed
               videoId="ZLgNNIQViEY"
-              title="Hyatt Project — Tiptop Blinds"
+              title="Highett Project — Tiptop Blinds"
               className="shadow-elegant"
               aspectRatioPadding
             />
@@ -197,11 +197,22 @@ const HyattProjectPage = () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "CreativeWork",
-        "name": "Hyatt Project",
-        "description": "A boutique two-townhouse development featuring premium S-fold sheer curtains, double curtain systems and refined window furnishings throughout.",
+        "name": "Highett Project",
+        "description": "A boutique two-townhouse development in Highett VIC 3190 featuring premium S-fold sheer curtains, double curtain systems and refined window furnishings throughout.",
         "image": HERO,
-        "url": "https://tiptopblinds.lovable.app/hyatt-project",
-        "author": { "@type": "Organization", "name": "Tiptop Blinds" }
+        "url": "https://tiptopblinds.com.au/hyatt-project",
+        "author": { "@type": "Organization", "name": "Tiptop Blinds" },
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Highett",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Highett",
+            "addressRegion": "VIC",
+            "postalCode": "3190",
+            "addressCountry": "AU"
+          }
+        }
       })}} />
     </Layout>
   );
