@@ -74,15 +74,61 @@ const Body = ({ children }: { children: React.ReactNode }) => (
   </motion.p>
 );
 
+const PAGE_URL = "https://tiptopblinds.com.au/projects/residential/13a-telford-highett";
+const PAGE_TITLE = "13a Telford Highett Townhouse Project | Sheer Curtains Highett | Tiptop Blinds";
+const PAGE_DESC = "Explore 13a Telford Highett — a boutique two-townhouse project in Highett, Melbourne, featuring S-fold sheer curtains, double curtain systems and tailored blockout solutions by Tiptop Blinds.";
+const PAGE_KEYWORDS = "Highett townhouse project, sheer curtains Highett, S-fold curtains Melbourne, double curtain system, blockout curtains, window furnishings Bayside, Tiptop Blinds projects, residential window treatments Melbourne";
+const HERO_FULL = `https://tiptopblinds.com.au${HERO}`;
+
+const setMeta = (selector: string, attr: string, value: string) => {
+  let el = document.querySelector(selector) as HTMLMetaElement | HTMLLinkElement | null;
+  if (!el) {
+    if (selector.startsWith('link')) {
+      el = document.createElement('link');
+      const relMatch = selector.match(/rel="([^"]+)"/);
+      if (relMatch) (el as HTMLLinkElement).rel = relMatch[1];
+    } else {
+      el = document.createElement('meta');
+      const nameMatch = selector.match(/name="([^"]+)"/);
+      const propMatch = selector.match(/property="([^"]+)"/);
+      if (nameMatch) (el as HTMLMetaElement).name = nameMatch[1];
+      if (propMatch) (el as HTMLMetaElement).setAttribute('property', propMatch[1]);
+    }
+    document.head.appendChild(el);
+  }
+  el.setAttribute(attr, value);
+};
+
 const TelfordHighettPage = () => {
   useEffect(() => {
-    document.title = "13a Telford Highett | Boutique Townhouse Project | Tiptop Blinds";
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "13a Telford Highett — a boutique two-townhouse development showcasing premium S-fold sheer curtains, double curtain systems and refined window furnishings by Tiptop Blinds.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "13a Telford Highett | Tiptop Blinds Project");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "A premium boutique townhouse development in Highett featuring tailored sheer curtains, double curtain systems and refined window furnishings throughout.");
+    document.title = PAGE_TITLE;
+    setMeta('meta[name="description"]', 'content', PAGE_DESC);
+    setMeta('meta[name="keywords"]', 'content', PAGE_KEYWORDS);
+    setMeta('meta[name="robots"]', 'content', 'index, follow, max-image-preview:large, max-snippet:-1');
+    setMeta('meta[name="author"]', 'content', 'Tiptop Blinds');
+    setMeta('link[rel="canonical"]', 'href', PAGE_URL);
+
+    // Open Graph
+    setMeta('meta[property="og:type"]', 'content', 'article');
+    setMeta('meta[property="og:title"]', 'content', PAGE_TITLE);
+    setMeta('meta[property="og:description"]', 'content', PAGE_DESC);
+    setMeta('meta[property="og:url"]', 'content', PAGE_URL);
+    setMeta('meta[property="og:image"]', 'content', HERO_FULL);
+    setMeta('meta[property="og:image:alt"]', 'content', '13a Telford Highett boutique townhouse with sheer curtains');
+    setMeta('meta[property="og:site_name"]', 'content', 'Tiptop Blinds');
+    setMeta('meta[property="og:locale"]', 'content', 'en_AU');
+
+    // Twitter
+    setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
+    setMeta('meta[name="twitter:title"]', 'content', PAGE_TITLE);
+    setMeta('meta[name="twitter:description"]', 'content', PAGE_DESC);
+    setMeta('meta[name="twitter:image"]', 'content', HERO_FULL);
+
+    // Geo
+    setMeta('meta[name="geo.region"]', 'content', 'AU-VIC');
+    setMeta('meta[name="geo.placename"]', 'content', 'Highett, Melbourne');
+    setMeta('meta[name="geo.position"]', 'content', '-37.9447;145.0419');
+    setMeta('meta[name="ICBM"]', 'content', '-37.9447, 145.0419');
   }, []);
 
   return (
