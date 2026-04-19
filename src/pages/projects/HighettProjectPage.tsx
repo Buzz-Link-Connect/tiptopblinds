@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import ProjectImageCollage, { CollageImage } from "@/components/projects/ProjectImageCollage";
@@ -95,6 +95,10 @@ const HighettProjectPage = () => {
       {/* INTRO */}
       <section className="section-padding">
         <div className="container mx-auto px-6 lg:px-8">
+          <Link to="/projects" className="inline-flex items-center text-sm label-uppercase text-muted-foreground hover:text-foreground transition-colors mb-8">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Projects
+          </Link>
           <div className="max-w-[800px] mx-auto text-center">
             <Body>
               A boutique development of two high-end, contemporary townhouses, this project was designed to deliver a refined, turnkey living experience. Every detail was carefully considered—from architectural finishes to interior styling—with window furnishings playing a key role in elevating both aesthetics and functionality.
