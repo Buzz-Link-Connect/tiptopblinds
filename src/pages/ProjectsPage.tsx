@@ -57,6 +57,16 @@ const projects: ProjectCard[] = [
     alt: "Mount Eliza VIC — coastal residence by Sky Architect Studio with Tiptop Blinds window furnishings",
     href: "/projects/mount-eliza",
   },
+  {
+    slug: "caulfield-north",
+    name: "Caulfield North VIC",
+    location: "Caulfield North VIC",
+    description:
+      "A striking contemporary home by Tom Coroneos — soaring voids wrapped in sheers, double curtain bedrooms, curved walk-in robe tracks, and statement staircase shutters.",
+    image: "/projects/caulfield-north/hero.jpg",
+    alt: "Caulfield North VIC — contemporary residence by Tom Coroneos with Tiptop Blinds window furnishings",
+    href: "/projects/caulfield-north",
+  },
 ];
 
 const ProjectsPage = () => {

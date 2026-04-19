@@ -49,6 +49,7 @@ const HighettProjectPage = lazy(() => import("@/pages/projects/HighettProjectPag
 const MalvernProjectPage = lazy(() => import("@/pages/projects/MalvernProjectPage"));
 const KewProjectPage = lazy(() => import("@/pages/projects/KewProjectPage"));
 const MountElizaProjectPage = lazy(() => import("@/pages/projects/MountElizaProjectPage"));
+const CaulfieldNorthProjectPage = lazy(() => import("@/pages/projects/CaulfieldNorthProjectPage"));
 
 const LazyPage = ({ children }: { children: React.ReactNode }) => (
   <PageTransition>
@@ -104,6 +105,7 @@ const AnimatedRoutes = () => {
           <Route path="/projects/malvern" element={<LazyPage><MalvernProjectPage /></LazyPage>} />
           <Route path="/projects/kew" element={<LazyPage><KewProjectPage /></LazyPage>} />
           <Route path="/projects/mount-eliza" element={<LazyPage><MountElizaProjectPage /></LazyPage>} />
+          <Route path="/projects/caulfield-north" element={<LazyPage><CaulfieldNorthProjectPage /></LazyPage>} />
           <Route path="/hyatt-project" element={<LazyPage><HighettProjectPage /></LazyPage>} />
           <Route path="/service-areas" element={<LazyPage><ServiceAreas /></LazyPage>} />
           <Route path="/service-areas/:suburb" element={<LazyPage><SuburbPage /></LazyPage>} />
