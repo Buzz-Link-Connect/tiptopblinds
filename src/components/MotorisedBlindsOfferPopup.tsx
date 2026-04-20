@@ -46,6 +46,8 @@ const leadSchema = z.object({
 type LeadFormData = z.infer<typeof leadSchema>;
 
 const STORAGE_KEY = "motorised_blinds_offer_popup_shown";
+const COOLDOWN_HOURS = 1;
+const COOLDOWN_MS = COOLDOWN_HOURS * 60 * 60 * 1000; // 1 hour in milliseconds
 
 const getEndOfOffer = () => {
   return new Date(2026, 3, 30, 23, 59, 59); // April 30, 2026
@@ -114,20 +116,28 @@ const MotorisedBlindsOfferPopup = ({
 
   useEffect(() => {
     if (!showOnLoad) return;
-    if (!alwaysShow) {
-      const hasBeenShown = localStorage.getItem(STORAGE_KEY);
-      if (hasBeenShown) return;
+
+    // Check cooldown: allow showing if no timestamp exists or if cooldown has expired
+    const lastShownTimestamp = localStorage.getItem(STORAGE_KEY);
+    if (lastShownTimestamp) {
+      const lastShown = parseInt(lastShownTimestamp, 10);
+      const now = Date.now();
+      const timeSinceLastShown = now - lastShown;
+      
+      if (timeSinceLastShown < COOLDOWN_MS) {
+        // Still in cooldown period, don't show
+        return;
+      }
     }
 
     const timer = setTimeout(() => {
       setIsOpen(true);
-      if (!alwaysShow) {
-        localStorage.setItem(STORAGE_KEY, "true");
-      }
+      // Store current timestamp when popup is shown
+      localStorage.setItem(STORAGE_KEY, Date.now().toString());
     }, triggerDelay);
 
     return () => clearTimeout(timer);
-  }, [triggerDelay, showOnLoad, alwaysShow]);
+  }, [triggerDelay, showOnLoad]);
 
   const onSubmit = async (data: LeadFormData) => {
     setIsSubmitting(true);

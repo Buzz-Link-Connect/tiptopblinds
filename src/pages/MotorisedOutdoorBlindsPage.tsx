@@ -491,7 +491,7 @@ const MotorisedOutdoorBlindsPage = () => {
         }}
       />
       <CalendlyDialog />
-      <MotorisedBlindsOfferPopup triggerDelay={3000} alwaysShow />
+      <MotorisedBlindsOfferPopup triggerDelay={3000} />
     </Layout>
   );
 };
