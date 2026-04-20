@@ -116,20 +116,28 @@ const MotorisedBlindsOfferPopup = ({
 
   useEffect(() => {
     if (!showOnLoad) return;
-    if (!alwaysShow) {
-      const hasBeenShown = localStorage.getItem(STORAGE_KEY);
-      if (hasBeenShown) return;
+
+    // Check cooldown: allow showing if no timestamp exists or if cooldown has expired
+    const lastShownTimestamp = localStorage.getItem(STORAGE_KEY);
+    if (lastShownTimestamp) {
+      const lastShown = parseInt(lastShownTimestamp, 10);
+      const now = Date.now();
+      const timeSinceLastShown = now - lastShown;
+      
+      if (timeSinceLastShown < COOLDOWN_MS) {
+        // Still in cooldown period, don't show
+        return;
+      }
     }
 
     const timer = setTimeout(() => {
       setIsOpen(true);
-      if (!alwaysShow) {
-        localStorage.setItem(STORAGE_KEY, "true");
-      }
+      // Store current timestamp when popup is shown
+      localStorage.setItem(STORAGE_KEY, Date.now().toString());
     }, triggerDelay);
 
     return () => clearTimeout(timer);
-  }, [triggerDelay, showOnLoad, alwaysShow]);
+  }, [triggerDelay, showOnLoad]);
 
   const onSubmit = async (data: LeadFormData) => {
     setIsSubmitting(true);
