@@ -673,7 +673,7 @@ const DoubleRollerBlindsPage = () => {
         </div>
       </section>
       <CalendlyDialog />
-      <MotorisedBlindsOfferPopup triggerDelay={3000} alwaysShow />
+      <MotorisedBlindsOfferPopup triggerDelay={3000} />
     </Layout>
   );
 };
