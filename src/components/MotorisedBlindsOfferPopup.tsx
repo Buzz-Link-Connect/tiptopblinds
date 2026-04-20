@@ -46,6 +46,8 @@ const leadSchema = z.object({
 type LeadFormData = z.infer<typeof leadSchema>;
 
 const STORAGE_KEY = "motorised_blinds_offer_popup_shown";
+const COOLDOWN_HOURS = 1;
+const COOLDOWN_MS = COOLDOWN_HOURS * 60 * 60 * 1000; // 1 hour in milliseconds
 
 const getEndOfOffer = () => {
   return new Date(2026, 3, 30, 23, 59, 59); // April 30, 2026
