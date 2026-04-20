@@ -28,13 +28,17 @@ const DEFAULT_WIDTHS = [640, 1024, 1600];
  * been pre-generated as `<basename>-<width>w.webp` (see scripts/build-blog-webp).
  * Returns null when the URL doesn't qualify (external, data:, no extension).
  */
+// Only directories where we actually pre-generate `-Nw.webp` siblings
+// (see scripts/build-blog-webp). Other /public images (e.g. /gallery/*,
+// /projects/*) do NOT have these variants — synthesising URLs for them
+// causes the dev server to return the SPA HTML fallback with status 200,
+// which silently breaks <picture> rendering. Add prefixes here when you
+// add a build step that emits the responsive WebP siblings.
+const RESPONSIVE_WEBP_PREFIXES = ["/blog/"];
+
 const buildPublicWebpSrcSet = (src: string, widths: number[]): string | null => {
   if (!src.startsWith("/")) return null;
-  // Skip Vite module paths and other dev-server namespaces — these are NOT
-  // real /public files, so the synthesised `-640w.webp` siblings don't exist.
-  if (src.startsWith("/src/") || src.startsWith("/@") || src.startsWith("/node_modules/")) {
-    return null;
-  }
+  if (!RESPONSIVE_WEBP_PREFIXES.some((prefix) => src.startsWith(prefix))) return null;
   if (!/\.(jpe?g|png|webp)$/i.test(src)) return null;
   const base = src.replace(/\.(jpe?g|png|webp)$/i, "");
   return widths.map((w) => `${base}-${w}w.webp ${w}w`).join(", ");
