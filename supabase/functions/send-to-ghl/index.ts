@@ -336,8 +336,11 @@ const handler = async (req: Request): Promise<Response> => {
           first_name: sanitizedData.name.split(" ")[0],
           last_name: sanitizedData.name.split(" ").slice(1).join(" ") || "",
           full_name: sanitizedData.name,
+          name: sanitizedData.name,
           email: sanitizedData.email || undefined,
-          phone: sanitizedData.phone,
+          phone: sanitizedData.phone || undefined,
+          phone_number: sanitizedData.phone || undefined,
+          contact_phone: sanitizedData.phone || undefined,
           source: webhookConfig.leadSource,
           customField: {
             suburb: sanitizedData.suburb,
@@ -345,6 +348,8 @@ const handler = async (req: Request): Promise<Response> => {
             lead_source: webhookConfig.leadSource,
             form_type: formType,
             message: sanitizedData.message,
+            phone: sanitizedData.phone,
+            phone_number: sanitizedData.phone,
             ...(leadData.fileUrls && leadData.fileUrls.length > 0
               ? {
                   file_urls: leadData.fileUrls.join(", "),
