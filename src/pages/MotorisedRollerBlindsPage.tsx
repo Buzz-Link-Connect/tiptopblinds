@@ -563,7 +563,7 @@ const MotorisedRollerBlindsPage = () => {
         }}
       />
       <CalendlyDialog />
-      <MotorisedBlindsOfferPopup triggerDelay={3000} />
+      <MotorisedBlindsOfferPopup triggerDelay={3000} alwaysShow />
     </Layout>
   );
 };

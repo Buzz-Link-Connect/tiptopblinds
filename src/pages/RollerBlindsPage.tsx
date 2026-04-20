@@ -11,6 +11,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import SuburbLinksSection from "@/components/SuburbLinksSection";
+import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
 
 // Images successfully downloaded
 import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
@@ -994,6 +995,7 @@ const RollerBlindsPage = () => {
       </section>
       <SuburbLinksSection productSlug="roller-blinds" productName="Roller Blinds" />
       <CalendlyDialog />
+      <MotorisedBlindsOfferPopup triggerDelay={3000} alwaysShow />
     </Layout>
   );
 };

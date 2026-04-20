@@ -71,6 +71,7 @@ const calculateTimeLeft = () => {
 interface MotorisedBlindsOfferPopupProps {
   triggerDelay?: number;
   showOnLoad?: boolean;
+  alwaysShow?: boolean;
   externalOpen?: boolean;
   onExternalOpenChange?: (open: boolean) => void;
 }
@@ -78,6 +79,7 @@ interface MotorisedBlindsOfferPopupProps {
 const MotorisedBlindsOfferPopup = ({
   triggerDelay = 5000,
   showOnLoad = true,
+  alwaysShow = false,
   externalOpen,
   onExternalOpenChange,
 }: MotorisedBlindsOfferPopupProps) => {
@@ -112,16 +114,20 @@ const MotorisedBlindsOfferPopup = ({
 
   useEffect(() => {
     if (!showOnLoad) return;
-    const hasBeenShown = localStorage.getItem(STORAGE_KEY);
-    if (hasBeenShown) return;
+    if (!alwaysShow) {
+      const hasBeenShown = localStorage.getItem(STORAGE_KEY);
+      if (hasBeenShown) return;
+    }
 
     const timer = setTimeout(() => {
       setIsOpen(true);
-      localStorage.setItem(STORAGE_KEY, "true");
+      if (!alwaysShow) {
+        localStorage.setItem(STORAGE_KEY, "true");
+      }
     }, triggerDelay);
 
     return () => clearTimeout(timer);
-  }, [triggerDelay, showOnLoad]);
+  }, [triggerDelay, showOnLoad, alwaysShow]);
 
   const onSubmit = async (data: LeadFormData) => {
     setIsSubmitting(true);

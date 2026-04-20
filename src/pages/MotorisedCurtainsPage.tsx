@@ -8,6 +8,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
 
 // Images
 import luxuryMotorised from "@/assets/motorised-curtains/luxury-motorised.jpg";
@@ -522,6 +523,7 @@ const MotorisedCurtainsPage = () => {
         }),
       }} />
       <CalendlyDialog />
+      <MotorisedBlindsOfferPopup triggerDelay={3000} alwaysShow />
     </Layout>
   );
 };
