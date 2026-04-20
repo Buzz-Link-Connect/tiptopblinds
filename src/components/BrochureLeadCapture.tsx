@@ -33,20 +33,20 @@ const BrochureLeadCapture = ({
           Download Brochure
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-lg p-0 overflow-hidden max-h-[90vh]">
-        <DialogHeader className="px-6 pt-6 pb-2">
-          <DialogTitle className="font-serif text-2xl">
+      <DialogContent className="sm:max-w-xl p-0 overflow-hidden bg-background border border-border h-[95vh] sm:h-[90vh] max-h-[900px] flex flex-col gap-0">
+        <DialogHeader className="px-6 pt-6 pb-4 border-b border-border shrink-0">
+          <DialogTitle className="font-serif text-2xl tracking-tight">
             Get Your Free Brochure
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-sm text-muted-foreground">
             Enter your details below and we'll send you our complete product
-            guide featuring our range of blinds, curtains, shutters and awnings.
+            guide featuring blinds, curtains, shutters and awnings.
           </DialogDescription>
         </DialogHeader>
-        <div className="w-full h-[70vh] px-2 pb-2">
+        <div className="flex-1 min-h-0 w-full overflow-hidden bg-background">
           <iframe
             src="https://link.tiptopblinds.co/widget/form/vIqObxCNWEtPr0ifz89Y"
-            style={{ width: "100%", height: "100%", border: "none", borderRadius: "8px" }}
+            style={{ width: "100%", height: "100%", border: "none", display: "block" }}
             id="inline-vIqObxCNWEtPr0ifz89Y"
             data-layout="{'id':'INLINE'}"
             data-trigger-type="alwaysShow"
