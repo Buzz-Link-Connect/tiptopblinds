@@ -10,6 +10,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
 
 // Sheer curtain images
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
@@ -767,6 +768,7 @@ const SheerRollerBlindsPage = () => {
         </div>
       </section>
       <CalendlyDialog />
+      <MotorisedBlindsOfferPopup triggerDelay={3000} alwaysShow />
     </Layout>
   );
 };

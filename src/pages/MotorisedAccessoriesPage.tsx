@@ -8,6 +8,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
 
 // Images
 import smartphoneApp from "@/assets/motorised-accessories/smartphone-app.png";
@@ -492,6 +493,7 @@ const MotorisedAccessoriesPage = () => {
         }}
       />
       <CalendlyDialog />
+      <MotorisedBlindsOfferPopup triggerDelay={3000} alwaysShow />
     </Layout>
   );
 };
