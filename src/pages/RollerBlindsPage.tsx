@@ -995,7 +995,7 @@ const RollerBlindsPage = () => {
       </section>
       <SuburbLinksSection productSlug="roller-blinds" productName="Roller Blinds" />
       <CalendlyDialog />
-      <MotorisedBlindsOfferPopup triggerDelay={3000} alwaysShow />
+      <MotorisedBlindsOfferPopup triggerDelay={3000} />
     </Layout>
   );
 };
