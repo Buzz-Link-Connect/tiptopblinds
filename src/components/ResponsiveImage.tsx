@@ -70,8 +70,15 @@ const ResponsiveImage = ({
   }
 
   // Branch 2 — pre-generated /public WebP siblings
+  // Branch 2 — pre-generated /public WebP siblings (only for known prefixes
+  // where we actually emit `-Nw.webp` variants, e.g. /blog/*). For other
+  // /public images the dev server returns the SPA HTML at status 200, which
+  // silently breaks <picture>.
   if (src) {
-    const isLocalImg = /\.(jpg|jpeg|png|webp)$/i.test(src) && src.startsWith("/");
+    const RESPONSIVE_WEBP_PREFIXES = ["/blog/"];
+    const isLocalImg =
+      /\.(jpg|jpeg|png|webp)$/i.test(src) &&
+      RESPONSIVE_WEBP_PREFIXES.some((prefix) => src.startsWith(prefix));
     const base = src.replace(/\.(jpg|jpeg|png|webp)$/i, "");
     const webpSrcSet = isLocalImg
       ? [640, 1024, 1600].map((w) => `${base}-${w}w.webp ${w}w`).join(", ")
