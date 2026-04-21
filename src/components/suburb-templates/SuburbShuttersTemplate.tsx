@@ -15,6 +15,7 @@ import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
 import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
+import SuburbFAQ from "@/components/SuburbFAQ";
 
 // Images — same as ShuttersPage
 import heroBanner from "@/assets/shutters/hero-banner.jpg";
@@ -502,6 +503,8 @@ const SuburbShuttersTemplate = ({ suburb }: { suburb: SuburbData }) => {
       )}
 
       {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
+      <SuburbFAQ suburbName={suburb.name} suburbSlug={suburb.slug} region={suburb.region} productName="Plantation Shutters" distanceFromShowroom={seoContent?.distanceFromShowroom} />
+
       <ShowroomDistanceBlock suburb={suburb} shopLabel="Plantation Shutters Shop" productKeyword="plantation shutters" />
 
       {/* ── NEARBY SUBURBS (INTERNAL LINKING SEO) ── */}

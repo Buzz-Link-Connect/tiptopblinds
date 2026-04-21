@@ -9,6 +9,7 @@ import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
 import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
+import SuburbFAQ from "@/components/SuburbFAQ";
 import { getSuburbTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 
@@ -347,6 +348,8 @@ const SuburbPage = () => {
       </section>
 
       {/* Showroom Distance (Local SEO) */}
+      <SuburbFAQ suburbName={suburb.name} suburbSlug={suburb.slug} region={suburb.region} />
+
       <ShowroomDistanceBlock suburb={suburb} shopLabel="Window Furnishings Shop" productKeyword="blinds, curtains and shutters" />
 
       {/* Nearby Suburbs (Internal Linking SEO) */}
