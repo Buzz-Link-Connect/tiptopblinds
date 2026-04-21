@@ -410,6 +410,9 @@ const SuburbRollerBlindsTemplate = ({ suburb }: SuburbRollerBlindsTemplateProps)
         </motion.div>
       </section>
 
+      {/* ── BREADCRUMB ── */}
+      <SuburbBreadcrumb suburbName={suburb.name} suburbSlug={suburb.slug} productName="Roller Blinds" />
+
       {/* ── TRUST BADGES ── */}
       <section className="bg-primary py-4">
         <div className="container mx-auto px-6 lg:px-8">

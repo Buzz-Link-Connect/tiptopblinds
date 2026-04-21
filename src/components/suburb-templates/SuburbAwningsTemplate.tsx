@@ -14,6 +14,7 @@ import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
+import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
 
 // Images — same as AwningsPage
 import heroAwnings from "@/assets/awnings/hero-awnings-legacy.jpg";
@@ -323,6 +324,9 @@ const SuburbAwningsTemplate = ({ suburb }: { suburb: SuburbData }) => {
           </motion.div>
         </motion.div>
       </section>
+
+      {/* ── BREADCRUMB ── */}
+      <SuburbBreadcrumb suburbName={suburb.name} suburbSlug={suburb.slug} productName="Awnings" />
 
       {/* ── BLOCK 1: ARCHITECTURAL STYLE ── */}
       <AnimatedSection imageUrl={heroAwnings} imagePosition="left" caption={`External Awning • ${suburb.name} Residence`}>

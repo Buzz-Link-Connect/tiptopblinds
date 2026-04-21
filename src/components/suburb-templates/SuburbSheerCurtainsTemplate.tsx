@@ -546,6 +546,9 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
         </motion.div>
       </section>
 
+      {/* ── BREADCRUMB ── */}
+      <SuburbBreadcrumb suburbName={suburb.name} suburbSlug={suburb.slug} productName="Sheer Curtains" />
+
       {/* ── TRUST BAR ── */}
       <div className="bg-primary py-4">
         <div className="container mx-auto px-6">

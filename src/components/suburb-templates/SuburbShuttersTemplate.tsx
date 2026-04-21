@@ -321,6 +321,9 @@ const SuburbShuttersTemplate = ({ suburb }: { suburb: SuburbData }) => {
         </motion.div>
       </section>
 
+      {/* ── BREADCRUMB ── */}
+      <SuburbBreadcrumb suburbName={suburb.name} suburbSlug={suburb.slug} productName="Plantation Shutters" />
+
       {/* ── BLOCK 1: LIGHT & PRIVACY ── */}
       <AnimatedSection imageUrl={heroBanner} imagePosition="left" caption={`Plantation Shutters • ${suburb.name} Residence`}>
         <span className="label-uppercase block mb-4">Light & Privacy</span>
