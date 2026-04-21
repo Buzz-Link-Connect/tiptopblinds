@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { X, ArrowRight, Clock } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -97,6 +98,7 @@ const MotorisedBlindsOfferPopup = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const form = useForm<LeadFormData>({
     resolver: zodResolver(leadSchema),
@@ -182,6 +184,7 @@ const MotorisedBlindsOfferPopup = ({
 
       form.reset();
       setIsOpen(false);
+      navigate("/thank-you/motorised-blinds-offer");
     } catch (error) {
       console.error("Error saving lead:", error);
       toast({
