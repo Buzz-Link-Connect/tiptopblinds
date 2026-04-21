@@ -109,7 +109,7 @@ const BrochureThankYouPage = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="font-display text-4xl md:text-5xl font-light text-foreground mb-4 tracking-tight"
           >
-            Your Brochure Is On Its Way
+            Your Brochure Is Ready
           </motion.h1>
 
           <motion.p
@@ -118,9 +118,11 @@ const BrochureThankYouPage = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-body text-muted-foreground mb-10 max-w-xl mx-auto"
           >
-            Thanks for requesting our product guide. Check your inbox shortly — we've
-            sent you the complete Tip Top Blinds brochure featuring blinds, curtains,
-            shutters and awnings. If you don't see it, please check your spam folder.
+            Thanks for requesting our product guide. Your brochure should have
+            already downloaded to your device — please check your Downloads folder.
+            We've also sent a copy to your inbox featuring our full range of blinds,
+            curtains, shutters and awnings. If you don't see the email, please check
+            your spam folder.
           </motion.p>
 
           <motion.div
