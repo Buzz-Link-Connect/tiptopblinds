@@ -12,6 +12,7 @@ import { getProductImages } from "@/data/productImageMap";
 import { getSuburbTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
+import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import { useCalendly } from "@/components/CalendlyPopup";
 import SuburbRollerBlindsTemplate from "@/components/suburb-templates/SuburbRollerBlindsTemplate";
 import SuburbSheerCurtainsTemplate from "@/components/suburb-templates/SuburbSheerCurtainsTemplate";
@@ -240,8 +241,8 @@ const SuburbProductPage = () => {
         {
           "@type": "LocalBusiness",
           "@id": `${siteUrl}/#business`,
-          "name": "Tip Top Blinds",
-          "description": `Premium ${subProduct.name} supplier and installer in ${suburb.name}, ${suburb.region}. Serving Melbourne's south-east with quality blinds, curtains, shutters and awnings.`,
+          "name": `Tip Top Blinds — ${category.name} Shop Servicing ${suburb.name}`,
+          "description": `${category.name} shop and showroom servicing ${suburb.name}, ${suburb.region}. ${subProduct.name} supplied and installed from our Clayton store. Visit our ${category.name.toLowerCase()} showroom or book a free in-home measure.`,
           "url": `${siteUrl}/service-areas/${suburb.slug}/${productSlug}`,
           "telephone": "(03) 9544 4999",
           "address": {
@@ -337,12 +338,12 @@ const SuburbProductPage = () => {
     if (existingScript) existingScript.remove();
     document.head.appendChild(script);
 
-    document.title = `${subProduct.name} ${suburb.name} | Custom ${category.name} Near You | Tip Top Blinds`;
+    document.title = `${subProduct.name} Shop ${suburb.name} ${suburb.postcode} | ${category.name} Store Near You | Tip Top Blinds`;
 
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute('content',
-        `Premium ${subProduct.name.toLowerCase()} for ${suburb.name} homes. Free measure & quote, professional installation, quality guaranteed. Serving ${suburb.region}. Call (03) 9544 4999.`
+        `Looking for a ${category.name.toLowerCase()} shop near ${suburb.name}? Tiptop Blinds — Melbourne's local ${subProduct.name.toLowerCase()} store. Free measure, expert install. Call (03) 9544 4999.`
       );
     }
 
@@ -704,6 +705,9 @@ const SuburbProductPage = () => {
           </div>
         </div>
       </section>
+
+      {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
+      <ShowroomDistanceBlock suburb={suburb} shopLabel={`${category.name} Shop`} productKeyword={category.name.toLowerCase()} />
 
       {/* ── FAQ ACCORDION ── */}
       <section className="section-padding bg-background">

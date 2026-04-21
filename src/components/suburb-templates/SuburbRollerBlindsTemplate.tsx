@@ -15,6 +15,7 @@ import { getProductImages } from "@/data/productImageMap";
 import { getAllSuburbs } from "@/data/serviceAreas";
 import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
+import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 
 // Images — same as RollerBlindsPage
 import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
@@ -285,8 +286,8 @@ const SuburbRollerBlindsTemplate = ({ suburb }: SuburbRollerBlindsTemplateProps)
         {
           "@type": "LocalBusiness",
           "@id": `${siteUrl}/#business`,
-          "name": "Tip Top Blinds",
-          "description": `Premium roller blinds supplier and installer in ${suburb.name}, ${suburb.region}. Factory-direct blockout, sunscreen & motorised roller blinds.`,
+          "name": "Tip Top Blinds — Blinds Shop Servicing " + suburb.name,
+          "description": `Blinds shop and showroom servicing ${suburb.name}, ${suburb.region}. Factory-direct blockout, sunscreen, double & motorised roller blinds supplied and installed from our Clayton store. Visit our blinds showroom or book a free in-home measure.`,
           "url": `${siteUrl}/service-areas/${suburb.slug}/roller-blinds`,
           "telephone": "(03) 9544 4999",
           "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
@@ -330,11 +331,11 @@ const SuburbRollerBlindsTemplate = ({ suburb }: SuburbRollerBlindsTemplateProps)
     if (existing) existing.remove();
     document.head.appendChild(script);
 
-    document.title = `Roller Blinds ${suburb.name} | Blockout, Sunscreen & Motorised | Tiptop Blinds`;
+    document.title = `Roller Blinds Shop ${suburb.name} ${suburb.postcode} | Blinds Store Near You | Tiptop Blinds`;
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute('content', `Premium roller blinds for ${suburb.name} homes. Factory-direct blockout, sunscreen & motorised roller blinds. Free measure & quote. Serving ${suburb.region}. Call (03) 9544 4999.`);
+      metaDesc.setAttribute('content', `Looking for a blinds shop near ${suburb.name}? Tiptop Blinds — Melbourne's local roller blinds store with blockout, sunscreen & motorised options. Free measure. Call (03) 9544 4999.`);
     }
 
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -353,7 +354,7 @@ const SuburbRollerBlindsTemplate = ({ suburb }: SuburbRollerBlindsTemplateProps)
 
   return (
     <Layout>
-      <title>{`Roller Blinds ${suburb.name} | Blockout, Sunscreen & Motorised | Tiptop Blinds`}</title>
+      <title>{`Roller Blinds Shop ${suburb.name} ${suburb.postcode} | Blinds Store Near You | Tiptop Blinds`}</title>
 
       {/* ── HERO — identical to main roller blinds page ── */}
       <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
@@ -813,6 +814,9 @@ const SuburbRollerBlindsTemplate = ({ suburb }: SuburbRollerBlindsTemplateProps)
           </div>
         </div>
       </section>
+
+      {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
+      <ShowroomDistanceBlock suburb={suburb} shopLabel="Roller Blinds Shop" productKeyword="roller blinds" />
 
       {/* ── FAQ SECTION ── */}
       <section className="section-padding bg-background">

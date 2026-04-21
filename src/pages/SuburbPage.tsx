@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { getSuburbBySlug } from "@/data/serviceAreas";
 import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
+import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import { getSuburbTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 
@@ -28,8 +29,8 @@ const SuburbPage = () => {
         {
           "@type": "LocalBusiness",
           "@id": "https://tiptopblinds.com.au/#business",
-          "name": "Tip Top Blinds",
-          "description": `Premium window furnishings supplier and installer in ${suburb.name}, ${suburb.region}. Serving Melbourne's south-east with quality blinds, curtains, shutters and awnings.`,
+          "name": `Tip Top Blinds — Blinds, Curtains, Shutters & Awnings Shop Servicing ${suburb.name}`,
+          "description": `Window furnishings shop and showroom servicing ${suburb.name}, ${suburb.region}. Blinds, curtains, shutters and awnings supplied and installed from our Clayton store. Free measure & quote.`,
           "url": `https://tiptopblinds.com.au/service-areas/${suburb.slug}`,
           "telephone": "(03) 9544 4999",
           "address": {
@@ -168,13 +169,13 @@ const SuburbPage = () => {
     document.head.appendChild(script);
 
     // Update meta tags
-    document.title = `Window Furnishings ${suburb.name} | Blinds, Curtains & Shutters | Tip Top Blinds`;
+    document.title = `Blinds, Curtains & Awnings Shop ${suburb.name} ${suburb.postcode} | Tip Top Blinds`;
     
     // Update meta description
     let metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute('content', 
-        `Premium blinds, curtains, shutters & awnings in ${suburb.name}. Free measure & quote, professional installation. Serving ${suburb.region}. Call 1300 123 456.`
+        `Looking for a blinds, curtains, shutters or awnings shop near ${suburb.name}? Tip Top Blinds — Melbourne's local window furnishings store. Free measure & quote. Call (03) 9544 4999.`
       );
     }
 
@@ -218,7 +219,7 @@ const SuburbPage = () => {
               <span className="label-uppercase">{suburb.region}</span>
             </div>
             <h1 className="heading-display text-foreground mb-6">
-              Window Furnishings in {suburb.name}
+              Blinds, Curtains, Shutters & Awnings Shop in {suburb.name}
             </h1>
             <p className="text-body-lg mb-8">
               {suburb.description}
@@ -338,7 +339,8 @@ const SuburbPage = () => {
         </div>
       </section>
 
-      {/* Customer Reviews */}
+      {/* Showroom Distance (Local SEO) */}
+      <ShowroomDistanceBlock suburb={suburb} shopLabel="Window Furnishings Shop" productKeyword="blinds, curtains and shutters" />
       <section className="section-padding">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="text-center mb-12">
