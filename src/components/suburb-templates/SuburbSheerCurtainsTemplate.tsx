@@ -1002,6 +1002,9 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
         </div>
       </section>
 
+      {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
+      <ShowroomDistanceBlock suburb={suburb} shopLabel="Sheer Curtains Shop" productKeyword="sheer curtains" />
+
       {/* ── FAQ SECTION ── */}
       <section className="section-padding bg-background">
         <div className="container mx-auto px-6 lg:px-8 max-w-4xl">

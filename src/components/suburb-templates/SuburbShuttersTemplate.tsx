@@ -496,6 +496,9 @@ const SuburbShuttersTemplate = ({ suburb }: { suburb: SuburbData }) => {
         </AnimatedSection>
       )}
 
+      {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
+      <ShowroomDistanceBlock suburb={suburb} shopLabel="Plantation Shutters Shop" productKeyword="plantation shutters" />
+
       {/* ── FAQ ── */}
       <AnimatedSection className="bg-muted/30">
         <div className="max-w-3xl mx-auto">

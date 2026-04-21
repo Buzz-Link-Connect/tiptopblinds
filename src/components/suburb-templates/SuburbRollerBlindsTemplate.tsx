@@ -815,6 +815,9 @@ const SuburbRollerBlindsTemplate = ({ suburb }: SuburbRollerBlindsTemplateProps)
         </div>
       </section>
 
+      {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
+      <ShowroomDistanceBlock suburb={suburb} shopLabel="Roller Blinds Shop" productKeyword="roller blinds" />
+
       {/* ── FAQ SECTION ── */}
       <section className="section-padding bg-background">
         <div className="container mx-auto px-6 lg:px-8 max-w-4xl">
