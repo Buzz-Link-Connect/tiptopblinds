@@ -48,10 +48,10 @@ const CalendlyPopup = ({ open, onOpenChange }: CalendlyPopupProps) => {
               <div className="flex-1 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4">
                 <div className="text-left min-w-0">
                   <span className="block text-[10px] sm:text-xs tracking-[0.2em] uppercase text-background/60 mb-0.5 sm:mb-1">
-                    Prefer to visit in person?
+                    Take a Peek Inside
                   </span>
                   <span className="block text-sm sm:text-base font-medium text-background truncate">
-                    Explore Our Designer Showroom
+                    See What Our Showroom Looks Like
                   </span>
                 </div>
                 <span className="flex items-center gap-2 text-xs sm:text-sm tracking-wider uppercase text-background font-medium whitespace-nowrap">
