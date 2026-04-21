@@ -339,7 +339,8 @@ const SuburbPage = () => {
         </div>
       </section>
 
-      {/* Customer Reviews */}
+      {/* Showroom Distance (Local SEO) */}
+      <ShowroomDistanceBlock suburb={suburb} shopLabel="Window Furnishings Shop" productKeyword="blinds, curtains and shutters" />
       <section className="section-padding">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="text-center mb-12">
