@@ -12,6 +12,7 @@ import { getSuburbProductContent } from "@/data/suburbSeoContent";
 import { getAllSuburbs } from "@/data/serviceAreas";
 import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
+import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 
 // Images — same as AwningsPage
 import heroAwnings from "@/assets/awnings/hero-awnings-legacy.jpg";
@@ -243,8 +244,8 @@ const SuburbAwningsTemplate = ({ suburb }: { suburb: SuburbData }) => {
         {
           "@type": "LocalBusiness",
           "@id": `${siteUrl}/#business`,
-          name: "Tip Top Blinds",
-          description: `Premium awning supplier and installer in ${suburb.name}, ${suburb.region}. Folding arm, zipscreen, and shopfront awnings for Melbourne homes and businesses.`,
+          name: "Tip Top Blinds — Awnings Shop Servicing " + suburb.name,
+          description: `Awnings shop and showroom servicing ${suburb.name}, ${suburb.region}. Premium folding arm, zipscreen, and shopfront awnings supplied and installed from our Clayton store. Visit our awnings showroom or book a free in-home measure.`,
           url: `${siteUrl}/service-areas/${suburb.slug}/awnings`,
           telephone: "(03) 9544 4999",
           address: { "@type": "PostalAddress", streetAddress: "46-50 Buckland Street", addressLocality: "Clayton", addressRegion: "VIC", postalCode: "3168", addressCountry: "AU" },
@@ -284,11 +285,11 @@ const SuburbAwningsTemplate = ({ suburb }: { suburb: SuburbData }) => {
     if (existing) existing.remove();
     document.head.appendChild(script);
 
-    document.title = `Awnings ${suburb.name} | Folding Arm & Zipscreen Awnings ${suburb.postcode} | Tiptop Blinds`;
+    document.title = `Awnings Shop ${suburb.name} ${suburb.postcode} | Folding Arm & Zipscreen Awnings | Tiptop Blinds`;
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute("content", `Premium awnings for ${suburb.name} homes & businesses. Folding arm, zipscreen & shopfront awnings with factory-direct pricing. Free measure & quote. Call (03) 9544 4999.`);
+      metaDesc.setAttribute("content", `Looking for an awnings shop near ${suburb.name}? Tiptop Blinds — Melbourne's local awnings store with folding arm, zipscreen & shopfront awnings. Free measure. Call (03) 9544 4999.`);
     }
 
     return () => { document.getElementById("suburb-awnings-jsonld")?.remove(); };
