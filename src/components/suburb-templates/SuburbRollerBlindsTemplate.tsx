@@ -18,6 +18,7 @@ import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
 import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
+import SuburbFAQ from "@/components/SuburbFAQ";
 
 // Images — same as RollerBlindsPage
 import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
@@ -821,6 +822,8 @@ const SuburbRollerBlindsTemplate = ({ suburb }: SuburbRollerBlindsTemplateProps)
       </section>
 
       {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
+      <SuburbFAQ suburbName={suburb.name} suburbSlug={suburb.slug} region={suburb.region} productName="Roller Blinds" distanceFromShowroom={seoContent?.distanceFromShowroom} />
+
       <ShowroomDistanceBlock suburb={suburb} shopLabel="Roller Blinds Shop" productKeyword="roller blinds" />
 
       {/* ── NEARBY SUBURBS (INTERNAL LINKING SEO) ── */}

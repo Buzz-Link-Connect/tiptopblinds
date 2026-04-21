@@ -15,6 +15,7 @@ import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
 import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
+import SuburbFAQ from "@/components/SuburbFAQ";
 import { useCalendly } from "@/components/CalendlyPopup";
 import SuburbRollerBlindsTemplate from "@/components/suburb-templates/SuburbRollerBlindsTemplate";
 import SuburbSheerCurtainsTemplate from "@/components/suburb-templates/SuburbSheerCurtainsTemplate";
@@ -712,6 +713,8 @@ const SuburbProductPage = () => {
       </section>
 
       {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
+      <SuburbFAQ suburbName={suburb.name} suburbSlug={suburb.slug} region={suburb.region} productName={subProduct.name} distanceFromShowroom={seoContent?.distanceFromShowroom} />
+
       <ShowroomDistanceBlock suburb={suburb} shopLabel={`${category.name} Shop`} productKeyword={category.name.toLowerCase()} />
 
       {/* ── NEARBY SUBURBS (INTERNAL LINKING SEO) ── */}

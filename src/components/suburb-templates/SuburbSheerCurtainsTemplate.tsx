@@ -17,6 +17,7 @@ import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
 import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
+import SuburbFAQ from "@/components/SuburbFAQ";
 
 // Images — same as SheerCurtainsPage
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
@@ -1008,6 +1009,8 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
       </section>
 
       {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
+      <SuburbFAQ suburbName={suburb.name} suburbSlug={suburb.slug} region={suburb.region} productName="Sheer Curtains" distanceFromShowroom={seoContent?.distanceFromShowroom} />
+
       <ShowroomDistanceBlock suburb={suburb} shopLabel="Sheer Curtains Shop" productKeyword="sheer curtains" />
 
       {/* ── NEARBY SUBURBS (INTERNAL LINKING SEO) ── */}

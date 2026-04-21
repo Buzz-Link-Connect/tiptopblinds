@@ -15,6 +15,7 @@ import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
 import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
+import SuburbFAQ from "@/components/SuburbFAQ";
 
 // Images — same as AwningsPage
 import heroAwnings from "@/assets/awnings/hero-awnings-legacy.jpg";
@@ -501,6 +502,8 @@ const SuburbAwningsTemplate = ({ suburb }: { suburb: SuburbData }) => {
       )}
 
       {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
+      <SuburbFAQ suburbName={suburb.name} suburbSlug={suburb.slug} region={suburb.region} productName="Awnings" distanceFromShowroom={seoContent?.distanceFromShowroom} />
+
       <ShowroomDistanceBlock suburb={suburb} shopLabel="Awnings Shop" productKeyword="awnings" />
 
       {/* ── NEARBY SUBURBS (INTERNAL LINKING SEO) ── */}
