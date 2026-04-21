@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,6 +25,41 @@ const BrochureLeadCapture = ({
   className,
 }: BrochureLeadCaptureProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
+
+  // Listen for GHL form submission postMessage and redirect to thank-you page
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleMessage = (event: MessageEvent) => {
+      // GHL widget posts messages from link.tiptopblinds.co / msgsndr.com domains
+      const origin = event.origin || "";
+      const allowedOrigin =
+        origin.includes("tiptopblinds.co") ||
+        origin.includes("msgsndr.com") ||
+        origin.includes("leadconnectorhq.com") ||
+        origin.includes("gohighlevel.com");
+      if (!allowedOrigin) return;
+
+      const data = event.data;
+      const dataStr =
+        typeof data === "string" ? data : JSON.stringify(data || {});
+
+      // GHL form submit events come through with various shapes — match generously
+      const isSubmitted =
+        /form[_-]?submit|formSubmit|submitted|hsFormCallback|onFormSubmit/i.test(
+          dataStr
+        );
+
+      if (isSubmitted) {
+        setIsOpen(false);
+        navigate("/thank-you/brochure");
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [isOpen, navigate]);
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
