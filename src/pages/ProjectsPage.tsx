@@ -67,6 +67,16 @@ const projects: ProjectCard[] = [
     alt: "Caulfield North VIC — contemporary residence by Tom Coroneos with Tiptop Blinds window furnishings",
     href: "/projects/caulfield-north",
   },
+  {
+    slug: "glen-waverley",
+    name: "Glen Waverley VIC",
+    location: "Glen Waverley VIC",
+    description:
+      "A Boutique Homes build anchored by a six-metre void — fully motorised sheers and roller blinds, precision Molex cabling, and early-stage automation planning from drawings.",
+    image: "/projects/glen-waverley/hero.jpg",
+    alt: "Glen Waverley VIC — Boutique Homes build with six-metre motorised sheer curtains by Tiptop Blinds",
+    href: "/projects/glen-waverley",
+  },
 ];
 
 const ProjectsPage = () => {
