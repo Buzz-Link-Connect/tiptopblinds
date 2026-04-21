@@ -15,6 +15,7 @@ import { getAllSuburbs } from "@/data/serviceAreas";
 import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
+import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
 
 // Images — same as SheerCurtainsPage
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
@@ -1004,6 +1005,9 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
 
       {/* ── SHOWROOM DISTANCE (LOCAL SEO) ── */}
       <ShowroomDistanceBlock suburb={suburb} shopLabel="Sheer Curtains Shop" productKeyword="sheer curtains" />
+
+      {/* ── NEARBY SUBURBS (INTERNAL LINKING SEO) ── */}
+      <NearbySuburbsBlock suburb={suburb} productSlug="sheer-curtains" productLabel="Sheer Curtains" />
 
       {/* ── FAQ SECTION ── */}
       <section className="section-padding bg-background">
