@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { MapPin, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { getAllSuburbs, type Suburb } from "@/data/serviceAreas";
+import { getAllSuburbs } from "@/data/serviceAreas";
 
 interface NearbySuburbsBlockProps {
-  suburb: Suburb;
+  suburb: { name: string; slug: string; postcode: string; region: string };
   /** Optional product slug (e.g. "roller-blinds"). When set, links go to /service-areas/[suburb]/[product]. Otherwise to /service-areas/[suburb]. */
   productSlug?: string;
   /** Display label for the product, e.g. "Roller Blinds", "Awnings". Falls back to "Window Furnishings". */
