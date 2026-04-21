@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Phone, Check, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -29,6 +30,7 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
     message: "",
   });
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -95,13 +97,14 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
       });
 
       setIsSuccess(true);
-      
-      // Reset after showing success
+
+      // Brief success state, then redirect to the thank-you page so tracking tags fire on a dedicated URL
       setTimeout(() => {
         setFormData({ name: "", phone: "", message: "" });
         setIsSuccess(false);
         onOpenChange(false);
-      }, 2500);
+        navigate("/thank-you/callback");
+      }, 1200);
     } catch (error) {
       console.error("Callback request error:", error);
       toast({
