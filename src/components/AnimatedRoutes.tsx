@@ -51,6 +51,7 @@ const KewProjectPage = lazy(() => import("@/pages/projects/KewProjectPage"));
 const MountElizaProjectPage = lazy(() => import("@/pages/projects/MountElizaProjectPage"));
 const CaulfieldNorthProjectPage = lazy(() => import("@/pages/projects/CaulfieldNorthProjectPage"));
 const GlenWaverleyProjectPage = lazy(() => import("@/pages/projects/GlenWaverleyProjectPage"));
+const CallbackThankYouPage = lazy(() => import("@/pages/CallbackThankYouPage"));
 
 const LazyPage = ({ children }: { children: React.ReactNode }) => (
   <PageTransition>
@@ -112,6 +113,7 @@ const AnimatedRoutes = () => {
           <Route path="/service-areas" element={<LazyPage><ServiceAreas /></LazyPage>} />
           <Route path="/service-areas/:suburb" element={<LazyPage><SuburbPage /></LazyPage>} />
           <Route path="/service-areas/:suburb/:product" element={<LazyPage><SuburbProductPage /></LazyPage>} />
+          <Route path="/thank-you/callback" element={<LazyPage><CallbackThankYouPage /></LazyPage>} />
           <Route path="/blog" element={<LazyPage><Blog /></LazyPage>} />
           <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
           
