@@ -30,14 +30,50 @@ const CallbackThankYouPage = () => {
     }
     robots.setAttribute("content", "noindex, nofollow");
 
-    // Tracking: fire a conversion event for GA4 / GTM listeners
+    // Tracking: fire conversion events for GTM + GA4
     const w = window as any;
     w.dataLayer = w.dataLayer || [];
+
+    // 1. Virtual pageview for GTM History/Pageview triggers
+    w.dataLayer.push({
+      event: "pageview",
+      page_path: "/thank-you/callback",
+      page_title: document.title,
+      page_location: window.location.href,
+    });
+
+    // 2. Custom conversion event for GTM custom-event triggers
     w.dataLayer.push({
       event: "callback_request_thank_you",
       form_name: "callback_request",
+      conversion_type: "callback_request",
       page_path: "/thank-you/callback",
     });
+
+    // 3. Generic "generate_lead" event (GA4 recommended event)
+    w.dataLayer.push({
+      event: "generate_lead",
+      form_name: "callback_request",
+      lead_type: "callback_request",
+      value: 1,
+      currency: "AUD",
+    });
+
+    // 4. Direct GA4 gtag call as a fallback if GTM isn't loaded
+    if (typeof w.gtag === "function") {
+      w.gtag("event", "conversion", {
+        send_to: "G-6HM8PL1YK9",
+        event_category: "lead",
+        event_label: "callback_request",
+        value: 1,
+        currency: "AUD",
+      });
+      w.gtag("event", "page_view", {
+        page_path: "/thank-you/callback",
+        page_title: document.title,
+        page_location: window.location.href,
+      });
+    }
 
     return () => {
       // Restore default indexing when leaving

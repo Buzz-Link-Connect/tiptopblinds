@@ -30,14 +30,51 @@ const MotorisedBlindsThankYouPage = () => {
     }
     robots.setAttribute("content", "noindex, nofollow");
 
-    // Tracking: fire a conversion event for GA4 / GTM listeners
+    // Tracking: fire conversion events for GTM + GA4
     const w = window as any;
     w.dataLayer = w.dataLayer || [];
+
+    // 1. Virtual pageview for GTM History/Pageview triggers
+    w.dataLayer.push({
+      event: "pageview",
+      page_path: "/thank-you/motorised-blinds-offer",
+      page_title: document.title,
+      page_location: window.location.href,
+    });
+
+    // 2. Custom conversion event for GTM custom-event triggers
     w.dataLayer.push({
       event: "motorised_blinds_offer_thank_you",
       form_name: "motorised_blinds_offer",
+      conversion_type: "motorised_blinds_offer",
+      promo_code: "40_OFF_MOTORISED",
       page_path: "/thank-you/motorised-blinds-offer",
     });
+
+    // 3. GA4 recommended "generate_lead" event
+    w.dataLayer.push({
+      event: "generate_lead",
+      form_name: "motorised_blinds_offer",
+      lead_type: "motorised_blinds_offer",
+      value: 1,
+      currency: "AUD",
+    });
+
+    // 4. Direct GA4 gtag fallback if GTM isn't loaded
+    if (typeof w.gtag === "function") {
+      w.gtag("event", "conversion", {
+        send_to: "G-6HM8PL1YK9",
+        event_category: "lead",
+        event_label: "motorised_blinds_offer",
+        value: 1,
+        currency: "AUD",
+      });
+      w.gtag("event", "page_view", {
+        page_path: "/thank-you/motorised-blinds-offer",
+        page_title: document.title,
+        page_location: window.location.href,
+      });
+    }
 
     return () => {
       const r = document.querySelector('meta[name="robots"]');
