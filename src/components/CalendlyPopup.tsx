@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
+import showroomPreview from "@/assets/showroom-calendly-preview.jpg";
 
 const CALENDLY_URL = "https://calendly.com/tiptop-blinds/tiptop-blinds-showroom-visit?back=1&month=2026-04";
 
