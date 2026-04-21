@@ -8,6 +8,7 @@ import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
+import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
 import { getSuburbTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 
@@ -211,8 +212,13 @@ const SuburbPage = () => {
 
   return (
     <Layout>
+      {/* Breadcrumb */}
+      <div className="pt-24 md:pt-28">
+        <SuburbBreadcrumb suburbName={suburb.name} suburbSlug={suburb.slug} />
+      </div>
+
       {/* Hero */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
+      <section className="pt-8 pb-16 md:pt-10 md:pb-20 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 text-accent mb-4">

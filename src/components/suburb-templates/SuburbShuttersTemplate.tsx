@@ -14,6 +14,7 @@ import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
+import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
 
 // Images — same as ShuttersPage
 import heroBanner from "@/assets/shutters/hero-banner.jpg";
@@ -320,6 +321,9 @@ const SuburbShuttersTemplate = ({ suburb }: { suburb: SuburbData }) => {
           </motion.div>
         </motion.div>
       </section>
+
+      {/* ── BREADCRUMB ── */}
+      <SuburbBreadcrumb suburbName={suburb.name} suburbSlug={suburb.slug} productName="Plantation Shutters" />
 
       {/* ── BLOCK 1: LIGHT & PRIVACY ── */}
       <AnimatedSection imageUrl={heroBanner} imagePosition="left" caption={`Plantation Shutters • ${suburb.name} Residence`}>

@@ -16,6 +16,7 @@ import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
+import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
 
 // Images — same as SheerCurtainsPage
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
@@ -545,6 +546,9 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           </motion.div>
         </motion.div>
       </section>
+
+      {/* ── BREADCRUMB ── */}
+      <SuburbBreadcrumb suburbName={suburb.name} suburbSlug={suburb.slug} productName="Sheer Curtains" />
 
       {/* ── TRUST BAR ── */}
       <div className="bg-primary py-4">

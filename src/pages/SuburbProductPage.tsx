@@ -14,6 +14,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
+import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
 import { useCalendly } from "@/components/CalendlyPopup";
 import SuburbRollerBlindsTemplate from "@/components/suburb-templates/SuburbRollerBlindsTemplate";
 import SuburbSheerCurtainsTemplate from "@/components/suburb-templates/SuburbSheerCurtainsTemplate";
@@ -465,6 +466,9 @@ const SuburbProductPage = () => {
           </motion.div>
         </motion.div>
       </section>
+
+      {/* ── BREADCRUMB ── */}
+      <SuburbBreadcrumb suburbName={suburb.name} suburbSlug={suburb.slug} productName={subProduct.name} />
 
       {/* ── TRUST BADGES ── */}
       <section className="bg-primary py-4">
