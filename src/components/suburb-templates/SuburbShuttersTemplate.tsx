@@ -12,6 +12,7 @@ import { getSuburbProductContent } from "@/data/suburbSeoContent";
 import { getAllSuburbs } from "@/data/serviceAreas";
 import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
+import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 
 // Images — same as ShuttersPage
 import heroBanner from "@/assets/shutters/hero-banner.jpg";
@@ -241,8 +242,8 @@ const SuburbShuttersTemplate = ({ suburb }: { suburb: SuburbData }) => {
         {
           "@type": "LocalBusiness",
           "@id": `${siteUrl}/#business`,
-          name: "Tip Top Blinds",
-          description: `Premium plantation shutter supplier and installer in ${suburb.name}, ${suburb.region}. Custom shutters for bathrooms, living areas, and bedrooms.`,
+          name: "Tip Top Blinds — Plantation Shutters Shop Servicing " + suburb.name,
+          description: `Plantation shutters shop and showroom servicing ${suburb.name}, ${suburb.region}. Custom basswood, PVC & aluminium shutters supplied and installed from our Clayton store. Visit our shutters showroom or book a free in-home measure.`,
           url: `${siteUrl}/service-areas/${suburb.slug}/shutters`,
           telephone: "(03) 9544 4999",
           address: { "@type": "PostalAddress", streetAddress: "46-50 Buckland Street", addressLocality: "Clayton", addressRegion: "VIC", postalCode: "3168", addressCountry: "AU" },
@@ -282,11 +283,11 @@ const SuburbShuttersTemplate = ({ suburb }: { suburb: SuburbData }) => {
     if (existing) existing.remove();
     document.head.appendChild(script);
 
-    document.title = `Plantation Shutters ${suburb.name} | Custom Shutters ${suburb.postcode} | Tiptop Blinds`;
+    document.title = `Plantation Shutters Shop ${suburb.name} ${suburb.postcode} | Custom Shutters Store | Tiptop Blinds`;
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute("content", `Premium plantation shutters for ${suburb.name} homes. PVC & basswood options, custom colours, free measure & quote. Serving ${suburb.region}. Call (03) 9544 4999.`);
+      metaDesc.setAttribute("content", `Looking for a plantation shutters shop near ${suburb.name}? Tiptop Blinds — Melbourne's local shutters store with PVC, basswood & custom colours. Free measure. Call (03) 9544 4999.`);
     }
 
     return () => { document.getElementById("suburb-shutters-jsonld")?.remove(); };

@@ -14,6 +14,7 @@ import { getSuburbProductContent } from "@/data/suburbSeoContent";
 import { getAllSuburbs } from "@/data/serviceAreas";
 import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
+import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 
 // Images — same as SheerCurtainsPage
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
@@ -415,8 +416,8 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
         {
           "@type": "LocalBusiness",
           "@id": `${siteUrl}/#business`,
-          "name": "Tip Top Blinds",
-          "description": `Premium sheer curtains supplier and installer in ${suburb.name}, ${suburb.region}. S-fold, linen, motorised sheer curtains for Melbourne homes.`,
+          "name": "Tip Top Blinds — Curtains Shop Servicing " + suburb.name,
+          "description": `Curtains shop and showroom servicing ${suburb.name}, ${suburb.region}. S-fold, linen, motorised & double sheer curtains supplied and installed from our Clayton store. Visit our curtains showroom or book a free in-home measure.`,
           "url": `${siteUrl}/service-areas/${suburb.slug}/sheer-curtains`,
           "telephone": "(03) 9544 4999",
           "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
@@ -460,11 +461,11 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
     if (existing) existing.remove();
     document.head.appendChild(script);
 
-    document.title = `Sheer Curtains ${suburb.name} | S-Fold, Linen & Motorised | Tiptop Blinds`;
+    document.title = `Sheer Curtains Shop ${suburb.name} ${suburb.postcode} | Curtains Store Near You | Tiptop Blinds`;
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute('content', `Premium sheer curtains for ${suburb.name} homes. S-fold, linen, motorised & double curtains. Free measure & quote. Serving ${suburb.region}. Call (03) 9544 4999.`);
+      metaDesc.setAttribute('content', `Looking for a curtains shop near ${suburb.name}? Tiptop Blinds — Melbourne's local sheer curtains store with S-fold, linen & motorised options. Free measure. Call (03) 9544 4999.`);
     }
 
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -483,7 +484,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
 
   return (
     <Layout>
-      <title>{`Sheer Curtains ${suburb.name} | S-Fold, Linen & Motorised | Tiptop Blinds`}</title>
+      <title>{`Sheer Curtains Shop ${suburb.name} ${suburb.postcode} | Curtains Store Near You | Tiptop Blinds`}</title>
 
       {/* ── HERO — identical to main sheer curtains page ── */}
       <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
