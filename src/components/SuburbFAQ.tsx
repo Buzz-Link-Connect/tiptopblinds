@@ -102,7 +102,31 @@ const SuburbFAQ = ({
             </p>
           </div>
 
-          <Accordion type="single" collapsible className="w-full">
+          <Accordion
+            type="single"
+            collapsible
+            className="w-full"
+            onValueChange={(value) => {
+              // Only fire on expand (value is the opened item; empty string means closed)
+              if (!value) return;
+              const idx = parseInt(value.replace("faq-", ""), 10);
+              const faq = faqs[idx];
+              if (!faq) return;
+
+              const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+              w.dataLayer = w.dataLayer || [];
+              w.dataLayer.push({
+                event: "faq_expand",
+                faq_question: faq.q,
+                faq_position: idx + 1,
+                faq_suburb: suburbName,
+                faq_suburb_slug: suburbSlug,
+                faq_region: region,
+                faq_product: productName || "general",
+                page_path: window.location.pathname,
+              });
+            }}
+          >
             {faqs.map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="border-b border-border/60">
                 <AccordionTrigger className="text-left text-foreground hover:no-underline py-5 text-base font-medium">
