@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
+import showroomPreview from "@/assets/showroom-calendly-preview.jpg";
 
 const CALENDLY_URL = "https://calendly.com/tiptop-blinds/tiptop-blinds-showroom-visit?back=1&month=2026-04";
 
@@ -25,15 +27,40 @@ const CalendlyPopup = ({ open, onOpenChange }: CalendlyPopupProps) => {
             className="w-full flex-1 border-0"
             loading="lazy"
           />
-          <div className="px-4 py-3 border-t border-border bg-secondary/30 text-center">
-            <Link
-              to="/showroom"
-              onClick={() => onOpenChange(false)}
-              className="text-sm tracking-wider uppercase text-foreground/70 hover:text-accent transition-colors duration-300"
-            >
-              Explore Our Showroom →
-            </Link>
-          </div>
+          <Link
+            to="/showroom"
+            onClick={() => onOpenChange(false)}
+            className="group relative block border-t border-border overflow-hidden bg-foreground"
+          >
+            <div className="flex items-stretch">
+              {/* Image */}
+              <div className="relative w-24 sm:w-36 flex-shrink-0 overflow-hidden">
+                <img
+                  src={showroomPreview}
+                  alt="Tip Top Blinds designer showroom in Clayton"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent to-foreground/40" />
+              </div>
+
+              {/* Content */}
+              <div className="flex-1 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4">
+                <div className="text-left min-w-0">
+                  <span className="block text-[10px] sm:text-xs tracking-[0.2em] uppercase text-background/60 mb-0.5 sm:mb-1">
+                    Prefer to visit in person?
+                  </span>
+                  <span className="block text-sm sm:text-base font-medium text-background truncate">
+                    Explore Our Designer Showroom
+                  </span>
+                </div>
+                <span className="flex items-center gap-2 text-xs sm:text-sm tracking-wider uppercase text-background font-medium whitespace-nowrap">
+                  <span className="hidden sm:inline">Tour Now</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </div>
+          </Link>
         </div>
       </DialogContent>
     </Dialog>
