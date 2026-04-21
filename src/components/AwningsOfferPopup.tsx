@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { X, ArrowRight, Clock } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -78,6 +79,7 @@ interface AwningsOfferPopupProps {
 
 const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpen, onExternalOpenChange }: AwningsOfferPopupProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (externalOpen) {
@@ -162,6 +164,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
 
       form.reset();
       setIsOpen(false);
+      navigate("/thank-you/zipscreen-offer");
     } catch (error) {
       console.error("Error saving lead:", error);
       toast({
