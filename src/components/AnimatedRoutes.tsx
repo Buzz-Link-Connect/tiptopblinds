@@ -52,6 +52,7 @@ const MountElizaProjectPage = lazy(() => import("@/pages/projects/MountElizaProj
 const CaulfieldNorthProjectPage = lazy(() => import("@/pages/projects/CaulfieldNorthProjectPage"));
 const GlenWaverleyProjectPage = lazy(() => import("@/pages/projects/GlenWaverleyProjectPage"));
 const GlenIrisProjectPage = lazy(() => import("@/pages/projects/GlenIrisProjectPage"));
+const HawthornEastProjectPage = lazy(() => import("@/pages/projects/HawthornEastProjectPage"));
 const CallbackThankYouPage = lazy(() => import("@/pages/CallbackThankYouPage"));
 const MotorisedBlindsThankYouPage = lazy(() => import("@/pages/MotorisedBlindsThankYouPage"));
 const ZipscreenThankYouPage = lazy(() => import("@/pages/ZipscreenThankYouPage"));
