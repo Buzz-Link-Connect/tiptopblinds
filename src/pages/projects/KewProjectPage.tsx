@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import ProjectImageCollage, { CollageImage } from "@/components/projects/ProjectImageCollage";
-import YouTubeEmbed from "@/components/YouTubeEmbed";
+
 
 const IMG = "/projects/kew";
 const HERO = `${IMG}/hero.jpg`;
@@ -18,7 +18,7 @@ const introImages: CollageImage[] = [
   { src: `${IMG}/107.jpg`, alt: "Kew House — S-fold sheer curtains in living area", orientation: "landscape" },
   { src: `${IMG}/111.jpg`, alt: "Kew House — motorised sheer detail", orientation: "landscape" },
   { src: `${IMG}/112.jpg`, alt: "Kew House — poolside glazing softened with sheers", orientation: "landscape" },
-  { src: `${IMG}/113.jpg`, alt: "Kew House — diffused morning light through sheer linen", orientation: "landscape" },
+  { src: `${IMG}/113.jpg`, alt: "Kew House — diffused morning light through sheer linen", orientation: "portrait" },
 ];
 
 const livingImages: CollageImage[] = [
@@ -36,11 +36,11 @@ const alfrescoImages: CollageImage[] = [
 ];
 
 const alfrescoDetailImage: CollageImage[] = [
-  { src: `${IMG}/105-2.jpg`, alt: "Kew House — alfresco perspective with Zipscreen and sheer layering", orientation: "landscape" },
+  { src: `${IMG}/105-2.jpg`, alt: "Kew House — alfresco perspective with Zipscreen and sheer layering", orientation: "portrait" },
 ];
 
 const masterBedroomImage: CollageImage[] = [
-  { src: `${IMG}/115-2.jpg`, alt: "Kew House — master bedroom motorised rollers with sheers", orientation: "landscape" },
+  { src: `${IMG}/115-2.jpg`, alt: "Kew House — master bedroom motorised rollers with sheers", orientation: "portrait" },
 ];
 
 const studyImage: CollageImage[] = [
@@ -48,7 +48,7 @@ const studyImage: CollageImage[] = [
 ];
 
 const outdoorRoomImage: CollageImage[] = [
-  { src: `${IMG}/114-2.jpg`, alt: "Kew House — alfresco outdoor room with blockout roller blinds", orientation: "landscape" },
+  { src: `${IMG}/114-2.jpg`, alt: "Kew House — alfresco outdoor room with blockout roller blinds", orientation: "portrait" },
 ];
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
@@ -143,12 +143,18 @@ const KewProjectPage = () => {
       <section className="pb-16 md:pb-24">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="max-w-[800px] mx-auto">
-            <YouTubeEmbed
-              videoId="rIRdHoFX4TQ"
-              title="Kew House — Tiptop Blinds"
-              className="shadow-elegant"
-              aspectRatioPadding
-            />
+            <div className="relative w-full shadow-elegant rounded-sm overflow-hidden bg-secondary/30" style={{ paddingBottom: "56.25%" }}>
+              <iframe
+                src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D449012202656257&show_text=false&width=560&autoplay=false"
+                title="Kew House — Tiptop Blinds"
+                className="absolute inset-0 w-full h-full"
+                style={{ border: "none", overflow: "hidden" }}
+                scrolling="no"
+                frameBorder="0"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
           </div>
         </div>
       </section>
