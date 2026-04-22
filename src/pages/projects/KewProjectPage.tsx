@@ -143,12 +143,18 @@ const KewProjectPage = () => {
       <section className="pb-16 md:pb-24">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="max-w-[800px] mx-auto">
-            <YouTubeEmbed
-              videoId="rIRdHoFX4TQ"
-              title="Kew House — Tiptop Blinds"
-              className="shadow-elegant"
-              aspectRatioPadding
-            />
+            <div className="relative w-full shadow-elegant rounded-sm overflow-hidden bg-secondary/30" style={{ paddingBottom: "56.25%" }}>
+              <iframe
+                src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D449012202656257&show_text=false&width=560&autoplay=false"
+                title="Kew House — Tiptop Blinds"
+                className="absolute inset-0 w-full h-full"
+                style={{ border: "none", overflow: "hidden" }}
+                scrolling="no"
+                frameBorder="0"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
           </div>
         </div>
       </section>
