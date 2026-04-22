@@ -51,6 +51,7 @@ const KewProjectPage = lazy(() => import("@/pages/projects/KewProjectPage"));
 const MountElizaProjectPage = lazy(() => import("@/pages/projects/MountElizaProjectPage"));
 const CaulfieldNorthProjectPage = lazy(() => import("@/pages/projects/CaulfieldNorthProjectPage"));
 const GlenWaverleyProjectPage = lazy(() => import("@/pages/projects/GlenWaverleyProjectPage"));
+const GlenIrisProjectPage = lazy(() => import("@/pages/projects/GlenIrisProjectPage"));
 const CallbackThankYouPage = lazy(() => import("@/pages/CallbackThankYouPage"));
 const MotorisedBlindsThankYouPage = lazy(() => import("@/pages/MotorisedBlindsThankYouPage"));
 const ZipscreenThankYouPage = lazy(() => import("@/pages/ZipscreenThankYouPage"));
@@ -112,6 +113,7 @@ const AnimatedRoutes = () => {
           <Route path="/projects/mount-eliza" element={<LazyPage><MountElizaProjectPage /></LazyPage>} />
           <Route path="/projects/caulfield-north" element={<LazyPage><CaulfieldNorthProjectPage /></LazyPage>} />
           <Route path="/projects/glen-waverley" element={<LazyPage><GlenWaverleyProjectPage /></LazyPage>} />
+          <Route path="/projects/glen-iris" element={<LazyPage><GlenIrisProjectPage /></LazyPage>} />
           <Route path="/hyatt-project" element={<LazyPage><HighettProjectPage /></LazyPage>} />
           <Route path="/service-areas" element={<LazyPage><ServiceAreas /></LazyPage>} />
           <Route path="/service-areas/:suburb" element={<LazyPage><SuburbPage /></LazyPage>} />
