@@ -36,11 +36,11 @@ const alfrescoImages: CollageImage[] = [
 ];
 
 const alfrescoDetailImage: CollageImage[] = [
-  { src: `${IMG}/105-2.jpg`, alt: "Kew House — alfresco perspective with Zipscreen and sheer layering", orientation: "landscape" },
+  { src: `${IMG}/105-2.jpg`, alt: "Kew House — alfresco perspective with Zipscreen and sheer layering", orientation: "portrait" },
 ];
 
 const masterBedroomImage: CollageImage[] = [
-  { src: `${IMG}/115-2.jpg`, alt: "Kew House — master bedroom motorised rollers with sheers", orientation: "landscape" },
+  { src: `${IMG}/115-2.jpg`, alt: "Kew House — master bedroom motorised rollers with sheers", orientation: "portrait" },
 ];
 
 const studyImage: CollageImage[] = [
@@ -48,7 +48,7 @@ const studyImage: CollageImage[] = [
 ];
 
 const outdoorRoomImage: CollageImage[] = [
-  { src: `${IMG}/114-2.jpg`, alt: "Kew House — alfresco outdoor room with blockout roller blinds", orientation: "landscape" },
+  { src: `${IMG}/114-2.jpg`, alt: "Kew House — alfresco outdoor room with blockout roller blinds", orientation: "portrait" },
 ];
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
