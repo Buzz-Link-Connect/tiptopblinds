@@ -7,31 +7,39 @@ import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
+import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
 // Images
-import heroBanner from "@/assets/double-curtains/hero-banner.jpg";
+import heroBannerDesktop from "@/assets/double-curtains/hero-banner-new-desktop.jpg";
+import heroBannerMobile from "@/assets/double-curtains/hero-banner-new-mobile.jpg";
 import blockoutLiningTips from "@/assets/double-curtains/blockout-lining-tips.jpg";
 import blockoutLiningStkilda from "@/assets/double-curtains/blockout-lining-stkilda.jpg";
 import contemporaryHero from "@/assets/double-curtains/contemporary-hero.webp";
+import block1bDesktop from "@/assets/double-curtains/block1b-desktop.jpg";
+import block1bMobile from "@/assets/double-curtains/block1b-mobile.jpg";
+import block2New from "@/assets/double-curtains/block2-new.jpg";
+import block3New1 from "@/assets/double-curtains/block3-new-1.jpg";
+import block3New2 from "@/assets/double-curtains/block3-new-2.jpg";
 import blockoutFront1 from "@/assets/double-curtains/blockout-front-1.jpg";
 import blockoutFront2 from "@/assets/double-curtains/blockout-front-2.jpg";
 import facade1 from "@/assets/double-curtains/facade-1.jpg";
-import facade2 from "@/assets/double-curtains/facade-2.jpg";
+import facade2New from "@/assets/double-curtains/facade-2-new.jpg";
 import curvedTracks1 from "@/assets/double-curtains/curved-tracks-1.jpg";
 import curvedTracks2 from "@/assets/double-curtains/curved-tracks-2.jpg";
 import motorised1 from "@/assets/double-curtains/motorised-1.jpg";
 import motorised2 from "@/assets/double-curtains/motorised-2.jpg";
-import fussySleeper from "@/assets/double-curtains/fussy-sleeper.jpg";
+import fussySleeperNew from "@/assets/double-curtains/fussy-sleeper-new.jpg";
 import shuttersBehind1 from "@/assets/double-curtains/shutters-behind-1.jpg";
 import shuttersBehind2 from "@/assets/double-curtains/shutters-behind-2.jpg";
 import angled1 from "@/assets/double-curtains/angled-1.jpg";
 import angled2 from "@/assets/double-curtains/angled-2.jpg";
 import lined1 from "@/assets/double-curtains/lined-1.jpg";
 import lined2 from "@/assets/double-curtains/lined-2.jpg";
+import block10b from "@/assets/double-curtains/block10b.jpg";
 import velvet1 from "@/assets/double-curtains/velvet-1.jpg";
 import velvet2 from "@/assets/double-curtains/velvet-2.jpg";
-import stackback1 from "@/assets/double-curtains/stackback-1.jpg";
+import stackbackCorrect from "@/assets/double-curtains/stackback-correct.jpg";
 import stackback2 from "@/assets/double-curtains/stackback-2.jpg";
 import thermalInsulation from "@/assets/double-curtains/thermal-insulation.jpg";
 import showroomHeroBanner from "@/assets/showroom/showroom-hero-banner.png";
@@ -44,6 +52,7 @@ const AnimatedSection = ({
   imagePosition = "right",
   overlayText = false,
   caption,
+  imageObjectPosition,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -51,6 +60,7 @@ const AnimatedSection = ({
   imagePosition?: "left" | "right";
   overlayText?: boolean;
   caption?: string;
+  imageObjectPosition?: string;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -96,13 +106,23 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                <motion.img
+                  src={imageUrl}
+                  alt=""
+                  className="w-full h-full object-cover"
+                  style={{ scale, objectPosition: imageObjectPosition }}
+                />
               </motion.div>
             )}
             <div className="px-6 lg:px-0">{children}</div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                <motion.img
+                  src={imageUrl}
+                  alt=""
+                  className="w-full h-full object-cover"
+                  style={{ scale, objectPosition: imageObjectPosition }}
+                />
               </motion.div>
             )}
           </div>
@@ -126,7 +146,7 @@ const AnimatedSection = ({
   );
 };
 
-// Dual image section
+// Dual image section — both images on the SAME horizontal line (no offset), with optional per-image object-position
 const DualImageSection = ({
   children,
   image1,
@@ -134,6 +154,8 @@ const DualImageSection = ({
   imagePosition = "right",
   caption,
   className = "",
+  image1ObjectPosition,
+  image2ObjectPosition,
 }: {
   children: React.ReactNode;
   image1: string;
@@ -141,19 +163,30 @@ const DualImageSection = ({
   imagePosition?: "left" | "right";
   caption?: string;
   className?: string;
+  image1ObjectPosition?: string;
+  image2ObjectPosition?: string;
 }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -20]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, -30]);
 
   const imageBlock = (
-    <div className="grid grid-cols-2 gap-4 overflow-hidden">
+    <div className="grid grid-cols-2 gap-4 items-start">
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-        <img src={image1} alt="" className="w-full h-full object-cover" />
+        <img
+          src={image1}
+          alt=""
+          className="w-full h-full object-cover"
+          style={{ objectPosition: image1ObjectPosition }}
+        />
       </motion.div>
-      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
-        <img src={image2} alt="" className="w-full h-full object-cover" />
+      <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
+        <img
+          src={image2}
+          alt=""
+          className="w-full h-full object-cover"
+          style={{ objectPosition: image2ObjectPosition }}
+        />
       </motion.div>
     </div>
   );
@@ -161,16 +194,16 @@ const DualImageSection = ({
   return (
     <motion.section
       ref={ref}
-      className={`pt-16 md:pt-24 pb-4 overflow-hidden ${className}`}
+      className={`section-padding overflow-hidden ${className}`}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8 }}
     >
       <div className="container mx-auto px-6 lg:px-8 overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center overflow-hidden">
           {imagePosition === "left" && imageBlock}
-          <div className="lg:pt-8">{children}</div>
+          <div>{children}</div>
           {imagePosition === "right" && imageBlock}
         </div>
       </div>
@@ -183,6 +216,22 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
   <div className="flex items-center gap-2 text-primary-foreground/90">
     <Icon className="w-5 h-5 text-accent" />
     <span className="text-sm font-medium">{text}</span>
+  </div>
+);
+
+// Vertical YouTube Short embed (9:16, max-width 400px centered)
+const VerticalShort = ({ videoId, title }: { videoId: string; title: string }) => (
+  <div className="mx-auto w-full max-w-[400px]">
+    <div className="relative w-full overflow-hidden rounded-sm bg-secondary/30" style={{ paddingBottom: "177.78%" }}>
+      <iframe
+        src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&modestbranding=1&rel=0&playsinline=1`}
+        title={title}
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+        className="absolute inset-0 h-full w-full border-0"
+      />
+    </div>
   </div>
 );
 
@@ -228,7 +277,10 @@ const DoubleCurtainsPage = () => {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img src={heroBanner} alt="Premium double curtains in a modern Melbourne bedroom" className="w-full h-full object-cover" />
+          <picture className="block w-full h-full">
+            <source media="(min-width: 768px)" srcSet={heroBannerDesktop} />
+            <img src={heroBannerMobile} alt="Premium double curtains in a modern Melbourne home" className="w-full h-full object-cover" />
+          </picture>
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
@@ -241,6 +293,21 @@ const DoubleCurtainsPage = () => {
             </Button>
           </motion.div>
         </motion.div>
+      </section>
+
+      {/* ── INTRO VIDEO ROW (3 videos, 16:9) ── */}
+      <section className="section-padding-sm bg-secondary/40">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <span className="label-uppercase block mb-3">See Our Work</span>
+            <h2 className="heading-subsection text-foreground">Double Curtain Installations</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <YouTubeEmbed videoId="7XnG9A2z7Xw" title="Double Curtains Installation 1" />
+            <YouTubeEmbed videoId="BX3d9TiQjPU" title="Double Curtains Installation 2" />
+            <YouTubeEmbed videoId="PKtqGdIZrPU" title="Double Curtains Installation 3" />
+          </div>
+        </div>
       </section>
 
       {/* ── BLOCK 1: CONTEMPORARY DOUBLE CURTAINS ── */}
@@ -270,11 +337,54 @@ const DoubleCurtainsPage = () => {
         </Button>
       </AnimatedSection>
 
+      {/* ── BLOCK 1B: SHEERS IN FRONT, BLOCKOUTS BEHIND ── */}
+      <section className="section-padding bg-secondary/30 overflow-hidden">
+        <div className="container mx-auto px-0 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8 }}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center"
+          >
+            <div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]">
+              {/* Mobile image */}
+              <img
+                src={block1bMobile}
+                alt="Sheer curtains layered in front of blockout linings"
+                className="w-full h-full object-cover md:hidden"
+              />
+              {/* Desktop image (kept horizontal — object-cover within container) */}
+              <img
+                src={block1bDesktop}
+                alt="Sheer curtains layered in front of blockout linings"
+                className="hidden md:block w-full h-full object-cover"
+              />
+            </div>
+            <div className="px-6 lg:px-0">
+              <span className="label-uppercase block mb-4">Modern Layering</span>
+              <h2 className="heading-section text-foreground mb-6">
+                Sheers in Front, <em className="italic">Blockouts Behind</em> (closer to the window)
+              </h2>
+              <p className="text-body mb-6">
+                In this modern double curtain setup, the sheer sits at the front, always visible, while the blockout layer is installed behind it (closer to the window) on a separate track. The sheer remains drawn during the day, diffusing light, maintaining privacy, and delivering a clean, contemporary look, while the blockout stays hidden and is only used at night for room darkening, privacy, and insulation.
+              </p>
+              <p className="text-body mb-6">
+                This approach is now widely used in contemporary homes, creating a consistent sheer aesthetic across both living areas and bedrooms. It is also more cost-effective, as the rear blockout can be a simpler lining rather than a full decorative curtain, while still performing at a high level.
+              </p>
+              <p className="text-body mb-6">
+                Sheers are typically finished in an S-fold heading, while the blockout behind uses a pencil pleat with reduced fullness, allowing it to stack back tighter and maximise natural light. Installed wall to wall and ceiling to floor, this solution delivers a streamlined, architectural finish.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ── BLOCK 2: CHOOSING BLOCKOUT LININGS ── */}
       <AnimatedSection
-        imageUrl={blockoutLiningStkilda}
+        imageUrl={block2New}
         imagePosition="right"
-        caption="St Kilda East • Blockout Linings"
+        imageObjectPosition="center top"
       >
         <span className="label-uppercase block mb-4">Expert Tips</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -294,31 +404,37 @@ const DoubleCurtainsPage = () => {
         </p>
       </AnimatedSection>
 
-      {/* ── BLOCK 3: BLOCKOUT IN FRONT ── */}
-      <AnimatedSection
-        imageUrl={facade1}
-        imagePosition="right"
-        caption="Double Curtains • Ercildoune Project"
-      >
-        <span className="label-uppercase block mb-4">Alternative Layering</span>
-        <h2 className="heading-section text-foreground mb-6">
-          Blockout in Front, <em className="italic">Sheers in the Back</em>
-        </h2>
-        <p className="text-body mb-6">
-          In this variation, the sheer curtain sits closest to the window — installed on the back track — while a blockout curtain is layered in front on a separate track. The sheer curtain stays drawn across the window all day, softly diffusing light, providing privacy, and adding elegance to the space.
-        </p>
-        <p className="text-body mb-6">
-          There are two types of blockout curtains used in this setup. The more economical option is a coated blockout fabric — a single material with a three-pass backing and a finished face. Alternatively, you can choose a beautiful drapery fabric and attach it to a separate blockout lining, offering more texture, colour, and style.
-        </p>
-        <p className="text-body mb-6">
-          This layout provides a rich, layered aesthetic and keeps the sheer curtain visible from the street at night — an elegant detail many designers and homeowners love.
-        </p>
+      {/* ── BLOCK 3 (Blockout in Front, Sheers in the Back) — text only ── */}
+      <AnimatedSection className="bg-secondary/30">
+        <div className="max-w-3xl mx-auto text-center">
+          <span className="label-uppercase block mb-4">Alternative Layering</span>
+          <h2 className="heading-section text-foreground mb-6">
+            Blockout in Front, <em className="italic">Sheers in the Back</em>
+          </h2>
+          <p className="text-body mb-6">
+            In this variation, the sheer curtain sits closest to the window — installed on the back track — while a blockout curtain is layered in front on a separate track. The sheer curtain stays drawn across the window all day, softly diffusing light, providing privacy, and adding elegance to the space.
+          </p>
+          <p className="text-body mb-6">
+            There are two types of blockout curtains used in this setup. The more economical option is a coated blockout fabric — a single material with a three-pass backing and a finished face. Alternatively, you can choose a beautiful drapery fabric and attach it to a separate blockout lining, offering more texture, colour, and style.
+          </p>
+          <p className="text-body mb-6">
+            This layout provides a rich, layered aesthetic and keeps the sheer curtain visible from the street at night — an elegant detail many designers and homeowners love.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+          <div className="relative overflow-hidden rounded-sm aspect-[3/4]">
+            <img src={block3New1} alt="Blockout curtain layered in front of a sheer — St Kilda East" className="w-full h-full object-cover" />
+          </div>
+          <div className="relative overflow-hidden rounded-sm aspect-[3/4]">
+            <img src={block3New2} alt="Blockout curtain in front, sheer behind — St Kilda East" className="w-full h-full object-cover" />
+          </div>
+        </div>
       </AnimatedSection>
 
       {/* ── BLOCK 4: FAÇADE WINDOWS ── */}
       <DualImageSection
         image1={facade1}
-        image2={facade2}
+        image2={facade2New}
         imagePosition="left"
         caption="Double Curtains • Façade Windows"
       >
@@ -343,6 +459,7 @@ const DoubleCurtainsPage = () => {
         image2={curvedTracks2}
         imagePosition="right"
         caption="Double Curtains • Corner Windows"
+        className="bg-secondary/30"
       >
         <span className="label-uppercase block mb-4">Architectural Solutions</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -372,6 +489,8 @@ const DoubleCurtainsPage = () => {
         image2={motorised2}
         imagePosition="left"
         caption="Double Curtains • Motorised Living"
+        image1ObjectPosition="center 75%"
+        image2ObjectPosition="center 60%"
       >
         <span className="label-uppercase block mb-4">Smart Home</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -394,26 +513,47 @@ const DoubleCurtainsPage = () => {
         </Button>
       </DualImageSection>
 
-      {/* ── BLOCK 7: FUSSY SLEEPER ── */}
-      <AnimatedSection
-        imageUrl={fussySleeper}
-        imagePosition="right"
-        caption="Double Curtains • Bedroom Darkening"
-      >
-        <span className="label-uppercase block mb-4">Ultimate Comfort</span>
-        <h2 className="heading-section text-foreground mb-6">
-          Double Curtains for the Fussy <em className="italic">Sleeper's Bedroom</em>
-        </h2>
-        <p className="text-body mb-6">
-          For fussy sleepers, nothing compares to double curtains as the ultimate bedroom window treatment. Unlike the common pairing of sheer curtains with blockout roller blinds — where light often seeps in around the blind's edges — double curtains provide superior coverage.
-        </p>
-        <p className="text-body mb-6">
-          Blockout linings are made wall-to-wall and ceiling-to-floor in soft, draping fabrics that extend far beyond the window, helping to eliminate even the smallest light leaks. For super fussy sleepers, we recommend allowing the blockout lining to slightly puddle so no light escapes beneath the hem.
-        </p>
-        <p className="text-body mb-6">
-          In Melbourne homes, the most popular design trend is a sheer S-fold curtain on the front track with a blockout lining on the track behind — delivering a minimalist aesthetic that's also cost-effective.
-        </p>
-      </AnimatedSection>
+      {/* ── BLOCK 7: FUSSY SLEEPER (full-width landscape image) ── */}
+      <section className="section-padding bg-secondary/30">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-10">
+            <span className="label-uppercase block mb-4">Ultimate Comfort</span>
+            <h2 className="heading-section text-foreground mb-6">
+              Double Curtains for the Fussy <em className="italic">Sleeper's Bedroom</em>
+            </h2>
+            <p className="text-body mb-6">
+              For fussy sleepers, nothing compares to double curtains as the ultimate bedroom window treatment. Unlike the common pairing of sheer curtains with blockout roller blinds — where light often seeps in around the blind's edges — double curtains provide superior coverage.
+            </p>
+            <p className="text-body mb-6">
+              Blockout linings are made wall-to-wall and ceiling-to-floor in soft, draping fabrics that extend far beyond the window, helping to eliminate even the smallest light leaks. For super fussy sleepers, we recommend allowing the blockout lining to slightly puddle so no light escapes beneath the hem.
+            </p>
+            <p className="text-body mb-6">
+              In Melbourne homes, the most popular design trend is a sheer S-fold curtain on the front track with a blockout lining on the track behind — delivering a minimalist aesthetic that's also cost-effective.
+            </p>
+          </div>
+          <div className="w-full overflow-hidden rounded-sm">
+            <img
+              src={fussySleeperNew}
+              alt="Wall-to-wall double curtains in a Melbourne bedroom"
+              className="w-full h-auto object-contain"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ── VERTICAL SHORTS (2 videos) ── */}
+      <section className="section-padding-sm bg-background">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <span className="label-uppercase block mb-3">Watch in Detail</span>
+            <h2 className="heading-subsection text-foreground">Double Curtains in Action</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start max-w-4xl mx-auto">
+            <VerticalShort videoId="fkSUt5-fEbc" title="Double Curtains Short 1" />
+            <VerticalShort videoId="IbbirarHljg" title="Double Curtains Short 2" />
+          </div>
+        </div>
+      </section>
 
       {/* ── BLOCK 8: SHUTTERS OR ROLLERS BEHIND ── */}
       <DualImageSection
@@ -421,6 +561,7 @@ const DoubleCurtainsPage = () => {
         image2={shuttersBehind2}
         imagePosition="right"
         caption="Double Curtains • Classic Styling"
+        className="bg-secondary/30"
       >
         <span className="label-uppercase block mb-4">Traditional Elegance</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -465,6 +606,7 @@ const DoubleCurtainsPage = () => {
         image2={lined2}
         imagePosition="right"
         caption="Double Curtains • Lined Fabrics"
+        className="bg-secondary/30"
       >
         <span className="label-uppercase block mb-4">Versatile Design</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -481,12 +623,38 @@ const DoubleCurtainsPage = () => {
         </p>
       </DualImageSection>
 
+      {/* ── BLOCK 10B: LINED SHEER CURTAINS FOR A SEAMLESS FINISH ── */}
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-10">
+            <span className="label-uppercase block mb-4">Cohesive Aesthetic</span>
+            <h2 className="heading-section text-foreground mb-6">
+              Lined Sheer Curtains for a <em className="italic">Seamless Finish</em>
+            </h2>
+            <p className="text-body mb-6">
+              When sheer curtains are used throughout open-plan living areas and bedrooms, maintaining that same look in every room is key to a cohesive design. In spaces where privacy is already achieved—such as with fluted glass or naturally private rooms—a full double curtain system isn't always necessary.
+            </p>
+            <p className="text-body mb-6">
+              Instead, the same sheer fabric can be lined with a blockout backing, transforming it into a single curtain that delivers nighttime privacy and room darkening. This allows one track, one curtain, and one consistent fabric throughout the home—keeping the aesthetic uniform while still meeting functional needs where required.
+            </p>
+          </div>
+          <div className="w-full overflow-hidden rounded-sm">
+            <img
+              src={block10b}
+              alt="Lined sheer curtains delivering a seamless finish — Telford project"
+              className="w-full h-auto object-contain"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* ── BLOCK 11: VELVET CURTAINS ── */}
       <DualImageSection
         image1={velvet1}
         image2={velvet2}
         imagePosition="left"
         caption="Double Curtains • Velvet Collection"
+        className="bg-secondary/30"
       >
         <span className="label-uppercase block mb-4">Designer Luxury</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -505,7 +673,7 @@ const DoubleCurtainsPage = () => {
 
       {/* ── BLOCK 12: STACKBACK ── */}
       <DualImageSection
-        image1={stackback1}
+        image1={stackbackCorrect}
         image2={stackback2}
         imagePosition="right"
         caption="Double Curtains • Stackback Design"
@@ -530,6 +698,7 @@ const DoubleCurtainsPage = () => {
         imageUrl={thermalInsulation}
         imagePosition="left"
         caption="Double Curtains • Thermal Performance"
+        className="bg-secondary/30"
       >
         <span className="label-uppercase block mb-4">Energy Efficiency</span>
         <h2 className="heading-section text-foreground mb-6">
