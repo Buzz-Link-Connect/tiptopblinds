@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import ProjectImageCollage, { CollageImage } from "@/components/projects/ProjectImageCollage";
-import YouTubeEmbed from "@/components/YouTubeEmbed";
+
 
 const IMG = "/projects/kew";
 const HERO = `${IMG}/hero.jpg`;
