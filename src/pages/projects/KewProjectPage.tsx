@@ -18,7 +18,7 @@ const introImages: CollageImage[] = [
   { src: `${IMG}/107.jpg`, alt: "Kew House — S-fold sheer curtains in living area", orientation: "landscape" },
   { src: `${IMG}/111.jpg`, alt: "Kew House — motorised sheer detail", orientation: "landscape" },
   { src: `${IMG}/112.jpg`, alt: "Kew House — poolside glazing softened with sheers", orientation: "landscape" },
-  { src: `${IMG}/113.jpg`, alt: "Kew House — diffused morning light through sheer linen", orientation: "landscape" },
+  { src: `${IMG}/113.jpg`, alt: "Kew House — diffused morning light through sheer linen", orientation: "portrait" },
 ];
 
 const livingImages: CollageImage[] = [
