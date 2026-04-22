@@ -77,6 +77,16 @@ const projects: ProjectCard[] = [
     alt: "Glen Waverley VIC — Boutique Homes build with six-metre motorised sheer curtains by Tiptop Blinds",
     href: "/projects/glen-waverley",
   },
+  {
+    slug: "glen-iris",
+    name: "Glen Iris VIC",
+    location: "Glen Iris VIC",
+    description:
+      "A breathtaking custom home by Thomas Archer — motorised void sheers, wall-to-wall living room curtains, PVC bathroom shutters, and wrapped base rails on every roller blind.",
+    image: "/projects/glen-iris/hero.jpg",
+    alt: "Glen Iris VIC — custom Thomas Archer home with motorised sheers and roller blinds by Tiptop Blinds",
+    href: "/projects/glen-iris",
+  },
 ];
 
 const ProjectsPage = () => {
