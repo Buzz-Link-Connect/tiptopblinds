@@ -87,6 +87,16 @@ const projects: ProjectCard[] = [
     alt: "Glen Iris VIC — custom Thomas Archer home with motorised sheers and roller blinds by Tiptop Blinds",
     href: "/projects/glen-iris",
   },
+  {
+    slug: "hawthorn-east",
+    name: "Hawthorn East VIC",
+    location: "Hawthorn East VIC",
+    description:
+      "A full-scale renovation by Studio Mira — decorative rods with S-fold sheers, bonded pelmets, puddling linen drapery, and layered window furnishings across every room.",
+    image: "/projects/hawthorn-east/hero.jpg",
+    alt: "Hawthorn East VIC — Studio Mira renovation with layered window furnishings by Tiptop Blinds",
+    href: "/projects/hawthorn-east",
+  },
 ];
 
 const ProjectsPage = () => {
