@@ -982,6 +982,61 @@ const FoldingArmAwningsPage = () => {
         </div>
       </AnimatedSection>
 
+      {/* ── Price Guide ── */}
+      <AnimatedSection className="bg-secondary/30">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Investment Guide</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              Folding arm awnings Melbourne — <span className="italic font-extralight">price guide</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+              Indicative supply-and-install pricing for folding arm awnings in Melbourne. Final price depends on size, fabric, motor and site access.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { tier: "Open Arm — Manual", from: "$1,500", desc: "Compact Piuma open-arm awning, manual crank, standard acrylic fabric. Ideal for windows and small balconies." },
+              { tier: "Cassette — Motorised", from: "$3,500", desc: "Yuki / Kumo / Edge cassette with Somfy motor and remote. Fully enclosed for a sleeker architectural look." },
+              { tier: "Premium — LED + Sensors", from: "$5,500", desc: "Feng or Shan flagship cassette with integrated LED, wind & rain sensors and smart-home control." },
+            ].map((p) => (
+              <div key={p.tier} className="bg-background rounded-sm border border-border/50 p-6 text-center">
+                <p className="text-xs tracking-[0.25em] uppercase text-primary/60 mb-3">{p.tier}</p>
+                <p className="text-3xl font-light text-primary mb-3">from <span className="italic">{p.from}</span></p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── Areas We Install ── */}
+      <AnimatedSection>
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Local Service</p>
+          <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight mb-6">
+            Folding arm awnings installed across <span className="italic font-extralight">Melbourne</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-10">
+            From our Clayton factory and showroom we measure, manufacture and install folding arm awnings for homes across Melbourne — including:
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {MELBOURNE_SUBURBS.map((s) => (
+              <Link
+                key={s}
+                to={`/service-areas/${s.toLowerCase().replace(/\s+/g, "-")}/folding-arm-awnings`}
+                className="text-sm text-muted-foreground hover:text-primary border border-border/60 hover:border-primary/40 rounded-sm px-3 py-1.5 transition-colors"
+              >
+                {s}
+              </Link>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground/80 mt-6">
+            Don't see your suburb? We service all of metropolitan Melbourne — <Link to="/contact" className="underline hover:text-primary">request a free measure & quote</Link>.
+          </p>
+        </div>
+      </AnimatedSection>
+
       {/* ── CTA ── */}
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="absolute inset-0">
