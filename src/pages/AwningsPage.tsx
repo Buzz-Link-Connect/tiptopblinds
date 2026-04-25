@@ -563,6 +563,13 @@ const AwningsPage = () => {
               </a>
             </Button>
           </div>
+          <p className="mt-8 text-sm text-primary-foreground/70">
+            Looking for fully-enclosed wind-rated outdoor blinds?{" "}
+            <Link to="/products/outdoor/zipscreens" className="underline underline-offset-4 hover:text-primary-foreground">
+              See our Zipscreen Blinds Melbourne
+            </Link>{" "}
+            range.
+          </p>
         </div>
       </section>
 
