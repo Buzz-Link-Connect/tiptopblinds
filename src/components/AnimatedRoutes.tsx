@@ -39,6 +39,7 @@ const SuburbProductPage = lazy(() => import("@/pages/SuburbProductPage"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const BlogRedirect = lazy(() => import("@/pages/BlogRedirect"));
+const LegacyRedirect = lazy(() => import("@/components/LegacyRedirect"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Showroom = lazy(() => import("@/pages/Showroom"));
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
@@ -126,7 +127,25 @@ const AnimatedRoutes = () => {
           <Route path="/thank-you/brochure" element={<LazyPage><BrochureThankYouPage /></LazyPage>} />
           <Route path="/blog" element={<LazyPage><Blog /></LazyPage>} />
           <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
-          
+
+          {/* Redirects for legacy WordPress product URLs (preserve SEO + fix soft-404s) */}
+          <Route path="/zipscreen-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/zipscreen-blinds" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/zip-screens-melbourne" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/zip-screens" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/zipscreens" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/ziptrak-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/ziptrak-blinds" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/outdoor-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/outdoor-blinds" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/products/outdoor-blinds" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/products/outdoor-blinds/zipscreens" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/alfresco-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/outdoor/alfresco-zip-screens" /></LazyPage>} />
+          <Route path="/alfresco-blinds" element={<LazyPage><LegacyRedirect to="/products/outdoor/alfresco-zip-screens" /></LazyPage>} />
+          <Route path="/alfresco-zip-screens" element={<LazyPage><LegacyRedirect to="/products/outdoor/alfresco-zip-screens" /></LazyPage>} />
+          <Route path="/external-venetians" element={<LazyPage><LegacyRedirect to="/products/outdoor/external-venetians" /></LazyPage>} />
+          <Route path="/external-roof-systems" element={<LazyPage><LegacyRedirect to="/products/outdoor/external-roof-systems" /></LazyPage>} />
+
           {/* Redirects for old WordPress root-level blog URLs to preserve SEO */}
           <Route path="/top-materials-for-roller-blinds-that-last-through-daily-wear" element={<LazyPage><BlogRedirect /></LazyPage>} />
           <Route path="/discover-the-benefits-of-blockout-roller-blinds-melbourne" element={<LazyPage><BlogRedirect /></LazyPage>} />
