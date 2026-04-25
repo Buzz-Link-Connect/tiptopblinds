@@ -440,6 +440,9 @@ const AwningsPage = () => {
         <p className="text-body mb-6">
           There are two types — standard and cassette. Standard awnings have an exposed mechanism and a straight edge or scalloped valance. Cassette awnings feature a protective casing that fully encases and covers the awning's mechanism, fabric and arms, making it a more sleek, modern option with added durability. At Tiptop Blinds we offer a wide range of UV-resistant and weather-resistant acrylic fabrics to suit your outdoor aesthetic.
         </p>
+        <p className="text-body mb-6">
+          Browse our complete range of <Link to="/products/awnings/folding-arm-awnings" className="underline hover:text-primary">folding arm awnings Melbourne</Link> homeowners trust — including Feng, Shan, Edge, Kumo and Piuma models, manufactured in our Clayton factory.
+        </p>
         <Button asChild variant="premium" className="mt-8">
           <Link to="/products/awnings/folding-arm-awnings">
             Discover Folding Arm Awnings
