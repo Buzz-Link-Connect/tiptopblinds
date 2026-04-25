@@ -847,6 +847,148 @@ const ZipScreensPage = () => {
         </div>
       </AnimatedSection>
 
+      {/* ── Price Guide ── */}
+      <AnimatedSection className="bg-secondary/30">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Indicative Pricing</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              Zipscreen Blinds <span className="italic font-extralight">Price Guide Melbourne</span>
+            </h2>
+            <p className="text-base text-muted-foreground mt-4 max-w-2xl mx-auto">
+              Pricing for a standard 2000 × 2400 mm zipscreen blind, fully installed in Melbourne. Final quote depends on size, fabric, motorisation and headbox style.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { tier: "Manual Mesh", from: "$1,200", desc: "Crank-operated, standard mesh fabric, open headbox. Ideal for pergolas." },
+              { tier: "Motorised Mesh", from: "$1,800", desc: "Somfy or Acmeda motor, remote control, hooded headbox. Most popular." },
+              { tier: "Motorised PVC + Cassette", from: "$2,400+", desc: "Crystal-clear PVC, fully-enclosed cassette, smart-home ready." },
+            ].map((plan) => (
+              <div key={plan.tier} className="bg-background p-8 border border-border">
+                <p className="text-xs uppercase tracking-[0.25em] text-primary/50 mb-2">{plan.tier}</p>
+                <p className="text-3xl font-light text-primary mb-3">From {plan.from}</p>
+                <p className="text-sm text-muted-foreground">{plan.desc}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-center text-muted-foreground mt-6">
+            Prices include free measure and professional installation across Melbourne metro. GST inclusive.
+          </p>
+        </div>
+      </AnimatedSection>
+
+      {/* ── Comparison ── */}
+      <AnimatedSection>
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Compare Options</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              Zipscreen vs Ziptrak vs <span className="italic font-extralight">Café Blinds</span>
+            </h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full border border-border text-sm">
+              <thead>
+                <tr className="bg-secondary/40">
+                  <th className="text-left p-4 font-light text-primary/70 uppercase tracking-wider text-xs">Feature</th>
+                  <th className="text-left p-4 font-light text-primary uppercase tracking-wider text-xs">Zipscreen</th>
+                  <th className="text-left p-4 font-light text-primary/70 uppercase tracking-wider text-xs">Ziptrak</th>
+                  <th className="text-left p-4 font-light text-primary/70 uppercase tracking-wider text-xs">Café Blinds</th>
+                </tr>
+              </thead>
+              <tbody className="text-muted-foreground">
+                {[
+                  ["Wind rating", "Up to 100 km/h", "Up to 75 km/h", "Low (clip-only)"],
+                  ["Channel-guided", "Yes — full zip seal", "Yes — slide track", "No"],
+                  ["Insect seal", "Excellent", "Good", "Poor"],
+                  ["Max width", "5.8 m (Extreme: 7 m)", "5.5 m", "4 m"],
+                  ["Motorisation", "Yes (Somfy / Acmeda)", "Optional", "Rare"],
+                  ["Best for", "Alfresco, pergola, exposed", "Verandahs", "Budget enclosure"],
+                ].map((row) => (
+                  <tr key={row[0]} className="border-t border-border">
+                    {row.map((cell, i) => (
+                      <td key={i} className={`p-4 ${i === 1 ? "text-primary font-medium" : ""}`}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── Installation Timeline ── */}
+      <AnimatedSection className="bg-secondary/30">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">What To Expect</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              Installation <span className="italic font-extralight">Timeline</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            {[
+              { step: "01", title: "Free Measure", time: "Day 1", desc: "On-site consultation across Melbourne — no obligation." },
+              { step: "02", title: "Quote", time: "24–48 hours", desc: "Detailed written quote with fabric and motor options." },
+              { step: "03", title: "Manufacture", time: "3–4 weeks", desc: "Custom-built to spec by our trusted Australian suppliers." },
+              { step: "04", title: "Installation", time: "½ day", desc: "Professional installation by our in-house team." },
+            ].map((s) => (
+              <div key={s.step} className="bg-background p-6 border border-border">
+                <p className="text-xs uppercase tracking-[0.25em] text-primary/40 mb-3">{s.step}</p>
+                <p className="text-lg text-primary font-light mb-1">{s.title}</p>
+                <p className="text-xs uppercase tracking-wider text-primary/60 mb-3">{s.time}</p>
+                <p className="text-sm text-muted-foreground">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── Areas We Install ── */}
+      <AnimatedSection>
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Local Coverage</p>
+          <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight mb-6">
+            Zipscreen Blinds Installed Across <span className="italic font-extralight">Melbourne</span>
+          </h2>
+          <p className="text-base text-muted-foreground mb-8 max-w-2xl mx-auto">
+            From Port Phillip Bay to the Mornington Peninsula and the inner-east — our installers cover all of Melbourne metro. Showroom in Clayton, VIC.
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {[
+              "Hawthorn", "Kew", "Brighton", "Glen Waverley", "Toorak", "Caulfield",
+              "Mt Eliza", "Malvern", "Camberwell", "Balwyn", "South Yarra", "St Kilda",
+              "Bentleigh", "Mount Waverley", "Chadstone", "Highett", "Cheltenham", "Clayton",
+            ].map((suburb) => (
+              <span key={suburb} className="px-4 py-2 border border-border text-xs uppercase tracking-[0.2em] text-primary/70">
+                {suburb}
+              </span>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Button asChild variant="default" size="lg" className="bg-primary text-primary-foreground tracking-[0.25em] uppercase font-medium text-xs px-8">
+              <Link to="/contact">Get a Free Quote</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="border-primary/30 text-primary tracking-[0.25em] uppercase font-medium text-xs px-8">
+              <Link to="/showroom">Visit Showroom</Link>
+            </Button>
+          </div>
+
+          {/* Internal links for SEO */}
+          <div className="mt-12 pt-8 border-t border-border">
+            <p className="text-xs uppercase tracking-[0.25em] text-primary/50 mb-4">Related Outdoor Solutions</p>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+              <Link to="/products/outdoor/alfresco-zip-screens" className="text-primary/70 hover:text-primary underline-offset-4 hover:underline">Alfresco Zip Screens</Link>
+              <Link to="/products/outdoor/external-venetians" className="text-primary/70 hover:text-primary underline-offset-4 hover:underline">External Venetians</Link>
+              <Link to="/products/outdoor/external-roof-systems" className="text-primary/70 hover:text-primary underline-offset-4 hover:underline">External Roof Systems</Link>
+              <Link to="/products/awnings/folding-arm-awnings" className="text-primary/70 hover:text-primary underline-offset-4 hover:underline">Folding Arm Awnings</Link>
+              <Link to="/products/motorisation/motorised-outdoor-blinds" className="text-primary/70 hover:text-primary underline-offset-4 hover:underline">Motorised Outdoor Blinds</Link>
+            </div>
+          </div>
+        </div>
+      </AnimatedSection>
+
       {/* ── FAQ Section ── */}
       <AnimatedSection>
         <div className="max-w-3xl mx-auto">
