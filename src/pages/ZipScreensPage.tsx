@@ -340,8 +340,10 @@ const zipScreensJsonLd = {
     {
       "@type": "Product",
       "name": "Zipscreen Blinds Melbourne",
-      "description": "Premium Zipscreen outdoor blinds with wind-rated zip track system. UV protection, motorisation options, custom made and installed across Melbourne.",
+      "description": "Premium Zipscreen outdoor blinds with wind-rated channel-guided zip track system. UV protection, motorisation options, custom made and installed across Melbourne — Hawthorn, Kew, Brighton, Glen Waverley, Toorak, Caulfield, Mt Eliza and surrounding suburbs.",
       "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "category": "Outdoor Blinds",
+      "areaServed": { "@type": "City", "name": "Melbourne" },
       "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1000", "highPrice": "4000", "offerCount": "5" },
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
     }
@@ -353,13 +355,13 @@ const ZipScreensPage = () => {
   const featuredTestimonials = getFeaturedTestimonials("awnings");
 
   useEffect(() => {
-    document.title = "Zip Screens Melbourne | Ziptrack Outdoor Blinds | Tip Top Blinds";
+    document.title = "Zipscreen Blinds Melbourne | Outdoor Blinds Installed | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Premium zip screen blinds for Melbourne homes. Channel-guided, wind-rated outdoor blinds. Custom made. Free measure & quote.");
+    if (metaDesc) metaDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed across Melbourne. Free measure. ★4.9 from 150+ reviews.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Zip Screens Melbourne | Ziptrack Outdoor Blinds | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Zipscreen Blinds Melbourne | Outdoor Blinds Installed | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Premium zip screen blinds for Melbourne homes. Channel-guided, wind-rated outdoor blinds. Custom made. Free measure & quote.");
+    if (ogDesc) ogDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed. Free measure. ★4.9 from 150+ reviews.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/outdoor/zipscreens");
     return () => {
@@ -447,7 +449,7 @@ const ZipScreensPage = () => {
         </motion.div>
         <motion.div className="relative z-10 text-center">
           <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
-            ZipScreen Blinds
+            Zipscreen Blinds Melbourne
           </motion.h1>
           <motion.p
             className="text-sm md:text-base text-white/70 tracking-[0.15em] uppercase mt-4"
@@ -455,7 +457,7 @@ const ZipScreensPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.8, ease: "easeOut" }}
           >
-            Stylish Alfresco & Pergola Blinds
+            Wind-Rated Channel-Guided Outdoor Blinds · ★4.9 from 150+ Reviews
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease: "easeOut" }} className="mt-8">
             <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
