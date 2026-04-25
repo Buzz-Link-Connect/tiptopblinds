@@ -498,6 +498,13 @@ const AlfrescoZipScreensPage = () => {
               <Link to="/contact">Book Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           </div>
+          <p className="mt-8 text-sm text-white/70">
+            Also see our channel-guided{" "}
+            <Link to="/products/outdoor/zipscreens" className="underline underline-offset-4 hover:text-white">
+              Zipscreen Blinds Melbourne
+            </Link>{" "}
+            range — wind-rated up to 100 km/h.
+          </p>
         </div>
       </section>
       <CalendlyDialog />
