@@ -205,7 +205,49 @@ const SpecBand = ({ specs }: { specs: string[] }) => (
   </div>
 );
 
-const foldingArmJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Awnings", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Folding Arm Awnings", "item": "https://tiptopblinds.com.au/products/awnings/folding-arm-awnings" }] }, { "@type": "Product", "name": "Folding Arm Awnings Melbourne", "description": "Premium folding arm awnings for patios and decks. Motorised options with wind sensors, custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "2000", "highPrice": "8000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const MELBOURNE_SUBURBS = ["Hawthorn","Kew","Brighton","Toorak","Glen Waverley","Mount Eliza","Caulfield","Malvern","Camberwell","Balwyn","Hampton","Sandringham","Mentone","Beaumaris","Cheltenham","Bentleigh","Mordialloc","Highett"];
+
+const foldingArmJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au" },
+        { "@type": "ListItem", position: 2, name: "Awnings", item: "https://tiptopblinds.com.au/products/awnings" },
+        { "@type": "ListItem", position: 3, name: "Folding Arm Awnings Melbourne", item: "https://tiptopblinds.com.au/products/awnings/folding-arm-awnings" },
+      ],
+    },
+    {
+      "@type": "Product",
+      name: "Folding Arm Awnings Melbourne",
+      description: "Premium folding arm awnings — retractable, motorised options with wind & rain sensors. Custom made in Clayton and installed across Melbourne. Cassette and open-arm models from Italian designer Mario Mazzer.",
+      brand: { "@type": "Brand", name: "Tip Top Blinds" },
+      category: "Retractable Folding Arm Awnings",
+      areaServed: { "@type": "City", name: "Melbourne" },
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "AUD",
+        lowPrice: "1500",
+        highPrice: "8000",
+        offerCount: "8",
+        availability: "https://schema.org/InStock",
+        seller: { "@type": "LocalBusiness", name: "Tip Top Blinds" },
+      },
+      aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "150", bestRating: "5" },
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://tiptopblinds.com.au/#localbusiness",
+      name: "Tip Top Blinds",
+      image: "https://tiptopblinds.com.au/og-image.jpg",
+      telephone: "+61395444999",
+      priceRange: "$$",
+      address: { "@type": "PostalAddress", streetAddress: "46-50 Buckland Street", addressLocality: "Clayton", addressRegion: "VIC", postalCode: "3168", addressCountry: "AU" },
+      areaServed: MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name })),
+    },
+  ],
+};
 
 const FoldingArmAwningsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
