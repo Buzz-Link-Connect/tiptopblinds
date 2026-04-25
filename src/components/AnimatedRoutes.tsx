@@ -146,6 +146,20 @@ const AnimatedRoutes = () => {
           <Route path="/external-venetians" element={<LazyPage><LegacyRedirect to="/products/outdoor/external-venetians" /></LazyPage>} />
           <Route path="/external-roof-systems" element={<LazyPage><LegacyRedirect to="/products/outdoor/external-roof-systems" /></LazyPage>} />
 
+          {/* Legacy folding arm awning paths → premium FAA page */}
+          <Route path="/folding-arm-awnings-melbourne" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/folding-arm-awnings" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/retractable-awnings-melbourne" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/retractable-awnings" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/awnings-melbourne" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/patio-awnings-melbourne" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/patio-awnings" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/alfresco-awnings-melbourne" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/alfresco-awnings" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/outdoor-awnings-melbourne" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/products/awnings/folding-arm" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+          <Route path="/products/folding-arm-awnings" element={<LazyPage><LegacyRedirect to="/products/awnings/folding-arm-awnings" /></LazyPage>} />
+
           {/* Redirects for old WordPress root-level blog URLs to preserve SEO */}
           <Route path="/top-materials-for-roller-blinds-that-last-through-daily-wear" element={<LazyPage><BlogRedirect /></LazyPage>} />
           <Route path="/discover-the-benefits-of-blockout-roller-blinds-melbourne" element={<LazyPage><BlogRedirect /></LazyPage>} />

@@ -205,7 +205,49 @@ const SpecBand = ({ specs }: { specs: string[] }) => (
   </div>
 );
 
-const foldingArmJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Awnings", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Folding Arm Awnings", "item": "https://tiptopblinds.com.au/products/awnings/folding-arm-awnings" }] }, { "@type": "Product", "name": "Folding Arm Awnings Melbourne", "description": "Premium folding arm awnings for patios and decks. Motorised options with wind sensors, custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "2000", "highPrice": "8000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const MELBOURNE_SUBURBS = ["Hawthorn","Kew","Brighton","Toorak","Glen Waverley","Mount Eliza","Caulfield","Malvern","Camberwell","Balwyn","Hampton","Sandringham","Mentone","Beaumaris","Cheltenham","Bentleigh","Mordialloc","Highett"];
+
+const foldingArmJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au" },
+        { "@type": "ListItem", position: 2, name: "Awnings", item: "https://tiptopblinds.com.au/products/awnings" },
+        { "@type": "ListItem", position: 3, name: "Folding Arm Awnings Melbourne", item: "https://tiptopblinds.com.au/products/awnings/folding-arm-awnings" },
+      ],
+    },
+    {
+      "@type": "Product",
+      name: "Folding Arm Awnings Melbourne",
+      description: "Premium folding arm awnings — retractable, motorised options with wind & rain sensors. Custom made in Clayton and installed across Melbourne. Cassette and open-arm models from Italian designer Mario Mazzer.",
+      brand: { "@type": "Brand", name: "Tip Top Blinds" },
+      category: "Retractable Folding Arm Awnings",
+      areaServed: { "@type": "City", name: "Melbourne" },
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "AUD",
+        lowPrice: "1500",
+        highPrice: "8000",
+        offerCount: "8",
+        availability: "https://schema.org/InStock",
+        seller: { "@type": "LocalBusiness", name: "Tip Top Blinds" },
+      },
+      aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "150", bestRating: "5" },
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://tiptopblinds.com.au/#localbusiness",
+      name: "Tip Top Blinds",
+      image: "https://tiptopblinds.com.au/og-image.jpg",
+      telephone: "+61395444999",
+      priceRange: "$$",
+      address: { "@type": "PostalAddress", streetAddress: "46-50 Buckland Street", addressLocality: "Clayton", addressRegion: "VIC", postalCode: "3168", addressCountry: "AU" },
+      areaServed: MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name })),
+    },
+  ],
+};
 
 const FoldingArmAwningsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -253,13 +295,15 @@ const FoldingArmAwningsPage = () => {
 
 
   useEffect(() => {
-    document.title = "Folding Arm Awnings Melbourne | Retractable Awnings | Tip Top Blinds";
+    const TITLE = "Folding Arm Awnings Melbourne | Retractable & Motorised | Tip Top Blinds";
+    const DESC = "Folding arm awnings Melbourne — retractable motorised awnings with wind & rain sensors. Custom-made in Clayton. Free measure. ★4.9 (150+ reviews).";
+    document.title = TITLE;
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Premium folding arm awnings for Melbourne outdoor spaces. Retractable, motorised options. Free measure & quote. Professional installation.");
+    if (metaDesc) metaDesc.setAttribute('content', DESC);
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Folding Arm Awnings Melbourne | Retractable Awnings | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', TITLE);
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Premium folding arm awnings for Melbourne outdoor spaces. Retractable, motorised options. Free measure & quote. Professional installation.");
+    if (ogDesc) ogDesc.setAttribute('content', DESC);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/awnings/folding-arm-awnings");
     return () => {
@@ -296,7 +340,7 @@ const FoldingArmAwningsPage = () => {
         </motion.div>
         <motion.div className="relative z-10 text-center">
           <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
-            Folding Arm Awnings
+            Folding Arm Awnings Melbourne
           </motion.h1>
           <motion.p
             className="text-sm md:text-base text-white/70 tracking-[0.15em] uppercase mt-4"
@@ -935,6 +979,61 @@ const FoldingArmAwningsPage = () => {
               </AccordionItem>
             ))}
           </Accordion>
+        </div>
+      </AnimatedSection>
+
+      {/* ── Price Guide ── */}
+      <AnimatedSection className="bg-secondary/30">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Investment Guide</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              Folding arm awnings Melbourne — <span className="italic font-extralight">price guide</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+              Indicative supply-and-install pricing for folding arm awnings in Melbourne. Final price depends on size, fabric, motor and site access.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { tier: "Open Arm — Manual", from: "$1,500", desc: "Compact Piuma open-arm awning, manual crank, standard acrylic fabric. Ideal for windows and small balconies." },
+              { tier: "Cassette — Motorised", from: "$3,500", desc: "Yuki / Kumo / Edge cassette with Somfy motor and remote. Fully enclosed for a sleeker architectural look." },
+              { tier: "Premium — LED + Sensors", from: "$5,500", desc: "Feng or Shan flagship cassette with integrated LED, wind & rain sensors and smart-home control." },
+            ].map((p) => (
+              <div key={p.tier} className="bg-background rounded-sm border border-border/50 p-6 text-center">
+                <p className="text-xs tracking-[0.25em] uppercase text-primary/60 mb-3">{p.tier}</p>
+                <p className="text-3xl font-light text-primary mb-3">from <span className="italic">{p.from}</span></p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </AnimatedSection>
+
+      {/* ── Areas We Install ── */}
+      <AnimatedSection>
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Local Service</p>
+          <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight mb-6">
+            Folding arm awnings installed across <span className="italic font-extralight">Melbourne</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-10">
+            From our Clayton factory and showroom we measure, manufacture and install folding arm awnings for homes across Melbourne — including:
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {MELBOURNE_SUBURBS.map((s) => (
+              <Link
+                key={s}
+                to={`/service-areas/${s.toLowerCase().replace(/\s+/g, "-")}/folding-arm-awnings`}
+                className="text-sm text-muted-foreground hover:text-primary border border-border/60 hover:border-primary/40 rounded-sm px-3 py-1.5 transition-colors"
+              >
+                {s}
+              </Link>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground/80 mt-6">
+            Don't see your suburb? We service all of metropolitan Melbourne — <Link to="/contact" className="underline hover:text-primary">request a free measure & quote</Link>.
+          </p>
         </div>
       </AnimatedSection>
 
