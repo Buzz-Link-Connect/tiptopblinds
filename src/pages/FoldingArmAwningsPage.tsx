@@ -295,13 +295,15 @@ const FoldingArmAwningsPage = () => {
 
 
   useEffect(() => {
-    document.title = "Folding Arm Awnings Melbourne | Retractable Awnings | Tip Top Blinds";
+    const TITLE = "Folding Arm Awnings Melbourne | Retractable & Motorised | Tip Top Blinds";
+    const DESC = "Folding arm awnings Melbourne — retractable motorised awnings with wind & rain sensors. Custom-made in Clayton. Free measure. ★4.9 (150+ reviews).";
+    document.title = TITLE;
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Premium folding arm awnings for Melbourne outdoor spaces. Retractable, motorised options. Free measure & quote. Professional installation.");
+    if (metaDesc) metaDesc.setAttribute('content', DESC);
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Folding Arm Awnings Melbourne | Retractable Awnings | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', TITLE);
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Premium folding arm awnings for Melbourne outdoor spaces. Retractable, motorised options. Free measure & quote. Professional installation.");
+    if (ogDesc) ogDesc.setAttribute('content', DESC);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/awnings/folding-arm-awnings");
     return () => {
