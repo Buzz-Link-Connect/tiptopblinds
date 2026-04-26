@@ -175,6 +175,22 @@ const AnimatedRoutes = () => {
           <Route path="/light-filtering-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/roller-blinds" /></LazyPage>} />
           <Route path="/blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/blinds/roller-blinds" /></LazyPage>} />
 
+          {/* Legacy skylight blinds redirects (SEO recovery for "skylight blinds melbourne") */}
+          <Route path="/skylight-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/skylight-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/skylight-blind" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/motorised-skylight-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/motorised-skylight-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/skylight-roller-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/skylight-roller-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/blockout-skylight-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/roof-window-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/roof-window-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/velux-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/velux-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/products/blinds/skylight" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/products/skylight-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+          <Route path="/blinds/skylight-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
           {/* Redirects for old WordPress root-level blog URLs to preserve SEO */}
           <Route path="/top-materials-for-roller-blinds-that-last-through-daily-wear" element={<LazyPage><BlogRedirect /></LazyPage>} />
           <Route path="/discover-the-benefits-of-blockout-roller-blinds-melbourne" element={<LazyPage><BlogRedirect /></LazyPage>} />
