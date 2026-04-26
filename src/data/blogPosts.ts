@@ -540,10 +540,10 @@ Explore our collection at Tiptop Blinds to find the perfect match for your space
   },
   {
     slug: "combining-roller-blinds-with-sheer-curtains-for-a-stylish-home",
-    title: "The Perfect Pair: Combining Roller Blinds with Sheer Curtains for a Stylish Home",
-    excerpt: "Discover how pairing roller blinds with sheer curtains creates the ultimate window treatment for style, light control, and energy efficiency.",
-    metaTitle: "Roller Blinds with Sheer Curtains: The Perfect Pair | Tip Top Blinds",
-    metaDescription: "Learn how to combine roller blinds with sheer curtains for ultimate light control, privacy & style. Expert tips on fabrics, colours & installation from Tip Top Blinds.",
+    title: "The Perfect Pair: Combining Roller Blinds with Sheer Curtains for a Stylish Home (2026 Guide)",
+    excerpt: "Discover how to combine roller blinds with sheer curtains for the ultimate layered window treatment — light control, daytime privacy, energy efficiency and 2026 design trends from Melbourne's award-winning specialists.",
+    metaTitle: "Roller Blinds with Sheer Curtains: The Perfect Pair (2026 Guide) | Tip Top Blinds Melbourne",
+    metaDescription: "Combining roller blinds with sheer curtains — Melbourne's most popular layered window treatment. Expert fabric, colour, motorisation & price guide for 2026. ★4.9 (150+ reviews).",
     content: `
 Your window treatments play a major role in defining the look and feel of your interiors, especially when it comes to creating a modern, stylish home. Roller blinds paired with sheer curtains are one of the most popular combinations. Let's see how to achieve the perfect balance for your space by pairing blinds with sheer curtains.
 
@@ -711,7 +711,7 @@ Yes, no matter the thickness and opacity of the sheer curtain fabric, they provi
     `,
     author: "The Tiptop Blinds Team",
     publishedAt: "2024-10-15",
-    updatedAt: "2024-10-15",
+    updatedAt: "2026-04-26",
     category: "Design Inspiration",
     tags: ["roller blinds", "sheer curtains", "layering", "interior design", "motorisation", "blockout blinds", "window treatments", "Melbourne"],
     image: imgRollerSheerBedroom,
@@ -736,6 +736,18 @@ Yes, no matter the thickness and opacity of the sheer curtain fabric, they provi
       {
         question: "Are sheer curtains enough for privacy?",
         answer: "Yes, no matter the thickness and opacity of the sheer curtain fabric, they provide excellent daytime privacy by obscuring views from outside while allowing natural light in. However, at night when the lights are on indoors, the sheer curtains become transparent. For full privacy, especially in bedrooms and bathrooms, we recommend pairing sheer curtains with block out roller blinds or block out curtains."
+      },
+      {
+        question: "How much does it cost to motorise roller blinds and sheer curtains?",
+        answer: "At Tip Top Blinds, motorising a roller blind costs from approximately $250 per blind (Somfy battery-powered motor with remote). Motorising sheer curtains is more involved as it requires both a curtain motor and a motorised track — typically from $1,500 per window in 2026. Both can integrate with Alexa, Google Home and Apple HomeKit, and can be scheduled to open and close automatically based on time, sun position or temperature."
+      },
+      {
+        question: "S-fold vs pinch pleat sheer curtains — which works better with roller blinds?",
+        answer: "S-fold (also called wave fold) sheer curtains are by far the most popular choice for layering with roller blinds in Melbourne homes. The clean, contemporary wave shape complements the minimalist lines of a roller blind and projects only ~100mm from the wall. Pinch pleat and triple pinch pleat sheers suit traditional, period or grand homes — they project further and have a more formal feel. For modern new builds and renovations, we recommend S-fold every time."
+      },
+      {
+        question: "What's the best roller blind fabric to pair with linen sheer curtains?",
+        answer: "For a designer layered look with linen or linen-blend sheers, we recommend a textured roller blind fabric in a tonal shade. Our most-requested 2026 ranges for this pairing are Linesque, Palm Beach, Sanctuary, Balmoral, Nishi and Antigua — all feature subtle 3D textures in warm neutrals (oatmeal, mushroom, parchment, warm greys) that coordinate beautifully with natural linen drape. For a fully integrated minimalist look, match the roller blind colour to your wall paint."
       }
     ],
   },
