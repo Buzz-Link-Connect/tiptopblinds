@@ -475,7 +475,7 @@ const RollerBlindsPage = () => {
             animate={{ opacity: 1, letterSpacing: "0.2em" }}
             transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            Roller Blinds
+            Roller Blinds Melbourne
           </motion.h1>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
