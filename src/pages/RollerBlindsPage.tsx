@@ -423,7 +423,7 @@ const RollerBlindsPage = () => {
   return (
     <Layout>
       {/* SEO */}
-      <title>Roller Blinds Melbourne | Blockout, Sunscreen & Motorised | Tiptop Blinds</title>
+      <title>Roller Blinds Melbourne | Custom Blockout & Sunscreen ★4.9 | Tip Top Blinds</title>
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
