@@ -196,20 +196,65 @@ const SpecBox = ({ title, items }: { title: string; items: string[] }) => (
   </div>
 );
 
-const skylightBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Skylight Blinds", "item": "https://tiptopblinds.com.au/products/blinds/skylight-blinds" }] }, { "@type": "Product", "name": "Skylight Blinds Melbourne", "description": "Custom skylight blinds for roof windows and skylights. Motorised and manual options, installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "300", "highPrice": "1200" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const MELBOURNE_SUBURBS = ["Hawthorn","Kew","Brighton","Toorak","Glen Waverley","Mount Eliza","Caulfield","Malvern","Camberwell","Balwyn","Hampton","Sandringham","Mentone","Beaumaris","Cheltenham","Bentleigh","Mordialloc","Highett"];
+
+const skylightBlindsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
+        { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" },
+        { "@type": "ListItem", "position": 3, "name": "Skylight Blinds Melbourne", "item": "https://tiptopblinds.com.au/products/blinds/skylight-blinds" }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "Skylight Blinds Melbourne",
+      "alternateName": ["Skylight Roller Blinds", "Roof Window Blinds", "Motorised Skylight Blinds"],
+      "description": "Custom motorised skylight blinds for roof windows and skylights. Blockout & translucent fabrics, Somfy motors, installed across Melbourne. Free measure & quote.",
+      "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "image": "https://tiptopblinds.com.au/og-image.jpg",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "AUD",
+        "lowPrice": "450",
+        "highPrice": "1500",
+        "offerCount": "3",
+        "availability": "https://schema.org/InStock",
+        "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name }))
+      },
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://tiptopblinds.com.au/#localbusiness",
+      "name": "Tip Top Blinds",
+      "image": "https://tiptopblinds.com.au/og-image.jpg",
+      "telephone": "+61395444999",
+      "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
+      "url": "https://tiptopblinds.com.au/products/blinds/skylight-blinds",
+      "priceRange": "$$",
+      "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name }))
+    }
+  ]
+};
 
 const SkylightBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
   const testimonials = getFeaturedTestimonials("blinds");
 
   useEffect(() => {
-    document.title = "Skylight Blinds Melbourne | Custom Skylight Solutions | Tip Top Blinds";
+    const TITLE = "Skylight Blinds Melbourne | Motorised Roof Window Blinds | Tip Top Blinds";
+    const DESC = "Skylight blinds Melbourne — motorised blockout & translucent skylight blinds for roof windows. Somfy motors, factory-direct, installed across Melbourne. ★4.9 (150+ reviews).";
+    document.title = TITLE;
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Custom skylight blinds for Melbourne homes. Motorised & manual options. Block heat & glare. Free measure & quote. Professional installation.");
+    if (metaDesc) metaDesc.setAttribute('content', DESC);
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Skylight Blinds Melbourne | Custom Skylight Solutions | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', TITLE);
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Custom skylight blinds for Melbourne homes. Motorised & manual options. Block heat & glare. Free measure & quote. Professional installation.");
+    if (ogDesc) ogDesc.setAttribute('content', DESC);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/skylight-blinds");
     return () => {
@@ -232,18 +277,15 @@ const SkylightBlindsPage = () => {
 
   return (
     <Layout>
-      {/* SEO */}
-      <title>Skylight Blinds Melbourne | Motorised & Blockout | Tiptop Blinds</title>
-
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img src={skylightBlindsNew} alt="Premium skylight blinds installed in a modern Melbourne home" className="w-full h-full object-cover" />
+          <img src={skylightBlindsNew} alt="Premium motorised skylight blinds installed in a modern Melbourne home" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
           <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
-            Skylight Blinds
+            Skylight Blinds Melbourne
           </motion.h1>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease: "easeOut" }} className="mt-8">
             <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
@@ -494,6 +536,61 @@ const SkylightBlindsPage = () => {
           </Accordion>
         </div>
       </AnimatedSection>
+
+      {/* ── Price Guide ── */}
+      <section className="section-padding bg-secondary/30">
+        <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
+          <div className="text-center mb-10">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Investment Guide</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              Skylight blinds Melbourne — <span className="italic font-extralight">price guide</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+              Indicative supply-and-install pricing for custom motorised skylight blinds in Melbourne. Final price depends on skylight size, fabric, motor type and ceiling access.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { tier: "Translucent — Motorised", from: "$450", desc: "Light-filtering fabric with Somfy battery motor and remote. Reduces glare and UV while keeping a soft, diffused light. Ideal for living areas and stairwells." },
+              { tier: "Blockout — Motorised", from: "$650", desc: "100% blockout coated fabric with Somfy hardwired motor. Full sun and heat block — perfect for bedrooms, media rooms and north-facing skylights." },
+              { tier: "Smart Home Package", from: "$950", desc: "Premium motor with smartphone, Alexa & Google Home control, sun/timer automation and a flush-cassette pelmet for an architectural finish." },
+            ].map((p) => (
+              <div key={p.tier} className="bg-background rounded-sm border border-border/50 p-6 text-center">
+                <p className="text-xs tracking-[0.25em] uppercase text-primary/60 mb-3">{p.tier}</p>
+                <p className="text-3xl font-light text-primary mb-3">from <span className="italic">{p.from}</span></p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Areas We Install ── */}
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8 max-w-5xl text-center">
+          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Local Service</p>
+          <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight mb-6">
+            Skylight blinds installed across <span className="italic font-extralight">Melbourne</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-10">
+            From our Clayton factory and showroom we measure, manufacture and install custom motorised skylight blinds for homes across Melbourne — including:
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {MELBOURNE_SUBURBS.map((s) => (
+              <Link
+                key={s}
+                to={`/service-areas/${s.toLowerCase().replace(/\s+/g, "-")}`}
+                className="text-sm text-muted-foreground hover:text-primary border border-border/60 hover:border-primary/40 rounded-sm px-3 py-1.5 transition-colors"
+              >
+                {s}
+              </Link>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground/80 mt-6">
+            Don't see your suburb? We service all of metropolitan Melbourne — <Link to="/contact" className="underline hover:text-primary">request a free measure & quote</Link>.
+          </p>
+        </div>
+      </section>
 
       {/* ── FINAL CTA ── */}
       <section className="bg-primary text-primary-foreground py-20">
