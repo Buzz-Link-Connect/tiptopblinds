@@ -698,6 +698,30 @@ const SkylightBlindsPage = () => {
                   text: "All Tiptop skylight blinds come with a comprehensive 5-year warranty covering both the blind and the motorisation system.",
                 },
               },
+              {
+                "@type": "Question",
+                name: "What motorised options are available for skylight blinds?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "We offer Somfy battery-powered motors (no wiring, USB-C rechargeable every 12–18 months), Somfy hardwired 240V motors (silent, permanent power) and solar-powered motors with a small roof-mounted panel. All options support remote, wall switch, smartphone (Somfy TaHoma), Alexa, Google Home and Apple HomeKit, with sun and timer automation.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "How long does installation take from measure to install?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Typically 3–5 weeks from free in-home measure to installation. Manufacturing takes 2–3 weeks in our Clayton factory. Installation is 30–60 minutes per skylight by our own technicians. Battery and solar motors install in a single visit; hardwired motors may require an electrician.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "How do I measure my skylight for a blind?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "We recommend a free professional measure. For an indicative quote, measure the inside of the skylight reveal at three points (top, middle, bottom for width; left, middle, right for height) and use the smallest measurement. Note the reveal depth (50mm minimum for inside fit), the skylight brand (Velux, Atlite, Skydome) and the angle of installation. Our installer verifies on-site before manufacture.",
+                },
+              },
             ],
           }),
         }}
