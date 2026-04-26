@@ -331,6 +331,8 @@ const VideoCarousel = () => {
   );
 };
 
+const MELBOURNE_SUBURBS = ["Hawthorn","Kew","Brighton","Toorak","Glen Waverley","Mount Eliza","Caulfield","Malvern","Camberwell","Balwyn","Hampton","Sandringham","Mentone","Beaumaris","Cheltenham","Bentleigh","Mordialloc","Highett"];
+
 const rollerBlindsJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -339,16 +341,45 @@ const rollerBlindsJsonLd = {
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
         { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://tiptopblinds.com.au/products" },
-        { "@type": "ListItem", "position": 3, "name": "Roller Blinds", "item": "https://tiptopblinds.com.au/products/blinds/roller-blinds" }
+        { "@type": "ListItem", "position": 3, "name": "Roller Blinds Melbourne", "item": "https://tiptopblinds.com.au/products/blinds/roller-blinds" }
       ]
     },
     {
       "@type": "Product",
       "name": "Roller Blinds Melbourne",
-      "description": "Premium roller blinds in blockout, sunscreen and light filtering fabrics. Custom made and professionally installed across Melbourne's south-east.",
+      "alternateName": ["Holland Blinds Melbourne", "Custom Roller Blinds", "Blockout Roller Blinds"],
+      "description": "Premium custom-made roller blinds in Melbourne. Blockout, sunscreen, light-filtering and motorised options. Manufactured in our Clayton factory and professionally installed across metropolitan Melbourne.",
       "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
-      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "150", "highPrice": "800", "offerCount": "6" },
+      "category": "Window Furnishings",
+      "image": "https://tiptopblinds.com.au/og-image.jpg",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "AUD",
+        "lowPrice": "150",
+        "highPrice": "800",
+        "offerCount": "6",
+        "availability": "https://schema.org/InStock",
+        "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name }))
+      },
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+    },
+    {
+      "@type": "LocalBusiness",
+      "name": "Tip Top Blinds — Roller Blinds Melbourne",
+      "image": "https://tiptopblinds.com.au/og-image.jpg",
+      "url": "https://tiptopblinds.com.au/products/blinds/roller-blinds",
+      "telephone": "+61395444999",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "46-50 Buckland Street",
+        "addressLocality": "Clayton",
+        "addressRegion": "VIC",
+        "postalCode": "3168",
+        "addressCountry": "AU"
+      },
+      "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name })),
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150" }
     }
   ]
 };
@@ -358,13 +389,13 @@ const RollerBlindsPage = () => {
   const testimonials = getFeaturedTestimonials("blinds");
 
   useEffect(() => {
-    document.title = "Roller Blinds Melbourne | Custom Sunscreen & Blockout | Tip Top Blinds";
+    document.title = "Roller Blinds Melbourne | Custom Blockout & Sunscreen ★4.9 | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Premium roller blinds in Melbourne. Custom sunscreen, blockout & light filtering options. Free measure & quote. Professional installation. Call (03) 9544 4999.");
+    if (metaDesc) metaDesc.setAttribute('content', "Roller Blinds Melbourne — custom-made blockout, sunscreen, light-filtering & motorised roller blinds. 70+ years family-owned, ★4.9 (150+ reviews). Free measure & quote. Call (03) 9544 4999.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Roller Blinds Melbourne | Custom Sunscreen & Blockout | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Roller Blinds Melbourne | Custom Blockout & Sunscreen | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Premium roller blinds in Melbourne. Custom sunscreen, blockout & light filtering options. Free measure & quote. Professional installation. Call (03) 9544 4999.");
+    if (ogDesc) ogDesc.setAttribute('content', "Roller Blinds Melbourne — custom-made blockout, sunscreen & motorised roller blinds. ★4.9 from 150+ reviews. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/roller-blinds");
     return () => {
@@ -392,7 +423,7 @@ const RollerBlindsPage = () => {
   return (
     <Layout>
       {/* SEO */}
-      <title>Roller Blinds Melbourne | Blockout, Sunscreen & Motorised | Tiptop Blinds</title>
+      <title>Roller Blinds Melbourne | Custom Blockout & Sunscreen ★4.9 | Tip Top Blinds</title>
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
@@ -444,7 +475,7 @@ const RollerBlindsPage = () => {
             animate={{ opacity: 1, letterSpacing: "0.2em" }}
             transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            Roller Blinds
+            Roller Blinds Melbourne
           </motion.h1>
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -959,6 +990,61 @@ const RollerBlindsPage = () => {
           }),
         }}
       />
+
+      {/* ── Price Guide ── */}
+      <section className="section-padding bg-secondary/30">
+        <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
+          <div className="text-center mb-10">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Investment Guide</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              Roller blinds Melbourne — <span className="italic font-extralight">price guide</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+              Indicative supply-and-install pricing for custom roller blinds in Melbourne. Final price depends on size, fabric, control type and site access.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { tier: "Sunscreen — Manual", from: "$150", desc: "Open-weave sunscreen fabric with chain control. Reduces glare and heat while keeping the view. Ideal for living areas." },
+              { tier: "Blockout — Manual", from: "$220", desc: "100% blockout coated fabric for full privacy and darkness. Perfect for bedrooms, media rooms and nurseries." },
+              { tier: "Motorised — Smart Home", from: "$450", desc: "Somfy battery or hardwired motor with remote and app control. Optional sun and timer automation." },
+            ].map((p) => (
+              <div key={p.tier} className="bg-background rounded-sm border border-border/50 p-6 text-center">
+                <p className="text-xs tracking-[0.25em] uppercase text-primary/60 mb-3">{p.tier}</p>
+                <p className="text-3xl font-light text-primary mb-3">from <span className="italic">{p.from}</span></p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Areas We Install ── */}
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8 max-w-5xl text-center">
+          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Local Service</p>
+          <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight mb-6">
+            Roller blinds installed across <span className="italic font-extralight">Melbourne</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-10">
+            From our Clayton factory and showroom we measure, manufacture and install custom roller blinds for homes across Melbourne — including:
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {MELBOURNE_SUBURBS.map((s) => (
+              <Link
+                key={s}
+                to={`/service-areas/${s.toLowerCase().replace(/\s+/g, "-")}/roller-blinds`}
+                className="text-sm text-muted-foreground hover:text-primary border border-border/60 hover:border-primary/40 rounded-sm px-3 py-1.5 transition-colors"
+              >
+                {s}
+              </Link>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground/80 mt-6">
+            Don't see your suburb? We service all of metropolitan Melbourne — <Link to="/contact" className="underline hover:text-primary">request a free measure & quote</Link>.
+          </p>
+        </div>
+      </section>
 
       {/* ── FINAL CTA ── */}
       <section className="section-padding bg-primary">
