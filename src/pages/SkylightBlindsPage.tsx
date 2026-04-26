@@ -198,6 +198,116 @@ const SpecBox = ({ title, items }: { title: string; items: string[] }) => (
 
 const MELBOURNE_SUBURBS = ["Hawthorn","Kew","Brighton","Toorak","Glen Waverley","Mount Eliza","Caulfield","Malvern","Camberwell","Balwyn","Hampton","Sandringham","Mentone","Beaumaris","Cheltenham","Bentleigh","Mordialloc","Highett"];
 
+/**
+ * SINGLE SOURCE OF TRUTH for the Skylight Blinds FAQ.
+ *
+ * Both the visible <Accordion> and the FAQPage JSON-LD are derived from this
+ * array so they can never drift apart (which would break Google's rich-result
+ * eligibility — Google requires the structured-data answer to match the
+ * visible answer on the page).
+ *
+ * To add/edit/remove a question, edit ONLY this array.
+ */
+type SkylightFaq = {
+  /** Stable id used as the Accordion `value` */
+  id: string;
+  /** Question text — must match exactly between the Accordion trigger and the JSON-LD `name` */
+  question: string;
+  /** Visible answer (allows <strong>, etc.) */
+  answerHtml: string;
+  /** Plain-text version used for JSON-LD `acceptedAnswer.text` (no HTML tags, no entities) */
+  answerPlain: string;
+};
+
+const SKYLIGHT_FAQS: readonly SkylightFaq[] = [
+  {
+    id: "q1",
+    question: "What types of skylight blinds do you offer?",
+    answerHtml: "We offer translucent skylight blinds for everyday light filtering and UV protection, as well as fully blockout fabrics for complete sun protection. All our skylight blinds are fully motorised for effortless operation.",
+    answerPlain: "We offer translucent skylight blinds for everyday light filtering and UV protection, as well as fully blockout fabrics for complete sun protection. All our skylight blinds are fully motorised for effortless operation.",
+  },
+  {
+    id: "q2",
+    question: "Are skylight blinds motorised?",
+    answerHtml: "Yes, all our skylight blinds are fully motorised as standard, since they're installed in hard-to-reach locations. We use premium Somfy or Alpha motors, and they can be controlled via remote, smartphone, Alexa or Google Home.",
+    answerPlain: "Yes, all our skylight blinds are fully motorised as standard. We use premium Somfy or Alpha motors, and they can be controlled via remote, smartphone, Alexa or Google Home.",
+  },
+  {
+    id: "q3",
+    question: "Will skylight blinds help with heat and energy efficiency?",
+    answerHtml: "Absolutely. Our skylight blinds are made with sun-proof fabric that resists warping in heat and provides excellent thermal insulation. They help regulate indoor temperatures by blocking heat in summer and retaining warmth in winter, reducing your energy costs.",
+    answerPlain: "Our skylight blinds are made with sun-proof fabric that resists warping in heat and provides excellent thermal insulation, reducing energy costs.",
+  },
+  {
+    id: "q4",
+    question: "Do you offer a measure and install service?",
+    answerHtml: "Yes, we manage the entire process — we measure, manufacture in our Melbourne factory, and install your skylight blinds to ensure a perfect fit every time. This is backed by our Impeccable Fit Guarantee.",
+    answerPlain: "Yes, we manage the entire process — measure, manufacture in our Melbourne factory, and install to ensure a perfect fit every time.",
+  },
+  {
+    id: "q5",
+    question: "What warranty do you offer on skylight blinds?",
+    answerHtml: "All Tiptop skylight blinds come with a comprehensive 5-year warranty covering both the blind and the motorisation system, giving you peace of mind with your investment.",
+    answerPlain: "All Tiptop skylight blinds come with a comprehensive 5-year warranty covering both the blind and the motorisation system.",
+  },
+  {
+    id: "q6",
+    question: "What motorised options are available for skylight blinds?",
+    answerHtml: "We offer three motorised options tailored to your skylight: <strong>Somfy battery-powered motors</strong> (no wiring, ideal for retrofits and rechargeable via USB-C every 12–18 months), <strong>Somfy hardwired 240V motors</strong> (silent, permanent power — best for new builds and renovations) and <strong>solar-powered motors</strong> with a small roof-mounted panel for completely cable-free operation. All options support remote control, wall switches, smartphone control via the Somfy TaHoma app, and full integration with Alexa, Google Home and Apple HomeKit. Sun and timer automation can open or close your skylight blinds based on temperature, light levels or time of day.",
+    answerPlain: "We offer three motorised options: Somfy battery-powered motors (no wiring, USB-C rechargeable every 12–18 months), Somfy hardwired 240V motors (silent, permanent power) and solar-powered motors with a small roof-mounted panel. All options support remote, wall switch, smartphone control via the Somfy TaHoma app, and integration with Alexa, Google Home and Apple HomeKit, with sun and timer automation.",
+  },
+  {
+    id: "q7",
+    question: "How long does installation take from measure to install?",
+    answerHtml: "The full process typically takes <strong>3–5 weeks</strong> from your free in-home measure to final installation. After your free measure & quote (booked within 24–48 hours), we manufacture your skylight blinds in our Clayton factory over <strong>2–3 weeks</strong>. Installation itself usually takes <strong>30–60 minutes per skylight</strong> and is completed by our own technicians (not subcontractors). Hardwired motors may add an electrician visit; battery and solar motors install in a single visit. We confirm a 2-hour arrival window the day before so there's no waiting around.",
+    answerPlain: "The full process typically takes 3–5 weeks from your free in-home measure to final installation. Manufacturing takes 2–3 weeks in our Clayton factory. Installation is 30–60 minutes per skylight by our own technicians. Battery and solar motors install in a single visit; hardwired motors may require an electrician. We confirm a 2-hour arrival window the day before.",
+  },
+  {
+    id: "q8",
+    question: "How do I measure my skylight for a blind?",
+    answerHtml: "We always recommend a <strong>free professional measure</strong> for skylights — angles, pitch and reveal depth vary, and a 3mm error can leave light gaps. If you'd like an indicative quote first, measure the <strong>inside of the skylight reveal</strong> at three points (top, middle, bottom for width; left, middle, right for height) and use the <strong>smallest measurement</strong>. Note the <strong>reveal depth</strong> (we need a minimum of 50mm for an inside fit) and the <strong>skylight brand</strong> (Velux, Atlite, Skydome, etc.) — this helps us recommend the correct bracket system. For roof-pitched skylights, also note the <strong>angle of installation</strong>. Our installer will then verify everything on-site before manufacture.",
+    answerPlain: "We recommend a free professional measure. For an indicative quote, measure the inside of the skylight reveal at three points (top, middle, bottom for width; left, middle, right for height) and use the smallest measurement. Note the reveal depth (50mm minimum for inside fit), the skylight brand (Velux, Atlite, Skydome) and the angle of installation. Our installer verifies on-site before manufacture.",
+  },
+] as const;
+
+/** Build the FAQPage JSON-LD from the same source array used by the Accordion. */
+const skylightFaqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: SKYLIGHT_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answerPlain },
+  })),
+};
+
+/**
+ * Dev-only invariant. Throws in development if the FAQ data is misconfigured
+ * (duplicate ids, blank fields, or HTML left in plain-text answers) so issues
+ * are caught immediately during local development instead of silently shipping
+ * to production and breaking Google rich-result validation.
+ *
+ * Stripped from production builds via `import.meta.env.DEV`.
+ */
+if (import.meta.env.DEV) {
+  const ids = new Set<string>();
+  for (const f of SKYLIGHT_FAQS) {
+    if (!f.id || !f.question.trim() || !f.answerHtml.trim() || !f.answerPlain.trim()) {
+      throw new Error(`[SkylightFAQ] Empty field in FAQ "${f.id || "(no id)"}"`);
+    }
+    if (ids.has(f.id)) {
+      throw new Error(`[SkylightFAQ] Duplicate FAQ id "${f.id}"`);
+    }
+    ids.add(f.id);
+    if (/<[a-z][\s\S]*?>/i.test(f.answerPlain)) {
+      throw new Error(`[SkylightFAQ] answerPlain for "${f.id}" must not contain HTML tags (used in JSON-LD).`);
+    }
+  }
+  if (skylightFaqJsonLd.mainEntity.length !== SKYLIGHT_FAQS.length) {
+    throw new Error("[SkylightFAQ] JSON-LD entity count drifted from Accordion source array.");
+  }
+}
+
 const skylightBlindsJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -478,94 +588,19 @@ const SkylightBlindsPage = () => {
             </h2>
           </div>
           <Accordion type="single" collapsible className="w-full">
-            <AccordionItem value="q1">
-              <AccordionTrigger className="text-left">
-                <span className="flex items-center gap-3">
-                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
-                  What types of skylight blinds do you offer?
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                We offer translucent skylight blinds for everyday light filtering and UV protection, as well as fully blockout fabrics for complete sun protection. All our skylight blinds are fully motorised for effortless operation.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="q2">
-              <AccordionTrigger className="text-left">
-                <span className="flex items-center gap-3">
-                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
-                  Are skylight blinds motorised?
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                Yes, all our skylight blinds are fully motorised as standard, since they're installed in hard-to-reach locations. We use premium Somfy or Alpha motors, and they can be controlled via remote, smartphone, Alexa or Google Home.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="q3">
-              <AccordionTrigger className="text-left">
-                <span className="flex items-center gap-3">
-                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
-                  Will skylight blinds help with heat and energy efficiency?
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                Absolutely. Our skylight blinds are made with sun-proof fabric that resists warping in heat and provides excellent thermal insulation. They help regulate indoor temperatures by blocking heat in summer and retaining warmth in winter, reducing your energy costs.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="q4">
-              <AccordionTrigger className="text-left">
-                <span className="flex items-center gap-3">
-                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
-                  Do you offer a measure and install service?
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                Yes, we manage the entire process — we measure, manufacture in our Melbourne factory, and install your skylight blinds to ensure a perfect fit every time. This is backed by our Impeccable Fit Guarantee.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="q5">
-              <AccordionTrigger className="text-left">
-                <span className="flex items-center gap-3">
-                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
-                  What warranty do you offer on skylight blinds?
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                All Tiptop skylight blinds come with a comprehensive 5-year warranty covering both the blind and the motorisation system, giving you peace of mind with your investment.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="q6">
-              <AccordionTrigger className="text-left">
-                <span className="flex items-center gap-3">
-                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
-                  What motorised options are available for skylight blinds?
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                We offer three motorised options tailored to your skylight: <strong>Somfy battery-powered motors</strong> (no wiring, ideal for retrofits and rechargeable via USB-C every 12–18 months), <strong>Somfy hardwired 240V motors</strong> (silent, permanent power — best for new builds and renovations) and <strong>solar-powered motors</strong> with a small roof-mounted panel for completely cable-free operation. All options support remote control, wall switches, smartphone control via the Somfy TaHoma app, and full integration with Alexa, Google Home and Apple HomeKit. Sun and timer automation can open or close your skylight blinds based on temperature, light levels or time of day.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="q7">
-              <AccordionTrigger className="text-left">
-                <span className="flex items-center gap-3">
-                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
-                  How long does installation take from measure to install?
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                The full process typically takes <strong>3–5 weeks</strong> from your free in-home measure to final installation. After your free measure & quote (booked within 24–48 hours), we manufacture your skylight blinds in our Clayton factory over <strong>2–3 weeks</strong>. Installation itself usually takes <strong>30–60 minutes per skylight</strong> and is completed by our own technicians (not subcontractors). Hardwired motors may add an electrician visit; battery and solar motors install in a single visit. We confirm a 2-hour arrival window the day before so there's no waiting around.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="q8">
-              <AccordionTrigger className="text-left">
-                <span className="flex items-center gap-3">
-                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
-                  How do I measure my skylight for a blind?
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                We always recommend a <strong>free professional measure</strong> for skylights — angles, pitch and reveal depth vary, and a 3mm error can leave light gaps. If you'd like an indicative quote first, measure the <strong>inside of the skylight reveal</strong> at three points (top, middle, bottom for width; left, middle, right for height) and use the <strong>smallest measurement</strong>. Note the <strong>reveal depth</strong> (we need a minimum of 50mm for an inside fit) and the <strong>skylight brand</strong> (Velux, Atlite, Skydome, etc.) — this helps us recommend the correct bracket system. For roof-pitched skylights, also note the <strong>angle of installation</strong>. Our installer will then verify everything on-site before manufacture.
-              </AccordionContent>
-            </AccordionItem>
+            {SKYLIGHT_FAQS.map((faq, i) => (
+              <AccordionItem key={faq.id} value={faq.id}>
+                <AccordionTrigger className="text-left">
+                  <span className="flex items-center gap-3">
+                    <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
+                    {faq.question}
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  <span dangerouslySetInnerHTML={{ __html: faq.answerHtml }} />
+                </AccordionContent>
+              </AccordionItem>
+            ))}
           </Accordion>
         </div>
       </AnimatedSection>
@@ -650,81 +685,10 @@ const SkylightBlindsPage = () => {
         </div>
       </section>
 
-      {/* JSON-LD FAQ Schema */}
+      {/* JSON-LD FAQ Schema — derived from SKYLIGHT_FAQS so it can never drift from the visible Accordion */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "What types of skylight blinds do you offer?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "We offer translucent skylight blinds for everyday light filtering and UV protection, as well as fully blockout fabrics for complete sun protection. All our skylight blinds are fully motorised for effortless operation.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Are skylight blinds motorised?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, all our skylight blinds are fully motorised as standard. We use premium Somfy or Alpha motors, and they can be controlled via remote, smartphone, Alexa or Google Home.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Will skylight blinds help with heat and energy efficiency?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Our skylight blinds are made with sun-proof fabric that resists warping in heat and provides excellent thermal insulation, reducing energy costs.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Do you offer a measure and install service?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, we manage the entire process — measure, manufacture in our Melbourne factory, and install to ensure a perfect fit every time.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "What warranty do you offer on skylight blinds?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "All Tiptop skylight blinds come with a comprehensive 5-year warranty covering both the blind and the motorisation system.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "What motorised options are available for skylight blinds?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "We offer Somfy battery-powered motors (no wiring, USB-C rechargeable every 12–18 months), Somfy hardwired 240V motors (silent, permanent power) and solar-powered motors with a small roof-mounted panel. All options support remote, wall switch, smartphone (Somfy TaHoma), Alexa, Google Home and Apple HomeKit, with sun and timer automation.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "How long does installation take from measure to install?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Typically 3–5 weeks from free in-home measure to installation. Manufacturing takes 2–3 weeks in our Clayton factory. Installation is 30–60 minutes per skylight by our own technicians. Battery and solar motors install in a single visit; hardwired motors may require an electrician.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "How do I measure my skylight for a blind?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "We recommend a free professional measure. For an indicative quote, measure the inside of the skylight reveal at three points (top, middle, bottom for width; left, middle, right for height) and use the smallest measurement. Note the reveal depth (50mm minimum for inside fit), the skylight brand (Velux, Atlite, Skydome) and the angle of installation. Our installer verifies on-site before manufacture.",
-                },
-              },
-            ],
-          }),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(skylightFaqJsonLd) }}
       />
       <CalendlyDialog />
     </Layout>
