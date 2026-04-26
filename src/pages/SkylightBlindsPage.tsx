@@ -685,81 +685,10 @@ const SkylightBlindsPage = () => {
         </div>
       </section>
 
-      {/* JSON-LD FAQ Schema */}
+      {/* JSON-LD FAQ Schema — derived from SKYLIGHT_FAQS so it can never drift from the visible Accordion */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "What types of skylight blinds do you offer?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "We offer translucent skylight blinds for everyday light filtering and UV protection, as well as fully blockout fabrics for complete sun protection. All our skylight blinds are fully motorised for effortless operation.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Are skylight blinds motorised?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, all our skylight blinds are fully motorised as standard. We use premium Somfy or Alpha motors, and they can be controlled via remote, smartphone, Alexa or Google Home.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Will skylight blinds help with heat and energy efficiency?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Our skylight blinds are made with sun-proof fabric that resists warping in heat and provides excellent thermal insulation, reducing energy costs.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Do you offer a measure and install service?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, we manage the entire process — measure, manufacture in our Melbourne factory, and install to ensure a perfect fit every time.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "What warranty do you offer on skylight blinds?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "All Tiptop skylight blinds come with a comprehensive 5-year warranty covering both the blind and the motorisation system.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "What motorised options are available for skylight blinds?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "We offer Somfy battery-powered motors (no wiring, USB-C rechargeable every 12–18 months), Somfy hardwired 240V motors (silent, permanent power) and solar-powered motors with a small roof-mounted panel. All options support remote, wall switch, smartphone (Somfy TaHoma), Alexa, Google Home and Apple HomeKit, with sun and timer automation.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "How long does installation take from measure to install?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Typically 3–5 weeks from free in-home measure to installation. Manufacturing takes 2–3 weeks in our Clayton factory. Installation is 30–60 minutes per skylight by our own technicians. Battery and solar motors install in a single visit; hardwired motors may require an electrician.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "How do I measure my skylight for a blind?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "We recommend a free professional measure. For an indicative quote, measure the inside of the skylight reveal at three points (top, middle, bottom for width; left, middle, right for height) and use the smallest measurement. Note the reveal depth (50mm minimum for inside fit), the skylight brand (Velux, Atlite, Skydome) and the angle of installation. Our installer verifies on-site before manufacture.",
-                },
-              },
-            ],
-          }),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(skylightFaqJsonLd) }}
       />
       <CalendlyDialog />
     </Layout>
