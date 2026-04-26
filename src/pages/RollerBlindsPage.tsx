@@ -991,6 +991,61 @@ const RollerBlindsPage = () => {
         }}
       />
 
+      {/* ── Price Guide ── */}
+      <section className="section-padding bg-secondary/30">
+        <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
+          <div className="text-center mb-10">
+            <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Investment Guide</p>
+            <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight">
+              Roller blinds Melbourne — <span className="italic font-extralight">price guide</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+              Indicative supply-and-install pricing for custom roller blinds in Melbourne. Final price depends on size, fabric, control type and site access.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { tier: "Sunscreen — Manual", from: "$150", desc: "Open-weave sunscreen fabric with chain control. Reduces glare and heat while keeping the view. Ideal for living areas." },
+              { tier: "Blockout — Manual", from: "$220", desc: "100% blockout coated fabric for full privacy and darkness. Perfect for bedrooms, media rooms and nurseries." },
+              { tier: "Motorised — Smart Home", from: "$450", desc: "Somfy battery or hardwired motor with remote and app control. Optional sun and timer automation." },
+            ].map((p) => (
+              <div key={p.tier} className="bg-background rounded-sm border border-border/50 p-6 text-center">
+                <p className="text-xs tracking-[0.25em] uppercase text-primary/60 mb-3">{p.tier}</p>
+                <p className="text-3xl font-light text-primary mb-3">from <span className="italic">{p.from}</span></p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Areas We Install ── */}
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8 max-w-5xl text-center">
+          <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Local Service</p>
+          <h2 className="text-3xl md:text-4xl font-light text-primary leading-tight mb-6">
+            Roller blinds installed across <span className="italic font-extralight">Melbourne</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mb-10">
+            From our Clayton factory and showroom we measure, manufacture and install custom roller blinds for homes across Melbourne — including:
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {MELBOURNE_SUBURBS.map((s) => (
+              <Link
+                key={s}
+                to={`/service-areas/${s.toLowerCase().replace(/\s+/g, "-")}/roller-blinds`}
+                className="text-sm text-muted-foreground hover:text-primary border border-border/60 hover:border-primary/40 rounded-sm px-3 py-1.5 transition-colors"
+              >
+                {s}
+              </Link>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground/80 mt-6">
+            Don't see your suburb? We service all of metropolitan Melbourne — <Link to="/contact" className="underline hover:text-primary">request a free measure & quote</Link>.
+          </p>
+        </div>
+      </section>
+
       {/* ── FINAL CTA ── */}
       <section className="section-padding bg-primary">
         <div className="container mx-auto px-6 lg:px-8 text-center">
