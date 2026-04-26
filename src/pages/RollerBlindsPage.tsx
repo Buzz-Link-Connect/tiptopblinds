@@ -331,6 +331,8 @@ const VideoCarousel = () => {
   );
 };
 
+const MELBOURNE_SUBURBS = ["Hawthorn","Kew","Brighton","Toorak","Glen Waverley","Mount Eliza","Caulfield","Malvern","Camberwell","Balwyn","Hampton","Sandringham","Mentone","Beaumaris","Cheltenham","Bentleigh","Mordialloc","Highett"];
+
 const rollerBlindsJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -339,16 +341,45 @@ const rollerBlindsJsonLd = {
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
         { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://tiptopblinds.com.au/products" },
-        { "@type": "ListItem", "position": 3, "name": "Roller Blinds", "item": "https://tiptopblinds.com.au/products/blinds/roller-blinds" }
+        { "@type": "ListItem", "position": 3, "name": "Roller Blinds Melbourne", "item": "https://tiptopblinds.com.au/products/blinds/roller-blinds" }
       ]
     },
     {
       "@type": "Product",
       "name": "Roller Blinds Melbourne",
-      "description": "Premium roller blinds in blockout, sunscreen and light filtering fabrics. Custom made and professionally installed across Melbourne's south-east.",
+      "alternateName": ["Holland Blinds Melbourne", "Custom Roller Blinds", "Blockout Roller Blinds"],
+      "description": "Premium custom-made roller blinds in Melbourne. Blockout, sunscreen, light-filtering and motorised options. Manufactured in our Clayton factory and professionally installed across metropolitan Melbourne.",
       "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
-      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "150", "highPrice": "800", "offerCount": "6" },
+      "category": "Window Furnishings",
+      "image": "https://tiptopblinds.com.au/og-image.jpg",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "AUD",
+        "lowPrice": "150",
+        "highPrice": "800",
+        "offerCount": "6",
+        "availability": "https://schema.org/InStock",
+        "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name }))
+      },
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+    },
+    {
+      "@type": "LocalBusiness",
+      "name": "Tip Top Blinds — Roller Blinds Melbourne",
+      "image": "https://tiptopblinds.com.au/og-image.jpg",
+      "url": "https://tiptopblinds.com.au/products/blinds/roller-blinds",
+      "telephone": "+61395444999",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "46-50 Buckland Street",
+        "addressLocality": "Clayton",
+        "addressRegion": "VIC",
+        "postalCode": "3168",
+        "addressCountry": "AU"
+      },
+      "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name })),
+      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150" }
     }
   ]
 };
