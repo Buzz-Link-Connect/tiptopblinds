@@ -35,6 +35,7 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
   },
   plugins: [
+    skylightFaqParityCheck(),
     react(),
     imagetools({
       defaultDirectives: (url) => {
