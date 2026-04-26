@@ -533,6 +533,39 @@ const SkylightBlindsPage = () => {
                 All Tiptop skylight blinds come with a comprehensive 5-year warranty covering both the blind and the motorisation system, giving you peace of mind with your investment.
               </AccordionContent>
             </AccordionItem>
+            <AccordionItem value="q6">
+              <AccordionTrigger className="text-left">
+                <span className="flex items-center gap-3">
+                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
+                  What motorised options are available for skylight blinds?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                We offer three motorised options tailored to your skylight: <strong>Somfy battery-powered motors</strong> (no wiring, ideal for retrofits and rechargeable via USB-C every 12–18 months), <strong>Somfy hardwired 240V motors</strong> (silent, permanent power — best for new builds and renovations) and <strong>solar-powered motors</strong> with a small roof-mounted panel for completely cable-free operation. All options support remote control, wall switches, smartphone control via the Somfy TaHoma app, and full integration with Alexa, Google Home and Apple HomeKit. Sun and timer automation can open or close your skylight blinds based on temperature, light levels or time of day.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q7">
+              <AccordionTrigger className="text-left">
+                <span className="flex items-center gap-3">
+                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
+                  How long does installation take from measure to install?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                The full process typically takes <strong>3–5 weeks</strong> from your free in-home measure to final installation. After your free measure & quote (booked within 24–48 hours), we manufacture your skylight blinds in our Clayton factory over <strong>2–3 weeks</strong>. Installation itself usually takes <strong>30–60 minutes per skylight</strong> and is completed by our own technicians (not subcontractors). Hardwired motors may add an electrician visit; battery and solar motors install in a single visit. We confirm a 2-hour arrival window the day before so there's no waiting around.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q8">
+              <AccordionTrigger className="text-left">
+                <span className="flex items-center gap-3">
+                  <HelpCircle className="w-5 h-5 text-accent flex-shrink-0" />
+                  How do I measure my skylight for a blind?
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                We always recommend a <strong>free professional measure</strong> for skylights — angles, pitch and reveal depth vary, and a 3mm error can leave light gaps. If you'd like an indicative quote first, measure the <strong>inside of the skylight reveal</strong> at three points (top, middle, bottom for width; left, middle, right for height) and use the <strong>smallest measurement</strong>. Note the <strong>reveal depth</strong> (we need a minimum of 50mm for an inside fit) and the <strong>skylight brand</strong> (Velux, Atlite, Skydome, etc.) — this helps us recommend the correct bracket system. For roof-pitched skylights, also note the <strong>angle of installation</strong>. Our installer will then verify everything on-site before manufacture.
+              </AccordionContent>
+            </AccordionItem>
           </Accordion>
         </div>
       </AnimatedSection>
@@ -663,6 +696,30 @@ const SkylightBlindsPage = () => {
                 acceptedAnswer: {
                   "@type": "Answer",
                   text: "All Tiptop skylight blinds come with a comprehensive 5-year warranty covering both the blind and the motorisation system.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "What motorised options are available for skylight blinds?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "We offer Somfy battery-powered motors (no wiring, USB-C rechargeable every 12–18 months), Somfy hardwired 240V motors (silent, permanent power) and solar-powered motors with a small roof-mounted panel. All options support remote, wall switch, smartphone (Somfy TaHoma), Alexa, Google Home and Apple HomeKit, with sun and timer automation.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "How long does installation take from measure to install?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Typically 3–5 weeks from free in-home measure to installation. Manufacturing takes 2–3 weeks in our Clayton factory. Installation is 30–60 minutes per skylight by our own technicians. Battery and solar motors install in a single visit; hardwired motors may require an electrician.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "How do I measure my skylight for a blind?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "We recommend a free professional measure. For an indicative quote, measure the inside of the skylight reveal at three points (top, middle, bottom for width; left, middle, right for height) and use the smallest measurement. Note the reveal depth (50mm minimum for inside fit), the skylight brand (Velux, Atlite, Skydome) and the angle of installation. Our installer verifies on-site before manufacture.",
                 },
               },
             ],
