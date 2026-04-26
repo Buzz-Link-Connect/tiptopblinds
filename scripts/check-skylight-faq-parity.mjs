@@ -62,7 +62,11 @@ const arrayStart = src.indexOf("const SKYLIGHT_FAQS");
 if (arrayStart === -1) {
   fail("Could not locate `const SKYLIGHT_FAQS` in SkylightBlindsPage.tsx.");
 }
-const openBracket = src.indexOf("[", arrayStart);
+// Skip past the `=` so that `[` inside the type annotation `readonly SkylightFaq[]`
+// is not mistaken for the start of the array literal.
+const equalsIdx = src.indexOf("=", arrayStart);
+if (equalsIdx === -1) fail("Malformed SKYLIGHT_FAQS declaration (no `=`).");
+const openBracket = src.indexOf("[", equalsIdx);
 if (openBracket === -1) fail("Malformed SKYLIGHT_FAQS declaration (no `[`).");
 
 // Bracket-match to find the end of the array literal (handles nested brackets in strings poorly,
