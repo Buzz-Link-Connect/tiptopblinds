@@ -12,6 +12,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import { getSuburbTestimonials } from "@/data/testimonials";
 import { getSuburbProductContent } from "@/data/suburbSeoContent";
 import { getAllSuburbs } from "@/data/serviceAreas";
+import { getSuburbGeo, SHOWROOM_GEO } from "@/data/suburbCoordinates";
 import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
