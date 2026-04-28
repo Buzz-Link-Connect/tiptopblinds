@@ -414,28 +414,101 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
   // JSON-LD
   useEffect(() => {
     const siteUrl = "https://tiptopblinds.com.au";
+    const suburbGeo = getSuburbGeo(suburb.slug);
+    const pageUrl = `${siteUrl}/service-areas/${suburb.slug}/sheer-curtains`;
+    const businessId = `${siteUrl}/#business`;
+    const localBranchId = `${pageUrl}#localbusiness`;
+
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
+        // Parent business (showroom) — anchored to Clayton
         {
-          "@type": "LocalBusiness",
-          "@id": `${siteUrl}/#business`,
-          "name": "Tip Top Blinds — Curtains Shop Servicing " + suburb.name,
-          "description": `Curtains shop and showroom servicing ${suburb.name}, ${suburb.region}. S-fold, linen, motorised & double sheer curtains supplied and installed from our Clayton store. Visit our curtains showroom or book a free in-home measure.`,
-          "url": `${siteUrl}/service-areas/${suburb.slug}/sheer-curtains`,
+          "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+          "@id": businessId,
+          "name": "Tip Top Blinds",
+          "description": `Family-owned curtains, blinds, shutters & awnings showroom in Clayton, servicing ${suburb.name} and across south-east Melbourne for over 65 years.`,
+          "url": `${siteUrl}/`,
           "telephone": "(03) 9544 4999",
+          "email": "info@tiptopblinds.com.au",
+          "image": `${siteUrl}/og-image.jpg`,
+          "logo": `${siteUrl}/og-image.jpg`,
           "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
-          "geo": { "@type": "GeoCoordinates", "latitude": -37.9254, "longitude": 145.1209 },
-          "areaServed": { "@type": "City", "name": suburb.name, "postalCode": suburb.postcode },
+          "geo": { "@type": "GeoCoordinates", "latitude": SHOWROOM_GEO.latitude, "longitude": SHOWROOM_GEO.longitude },
+          "hasMap": "https://www.google.com/maps?cid=14086312263263680400",
           "priceRange": "$$",
+          "currenciesAccepted": "AUD",
+          "paymentAccepted": "Cash, Credit Card, EFT",
+          "openingHoursSpecification": [
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" },
+          ],
+          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": "200", "bestRating": "5" },
+          "sameAs": [
+            "https://www.facebook.com/tiptopblinds",
+            "https://www.instagram.com/tiptopblinds",
+            "https://www.google.com/maps?cid=14086312263263680400",
+          ],
         },
+        // Suburb-specific service-area branch — anchored to the suburb itself
+        {
+          "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+          "@id": localBranchId,
+          "name": `Tip Top Blinds — Sheer Curtains ${suburb.name}`,
+          "description": `Sheer curtains supplied and installed in ${suburb.name} ${suburb.postcode}. S-fold, linen, motorised & double sheer curtains. Free in-home measure & quote across ${suburb.region}.`,
+          "url": pageUrl,
+          "telephone": "(03) 9544 4999",
+          "image": `${siteUrl}/og-image.jpg`,
+          "parentOrganization": { "@id": businessId },
+          "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
+          "geo": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude },
+          "hasMap": `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${suburb.name} VIC ${suburb.postcode}`)}`,
+          "areaServed": [
+            { "@type": "City", "name": suburb.name, "containedInPlace": { "@type": "AdministrativeArea", "name": "Victoria" }, "address": { "@type": "PostalAddress", "addressLocality": suburb.name, "addressRegion": "VIC", "postalCode": suburb.postcode, "addressCountry": "AU" } },
+            { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude }, "geoRadius": suburbGeo.radiusMeters },
+          ],
+          "priceRange": "$$",
+          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": "200", "bestRating": "5" },
+          "openingHoursSpecification": [
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" },
+          ],
+          "makesOffer": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `S-Fold Sheer Curtains in ${suburb.name}` } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Linen Sheer Curtains in ${suburb.name}` } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Motorised Sheer Curtains in ${suburb.name}` } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Double (Sheer + Blockout) Curtains in ${suburb.name}` } },
+          ],
+        },
+        // Service entity
         {
           "@type": "Service",
+          "@id": `${pageUrl}#service`,
           "name": `Sheer Curtains in ${suburb.name}`,
           "description": `Professional sheer curtain supply and installation in ${suburb.name}, VIC ${suburb.postcode}. S-fold, linen, motorised & double curtains. Free measure and quote.`,
-          "provider": { "@id": `${siteUrl}/#business` },
-          "areaServed": { "@type": "City", "name": suburb.name, "postalCode": suburb.postcode, "addressRegion": "VIC" },
+          "provider": { "@id": localBranchId },
           "serviceType": "Sheer Curtains",
+          "category": "Window Furnishings",
+          "areaServed": [
+            { "@type": "City", "name": suburb.name, "postalCode": suburb.postcode, "addressRegion": "VIC" },
+            { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude }, "geoRadius": suburbGeo.radiusMeters },
+          ],
+          "availableChannel": {
+            "@type": "ServiceChannel",
+            "serviceUrl": pageUrl,
+            "servicePhone": "(03) 9544 4999",
+            "availableLanguage": "en-AU",
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": `Sheer Curtains Range — ${suburb.name}`,
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "S-Fold Sheer Curtains", "description": "Contemporary uniform-wave heading style." } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Linen Sheer Curtains", "description": "Natural pure-linen and linen-blend fabrics." } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Motorised Sheer Curtains", "description": "Somfy & Acmeda motorisation, app & voice control." } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Double Curtains (Sheer + Blockout)", "description": "Layered sheer + blockout track systems." } },
+            ],
+          },
         },
         {
           "@type": "BreadcrumbList",
@@ -443,7 +516,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
             { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
             { "@type": "ListItem", "position": 2, "name": "Service Areas", "item": `${siteUrl}/service-areas` },
             { "@type": "ListItem", "position": 3, "name": suburb.name, "item": `${siteUrl}/service-areas/${suburb.slug}` },
-            { "@type": "ListItem", "position": 4, "name": "Sheer Curtains", "item": `${siteUrl}/service-areas/${suburb.slug}/sheer-curtains` },
+            { "@type": "ListItem", "position": 4, "name": "Sheer Curtains", "item": pageUrl },
           ],
         },
         {
