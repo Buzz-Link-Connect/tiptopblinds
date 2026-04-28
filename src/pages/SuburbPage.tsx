@@ -12,6 +12,7 @@ import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
 import SuburbFAQ from "@/components/SuburbFAQ";
 import { getSuburbTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
+import { getSuburbGeo, SHOWROOM_GEO } from "@/data/suburbCoordinates";
 
 const SuburbPage = () => {
   const { suburb: suburbSlug } = useParams();
