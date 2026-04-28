@@ -191,6 +191,14 @@ const AnimatedRoutes = () => {
           <Route path="/products/blinds/skylight" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
           <Route path="/products/skylight-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
           <Route path="/blinds/skylight-blinds" element={<LazyPage><LegacyRedirect to="/products/blinds/skylight-blinds" /></LazyPage>} />
+
+          {/* Suburb-specific sheer curtains redirects → dedicated suburb sheer curtains page (SEO recovery for "sheer curtains <suburb>" searches) */}
+          <Route path="/sheer-curtains-mount-waverley" element={<LazyPage><LegacyRedirect to="/service-areas/mount-waverley/sheer-curtains" /></LazyPage>} />
+          <Route path="/sheer-curtains-mt-waverley" element={<LazyPage><LegacyRedirect to="/service-areas/mount-waverley/sheer-curtains" /></LazyPage>} />
+          <Route path="/mount-waverley-sheer-curtains" element={<LazyPage><LegacyRedirect to="/service-areas/mount-waverley/sheer-curtains" /></LazyPage>} />
+          <Route path="/service-areas/mt-waverley" element={<LazyPage><LegacyRedirect to="/service-areas/mount-waverley" /></LazyPage>} />
+          <Route path="/service-areas/mt-waverley/sheer-curtains" element={<LazyPage><LegacyRedirect to="/service-areas/mount-waverley/sheer-curtains" /></LazyPage>} />
+
           {/* Redirects for old WordPress root-level blog URLs to preserve SEO */}
           <Route path="/top-materials-for-roller-blinds-that-last-through-daily-wear" element={<LazyPage><BlogRedirect /></LazyPage>} />
           <Route path="/discover-the-benefits-of-blockout-roller-blinds-melbourne" element={<LazyPage><BlogRedirect /></LazyPage>} />
