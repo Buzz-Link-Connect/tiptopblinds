@@ -5,11 +5,69 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { useCalendly } from "@/components/CalendlyPopup";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import AwningsOfferPopup from "@/components/AwningsOfferPopup";
+
+// Top video gallery — matches Roller Blinds page tile layout
+const zipscreenTopVideos = [
+  { videoId: "HK4j_dMVLmU", title: "ZipScreen Blinds Melbourne – Tiptop Blinds" },
+  { videoId: "RNbgII3G8DE", title: "ZipScreen Alfresco Project Showcase" },
+  { videoId: "3ub7jlYXBr8", title: "ZipScreen Pergola Installation" },
+];
+
+const ZipscreenTopVideoCarousel = () => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", slidesToScroll: 1 });
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+  }, [emblaApi, onSelect]);
+
+  return (
+    <div className="relative">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex gap-6">
+          {zipscreenTopVideos.map((video) => (
+            <div key={video.videoId} className="flex-[0_0_100%] min-w-0 md:flex-[0_0_48%] lg:flex-[0_0_31.5%]">
+              <YouTubeEmbed videoId={video.videoId} title={video.title} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <button
+        onClick={() => emblaApi?.scrollPrev()}
+        className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-background shadow-md flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground transition-colors disabled:opacity-30"
+        disabled={!canScrollPrev}
+        aria-label="Previous videos"
+      >
+        <ChevronLeft className="w-5 h-5" />
+      </button>
+      <button
+        onClick={() => emblaApi?.scrollNext()}
+        className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-background shadow-md flex items-center justify-center text-foreground hover:bg-accent hover:text-accent-foreground transition-colors disabled:opacity-30"
+        disabled={!canScrollNext}
+        aria-label="Next videos"
+      >
+        <ChevronRight className="w-5 h-5" />
+      </button>
+    </div>
+  );
+};
 
 // Images
 import heroBannerImg from "@/assets/zipscreens/hero-banner.jpg";
