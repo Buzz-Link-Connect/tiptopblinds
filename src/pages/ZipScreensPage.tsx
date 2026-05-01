@@ -457,7 +457,7 @@ const ZipScreensPage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.8, ease: "easeOut" }}
           >
-            Wind-Rated Channel-Guided Outdoor Blinds · ★4.9 from 150+ Reviews
+            Wind-Rated Channel-Guided Outdoor Blinds
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease: "easeOut" }} className="mt-8">
             <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
