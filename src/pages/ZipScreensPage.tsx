@@ -1060,7 +1060,7 @@ const ZipScreensPage = () => {
           <div className="mt-12 pt-8 border-t border-border">
             <p className="text-xs uppercase tracking-[0.25em] text-primary/50 mb-4">Related Outdoor Solutions</p>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-              <Link to="/products/outdoor/alfresco-zip-screens" className="text-primary/70 hover:text-primary underline-offset-4 hover:underline">Alfresco Zip Screens</Link>
+              <Link to="/products/outdoor/zipscreens" className="text-primary/70 hover:text-primary underline-offset-4 hover:underline">Alfresco Zip Screens</Link>
               <Link to="/products/outdoor/external-venetians" className="text-primary/70 hover:text-primary underline-offset-4 hover:underline">External Venetians</Link>
               <Link to="/products/outdoor/external-roof-systems" className="text-primary/70 hover:text-primary underline-offset-4 hover:underline">External Roof Systems</Link>
               <Link to="/products/awnings/folding-arm-awnings" className="text-primary/70 hover:text-primary underline-offset-4 hover:underline">Folding Arm Awnings</Link>

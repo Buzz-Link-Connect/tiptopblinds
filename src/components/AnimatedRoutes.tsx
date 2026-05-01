@@ -93,7 +93,8 @@ const AnimatedRoutes = () => {
           <Route path="/products/motorisation/accessories" element={<LazyPage><MotorisedAccessoriesPage /></LazyPage>} />
           <Route path="/products/awnings" element={<LazyPage><AwningsPage /></LazyPage>} />
           <Route path="/products/awnings/folding-arm-awnings" element={<LazyPage><FoldingArmAwningsPage /></LazyPage>} />
-          <Route path="/products/outdoor/alfresco-zip-screens" element={<LazyPage><AlfrescoZipScreensPage /></LazyPage>} />
+          {/* Alfresco is a variant of Zipscreens — redirect to canonical Zipscreens page */}
+          <Route path="/products/outdoor/alfresco-zip-screens" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
           <Route path="/products/outdoor/zipscreens" element={<LazyPage><ZipScreensPage /></LazyPage>} />
           <Route path="/products/outdoor/external-venetians" element={<LazyPage><ExternalVenetiansPage /></LazyPage>} />
           <Route path="/products/outdoor/external-roof-systems" element={<LazyPage><ExternalRoofSystemsPage /></LazyPage>} />
@@ -140,9 +141,9 @@ const AnimatedRoutes = () => {
           <Route path="/outdoor-blinds" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
           <Route path="/products/outdoor-blinds" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
           <Route path="/products/outdoor-blinds/zipscreens" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
-          <Route path="/alfresco-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/outdoor/alfresco-zip-screens" /></LazyPage>} />
-          <Route path="/alfresco-blinds" element={<LazyPage><LegacyRedirect to="/products/outdoor/alfresco-zip-screens" /></LazyPage>} />
-          <Route path="/alfresco-zip-screens" element={<LazyPage><LegacyRedirect to="/products/outdoor/alfresco-zip-screens" /></LazyPage>} />
+          <Route path="/alfresco-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/alfresco-blinds" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
+          <Route path="/alfresco-zip-screens" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
           <Route path="/external-venetians" element={<LazyPage><LegacyRedirect to="/products/outdoor/external-venetians" /></LazyPage>} />
           <Route path="/external-roof-systems" element={<LazyPage><LegacyRedirect to="/products/outdoor/external-roof-systems" /></LazyPage>} />
 
