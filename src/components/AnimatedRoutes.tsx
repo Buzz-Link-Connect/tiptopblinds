@@ -24,7 +24,7 @@ const MotorisedOutdoorBlindsPage = lazy(() => import("@/pages/MotorisedOutdoorBl
 const MotorisedAccessoriesPage = lazy(() => import("@/pages/MotorisedAccessoriesPage"));
 const AwningsPage = lazy(() => import("@/pages/AwningsPage"));
 const FoldingArmAwningsPage = lazy(() => import("@/pages/FoldingArmAwningsPage"));
-const AlfrescoZipScreensPage = lazy(() => import("@/pages/AlfrescoZipScreensPage"));
+
 const ZipScreensPage = lazy(() => import("@/pages/ZipScreensPage"));
 const ExternalVenetiansPage = lazy(() => import("@/pages/ExternalVenetiansPage"));
 const ExternalRoofSystemsPage = lazy(() => import("@/pages/ExternalRoofSystemsPage"));
