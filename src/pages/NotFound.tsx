@@ -33,7 +33,7 @@ const NotFound = () => {
 
   const popularLinks: Array<{ to: string; label: string }> = [
     { to: "/products/outdoor/zipscreens", label: "Zipscreen Blinds Melbourne" },
-    { to: "/products/outdoor/alfresco-zip-screens", label: "Alfresco Zip Screens" },
+    { to: "/products/outdoor/zipscreens", label: "Alfresco Zip Screens" },
     { to: "/products/awnings", label: "Outdoor Awnings" },
     { to: "/products/blinds/roller-blinds", label: "Roller Blinds" },
     { to: "/products/curtains/sheer-curtains", label: "Sheer Curtains" },

@@ -1308,7 +1308,7 @@ The Tiptop showroom serves as an inspiration centre for window furnishings and i
 
 ![Showroom motorisation display](${imgMotorisedConvenience})
 
-One of the highlights of the showroom is our motorisation and remote control display. Here, you can experiment with our state-of-the-art systems, which are available for roller blinds, curtains, and [external shading solutions](/products/outdoor/alfresco-zip-screens). Our systems are easy to use, convenient, and offer a level of comfort that is unmatched. With motorisation, you can control your window furnishings from the comfort of your sofa or bed.
+One of the highlights of the showroom is our motorisation and remote control display. Here, you can experiment with our state-of-the-art systems, which are available for roller blinds, curtains, and [external shading solutions](/products/outdoor/zipscreens). Our systems are easy to use, convenient, and offer a level of comfort that is unmatched. With motorisation, you can control your window furnishings from the comfort of your sofa or bed.
 
 ## Plantation Shutters Display
 
@@ -1332,7 +1332,7 @@ Window awnings are a popular solution for blocking the sun before it enters your
 
 ## Zipscreen Blinds
 
-Tiptop [Zipscreen blinds](/products/outdoor/alfresco-zip-screens) are popular for alfresco living spaces, as they offer a convenient way to block out the sun and wind. This is especially important for Melbourne's inclement weather. Our Zipscreen blinds are available in both clear PVC and mesh fabrics, so you can choose the perfect option for your outdoor living space.
+Tiptop [Zipscreen blinds](/products/outdoor/zipscreens) are popular for alfresco living spaces, as they offer a convenient way to block out the sun and wind. This is especially important for Melbourne's inclement weather. Our Zipscreen blinds are available in both clear PVC and mesh fabrics, so you can choose the perfect option for your outdoor living space.
 
 ## Roof Systems
 

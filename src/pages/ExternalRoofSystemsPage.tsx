@@ -382,7 +382,7 @@ const ExternalRoofSystemsPage = () => {
         </p>
         <div className="flex flex-wrap gap-4">
           <Button asChild size="lg">
-            <Link to="/products/outdoor/alfresco-zip-screens">
+            <Link to="/products/outdoor/zipscreens">
               Explore Zip Screens <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
