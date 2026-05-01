@@ -525,6 +525,17 @@ const ZipScreensPage = () => {
         </motion.div>
       </section>
 
+      {/* ── TOP VIDEO GALLERY (matches Roller Blinds page layout) ── */}
+      <section className="section-padding-sm bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <span className="label-uppercase block mb-3">See Our Work</span>
+            <h2 className="heading-subsection text-foreground">ZipScreen Installations</h2>
+          </div>
+          <ZipscreenTopVideoCarousel />
+        </div>
+      </section>
+
       {/* ── 1. Zip Screens Stylish Alfresco Blinds ── */}
       <AnimatedSection imageUrl={channelGuidedImg} imagePosition="left" caption="ZipScreen alfresco blind — channel-guided system">
         <p className="text-primary/50 text-sm tracking-[0.25em] uppercase mb-4 font-light">Channel-Guided System</p>
