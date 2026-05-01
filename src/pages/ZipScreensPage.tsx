@@ -70,7 +70,7 @@ const ZipscreenTopVideoCarousel = () => {
 };
 
 // Images
-import heroBannerImg from "@/assets/zipscreens/hero-banner.jpg";
+import heroBannerImg from "@/assets/zipscreens/hero-banner.jpg?responsive";
 import channelGuidedImg from "@/assets/zipscreens/channel-guided-system.jpg";
 import pergolaOutdoorImg from "@/assets/zipscreens/pergola-outdoor.png";
 import ziptrackBlindsImg from "@/assets/zipscreens/ziptrack-blinds.png";
