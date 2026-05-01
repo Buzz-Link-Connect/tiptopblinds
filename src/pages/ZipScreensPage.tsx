@@ -70,7 +70,7 @@ const ZipscreenTopVideoCarousel = () => {
 };
 
 // Images
-import heroBannerImg from "@/assets/zipscreens/hero-banner.jpg";
+import heroBannerImg from "@/assets/zipscreens/hero-banner.jpg?responsive";
 import channelGuidedImg from "@/assets/zipscreens/channel-guided-system.jpg";
 import pergolaOutdoorImg from "@/assets/zipscreens/pergola-outdoor.png";
 import ziptrackBlindsImg from "@/assets/zipscreens/ziptrack-blinds.png";
@@ -502,7 +502,19 @@ const ZipScreensPage = () => {
       {/* ── HERO ── */}
       <section className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}>
-          <img src={heroBannerImg} alt="ZipScreen blinds Melbourne — premium alfresco zip screens" className="w-full h-full object-cover" />
+          <picture className="w-full h-full">
+            {Object.entries(heroBannerImg.sources).map(([type, srcSet]) => (
+              <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
+            ))}
+            <img
+              src={heroBannerImg.img.src}
+              width={heroBannerImg.img.w}
+              height={heroBannerImg.img.h}
+              alt="ZipScreen blinds Melbourne — premium alfresco zip screens"
+              className="w-full h-full object-cover object-center"
+              fetchPriority="high"
+            />
+          </picture>
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center">
