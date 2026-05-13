@@ -146,7 +146,7 @@ serve(async (req) => {
           apiKey,
         );
         if (debug) debugInfo.postsRaw.push({ blogId, postsRes });
-        const posts: any[] = postsRes.blogPosts || postsRes.data || postsRes.posts || [];
+        const posts: any[] = postsRes.blogs || postsRes.blogPosts || postsRes.data || postsRes.posts || [];
         for (const p of posts) {
           // Only include published posts.
           const status = (p.status || "").toString().toLowerCase();
