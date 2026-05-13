@@ -150,9 +150,21 @@ export default function AdminBlogEditor() {
     };
   };
 
-  const save = async (opts?: { previewAfter?: boolean; silent?: boolean }) => {
+  const save = (opts?: { previewAfter?: boolean; silent?: boolean }) => {
     if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return null; }
-    if (!validateSchedule()) { toast.error(scheduleError || "Invalid schedule time"); return null; }
+    const { error, warning } = getScheduleValidation();
+    setScheduleError(error || "");
+    setScheduleWarning(warning || "");
+    if (error) { toast.error(error); return null; }
+    if (warning) {
+      setPendingSaveOpts(opts || {});
+      setConfirmOpen(true);
+      return null;
+    }
+    return doSave(opts);
+  };
+
+  const doSave = async (opts?: { previewAfter?: boolean; silent?: boolean }) => {
     setSaving(true);
     const payload = buildPayload();
 
