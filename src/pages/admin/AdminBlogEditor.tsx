@@ -380,6 +380,24 @@ export default function AdminBlogEditor() {
           </div>
         </div>
       </section>
+
+      <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Confirm Short-Notice Schedule</AlertDialogTitle>
+            <AlertDialogDescription>
+              This post is scheduled for <strong>{new Date(publishAtLocal).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</strong>,
+              which is within the next 30 minutes. It may go live very soon. Are you sure you want to proceed?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setPendingSaveOpts(null)}>Go Back & Edit</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { setConfirmOpen(false); doSave(pendingSaveOpts || undefined); }}>
+              Yes, Save Anyway
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Layout>
   );
 }
