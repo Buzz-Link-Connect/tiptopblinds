@@ -300,6 +300,9 @@ export default function AdminBlogEditor() {
                 <Button type="button" variant="outline" onClick={handlePreview} disabled={saving}>
                   <ExternalLink className="w-4 h-4 mr-2" />Save & Preview Full Page
                 </Button>
+                <Button type="button" variant="secondary" onClick={publishNow} disabled={saving}>
+                  <Send className="w-4 h-4 mr-2" />Publish Now
+                </Button>
                 <Button variant="ghost" asChild><Link to="/admin/blog">Cancel</Link></Button>
               </div>
             </div>
