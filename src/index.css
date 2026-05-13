@@ -310,3 +310,70 @@
 .animate-ken-burns {
   animation: kenBurnsZoom 25s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
+/* Buzzlink blog content normalization — enforce site design system over
+   inline editor styles that survive sanitization. */
+.buzzlink-content,
+.buzzlink-content * {
+  font-family: 'Metropolis', system-ui, -apple-system, sans-serif !important;
+}
+.buzzlink-content h1,
+.buzzlink-content h2,
+.buzzlink-content h3,
+.buzzlink-content h4,
+.buzzlink-content h5,
+.buzzlink-content h6,
+.buzzlink-content strong em,
+.buzzlink-content em strong {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  color: hsl(var(--foreground)) !important;
+  text-align: left !important;
+  line-height: 1.2 !important;
+  margin-top: 2rem !important;
+  margin-bottom: 1rem !important;
+}
+.buzzlink-content p {
+  font-family: 'Metropolis', system-ui, sans-serif !important;
+  font-size: 1.0625rem !important;
+  line-height: 1.75 !important;
+  color: hsl(var(--muted-foreground)) !important;
+  text-align: left !important;
+  margin: 1rem 0 !important;
+  font-weight: 300 !important;
+}
+.buzzlink-content ul,
+.buzzlink-content ol {
+  margin: 1.25rem 0 !important;
+  padding-left: 1.5rem !important;
+  list-style-position: outside !important;
+}
+.buzzlink-content ul { list-style-type: disc !important; }
+.buzzlink-content ol { list-style-type: decimal !important; }
+.buzzlink-content li {
+  font-family: 'Metropolis', system-ui, sans-serif !important;
+  color: hsl(var(--muted-foreground)) !important;
+  margin: 0.4rem 0 !important;
+  font-size: 1.0625rem !important;
+  line-height: 1.7 !important;
+  font-weight: 300 !important;
+}
+.buzzlink-content img {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  border-radius: 2px !important;
+  margin: 2rem auto !important;
+  display: block !important;
+}
+.buzzlink-content hr {
+  border: 0 !important;
+  border-top: 1px solid hsl(var(--border)) !important;
+  margin: 2.5rem 0 !important;
+}
+.buzzlink-content a {
+  color: hsl(var(--accent)) !important;
+  text-decoration: none !important;
+}
+.buzzlink-content a:hover { text-decoration: underline !important; }
+.buzzlink-content table { display: none !important; } /* Hide GHL custom-html placeholders */
