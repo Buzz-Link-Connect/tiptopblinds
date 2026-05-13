@@ -1,0 +1,259 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import Layout from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+import { ArrowLeft, Upload, FileJson } from "lucide-react";
+import { nextPublishSlot, slugify, estimateReadTime } from "@/lib/blogSchedule";
+
+interface InputPost {
+  title: string;
+  content_html?: string;
+  contentHtml?: string;
+  slug?: string;
+  excerpt?: string;
+  category?: string;
+  tags?: string[] | string;
+  featured_image?: string;
+  featuredImage?: string;
+  author?: string;
+  meta_title?: string;
+  metaTitle?: string;
+  meta_description?: string;
+  metaDescription?: string;
+  read_time?: number;
+  readTime?: number;
+  status?: "scheduled" | "draft" | "archived";
+  publish_at?: string;
+  publishAt?: string;
+}
+
+// Advance from a local datetime-local string to the next Mon/Wed/Fri 9am slot
+function advanceSlot(localStr: string): string {
+  const [datePart] = localStr.split("T");
+  const [y, m, d] = datePart.split("-").map(Number);
+  const dt = new Date(y, m - 1, d, 9, 0, 0, 0);
+  dt.setDate(dt.getDate() + 1);
+  return nextPublishSlot(new Date(dt.getTime() - 60_000));
+}
+
+function localToIso(local: string): string {
+  // Treat as local time (admin's browser TZ)
+  return new Date(local).toISOString();
+}
+
+export default function AdminBlogBulkUpload() {
+  const { user, isAdmin, loading } = useAuth();
+  const nav = useNavigate();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [raw, setRaw] = useState("");
+  const [autoSchedule, setAutoSchedule] = useState(true);
+  const [defaultStatus, setDefaultStatus] = useState<"scheduled" | "draft">("scheduled");
+  const [running, setRunning] = useState(false);
+  const [results, setResults] = useState<{ slug: string; title: string; ok: boolean; msg?: string }[]>([]);
+
+  useEffect(() => {
+    document.title = "Bulk Upload Blog Posts | Tip Top Blinds";
+    if (!loading && !user) nav("/auth", { replace: true });
+  }, [user, loading, nav]);
+
+  const parsed = useMemo<{ posts?: InputPost[]; error?: string }>(() => {
+    if (!raw.trim()) return {};
+    try {
+      const json = JSON.parse(raw);
+      const arr = Array.isArray(json) ? json : Array.isArray(json?.posts) ? json.posts : null;
+      if (!arr) return { error: "JSON must be an array of posts (or { posts: [...] })" };
+      return { posts: arr as InputPost[] };
+    } catch (e: any) {
+      return { error: e.message };
+    }
+  }, [raw]);
+
+  const onFile = async (file: File) => {
+    const text = await file.text();
+    setRaw(text);
+  };
+
+  const run = async () => {
+    if (!parsed.posts) return;
+    setRunning(true);
+    setResults([]);
+    let nextSlot = nextPublishSlot();
+    const out: typeof results = [];
+
+    for (const p of parsed.posts) {
+      const title = (p.title || "").trim();
+      const contentHtml = (p.content_html ?? p.contentHtml ?? "").toString();
+      if (!title) {
+        out.push({ slug: "", title: "(missing title)", ok: false, msg: "Title required" });
+        continue;
+      }
+      const slug = slugify((p.slug || title).toString());
+      const tags = Array.isArray(p.tags)
+        ? p.tags
+        : typeof p.tags === "string"
+          ? p.tags.split(",").map((t) => t.trim()).filter(Boolean)
+          : [];
+
+      let publishLocal = (p.publish_at || p.publishAt || "").toString();
+      let publishIso: string;
+      if (publishLocal) {
+        publishIso = new Date(publishLocal).toISOString();
+      } else if (autoSchedule) {
+        publishIso = localToIso(nextSlot);
+        nextSlot = advanceSlot(nextSlot);
+      } else {
+        publishIso = localToIso(nextPublishSlot());
+      }
+
+      const payload = {
+        slug,
+        title,
+        excerpt: (p.excerpt || "").toString(),
+        category: (p.category || "General").toString(),
+        tags,
+        featured_image: (p.featured_image ?? p.featuredImage ?? "").toString(),
+        content_html: contentHtml,
+        author: (p.author || "Tiptop Blinds Team").toString(),
+        meta_title: (p.meta_title ?? p.metaTitle) || null,
+        meta_description: (p.meta_description ?? p.metaDescription) || null,
+        read_time: p.read_time ?? p.readTime ?? estimateReadTime(contentHtml),
+        status: p.status || defaultStatus,
+        publish_at: publishIso,
+        created_by: user!.id,
+      };
+
+      const { error } = await supabase.from("blog_posts").insert(payload);
+      out.push({ slug, title, ok: !error, msg: error?.message });
+      setResults([...out]);
+    }
+
+    setRunning(false);
+    const okCount = out.filter((r) => r.ok).length;
+    if (okCount === out.length) toast.success(`Created ${okCount} posts`);
+    else toast.warning(`${okCount}/${out.length} created — see results below`);
+  };
+
+  if (loading) return <Layout><div className="min-h-[60vh]" /></Layout>;
+  if (!isAdmin) return <Layout><div className="min-h-[60vh] flex items-center justify-center"><p>Not authorised.</p></div></Layout>;
+
+  const sample = JSON.stringify(
+    [
+      {
+        title: "Example post title",
+        slug: "example-post-title",
+        excerpt: "Short summary shown on the blog index.",
+        category: "Roller Blinds",
+        tags: ["motorised", "melbourne"],
+        featured_image: "https://...",
+        content_html: "<p>Paste your HTML body here.</p>",
+        meta_title: "Optional SEO title",
+        meta_description: "Optional SEO description",
+        status: "scheduled",
+        publish_at: "2026-05-15T09:00",
+      },
+    ],
+    null,
+    2,
+  );
+
+  return (
+    <Layout>
+      <section className="pt-28 pb-16 md:pt-36">
+        <div className="container mx-auto px-6 lg:px-8 max-w-4xl">
+          <Link to="/admin/blog" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-6">
+            <ArrowLeft className="w-4 h-4 mr-1" /> Back to all posts
+          </Link>
+          <h1 className="heading-display mb-2">Bulk Upload Posts</h1>
+          <p className="text-muted-foreground mb-8">
+            Paste or upload a JSON array of posts. Each post needs a <code>title</code> and <code>content_html</code>. Anything missing falls back to a sensible default.
+          </p>
+
+          <div className="space-y-6">
+            <div className="flex flex-wrap gap-3">
+              <Button type="button" variant="outline" onClick={() => fileRef.current?.click()}>
+                <Upload className="w-4 h-4 mr-2" />Load JSON file
+              </Button>
+              <Button type="button" variant="ghost" onClick={() => setRaw(sample)}>
+                <FileJson className="w-4 h-4 mr-2" />Insert sample
+              </Button>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="application/json,.json"
+                hidden
+                onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])}
+              />
+            </div>
+
+            <div>
+              <Label>JSON</Label>
+              <Textarea
+                value={raw}
+                onChange={(e) => setRaw(e.target.value)}
+                rows={16}
+                className="font-mono text-xs"
+                placeholder='[ { "title": "...", "content_html": "<p>...</p>" } ]'
+              />
+              {parsed.error && <p className="text-xs text-destructive mt-1">Parse error: {parsed.error}</p>}
+              {parsed.posts && <p className="text-xs text-muted-foreground mt-1">{parsed.posts.length} posts ready.</p>}
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4 border-t border-border pt-6">
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={autoSchedule}
+                  onChange={(e) => setAutoSchedule(e.target.checked)}
+                  className="mt-1 h-4 w-4 rounded border-input"
+                />
+                <span className="text-sm">
+                  <span className="font-medium">Auto-schedule Mon/Wed/Fri 9am</span>
+                  <span className="block text-muted-foreground text-xs mt-0.5">
+                    Posts without <code>publish_at</code> are spaced across upcoming slots.
+                  </span>
+                </span>
+              </label>
+              <div>
+                <Label>Default status</Label>
+                <select
+                  value={defaultStatus}
+                  onChange={(e) => setDefaultStatus(e.target.value as any)}
+                  className="w-full h-10 border border-input rounded-md px-3 bg-background"
+                >
+                  <option value="scheduled">scheduled</option>
+                  <option value="draft">draft</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 border-t border-border pt-6">
+              <Button onClick={run} disabled={!parsed.posts || running}>
+                {running ? "Uploading…" : `Upload ${parsed.posts?.length || 0} posts`}
+              </Button>
+              <Button variant="ghost" asChild><Link to="/admin/blog">Cancel</Link></Button>
+            </div>
+
+            {results.length > 0 && (
+              <div className="border border-border rounded-sm divide-y divide-border">
+                {results.map((r, i) => (
+                  <div key={i} className="p-3 flex items-center gap-3 text-sm">
+                    <span className={`inline-block px-2 py-0.5 text-xs rounded-sm ${r.ok ? "bg-foreground text-background" : "bg-destructive text-destructive-foreground"}`}>
+                      {r.ok ? "OK" : "FAIL"}
+                    </span>
+                    <span className="flex-1">{r.title} <span className="text-muted-foreground">/ {r.slug}</span></span>
+                    {r.msg && <span className="text-xs text-destructive">{r.msg}</span>}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
