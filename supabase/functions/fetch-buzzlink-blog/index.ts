@@ -1,5 +1,6 @@
-// Fetch published blog posts from the Buzzlink (GHL) blog API and normalize
-// them to the shape consumed by the website's Blog UI.
+// Fetch published Buzzlink blog posts via the public RSS feed and normalize
+// them to the shape consumed by the website's Blog UI. RSS includes the full
+// HTML body in <content:encoded>, which the GHL API key auth doesn't expose.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 
 const corsHeaders = {
@@ -9,8 +10,8 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
 };
 
-const GHL_BASE = "https://services.leadconnectorhq.com";
-const GHL_VERSION = "2021-07-28";
+const RSS_URL =
+  "https://rss-link.com/feed/Lox7GtIURq3tZ8yiUInz?blogId=tbbYOLxuZyUQSYji1Ahs&limit=25&loadContent=true";
 
 interface NormalizedPost {
   slug: string;
@@ -29,15 +30,13 @@ interface NormalizedPost {
   source: "buzzlink";
 }
 
-const stripHtml = (html: string): string => {
-  if (!html) return "";
-  return html
+const stripHtml = (html: string): string =>
+  (html || "")
     .replace(/<style[\s\S]*?<\/style>/gi, "")
     .replace(/<script[\s\S]*?<\/script>/gi, "")
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-};
 
 const slugify = (s: string): string =>
   s
@@ -51,71 +50,104 @@ const estimateReadTime = (text: string): number => {
   return Math.max(2, Math.round(words / 220));
 };
 
-const ghlFetch = async (path: string, apiKey: string) => {
-  const res = await fetch(`${GHL_BASE}${path}`, {
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      Version: GHL_VERSION,
-      Accept: "application/json",
-    },
-  });
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`GHL ${path} failed [${res.status}]: ${body.slice(0, 300)}`);
-  }
-  return res.json();
+// Decode common HTML entities found in RSS attribute values.
+const decodeEntities = (s: string): string =>
+  s
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+
+// Extract CDATA or plain text content from an XML tag.
+const extractTag = (xml: string, tag: string): string | null => {
+  const re = new RegExp(
+    `<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`,
+    "i",
+  );
+  const m = xml.match(re);
+  if (!m) return null;
+  let v = m[1].trim();
+  const cdata = v.match(/^<!\[CDATA\[([\s\S]*?)\]\]>$/);
+  if (cdata) v = cdata[1];
+  return v;
 };
 
-const normalizePost = (p: any): NormalizedPost => {
-  const html: string = p.rawHTML || p.content || p.htmlContent || p.body || "";
-  const plain = stripHtml(html);
-  const title: string = p.title || p.name || "Untitled";
-  const slug = p.urlSlug || p.slug || slugify(title);
-  const excerptRaw: string = p.description || p.excerpt || plain;
-  const excerpt = stripHtml(excerptRaw).slice(0, 220);
-  const publishedAt =
-    p.publishedAt ||
-    p.publishDate ||
-    p.publishedDate ||
-    p.createdAt ||
-    new Date().toISOString();
-  const updatedAt = p.updatedAt || p.lastModified || publishedAt;
-  const image: string =
-    p.imageUrl ||
-    p.featuredImage ||
-    p.coverImage ||
-    p.image ||
-    "/blog/roller-blinds-sheer-curtains-bedroom.jpg";
-  const tags: string[] = Array.isArray(p.tags)
-    ? p.tags.map((t: any) => (typeof t === "string" ? t : t?.name)).filter(Boolean)
-    : [];
-  const firstCategory = Array.isArray(p.categories) ? p.categories[0] : null;
-  const category: string =
-    (firstCategory && (firstCategory.label || firstCategory.name || firstCategory)) ||
-    p.category ||
-    tags[0] ||
-    "Insights";
+const extractAllTags = (xml: string, tag: string): string[] => {
+  const re = new RegExp(
+    `<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`,
+    "gi",
+  );
+  const out: string[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(xml)) !== null) {
+    let v = m[1].trim();
+    const cdata = v.match(/^<!\[CDATA\[([\s\S]*?)\]\]>$/);
+    if (cdata) v = cdata[1];
+    out.push(v);
+  }
+  return out;
+};
 
-  // GHL list API doesn't return the post body — fall back to description so the
-  // article page still renders meaningful content instead of a blank page.
-  const fallbackBody = !html && p.description
-    ? `<p>${String(p.description)}</p>`
-    : html;
+// Pull <item>…</item> blocks out of the RSS XML.
+const splitItems = (xml: string): string[] => {
+  const out: string[] = [];
+  const re = /<item>([\s\S]*?)<\/item>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(xml)) !== null) out.push(m[1]);
+  return out;
+};
+
+// Find the first <img src="…"> inside an HTML body.
+const firstImage = (html: string): string | null => {
+  const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  return m ? decodeEntities(m[1]) : null;
+};
+
+// Slug derived from the GHL post link, e.g. /post/featured-motorised-zipscreen
+const slugFromLink = (link: string): string | null => {
+  try {
+    const u = new URL(link);
+    const parts = u.pathname.split("/").filter(Boolean);
+    return parts[parts.length - 1] || null;
+  } catch {
+    return null;
+  }
+};
+
+const parseItem = (xml: string): NormalizedPost | null => {
+  const title = (extractTag(xml, "title") || "").trim();
+  if (!title) return null;
+  const link = extractTag(xml, "link") || "";
+  const guid = extractTag(xml, "guid") || link;
+  const description = extractTag(xml, "description") || "";
+  const contentHtml =
+    extractTag(xml, "content:encoded") || description || "";
+  const pubDate = extractTag(xml, "pubDate") || new Date().toISOString();
+  const categories = extractAllTags(xml, "category").filter(Boolean);
+
+  const slug = slugFromLink(link) || slugFromLink(guid) || slugify(title);
+  const plain = stripHtml(contentHtml || description);
+  const excerpt = stripHtml(description) || plain.slice(0, 220);
+  const image =
+    firstImage(contentHtml) ||
+    "/blog/roller-blinds-sheer-curtains-bedroom.jpg";
 
   return {
     slug,
-    title: title.trim(),
-    excerpt,
-    content: fallbackBody,
-    author: p.author || "Tiptop Blinds Team",
-    publishedAt,
-    updatedAt,
-    category: typeof category === "string" ? category : "Insights",
-    tags,
+    title,
+    excerpt: excerpt.slice(0, 220),
+    content: contentHtml,
+    author: "Tiptop Blinds Team",
+    publishedAt: new Date(pubDate).toISOString(),
+    updatedAt: new Date(pubDate).toISOString(),
+    category: categories[0] || "Insights",
+    tags: categories,
     image,
-    readTime: estimateReadTime(plain || excerpt),
-    metaTitle: p.seoTitle || `${title.trim()} | Tip Top Blinds`,
-    metaDescription: p.seoDescription || excerpt,
+    readTime: estimateReadTime(plain),
+    metaTitle: `${title} | Tip Top Blinds`,
+    metaDescription: excerpt.slice(0, 160),
     source: "buzzlink",
   };
 };
@@ -126,84 +158,25 @@ serve(async (req) => {
   }
 
   try {
-    const apiKey = Deno.env.get("GHL_API_KEY");
-    const locationId = Deno.env.get("GHL_LOCATION_ID");
-    if (!apiKey) throw new Error("GHL_API_KEY is not configured");
-    if (!locationId) throw new Error("GHL_LOCATION_ID is not configured");
-
-    // PROBE2 mode: try fetching a single post by id to find its body field.
-    if (new URL(req.url).searchParams.get("probe") === "2") {
-      const postId = new URL(req.url).searchParams.get("postId") || "6a03c0fd2ea611b5a08409f1";
-      const variants = [
-        `/blogs/posts/${postId}?locationId=${locationId}`,
-        `/blogs/post/${postId}?locationId=${locationId}`,
-        `/blogs/posts/${postId}`,
-      ];
-      const results: any[] = [];
-      for (const v of variants) {
-        try {
-          const r = await fetch(`${GHL_BASE}${v}`, {
-            headers: { Authorization: `Bearer ${apiKey}`, Version: GHL_VERSION, Accept: "application/json" },
-          });
-          const text = await r.text();
-          results.push({ path: v, status: r.status, body: text });
-        } catch (e) {
-          results.push({ path: v, error: String(e) });
-        }
-      }
-      return new Response(JSON.stringify(results, null, 2), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    const res = await fetch(RSS_URL, {
+      headers: { Accept: "application/rss+xml, application/xml, text/xml" },
+    });
+    if (!res.ok) {
+      throw new Error(`RSS fetch failed [${res.status}]`);
     }
-
-    // 1) List all blog sites for the location.
-    const blogsRes = await ghlFetch(
-      `/blogs/site/all?locationId=${locationId}&limit=50&skip=0`,
-      apiKey,
-    );
-    const blogs: any[] = blogsRes.data || blogsRes.blogs || blogsRes.sites || [];
-
-    const debug = new URL(req.url).searchParams.get("debug") === "1";
-    const debugInfo: any = { blogsRaw: blogsRes, blogIds: [] as string[], postsRaw: [] as any[] };
-
-    // 2) Fetch posts for each blog and merge.
-    const allPosts: NormalizedPost[] = [];
-    for (const blog of blogs) {
-      const blogId = blog._id || blog.id || blog.blogId;
-      if (!blogId) continue;
-      debugInfo.blogIds.push(blogId);
-      try {
-        const postsRes = await ghlFetch(
-          `/blogs/posts/all?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0&status=PUBLISHED`,
-          apiKey,
-        );
-        if (debug) debugInfo.postsRaw.push({ blogId, postsRes });
-        const posts: any[] = postsRes.blogs || postsRes.blogPosts || postsRes.data || postsRes.posts || [];
-        for (const p of posts) {
-          // Only include published posts.
-          const status = (p.status || "").toString().toLowerCase();
-          if (status && status !== "published" && status !== "publish") continue;
-          allPosts.push(normalizePost(p));
-        }
-      } catch (err) {
-        console.error("blog posts fetch failed", blogId, err);
-        if (debug) debugInfo.postsRaw.push({ blogId, error: String(err) });
-      }
-    }
-
-    if (debug) {
-      return new Response(JSON.stringify(debugInfo, null, 2), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    allPosts.sort(
-      (a, b) =>
-        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-    );
+    const xml = await res.text();
+    const items = splitItems(xml);
+    const posts = items
+      .map(parseItem)
+      .filter((p): p is NormalizedPost => p !== null)
+      .sort(
+        (a, b) =>
+          new Date(b.publishedAt).getTime() -
+          new Date(a.publishedAt).getTime(),
+      );
 
     return new Response(
-      JSON.stringify({ posts: allPosts, count: allPosts.length }),
+      JSON.stringify({ posts, count: posts.length }),
       {
         headers: {
           ...corsHeaders,
@@ -220,7 +193,7 @@ serve(async (req) => {
       JSON.stringify({ posts: [], count: 0, error: message }),
       {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 200, // soft-fail so the UI just renders existing posts
+        status: 200,
       },
     );
   }
