@@ -283,6 +283,65 @@ export default function AdminBlogBulkUpload() {
               {parsed.posts && <p className="text-xs text-muted-foreground mt-1">{parsed.posts.length} posts ready.</p>}
             </div>
 
+            <div className="border-t border-border pt-6">
+              <div className="flex items-center justify-between mb-2">
+                <Label>Featured images ({images.length})</Label>
+                <div className="flex gap-2">
+                  <Button type="button" variant="outline" size="sm" onClick={() => imageRef.current?.click()}>
+                    <ImageIcon className="w-4 h-4 mr-2" />Pick images
+                  </Button>
+                  {images.length > 0 && (
+                    <Button type="button" variant="ghost" size="sm" onClick={() => setImages([])}>
+                      Clear
+                    </Button>
+                  )}
+                </div>
+                <input
+                  ref={imageRef}
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  hidden
+                  onChange={(e) => { onImages(e.target.files); e.target.value = ""; }}
+                />
+              </div>
+              <p className="text-xs text-muted-foreground mb-3">
+                Reference these in your JSON by filename (e.g. <code>"featured_image": "post-1.jpg"</code>). Matching is case-insensitive and works with or without the extension.
+              </p>
+              {images.length > 0 && (
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
+                  {images.map((f, i) => (
+                    <div key={`${f.name}-${i}`} className="relative group border border-border rounded-sm overflow-hidden">
+                      <img src={URL.createObjectURL(f)} alt={f.name} className="w-full h-20 object-cover" />
+                      <div className="absolute inset-x-0 bottom-0 bg-background/85 px-1 py-0.5 text-[10px] truncate">{f.name}</div>
+                      <button
+                        type="button"
+                        onClick={() => setImages(images.filter((_, j) => j !== i))}
+                        className="absolute top-1 right-1 bg-background/80 hover:bg-background rounded-full p-0.5"
+                        aria-label="Remove"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <label className="flex items-start gap-3 cursor-pointer mt-4">
+                <input
+                  type="checkbox"
+                  checked={rehostRemote}
+                  onChange={(e) => setRehostRemote(e.target.checked)}
+                  className="mt-1 h-4 w-4 rounded border-input"
+                />
+                <span className="text-sm">
+                  <span className="font-medium">Re-host external URLs in Lovable Cloud storage</span>
+                  <span className="block text-muted-foreground text-xs mt-0.5">
+                    Fetches each remote <code>featured_image</code> URL and uploads a copy to the blog-images bucket. Falls back to the original URL if blocked by CORS.
+                  </span>
+                </span>
+              </label>
+            </div>
+
             <div className="grid md:grid-cols-2 gap-4 border-t border-border pt-6">
               <label className="flex items-start gap-3 cursor-pointer">
                 <input
