@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { ArrowLeft, Upload, Eye, ExternalLink } from "lucide-react";
+import { ArrowLeft, Upload, Eye, ExternalLink, Send } from "lucide-react";
 import { nextPublishSlot, slugify, estimateReadTime } from "@/lib/blogSchedule";
 
 const STATUSES = ["scheduled", "draft", "archived"] as const;
@@ -95,14 +95,11 @@ export default function AdminBlogEditor() {
     toast.success("Image uploaded");
   };
 
-  const save = async (opts?: { previewAfter?: boolean; silent?: boolean }) => {
-    if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return null; }
-    setSaving(true);
+  const buildPayload = () => {
     const tags = tagsInput.split(",").map((t) => t.trim()).filter(Boolean);
     const publish_at = new Date(publishAtLocal).toISOString();
     const computedReadTime = readTime || estimateReadTime(contentHtml);
-
-    const payload = {
+    return {
       slug: slug.trim(),
       title: title.trim(),
       excerpt: excerpt.trim(),
@@ -117,6 +114,12 @@ export default function AdminBlogEditor() {
       status,
       publish_at,
     };
+  };
+
+  const save = async (opts?: { previewAfter?: boolean; silent?: boolean }) => {
+    if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return null; }
+    setSaving(true);
+    const payload = buildPayload();
 
     const { data, error } = isNew
       ? await supabase.from("blog_posts").insert({ ...payload, created_by: user!.id }).select("id, slug").maybeSingle()
@@ -135,6 +138,45 @@ export default function AdminBlogEditor() {
   };
 
   const handlePreview = () => save({ previewAfter: true, silent: true });
+
+  const publishNow = async () => {
+    if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return; }
+    if (!confirm("This will publish the post immediately and make it visible to the public. Continue?")) return;
+    const nowIso = new Date().toISOString();
+    // Update local state so the payload uses current time
+    const d = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    setPublishAtLocal(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`);
+    setStatus("scheduled");
+    setSaving(true);
+    const tags = tagsInput.split(",").map((t) => t.trim()).filter(Boolean);
+    const computedReadTime = readTime || estimateReadTime(contentHtml);
+    const payload = {
+      slug: slug.trim(),
+      title: title.trim(),
+      excerpt: excerpt.trim(),
+      category: category.trim() || "General",
+      tags,
+      featured_image: featuredImage,
+      content_html: contentHtml,
+      author,
+      meta_title: metaTitle || null,
+      meta_description: metaDescription || null,
+      read_time: computedReadTime,
+      status: "scheduled",
+      publish_at: nowIso,
+    };
+
+    const { data, error } = isNew
+      ? await supabase.from("blog_posts").insert({ ...payload, created_by: user!.id }).select("id, slug").maybeSingle()
+      : await supabase.from("blog_posts").update(payload).eq("id", id!).select("id, slug").maybeSingle();
+    setSaving(false);
+    if (error) { toast.error(error.message); return; }
+    toast.success("Post published");
+    const url = previewAsPublic ? `/blog/${payload.slug}?as=public` : `/blog/${payload.slug}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    if (isNew && data?.id) nav(`/admin/blog/${data.id}`, { replace: true });
+  };
 
 
   if (authLoading || loading) return <Layout><div className="min-h-[60vh]" /></Layout>;
@@ -257,6 +299,9 @@ export default function AdminBlogEditor() {
                 <Button onClick={() => save()} disabled={saving}>{saving ? "Saving…" : isNew ? "Create Post" : "Save Changes"}</Button>
                 <Button type="button" variant="outline" onClick={handlePreview} disabled={saving}>
                   <ExternalLink className="w-4 h-4 mr-2" />Save & Preview Full Page
+                </Button>
+                <Button type="button" variant="secondary" onClick={publishNow} disabled={saving}>
+                  <Send className="w-4 h-4 mr-2" />Publish Now
                 </Button>
                 <Button variant="ghost" asChild><Link to="/admin/blog">Cancel</Link></Button>
               </div>

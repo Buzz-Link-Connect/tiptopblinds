@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, ExternalLink, Upload } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Upload, Send } from "lucide-react";
 
 interface Row {
   id: string;
@@ -51,6 +51,16 @@ export default function AdminBlog() {
       toast.success("Deleted");
       load();
     }
+  };
+
+  const publishNow = async (row: Row) => {
+    if (!confirm(`Publish "${row.title}" immediately? It will be visible to the public.`)) return;
+    const { error } = await supabase
+      .from("blog_posts")
+      .update({ status: "scheduled", publish_at: new Date().toISOString() })
+      .eq("id", row.id);
+    if (error) toast.error(error.message);
+    else { toast.success("Published"); load(); }
   };
 
   if (loading) return <Layout><div className="min-h-[60vh]" /></Layout>;
@@ -127,6 +137,11 @@ export default function AdminBlog() {
                     <Button variant="ghost" size="sm" asChild>
                       <Link to={`/blog/${r.slug}`} target="_blank"><ExternalLink className="w-4 h-4" /></Link>
                     </Button>
+                    {!(r.status === "scheduled" && new Date(r.publish_at) <= new Date()) && (
+                      <Button variant="ghost" size="sm" onClick={() => publishNow(r)} title="Publish now">
+                        <Send className="w-4 h-4" />
+                      </Button>
+                    )}
                     <Button variant="ghost" size="sm" asChild>
                       <Link to={`/admin/blog/${r.id}`}><Pencil className="w-4 h-4" /></Link>
                     </Button>
