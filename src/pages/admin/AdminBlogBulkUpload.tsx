@@ -250,7 +250,7 @@ export default function AdminBlogBulkUpload() {
           </Link>
           <h1 className="heading-display mb-2">Bulk Upload Posts</h1>
           <p className="text-muted-foreground mb-8">
-            Paste or upload a JSON array of posts. Each post needs a <code>title</code> and <code>content_html</code>. Anything missing falls back to a sensible default.
+            Paste or upload a JSON array of posts. Each post needs a <code>title</code> and <code>content_html</code>. For featured images, set <code>featured_image</code> to either an absolute URL or a filename matching one of the images you pick below.
           </p>
 
           <div className="space-y-6">
