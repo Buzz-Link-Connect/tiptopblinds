@@ -52,6 +52,8 @@ export default function AdminBlogEditor() {
   const [previewAsPublic, setPreviewAsPublic] = useState(false);
   const [scheduleError, setScheduleError] = useState<string>("");
   const [scheduleWarning, setScheduleWarning] = useState<string>("");
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [pendingSaveOpts, setPendingSaveOpts] = useState<{ previewAfter?: boolean; silent?: boolean } | null>(null);
 
   useEffect(() => {
     document.title = isNew ? "New Post | Tip Top Blinds" : "Edit Post | Tip Top Blinds";
