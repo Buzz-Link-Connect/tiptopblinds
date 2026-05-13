@@ -238,12 +238,28 @@ export default function AdminBlogEditor() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-4">
-              <Button onClick={() => save()} disabled={saving}>{saving ? "Saving…" : isNew ? "Create Post" : "Save Changes"}</Button>
-              <Button type="button" variant="outline" onClick={handlePreview} disabled={saving}>
-                <ExternalLink className="w-4 h-4 mr-2" />Save & Preview Full Page
-              </Button>
-              <Button variant="ghost" asChild><Link to="/admin/blog">Cancel</Link></Button>
+            <div className="border-t border-border pt-6 space-y-3">
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={previewAsPublic}
+                  onChange={(e) => setPreviewAsPublic(e.target.checked)}
+                  className="mt-1 h-4 w-4 rounded border-input"
+                />
+                <span className="text-sm">
+                  <span className="font-medium">Preview as public visitor</span>
+                  <span className="block text-muted-foreground text-xs mt-0.5">
+                    Confirms drafts and future-scheduled posts stay invisible to anonymous visitors.
+                  </span>
+                </span>
+              </label>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Button onClick={() => save()} disabled={saving}>{saving ? "Saving…" : isNew ? "Create Post" : "Save Changes"}</Button>
+                <Button type="button" variant="outline" onClick={handlePreview} disabled={saving}>
+                  <ExternalLink className="w-4 h-4 mr-2" />Save & Preview Full Page
+                </Button>
+                <Button variant="ghost" asChild><Link to="/admin/blog">Cancel</Link></Button>
+              </div>
             </div>
           </div>
         </div>
