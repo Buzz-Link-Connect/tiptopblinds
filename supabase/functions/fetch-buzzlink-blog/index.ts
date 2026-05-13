@@ -89,8 +89,9 @@ const normalizePost = (p: any): NormalizedPost => {
   const tags: string[] = Array.isArray(p.tags)
     ? p.tags.map((t: any) => (typeof t === "string" ? t : t?.name)).filter(Boolean)
     : [];
+  const firstCategory = Array.isArray(p.categories) ? p.categories[0] : null;
   const category: string =
-    (Array.isArray(p.categories) && (p.categories[0]?.name || p.categories[0])) ||
+    (firstCategory && (firstCategory.label || firstCategory.name || firstCategory)) ||
     p.category ||
     tags[0] ||
     "Insights";
