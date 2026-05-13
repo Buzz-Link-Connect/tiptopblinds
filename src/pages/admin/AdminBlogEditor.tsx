@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { ArrowLeft, Upload, Eye } from "lucide-react";
+import { ArrowLeft, Upload, Eye, ExternalLink } from "lucide-react";
 import { nextPublishSlot, slugify, estimateReadTime } from "@/lib/blogSchedule";
 
 const STATUSES = ["scheduled", "draft", "archived"] as const;
