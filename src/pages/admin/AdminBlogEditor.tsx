@@ -38,6 +38,7 @@ export default function AdminBlogEditor() {
   const [status, setStatus] = useState<typeof STATUSES[number]>("scheduled");
   const [publishAtLocal, setPublishAtLocal] = useState(nextPublishSlot());
   const [showPreview, setShowPreview] = useState(false);
+  const [previewAsPublic, setPreviewAsPublic] = useState(false);
 
   useEffect(() => {
     document.title = isNew ? "New Post | Tip Top Blinds" : "Edit Post | Tip Top Blinds";
