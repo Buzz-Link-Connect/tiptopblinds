@@ -40,6 +40,8 @@ export default function AdminBlogEditor() {
   const [publishAtLocal, setPublishAtLocal] = useState(nextPublishSlot());
   const [showPreview, setShowPreview] = useState(false);
   const [previewAsPublic, setPreviewAsPublic] = useState(false);
+  const [scheduleError, setScheduleError] = useState<string>("");
+  const [scheduleWarning, setScheduleWarning] = useState<string>("");
 
   useEffect(() => {
     document.title = isNew ? "New Post | Tip Top Blinds" : "Edit Post | Tip Top Blinds";
