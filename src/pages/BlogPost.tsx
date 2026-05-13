@@ -373,6 +373,8 @@ const BlogPost = () => {
                   </p>
                 );
               })}
+              </>
+              )}
             </article>
 
             {/* Tags */}
