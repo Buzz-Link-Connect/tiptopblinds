@@ -124,6 +124,34 @@ serve(async (req) => {
     if (!apiKey) throw new Error("GHL_API_KEY is not configured");
     if (!locationId) throw new Error("GHL_LOCATION_ID is not configured");
 
+    // PROBE mode: try multiple GHL endpoint variants and return raw responses.
+    if (new URL(req.url).searchParams.get("probe") === "1") {
+      const blogId = new URL(req.url).searchParams.get("blogId") || "tbbYOLxuZyUQSYji1Ahs";
+      const variants = [
+        `/blogs/posts?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0`,
+        `/blogs/posts/all?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0&status=PUBLISHED`,
+        `/blogs/posts/all?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0&status=published`,
+        `/blogs/posts?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0&status=PUBLISHED`,
+        `/blogs/${blogId}/posts?locationId=${locationId}&limit=50&offset=0`,
+        `/blogs/site/${blogId}/posts?locationId=${locationId}&limit=50&offset=0`,
+      ];
+      const results: any[] = [];
+      for (const v of variants) {
+        try {
+          const r = await fetch(`${GHL_BASE}${v}`, {
+            headers: { Authorization: `Bearer ${apiKey}`, Version: GHL_VERSION, Accept: "application/json" },
+          });
+          const text = await r.text();
+          results.push({ path: v, status: r.status, body: text.slice(0, 500) });
+        } catch (e) {
+          results.push({ path: v, error: String(e) });
+        }
+      }
+      return new Response(JSON.stringify(results, null, 2), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // 1) List all blog sites for the location.
     const blogsRes = await ghlFetch(
       `/blogs/site/all?locationId=${locationId}&limit=50&skip=0`,
