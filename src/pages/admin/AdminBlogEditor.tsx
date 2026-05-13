@@ -165,6 +165,8 @@ export default function AdminBlogEditor() {
   const publishNow = async () => {
     if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return; }
     if (!confirm("This will publish the post immediately and make it visible to the public. Continue?")) return;
+    setScheduleError("");
+    setScheduleWarning("");
     const nowIso = new Date().toISOString();
     // Update local state so the payload uses current time
     const d = new Date();
