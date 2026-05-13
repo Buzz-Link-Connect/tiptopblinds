@@ -190,7 +190,7 @@ const parseItem = (xml: string): NormalizedPost | null => {
     slug,
     title,
     excerpt: excerpt.slice(0, 220),
-    content: contentHtml,
+    content: sanitizeHtml(contentHtml),
     author: "Tiptop Blinds Team",
     publishedAt: new Date(pubDate).toISOString(),
     updatedAt: new Date(pubDate).toISOString(),
