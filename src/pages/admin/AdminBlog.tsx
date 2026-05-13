@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, ExternalLink } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Upload } from "lucide-react";
 
 interface Row {
   id: string;
@@ -93,9 +93,14 @@ export default function AdminBlog() {
               <h1 className="heading-display mb-2">Blog Manager</h1>
               <p className="text-muted-foreground">Schedule posts for Mon/Wed/Fri 9am Melbourne — they'll go live automatically.</p>
             </div>
-            <Button asChild>
-              <Link to="/admin/blog/new"><Plus className="w-4 h-4 mr-2" />New Post</Link>
-            </Button>
+            <div className="flex gap-2">
+              <Button variant="outline" asChild>
+                <Link to="/admin/blog/bulk"><Upload className="w-4 h-4 mr-2" />Bulk Upload</Link>
+              </Button>
+              <Button asChild>
+                <Link to="/admin/blog/new"><Plus className="w-4 h-4 mr-2" />New Post</Link>
+              </Button>
+            </div>
           </div>
 
           {loadingRows ? (

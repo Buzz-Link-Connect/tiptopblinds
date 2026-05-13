@@ -42,6 +42,7 @@ const BlogRedirect = lazy(() => import("@/pages/BlogRedirect"));
 const Auth = lazy(() => import("@/pages/Auth"));
 const AdminBlog = lazy(() => import("@/pages/admin/AdminBlog"));
 const AdminBlogEditor = lazy(() => import("@/pages/admin/AdminBlogEditor"));
+const AdminBlogBulkUpload = lazy(() => import("@/pages/admin/AdminBlogBulkUpload"));
 const LegacyRedirect = lazy(() => import("@/components/LegacyRedirect"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Showroom = lazy(() => import("@/pages/Showroom"));
@@ -133,6 +134,7 @@ const AnimatedRoutes = () => {
           <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
           <Route path="/auth" element={<LazyPage><Auth /></LazyPage>} />
           <Route path="/admin/blog" element={<LazyPage><AdminBlog /></LazyPage>} />
+          <Route path="/admin/blog/bulk" element={<LazyPage><AdminBlogBulkUpload /></LazyPage>} />
           <Route path="/admin/blog/new" element={<LazyPage><AdminBlogEditor /></LazyPage>} />
           <Route path="/admin/blog/:id" element={<LazyPage><AdminBlogEditor /></LazyPage>} />
 
