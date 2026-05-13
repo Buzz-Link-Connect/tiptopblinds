@@ -5,6 +5,8 @@ import type { BlogPost } from "@/data/blogPosts";
 export interface DbBlogPost extends BlogPost {
   source: "db";
   contentHtml: string;
+  status: string;
+  publishAtRaw: string;
 }
 
 function rowToPost(row: any): DbBlogPost {
@@ -24,6 +26,8 @@ function rowToPost(row: any): DbBlogPost {
     readTime: row.read_time || 5,
     metaTitle: row.meta_title || undefined,
     metaDescription: row.meta_description || undefined,
+    status: row.status || "draft",
+    publishAtRaw: row.publish_at,
   };
 }
 

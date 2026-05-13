@@ -1,5 +1,5 @@
-import { Link, useParams, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Calendar, Clock, User, Share2 } from "lucide-react";
+import { Link, useParams, Navigate, useSearchParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Calendar, Clock, User, Share2, EyeOff } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -8,11 +8,16 @@ import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 
 const BlogPost = () => {
   const { slug } = useParams();
+  const [searchParams] = useSearchParams();
+  const asPublic = searchParams.get("as") === "public";
   const { posts: dbPosts, loading: dbLoading } = useDbBlogPosts();
   const allPosts = useMemo(() => mergePosts(staticPosts, dbPosts as any), [dbPosts]);
   const dbMatch = slug ? (dbPosts.find((p) => p.slug === slug)) : undefined;
-  const post = dbMatch || (slug ? getBlogPostBySlug(slug) : undefined);
-  const isHtmlPost = !!dbMatch;
+  // Simulate what an anonymous visitor would see: hide drafts/archived/future-scheduled DB posts
+  const publiclyVisible = !dbMatch || (dbMatch.status === "scheduled" && new Date(dbMatch.publishAtRaw) <= new Date());
+  const blockedFromPublic = asPublic && dbMatch && !publiclyVisible;
+  const post = blockedFromPublic ? undefined : (dbMatch || (slug ? getBlogPostBySlug(slug) : undefined));
+  const isHtmlPost = !!dbMatch && !blockedFromPublic;
   const recentPostsSafe = allPosts.filter((p) => p.slug !== slug).slice(0, 3).length
     ? allPosts.filter((p) => p.slug !== slug).slice(0, 3)
     : getRecentPosts(3).filter((p) => p.slug !== slug);
@@ -138,6 +143,31 @@ const BlogPost = () => {
 
   if (!post && dbLoading) {
     return <Layout><div className="min-h-[60vh]" /></Layout>;
+  }
+  if (blockedFromPublic) {
+    return (
+      <Layout>
+        <section className="pt-32 pb-20 md:pt-40 min-h-[60vh]">
+          <div className="container mx-auto px-6 lg:px-8 max-w-2xl text-center">
+            <EyeOff className="w-12 h-12 mx-auto mb-6 text-muted-foreground" />
+            <span className="label-uppercase block mb-4">Public Preview</span>
+            <h1 className="heading-section text-foreground mb-4">Hidden from the public</h1>
+            <p className="text-body mb-8">
+              This post would not be visible to visitors right now. Status is <strong>{dbMatch?.status}</strong>
+              {dbMatch?.status === "scheduled" && new Date(dbMatch.publishAtRaw) > new Date() && (
+                <> and is scheduled to go live on{" "}
+                  <strong>{new Date(dbMatch.publishAtRaw).toLocaleString("en-AU", { dateStyle: "long", timeStyle: "short" })}</strong>
+                </>
+              )}.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button asChild variant="outline"><Link to={`/blog/${slug}`}>View as admin</Link></Button>
+              <Button asChild><Link to="/admin/blog">Back to admin</Link></Button>
+            </div>
+          </div>
+        </section>
+      </Layout>
+    );
   }
   if (!post) {
     return <Navigate to="/blog" replace />;
