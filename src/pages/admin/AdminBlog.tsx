@@ -137,6 +137,11 @@ export default function AdminBlog() {
                     <Button variant="ghost" size="sm" asChild>
                       <Link to={`/blog/${r.slug}`} target="_blank"><ExternalLink className="w-4 h-4" /></Link>
                     </Button>
+                    {!(r.status === "scheduled" && new Date(r.publish_at) <= new Date()) && (
+                      <Button variant="ghost" size="sm" onClick={() => publishNow(r)} title="Publish now">
+                        <Send className="w-4 h-4" />
+                      </Button>
+                    )}
                     <Button variant="ghost" size="sm" asChild>
                       <Link to={`/admin/blog/${r.id}`}><Pencil className="w-4 h-4" /></Link>
                     </Button>
