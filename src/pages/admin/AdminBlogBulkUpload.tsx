@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { ArrowLeft, Upload, FileJson } from "lucide-react";
+import { ArrowLeft, Upload, FileJson, Image as ImageIcon, X } from "lucide-react";
 import { nextPublishSlot, slugify, estimateReadTime } from "@/lib/blogSchedule";
 
 interface InputPost {
@@ -50,11 +50,28 @@ export default function AdminBlogBulkUpload() {
   const { user, isAdmin, loading } = useAuth();
   const nav = useNavigate();
   const fileRef = useRef<HTMLInputElement>(null);
+  const imageRef = useRef<HTMLInputElement>(null);
   const [raw, setRaw] = useState("");
   const [autoSchedule, setAutoSchedule] = useState(true);
   const [defaultStatus, setDefaultStatus] = useState<"scheduled" | "draft">("scheduled");
+  const [rehostRemote, setRehostRemote] = useState(false);
+  const [images, setImages] = useState<File[]>([]);
   const [running, setRunning] = useState(false);
-  const [results, setResults] = useState<{ slug: string; title: string; ok: boolean; msg?: string }[]>([]);
+  const [results, setResults] = useState<{ slug: string; title: string; ok: boolean; msg?: string; image?: string }[]>([]);
+
+  // Lookup by basename, basename without extension, and full provided name (case-insensitive)
+  const imageMap = useMemo(() => {
+    const m = new Map<string, File>();
+    for (const f of images) {
+      const name = f.name;
+      const base = name.split("/").pop() || name;
+      const stem = base.replace(/\.[^.]+$/, "");
+      m.set(name.toLowerCase(), f);
+      m.set(base.toLowerCase(), f);
+      m.set(stem.toLowerCase(), f);
+    }
+    return m;
+  }, [images]);
 
   useEffect(() => {
     document.title = "Bulk Upload Blog Posts | Tip Top Blinds";
