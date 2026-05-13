@@ -1,14 +1,28 @@
 import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Calendar, Clock, User, Share2 } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { getBlogPostBySlug, getRecentPosts } from "@/data/blogPosts";
+import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts } from "@/data/blogPosts";
+import { useBuzzlinkPosts, mergeWithStatic } from "@/hooks/useBuzzlinkPosts";
 
 const BlogPost = () => {
   const { slug } = useParams();
-  const post = slug ? getBlogPostBySlug(slug) : undefined;
-  const recentPosts = getRecentPosts(3).filter(p => p.slug !== slug);
+  const { posts: buzzlinkPosts, loading: buzzlinkLoading } = useBuzzlinkPosts();
+  const allPosts = useMemo(
+    () => mergeWithStatic(staticPosts, buzzlinkPosts),
+    [buzzlinkPosts],
+  );
+  const post =
+    (slug && allPosts.find((p) => p.slug === slug)) ||
+    (slug ? getBlogPostBySlug(slug) : undefined);
+  const isBuzzlink = (post as any)?.source === "buzzlink";
+  const recentPosts = [...allPosts]
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+    .filter((p) => p.slug !== slug)
+    .slice(0, 3);
+  // Fallback to static recent posts if nothing matched (e.g. before remote loads)
+  const recentPostsSafe = recentPosts.length ? recentPosts : getRecentPosts(3).filter((p) => p.slug !== slug);
 
   useEffect(() => {
     if (!post) return;
@@ -129,6 +143,11 @@ const BlogPost = () => {
     };
   }, [post]);
 
+  // While the Buzzlink fetch is still in flight, render nothing rather than
+  // bouncing the user back to /blog (otherwise deep links to remote posts fail).
+  if (!post && buzzlinkLoading) {
+    return <Layout><div className="min-h-[60vh]" /></Layout>;
+  }
   if (!post) {
     return <Navigate to="/blog" replace />;
   }
@@ -213,7 +232,14 @@ const BlogPost = () => {
             </div>
 
             {/* Content */}
-            <article className="prose prose-lg max-w-none">
+            <article className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-foreground prose-h2:heading-section prose-p:text-body prose-a:text-accent hover:prose-a:underline prose-img:rounded-sm prose-img:my-8">
+              {isBuzzlink ? (
+                <div
+                  className="buzzlink-content"
+                  dangerouslySetInnerHTML={{ __html: post.content }}
+                />
+              ) : (
+              <>
               {post.content.split('\n').map((paragraph, index) => {
                 const trimmed = paragraph.trim();
                 if (trimmed === '') return null;
@@ -347,6 +373,8 @@ const BlogPost = () => {
                   </p>
                 );
               })}
+              </>
+              )}
             </article>
 
             {/* Tags */}
@@ -417,7 +445,7 @@ const BlogPost = () => {
       </section>
 
       {/* Related Posts */}
-      {recentPosts.length > 0 && (
+      {recentPostsSafe.length > 0 && (
         <section className="section-padding bg-secondary">
           <div className="container mx-auto px-6 lg:px-8">
             <div className="text-center mb-12">
@@ -427,7 +455,7 @@ const BlogPost = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {recentPosts.slice(0, 3).map((relatedPost) => (
+              {recentPostsSafe.slice(0, 3).map((relatedPost) => (
                 <Link 
                   key={relatedPost.slug}
                   to={`/blog/${relatedPost.slug}`}
