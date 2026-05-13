@@ -179,13 +179,23 @@ export default function AdminBlogBulkUpload() {
         publishIso = localToIso(nextPublishSlot());
       }
 
+      let featuredUrl = "";
+      let imageWarn: string | undefined;
+      try {
+        const resolved = await resolveImage((p.featured_image ?? p.featuredImage ?? "").toString(), slug);
+        featuredUrl = resolved.url;
+        imageWarn = resolved.warn;
+      } catch (e: any) {
+        imageWarn = e.message;
+      }
+
       const payload = {
         slug,
         title,
         excerpt: (p.excerpt || "").toString(),
         category: (p.category || "General").toString(),
         tags,
-        featured_image: (p.featured_image ?? p.featuredImage ?? "").toString(),
+        featured_image: featuredUrl,
         content_html: contentHtml,
         author: (p.author || "Tiptop Blinds Team").toString(),
         meta_title: (p.meta_title ?? p.metaTitle) || null,
@@ -197,7 +207,8 @@ export default function AdminBlogBulkUpload() {
       };
 
       const { error } = await supabase.from("blog_posts").insert(payload);
-      out.push({ slug, title, ok: !error, msg: error?.message });
+      const msg = [error?.message, imageWarn].filter(Boolean).join(" · ") || undefined;
+      out.push({ slug, title, ok: !error, msg, image: featuredUrl });
       setResults([...out]);
     }
 
