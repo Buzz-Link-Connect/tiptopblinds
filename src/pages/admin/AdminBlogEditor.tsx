@@ -236,9 +236,12 @@ export default function AdminBlogEditor() {
               </div>
             </div>
 
-            <div className="flex gap-3 pt-4">
-              <Button onClick={save} disabled={saving}>{saving ? "Saving…" : isNew ? "Create Post" : "Save Changes"}</Button>
-              <Button variant="outline" asChild><Link to="/admin/blog">Cancel</Link></Button>
+            <div className="flex flex-wrap gap-3 pt-4">
+              <Button onClick={() => save()} disabled={saving}>{saving ? "Saving…" : isNew ? "Create Post" : "Save Changes"}</Button>
+              <Button type="button" variant="outline" onClick={handlePreview} disabled={saving}>
+                <ExternalLink className="w-4 h-4 mr-2" />Save & Preview Full Page
+              </Button>
+              <Button variant="ghost" asChild><Link to="/admin/blog">Cancel</Link></Button>
             </div>
           </div>
         </div>
