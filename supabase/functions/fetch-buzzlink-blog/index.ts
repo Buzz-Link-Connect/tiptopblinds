@@ -131,16 +131,21 @@ serve(async (req) => {
     );
     const blogs: any[] = blogsRes.data || blogsRes.blogs || blogsRes.sites || [];
 
+    const debug = new URL(req.url).searchParams.get("debug") === "1";
+    const debugInfo: any = { blogsRaw: blogsRes, blogIds: [] as string[], postsRaw: [] as any[] };
+
     // 2) Fetch posts for each blog and merge.
     const allPosts: NormalizedPost[] = [];
     for (const blog of blogs) {
       const blogId = blog._id || blog.id || blog.blogId;
       if (!blogId) continue;
+      debugInfo.blogIds.push(blogId);
       try {
         const postsRes = await ghlFetch(
           `/blogs/posts?locationId=${locationId}&blogId=${blogId}&limit=100&offset=0`,
           apiKey,
         );
+        if (debug) debugInfo.postsRaw.push({ blogId, postsRes });
         const posts: any[] = postsRes.blogPosts || postsRes.data || postsRes.posts || [];
         for (const p of posts) {
           // Only include published posts.
@@ -150,7 +155,14 @@ serve(async (req) => {
         }
       } catch (err) {
         console.error("blog posts fetch failed", blogId, err);
+        if (debug) debugInfo.postsRaw.push({ blogId, error: String(err) });
       }
+    }
+
+    if (debug) {
+      return new Response(JSON.stringify(debugInfo, null, 2), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     allPosts.sort(
