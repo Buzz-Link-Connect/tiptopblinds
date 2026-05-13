@@ -94,11 +94,10 @@ export default function AdminBlogEditor() {
     toast.success("Image uploaded");
   };
 
-  const save = async () => {
-    if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return; }
+  const save = async (opts?: { previewAfter?: boolean; silent?: boolean }) => {
+    if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return null; }
     setSaving(true);
     const tags = tagsInput.split(",").map((t) => t.trim()).filter(Boolean);
-    // datetime-local is interpreted as local time; convert to ISO (UTC)
     const publish_at = new Date(publishAtLocal).toISOString();
     const computedReadTime = readTime || estimateReadTime(contentHtml);
 
@@ -118,14 +117,23 @@ export default function AdminBlogEditor() {
       publish_at,
     };
 
-    const { error } = isNew
-      ? await supabase.from("blog_posts").insert({ ...payload, created_by: user!.id })
-      : await supabase.from("blog_posts").update(payload).eq("id", id!);
+    const { data, error } = isNew
+      ? await supabase.from("blog_posts").insert({ ...payload, created_by: user!.id }).select("id, slug").maybeSingle()
+      : await supabase.from("blog_posts").update(payload).eq("id", id!).select("id, slug").maybeSingle();
     setSaving(false);
-    if (error) { toast.error(error.message); return; }
-    toast.success(isNew ? "Post created" : "Post saved");
+    if (error) { toast.error(error.message); return null; }
+    if (!opts?.silent) toast.success(isNew ? "Post created" : "Post saved");
+    if (opts?.previewAfter) {
+      window.open(`/blog/${payload.slug}`, "_blank", "noopener,noreferrer");
+      if (isNew && data?.id) nav(`/admin/blog/${data.id}`, { replace: true });
+      return data;
+    }
     nav("/admin/blog");
+    return data;
   };
+
+  const handlePreview = () => save({ previewAfter: true, silent: true });
+
 
   if (authLoading || loading) return <Layout><div className="min-h-[60vh]" /></Layout>;
   if (!isAdmin) return <Layout><div className="min-h-[60vh] flex items-center justify-center"><p>Not authorised.</p></div></Layout>;
