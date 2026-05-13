@@ -85,6 +85,8 @@ const sanitizeHtml = (html: string): string => {
   // Unwrap the inner <p> so list items show their bullets normally.
   out = out.replace(/<li>\s*<p>/gi, "<li>");
   out = out.replace(/<\/p>\s*<\/li>/gi, "</li>");
+  // Strip literal bullet glyphs the editor added inside <li> (• · - · ▪).
+  out = out.replace(/<li>\s*[•·●▪◦\-–—]\s*/gi, "<li>");
 
   return out.trim();
 };
