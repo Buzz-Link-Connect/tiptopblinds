@@ -170,7 +170,7 @@ serve(async (req) => {
       debugInfo.blogIds.push(blogId);
       try {
         const postsRes = await ghlFetch(
-          `/blogs/posts/all?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0`,
+          `/blogs/posts/all?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0&status=PUBLISHED`,
           apiKey,
         );
         if (debug) debugInfo.postsRaw.push({ blogId, postsRes });
