@@ -140,6 +140,7 @@ export default function AdminBlogEditor() {
 
   const save = async (opts?: { previewAfter?: boolean; silent?: boolean }) => {
     if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return null; }
+    if (!validateSchedule()) { toast.error(scheduleError || "Invalid schedule time"); return null; }
     setSaving(true);
     const payload = buildPayload();
 
