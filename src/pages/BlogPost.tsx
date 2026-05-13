@@ -1,5 +1,5 @@
-import { Link, useParams, Navigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Calendar, Clock, User, Share2 } from "lucide-react";
+import { Link, useParams, Navigate, useSearchParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Calendar, Clock, User, Share2, EyeOff } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -8,11 +8,16 @@ import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 
 const BlogPost = () => {
   const { slug } = useParams();
+  const [searchParams] = useSearchParams();
+  const asPublic = searchParams.get("as") === "public";
   const { posts: dbPosts, loading: dbLoading } = useDbBlogPosts();
   const allPosts = useMemo(() => mergePosts(staticPosts, dbPosts as any), [dbPosts]);
   const dbMatch = slug ? (dbPosts.find((p) => p.slug === slug)) : undefined;
-  const post = dbMatch || (slug ? getBlogPostBySlug(slug) : undefined);
-  const isHtmlPost = !!dbMatch;
+  // Simulate what an anonymous visitor would see: hide drafts/archived/future-scheduled DB posts
+  const publiclyVisible = !dbMatch || (dbMatch.status === "scheduled" && new Date(dbMatch.publishAtRaw) <= new Date());
+  const blockedFromPublic = asPublic && dbMatch && !publiclyVisible;
+  const post = blockedFromPublic ? undefined : (dbMatch || (slug ? getBlogPostBySlug(slug) : undefined));
+  const isHtmlPost = !!dbMatch && !blockedFromPublic;
   const recentPostsSafe = allPosts.filter((p) => p.slug !== slug).slice(0, 3).length
     ? allPosts.filter((p) => p.slug !== slug).slice(0, 3)
     : getRecentPosts(3).filter((p) => p.slug !== slug);
