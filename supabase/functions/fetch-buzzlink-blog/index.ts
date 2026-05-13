@@ -89,25 +89,32 @@ const normalizePost = (p: any): NormalizedPost => {
   const tags: string[] = Array.isArray(p.tags)
     ? p.tags.map((t: any) => (typeof t === "string" ? t : t?.name)).filter(Boolean)
     : [];
+  const firstCategory = Array.isArray(p.categories) ? p.categories[0] : null;
   const category: string =
-    (Array.isArray(p.categories) && (p.categories[0]?.name || p.categories[0])) ||
+    (firstCategory && (firstCategory.label || firstCategory.name || firstCategory)) ||
     p.category ||
     tags[0] ||
     "Insights";
 
+  // GHL list API doesn't return the post body — fall back to description so the
+  // article page still renders meaningful content instead of a blank page.
+  const fallbackBody = !html && p.description
+    ? `<p>${String(p.description)}</p>`
+    : html;
+
   return {
     slug,
-    title,
+    title: title.trim(),
     excerpt,
-    content: html,
+    content: fallbackBody,
     author: p.author || "Tiptop Blinds Team",
     publishedAt,
     updatedAt,
     category: typeof category === "string" ? category : "Insights",
     tags,
     image,
-    readTime: estimateReadTime(plain),
-    metaTitle: p.seoTitle || `${title} | Tip Top Blinds`,
+    readTime: estimateReadTime(plain || excerpt),
+    metaTitle: p.seoTitle || `${title.trim()} | Tip Top Blinds`,
     metaDescription: p.seoDescription || excerpt,
     source: "buzzlink",
   };
@@ -123,6 +130,31 @@ serve(async (req) => {
     const locationId = Deno.env.get("GHL_LOCATION_ID");
     if (!apiKey) throw new Error("GHL_API_KEY is not configured");
     if (!locationId) throw new Error("GHL_LOCATION_ID is not configured");
+
+    // PROBE2 mode: try fetching a single post by id to find its body field.
+    if (new URL(req.url).searchParams.get("probe") === "2") {
+      const postId = new URL(req.url).searchParams.get("postId") || "6a03c0fd2ea611b5a08409f1";
+      const variants = [
+        `/blogs/posts/${postId}?locationId=${locationId}`,
+        `/blogs/post/${postId}?locationId=${locationId}`,
+        `/blogs/posts/${postId}`,
+      ];
+      const results: any[] = [];
+      for (const v of variants) {
+        try {
+          const r = await fetch(`${GHL_BASE}${v}`, {
+            headers: { Authorization: `Bearer ${apiKey}`, Version: GHL_VERSION, Accept: "application/json" },
+          });
+          const text = await r.text();
+          results.push({ path: v, status: r.status, body: text });
+        } catch (e) {
+          results.push({ path: v, error: String(e) });
+        }
+      }
+      return new Response(JSON.stringify(results, null, 2), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     // 1) List all blog sites for the location.
     const blogsRes = await ghlFetch(
@@ -142,7 +174,7 @@ serve(async (req) => {
       debugInfo.blogIds.push(blogId);
       try {
         const postsRes = await ghlFetch(
-          `/blogs/posts/all?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0`,
+          `/blogs/posts/all?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0&status=PUBLISHED`,
           apiKey,
         );
         if (debug) debugInfo.postsRaw.push({ blogId, postsRes });
