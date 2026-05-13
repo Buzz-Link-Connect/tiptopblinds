@@ -126,7 +126,7 @@ serve(async (req) => {
 
     // 1) List all blog sites for the location.
     const blogsRes = await ghlFetch(
-      `/blogs/site/all?locationId=${locationId}&limit=50&offset=0`,
+      `/blogs/site/all?locationId=${locationId}&limit=50&skip=0`,
       apiKey,
     );
     const blogs: any[] = blogsRes.data || blogsRes.blogs || blogsRes.sites || [];
