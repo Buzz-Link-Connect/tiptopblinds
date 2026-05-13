@@ -22,9 +22,10 @@ interface DateTimePickerProps {
   value: string; // yyyy-MM-ddTHH:mm
   onChange: (value: string) => void;
   className?: string;
+  minDate?: Date;
 }
 
-export function DateTimePicker({ value, onChange, className }: DateTimePickerProps) {
+export function DateTimePicker({ value, onChange, className, minDate }: DateTimePickerProps) {
   const parse = (v: string): Date | undefined => {
     if (!v) return undefined;
     const d = new Date(v);
