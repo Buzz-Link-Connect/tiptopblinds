@@ -385,7 +385,8 @@ export default function AdminBlogBulkUpload() {
                       {r.ok ? "OK" : "FAIL"}
                     </span>
                     <span className="flex-1">{r.title} <span className="text-muted-foreground">/ {r.slug}</span></span>
-                    {r.msg && <span className="text-xs text-destructive">{r.msg}</span>}
+                    {r.image && <img src={r.image} alt="" className="w-8 h-8 object-cover rounded-sm border border-border" />}
+                    {r.msg && <span className={`text-xs ${r.ok ? "text-muted-foreground" : "text-destructive"}`}>{r.msg}</span>}
                   </div>
                 ))}
               </div>
