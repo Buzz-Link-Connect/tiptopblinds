@@ -131,11 +131,6 @@ const BlogPost = () => {
     };
   }, [post]);
 
-  // While the Buzzlink fetch is still in flight, render nothing rather than
-  // bouncing the user back to /blog (otherwise deep links to remote posts fail).
-  if (!post && buzzlinkLoading) {
-    return <Layout><div className="min-h-[60vh]" /></Layout>;
-  }
   if (!post) {
     return <Navigate to="/blog" replace />;
   }
