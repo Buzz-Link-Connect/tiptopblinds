@@ -5,7 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, ExternalLink, Upload } from "lucide-react";
+import { Plus, Pencil, Trash2, ExternalLink, Upload, Send } from "lucide-react";
 
 interface Row {
   id: string;
