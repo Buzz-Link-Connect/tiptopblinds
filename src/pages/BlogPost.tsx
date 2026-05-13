@@ -232,7 +232,14 @@ const BlogPost = () => {
             </div>
 
             {/* Content */}
-            <article className="prose prose-lg max-w-none">
+            <article className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-foreground prose-h2:heading-section prose-p:text-body prose-a:text-accent hover:prose-a:underline prose-img:rounded-sm prose-img:my-8">
+              {isBuzzlink ? (
+                <div
+                  className="buzzlink-content"
+                  dangerouslySetInnerHTML={{ __html: post.content }}
+                />
+              ) : (
+              <>
               {post.content.split('\n').map((paragraph, index) => {
                 const trimmed = paragraph.trim();
                 if (trimmed === '') return null;
