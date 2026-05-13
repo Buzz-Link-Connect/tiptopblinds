@@ -11,6 +11,16 @@ import { toast } from "sonner";
 import { ArrowLeft, Upload, Eye, ExternalLink, Send } from "lucide-react";
 import { nextPublishSlot, slugify, estimateReadTime } from "@/lib/blogSchedule";
 import { DateTimePicker } from "@/components/ui/datetime-picker";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogAction,
+  AlertDialogCancel,
+} from "@/components/ui/alert-dialog";
 
 const STATUSES = ["scheduled", "draft", "archived"] as const;
 
