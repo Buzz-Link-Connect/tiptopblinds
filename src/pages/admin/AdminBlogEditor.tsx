@@ -125,7 +125,8 @@ export default function AdminBlogEditor() {
     if (error) { toast.error(error.message); return null; }
     if (!opts?.silent) toast.success(isNew ? "Post created" : "Post saved");
     if (opts?.previewAfter) {
-      window.open(`/blog/${payload.slug}`, "_blank", "noopener,noreferrer");
+      const url = previewAsPublic ? `/blog/${payload.slug}?as=public` : `/blog/${payload.slug}`;
+      window.open(url, "_blank", "noopener,noreferrer");
       if (isNew && data?.id) nav(`/admin/blog/${data.id}`, { replace: true });
       return data;
     }
