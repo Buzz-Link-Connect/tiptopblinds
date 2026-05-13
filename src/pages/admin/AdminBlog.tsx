@@ -53,6 +53,16 @@ export default function AdminBlog() {
     }
   };
 
+  const publishNow = async (row: Row) => {
+    if (!confirm(`Publish "${row.title}" immediately? It will be visible to the public.`)) return;
+    const { error } = await supabase
+      .from("blog_posts")
+      .update({ status: "scheduled", publish_at: new Date().toISOString() })
+      .eq("id", row.id);
+    if (error) toast.error(error.message);
+    else { toast.success("Published"); load(); }
+  };
+
   if (loading) return <Layout><div className="min-h-[60vh]" /></Layout>;
   if (!isAdmin) {
     return (
