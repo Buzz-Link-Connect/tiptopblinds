@@ -61,7 +61,11 @@ export function DateTimePicker({ value, onChange, className, minDate }: DateTime
 
   const setNow = () => {
     const now = new Date();
-    emit(now);
+    if (minDate && now < minDate) {
+      emit(new Date(minDate));
+    } else {
+      emit(now);
+    }
   };
 
   const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
