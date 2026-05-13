@@ -95,6 +95,58 @@ export default function AdminBlogBulkUpload() {
     setRaw(text);
   };
 
+  const onImages = (files: FileList | null) => {
+    if (!files) return;
+    const next = [...images];
+    for (const f of Array.from(files)) {
+      if (!next.find((x) => x.name === f.name && x.size === f.size)) next.push(f);
+    }
+    setImages(next);
+  };
+
+  const uploadImageFile = async (file: File, slug: string): Promise<string> => {
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+    const path = `${Date.now()}-${slug || slugify(file.name.replace(/\.[^.]+$/, ""))}.${ext}`;
+    const { error } = await supabase.storage.from("blog-images").upload(path, file, {
+      cacheControl: "31536000",
+      upsert: false,
+      contentType: file.type || undefined,
+    });
+    if (error) throw new Error(`image upload: ${error.message}`);
+    const { data } = supabase.storage.from("blog-images").getPublicUrl(path);
+    return data.publicUrl;
+  };
+
+  const resolveImage = async (raw: string, slug: string): Promise<{ url: string; warn?: string }> => {
+    const value = (raw || "").trim();
+    if (!value) return { url: "" };
+    const isUrl = /^https?:\/\//i.test(value);
+    // 1) Match against picked files (filename, basename, or stem)
+    const local = imageMap.get(value.toLowerCase()) || imageMap.get((value.split("/").pop() || "").toLowerCase());
+    if (local) {
+      const url = await uploadImageFile(local, slug);
+      return { url };
+    }
+    // 2) Remote URL — optionally re-host via fetch (CORS permitting)
+    if (isUrl && rehostRemote) {
+      try {
+        const res = await fetch(value);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const ext = (value.split(".").pop() || "jpg").split(/[?#]/)[0].toLowerCase();
+        const file = new File([blob], `${slug}.${ext}`, { type: blob.type || "image/jpeg" });
+        const url = await uploadImageFile(file, slug);
+        return { url };
+      } catch (e: any) {
+        return { url: value, warn: `rehost failed (${e.message}), kept original URL` };
+      }
+    }
+    // 3) Pass-through URL
+    if (isUrl) return { url: value };
+    // 4) Filename that didn't match anything
+    return { url: "", warn: `no matching image file for "${value}"` };
+  };
+
   const run = async () => {
     if (!parsed.posts) return;
     setRunning(true);
