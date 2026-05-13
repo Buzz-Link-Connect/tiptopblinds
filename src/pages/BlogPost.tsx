@@ -4,25 +4,13 @@ import { useEffect, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts } from "@/data/blogPosts";
-import { useBuzzlinkPosts, mergeWithStatic } from "@/hooks/useBuzzlinkPosts";
 
 const BlogPost = () => {
   const { slug } = useParams();
-  const { posts: buzzlinkPosts, loading: buzzlinkLoading } = useBuzzlinkPosts();
-  const allPosts = useMemo(
-    () => mergeWithStatic(staticPosts, buzzlinkPosts),
-    [buzzlinkPosts],
-  );
-  const post =
-    (slug && allPosts.find((p) => p.slug === slug)) ||
-    (slug ? getBlogPostBySlug(slug) : undefined);
-  const isBuzzlink = (post as any)?.source === "buzzlink";
-  const recentPosts = [...allPosts]
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-    .filter((p) => p.slug !== slug)
-    .slice(0, 3);
-  // Fallback to static recent posts if nothing matched (e.g. before remote loads)
-  const recentPostsSafe = recentPosts.length ? recentPosts : getRecentPosts(3).filter((p) => p.slug !== slug);
+  const allPosts = staticPosts;
+  const post = slug ? getBlogPostBySlug(slug) : undefined;
+  const isBuzzlink = false;
+  const recentPostsSafe = getRecentPosts(3).filter((p) => p.slug !== slug);
 
   useEffect(() => {
     if (!post) return;
@@ -143,11 +131,6 @@ const BlogPost = () => {
     };
   }, [post]);
 
-  // While the Buzzlink fetch is still in flight, render nothing rather than
-  // bouncing the user back to /blog (otherwise deep links to remote posts fail).
-  if (!post && buzzlinkLoading) {
-    return <Layout><div className="min-h-[60vh]" /></Layout>;
-  }
   if (!post) {
     return <Navigate to="/blog" replace />;
   }

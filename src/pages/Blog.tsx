@@ -5,17 +5,11 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import LazyImage from "@/components/LazyImage";
-import { blogPosts as staticPosts } from "@/data/blogPosts";
-import { useBuzzlinkPosts, mergeWithStatic } from "@/hooks/useBuzzlinkPosts";
+import { blogPosts } from "@/data/blogPosts";
 
 const Blog = () => {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const { posts: buzzlinkPosts } = useBuzzlinkPosts();
-  const blogPosts = useMemo(
-    () => mergeWithStatic(staticPosts, buzzlinkPosts),
-    [buzzlinkPosts],
-  );
   const getAllCategories = () => [...new Set(blogPosts.map((p) => p.category))];
 
   useEffect(() => {
