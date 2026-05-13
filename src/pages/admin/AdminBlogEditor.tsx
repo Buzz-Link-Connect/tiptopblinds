@@ -289,8 +289,30 @@ export default function AdminBlogEditor() {
 
             <div>
               <Label>Publish date & time (Melbourne local)</Label>
-              <DateTimePicker value={publishAtLocal} onChange={setPublishAtLocal} />
-              <p className="text-xs text-muted-foreground mt-1">Defaults to next Mon/Wed/Fri at 9:00 AM. Posts only appear publicly once this time has passed and status is "scheduled".</p>
+              <DateTimePicker
+                value={publishAtLocal}
+                onChange={(v) => {
+                  setPublishAtLocal(v);
+                  setScheduleError("");
+                  setScheduleWarning("");
+                }}
+                minDate={new Date()}
+              />
+              {scheduleError && (
+                <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
+                  {scheduleError}
+                </p>
+              )}
+              {scheduleWarning && !scheduleError && (
+                <p className="text-xs text-amber-600 mt-1 flex items-center gap-1">
+                  <span className="inline-block w-1 h-1 rounded-full bg-amber-500" />
+                  {scheduleWarning}
+                </p>
+              )}
+              {!scheduleError && !scheduleWarning && (
+                <p className="text-xs text-muted-foreground mt-1">Defaults to next Mon/Wed/Fri at 9:00 AM. Posts only appear publicly once this time has passed and status is "scheduled".</p>
+              )}
             </div>
 
             <div className="border-t border-border pt-6 space-y-4">
