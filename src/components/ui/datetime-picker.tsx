@@ -22,9 +22,10 @@ interface DateTimePickerProps {
   value: string; // yyyy-MM-ddTHH:mm
   onChange: (value: string) => void;
   className?: string;
+  minDate?: Date;
 }
 
-export function DateTimePicker({ value, onChange, className }: DateTimePickerProps) {
+export function DateTimePicker({ value, onChange, className, minDate }: DateTimePickerProps) {
   const parse = (v: string): Date | undefined => {
     if (!v) return undefined;
     const d = new Date(v);
@@ -60,7 +61,11 @@ export function DateTimePicker({ value, onChange, className }: DateTimePickerPro
 
   const setNow = () => {
     const now = new Date();
-    emit(now);
+    if (minDate && now < minDate) {
+      emit(new Date(minDate));
+    } else {
+      emit(now);
+    }
   };
 
   const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
@@ -96,6 +101,7 @@ export function DateTimePicker({ value, onChange, className }: DateTimePickerPro
             selected={date}
             onSelect={setDatePart}
             initialFocus
+            disabled={minDate ? { before: minDate } : undefined}
             className={cn("p-3 pointer-events-auto")}
           />
           <div className="border-t border-border p-3 flex items-center gap-3">

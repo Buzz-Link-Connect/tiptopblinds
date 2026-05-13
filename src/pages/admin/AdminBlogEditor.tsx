@@ -40,6 +40,8 @@ export default function AdminBlogEditor() {
   const [publishAtLocal, setPublishAtLocal] = useState(nextPublishSlot());
   const [showPreview, setShowPreview] = useState(false);
   const [previewAsPublic, setPreviewAsPublic] = useState(false);
+  const [scheduleError, setScheduleError] = useState<string>("");
+  const [scheduleWarning, setScheduleWarning] = useState<string>("");
 
   useEffect(() => {
     document.title = isNew ? "New Post | Tip Top Blinds" : "Edit Post | Tip Top Blinds";
@@ -82,6 +84,25 @@ export default function AdminBlogEditor() {
     if (isNew && title && !slug) setSlug(slugify(title));
   }, [title, isNew, slug]);
 
+  // Schedule validation helpers
+  const THIRTY_MINUTES = 30 * 60 * 1000;
+  const getScheduleValidation = () => {
+    const d = new Date(publishAtLocal);
+    if (isNaN(d.getTime())) return { error: "Invalid date selected." };
+    const now = new Date();
+    if (d < now) return { error: "Cannot schedule a post in the past. Please choose a future date and time." };
+    const diff = d.getTime() - now.getTime();
+    if (diff <= THIRTY_MINUTES) return { warning: "This post is scheduled within the next 30 minutes. It may go live very soon." };
+    return {};
+  };
+
+  const validateSchedule = (): boolean => {
+    const { error, warning } = getScheduleValidation();
+    setScheduleError(error || "");
+    setScheduleWarning(warning || "");
+    return !error;
+  };
+
   const handleUpload = async (file: File) => {
     setUploading(true);
     const ext = file.name.split(".").pop() || "jpg";
@@ -119,6 +140,7 @@ export default function AdminBlogEditor() {
 
   const save = async (opts?: { previewAfter?: boolean; silent?: boolean }) => {
     if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return null; }
+    if (!validateSchedule()) { toast.error(scheduleError || "Invalid schedule time"); return null; }
     setSaving(true);
     const payload = buildPayload();
 
@@ -143,6 +165,8 @@ export default function AdminBlogEditor() {
   const publishNow = async () => {
     if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return; }
     if (!confirm("This will publish the post immediately and make it visible to the public. Continue?")) return;
+    setScheduleError("");
+    setScheduleWarning("");
     const nowIso = new Date().toISOString();
     // Update local state so the payload uses current time
     const d = new Date();
@@ -265,8 +289,30 @@ export default function AdminBlogEditor() {
 
             <div>
               <Label>Publish date & time (Melbourne local)</Label>
-              <DateTimePicker value={publishAtLocal} onChange={setPublishAtLocal} />
-              <p className="text-xs text-muted-foreground mt-1">Defaults to next Mon/Wed/Fri at 9:00 AM. Posts only appear publicly once this time has passed and status is "scheduled".</p>
+              <DateTimePicker
+                value={publishAtLocal}
+                onChange={(v) => {
+                  setPublishAtLocal(v);
+                  setScheduleError("");
+                  setScheduleWarning("");
+                }}
+                minDate={new Date()}
+              />
+              {scheduleError && (
+                <p className="text-xs text-destructive mt-1 flex items-center gap-1">
+                  <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
+                  {scheduleError}
+                </p>
+              )}
+              {scheduleWarning && !scheduleError && (
+                <p className="text-xs text-amber-600 mt-1 flex items-center gap-1">
+                  <span className="inline-block w-1 h-1 rounded-full bg-amber-500" />
+                  {scheduleWarning}
+                </p>
+              )}
+              {!scheduleError && !scheduleWarning && (
+                <p className="text-xs text-muted-foreground mt-1">Defaults to next Mon/Wed/Fri at 9:00 AM. Posts only appear publicly once this time has passed and status is "scheduled".</p>
+              )}
             </div>
 
             <div className="border-t border-border pt-6 space-y-4">
