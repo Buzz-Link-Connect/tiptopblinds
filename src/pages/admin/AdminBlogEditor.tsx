@@ -11,6 +11,16 @@ import { toast } from "sonner";
 import { ArrowLeft, Upload, Eye, ExternalLink, Send } from "lucide-react";
 import { nextPublishSlot, slugify, estimateReadTime } from "@/lib/blogSchedule";
 import { DateTimePicker } from "@/components/ui/datetime-picker";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogAction,
+  AlertDialogCancel,
+} from "@/components/ui/alert-dialog";
 
 const STATUSES = ["scheduled", "draft", "archived"] as const;
 
@@ -42,6 +52,8 @@ export default function AdminBlogEditor() {
   const [previewAsPublic, setPreviewAsPublic] = useState(false);
   const [scheduleError, setScheduleError] = useState<string>("");
   const [scheduleWarning, setScheduleWarning] = useState<string>("");
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [pendingSaveOpts, setPendingSaveOpts] = useState<{ previewAfter?: boolean; silent?: boolean } | null>(null);
 
   useEffect(() => {
     document.title = isNew ? "New Post | Tip Top Blinds" : "Edit Post | Tip Top Blinds";
@@ -138,9 +150,21 @@ export default function AdminBlogEditor() {
     };
   };
 
-  const save = async (opts?: { previewAfter?: boolean; silent?: boolean }) => {
+  const save = (opts?: { previewAfter?: boolean; silent?: boolean }) => {
     if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return null; }
-    if (!validateSchedule()) { toast.error(scheduleError || "Invalid schedule time"); return null; }
+    const { error, warning } = getScheduleValidation();
+    setScheduleError(error || "");
+    setScheduleWarning(warning || "");
+    if (error) { toast.error(error); return null; }
+    if (warning) {
+      setPendingSaveOpts(opts || {});
+      setConfirmOpen(true);
+      return null;
+    }
+    return doSave(opts);
+  };
+
+  const doSave = async (opts?: { previewAfter?: boolean; silent?: boolean }) => {
     setSaving(true);
     const payload = buildPayload();
 
@@ -356,6 +380,24 @@ export default function AdminBlogEditor() {
           </div>
         </div>
       </section>
+
+      <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Confirm Short-Notice Schedule</AlertDialogTitle>
+            <AlertDialogDescription>
+              This post is scheduled for <strong>{new Date(publishAtLocal).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</strong>,
+              which is within the next 30 minutes. It may go live very soon. Are you sure you want to proceed?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setPendingSaveOpts(null)}>Go Back & Edit</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { setConfirmOpen(false); doSave(pendingSaveOpts || undefined); }}>
+              Yes, Save Anyway
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Layout>
   );
 }
