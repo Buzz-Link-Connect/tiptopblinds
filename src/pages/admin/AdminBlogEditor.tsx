@@ -1,0 +1,240 @@
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useParams, Link } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import Layout from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { toast } from "sonner";
+import { ArrowLeft, Upload, Eye } from "lucide-react";
+import { nextPublishSlot, slugify, estimateReadTime } from "@/lib/blogSchedule";
+
+const STATUSES = ["scheduled", "draft", "archived"] as const;
+
+export default function AdminBlogEditor() {
+  const { id } = useParams();
+  const isNew = !id || id === "new";
+  const nav = useNavigate();
+  const { user, isAdmin, loading: authLoading } = useAuth();
+
+  const [loading, setLoading] = useState(!isNew);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const [title, setTitle] = useState("");
+  const [slug, setSlug] = useState("");
+  const [excerpt, setExcerpt] = useState("");
+  const [category, setCategory] = useState("Roller Blinds");
+  const [tagsInput, setTagsInput] = useState("");
+  const [featuredImage, setFeaturedImage] = useState("");
+  const [contentHtml, setContentHtml] = useState("");
+  const [metaTitle, setMetaTitle] = useState("");
+  const [metaDescription, setMetaDescription] = useState("");
+  const [author, setAuthor] = useState("Tiptop Blinds Team");
+  const [readTime, setReadTime] = useState(5);
+  const [status, setStatus] = useState<typeof STATUSES[number]>("scheduled");
+  const [publishAtLocal, setPublishAtLocal] = useState(nextPublishSlot());
+  const [showPreview, setShowPreview] = useState(false);
+
+  useEffect(() => {
+    document.title = isNew ? "New Post | Tip Top Blinds" : "Edit Post | Tip Top Blinds";
+    if (!authLoading && !user) nav("/auth", { replace: true });
+  }, [user, authLoading, isNew, nav]);
+
+  useEffect(() => {
+    if (isNew || !isAdmin) return;
+    (async () => {
+      const { data, error } = await supabase.from("blog_posts").select("*").eq("id", id!).maybeSingle();
+      if (error || !data) {
+        toast.error(error?.message || "Not found");
+        nav("/admin/blog");
+        return;
+      }
+      setTitle(data.title);
+      setSlug(data.slug);
+      setExcerpt(data.excerpt || "");
+      setCategory(data.category || "");
+      setTagsInput((data.tags || []).join(", "));
+      setFeaturedImage(data.featured_image || "");
+      setContentHtml(data.content_html || "");
+      setMetaTitle(data.meta_title || "");
+      setMetaDescription(data.meta_description || "");
+      setAuthor(data.author || "Tiptop Blinds Team");
+      setReadTime(data.read_time || 5);
+      setStatus(data.status as any);
+      // Convert UTC publish_at to local datetime-local format
+      const d = new Date(data.publish_at);
+      const pad = (n: number) => String(n).padStart(2, "0");
+      setPublishAtLocal(
+        `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+      );
+      setLoading(false);
+    })();
+  }, [id, isNew, isAdmin, nav]);
+
+  // Auto-suggest slug from title for new posts
+  useEffect(() => {
+    if (isNew && title && !slug) setSlug(slugify(title));
+  }, [title, isNew, slug]);
+
+  const handleUpload = async (file: File) => {
+    setUploading(true);
+    const ext = file.name.split(".").pop() || "jpg";
+    const path = `${Date.now()}-${slugify(file.name.replace(/\.[^.]+$/, ""))}.${ext}`;
+    const { error } = await supabase.storage.from("blog-images").upload(path, file, {
+      cacheControl: "31536000", upsert: false,
+    });
+    setUploading(false);
+    if (error) { toast.error(error.message); return; }
+    const { data } = supabase.storage.from("blog-images").getPublicUrl(path);
+    setFeaturedImage(data.publicUrl);
+    toast.success("Image uploaded");
+  };
+
+  const save = async () => {
+    if (!title.trim() || !slug.trim()) { toast.error("Title and slug are required"); return; }
+    setSaving(true);
+    const tags = tagsInput.split(",").map((t) => t.trim()).filter(Boolean);
+    // datetime-local is interpreted as local time; convert to ISO (UTC)
+    const publish_at = new Date(publishAtLocal).toISOString();
+    const computedReadTime = readTime || estimateReadTime(contentHtml);
+
+    const payload = {
+      slug: slug.trim(),
+      title: title.trim(),
+      excerpt: excerpt.trim(),
+      category: category.trim() || "General",
+      tags,
+      featured_image: featuredImage,
+      content_html: contentHtml,
+      author,
+      meta_title: metaTitle || null,
+      meta_description: metaDescription || null,
+      read_time: computedReadTime,
+      status,
+      publish_at,
+    };
+
+    const { error } = isNew
+      ? await supabase.from("blog_posts").insert({ ...payload, created_by: user!.id })
+      : await supabase.from("blog_posts").update(payload).eq("id", id!);
+    setSaving(false);
+    if (error) { toast.error(error.message); return; }
+    toast.success(isNew ? "Post created" : "Post saved");
+    nav("/admin/blog");
+  };
+
+  if (authLoading || loading) return <Layout><div className="min-h-[60vh]" /></Layout>;
+  if (!isAdmin) return <Layout><div className="min-h-[60vh] flex items-center justify-center"><p>Not authorised.</p></div></Layout>;
+
+  return (
+    <Layout>
+      <section className="pt-28 pb-16 md:pt-36">
+        <div className="container mx-auto px-6 lg:px-8 max-w-4xl">
+          <Link to="/admin/blog" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-6">
+            <ArrowLeft className="w-4 h-4 mr-1" /> Back to all posts
+          </Link>
+          <h1 className="heading-display mb-8">{isNew ? "New Post" : "Edit Post"}</h1>
+
+          <div className="space-y-6">
+            <div>
+              <Label>Title *</Label>
+              <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <Label>URL slug *</Label>
+                <Input value={slug} onChange={(e) => setSlug(slugify(e.target.value))} />
+                <p className="text-xs text-muted-foreground mt-1">/blog/{slug || "your-slug"}</p>
+              </div>
+              <div>
+                <Label>Category</Label>
+                <Input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="e.g. Roller Blinds" />
+              </div>
+            </div>
+
+            <div>
+              <Label>Excerpt (1-2 sentences)</Label>
+              <Textarea value={excerpt} onChange={(e) => setExcerpt(e.target.value)} rows={2} />
+            </div>
+
+            <div>
+              <Label>Tags (comma separated)</Label>
+              <Input value={tagsInput} onChange={(e) => setTagsInput(e.target.value)} placeholder="motorised, melbourne, sheer" />
+            </div>
+
+            <div>
+              <Label>Featured image</Label>
+              <div className="flex gap-2 items-start">
+                <Input value={featuredImage} onChange={(e) => setFeaturedImage(e.target.value)} placeholder="https://..." className="flex-1" />
+                <Button type="button" variant="outline" disabled={uploading} onClick={() => fileRef.current?.click()}>
+                  <Upload className="w-4 h-4 mr-2" />{uploading ? "..." : "Upload"}
+                </Button>
+                <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && handleUpload(e.target.files[0])} />
+              </div>
+              {featuredImage && <img src={featuredImage} alt="preview" className="mt-3 rounded-sm border border-border max-h-48" />}
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between">
+                <Label>Body (paste HTML from SearchAtlas)</Label>
+                <Button type="button" variant="ghost" size="sm" onClick={() => setShowPreview((v) => !v)}>
+                  <Eye className="w-4 h-4 mr-1" />{showPreview ? "Edit" : "Preview"}
+                </Button>
+              </div>
+              {showPreview ? (
+                <article className="prose prose-lg max-w-none border border-border rounded-sm p-6 buzzlink-content" dangerouslySetInnerHTML={{ __html: contentHtml }} />
+              ) : (
+                <Textarea value={contentHtml} onChange={(e) => setContentHtml(e.target.value)} rows={18} className="font-mono text-xs" />
+              )}
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-4">
+              <div>
+                <Label>Author</Label>
+                <Input value={author} onChange={(e) => setAuthor(e.target.value)} />
+              </div>
+              <div>
+                <Label>Read time (min)</Label>
+                <Input type="number" min={1} value={readTime} onChange={(e) => setReadTime(parseInt(e.target.value) || 1)} />
+              </div>
+              <div>
+                <Label>Status</Label>
+                <select value={status} onChange={(e) => setStatus(e.target.value as any)} className="w-full h-10 border border-input rounded-md px-3 bg-background">
+                  {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <Label>Publish date & time (Melbourne local)</Label>
+              <Input type="datetime-local" value={publishAtLocal} onChange={(e) => setPublishAtLocal(e.target.value)} />
+              <p className="text-xs text-muted-foreground mt-1">Defaults to next Mon/Wed/Fri at 9:00 AM. Posts only appear publicly once this time has passed and status is "scheduled".</p>
+            </div>
+
+            <div className="border-t border-border pt-6 space-y-4">
+              <h3 className="font-medium">SEO (optional overrides)</h3>
+              <div>
+                <Label>Meta title</Label>
+                <Input value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} />
+              </div>
+              <div>
+                <Label>Meta description</Label>
+                <Textarea value={metaDescription} onChange={(e) => setMetaDescription(e.target.value)} rows={2} />
+              </div>
+            </div>
+
+            <div className="flex gap-3 pt-4">
+              <Button onClick={save} disabled={saving}>{saving ? "Saving…" : isNew ? "Create Post" : "Save Changes"}</Button>
+              <Button variant="outline" asChild><Link to="/admin/blog">Cancel</Link></Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}

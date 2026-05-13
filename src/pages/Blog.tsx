@@ -5,11 +5,14 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import LazyImage from "@/components/LazyImage";
-import { blogPosts } from "@/data/blogPosts";
+import { blogPosts as staticPosts } from "@/data/blogPosts";
+import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 
 const Blog = () => {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const { posts: dbPosts } = useDbBlogPosts();
+  const blogPosts = useMemo(() => mergePosts(staticPosts, dbPosts as any), [dbPosts]);
   const getAllCategories = () => [...new Set(blogPosts.map((p) => p.category))];
 
   useEffect(() => {

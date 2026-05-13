@@ -4,13 +4,18 @@ import { useEffect, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts } from "@/data/blogPosts";
+import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 
 const BlogPost = () => {
   const { slug } = useParams();
-  const allPosts = staticPosts;
-  const post = slug ? getBlogPostBySlug(slug) : undefined;
-  const isBuzzlink = false;
-  const recentPostsSafe = getRecentPosts(3).filter((p) => p.slug !== slug);
+  const { posts: dbPosts, loading: dbLoading } = useDbBlogPosts();
+  const allPosts = useMemo(() => mergePosts(staticPosts, dbPosts as any), [dbPosts]);
+  const dbMatch = slug ? (dbPosts.find((p) => p.slug === slug)) : undefined;
+  const post = dbMatch || (slug ? getBlogPostBySlug(slug) : undefined);
+  const isHtmlPost = !!dbMatch;
+  const recentPostsSafe = allPosts.filter((p) => p.slug !== slug).slice(0, 3).length
+    ? allPosts.filter((p) => p.slug !== slug).slice(0, 3)
+    : getRecentPosts(3).filter((p) => p.slug !== slug);
 
   useEffect(() => {
     if (!post) return;
@@ -131,6 +136,9 @@ const BlogPost = () => {
     };
   }, [post]);
 
+  if (!post && dbLoading) {
+    return <Layout><div className="min-h-[60vh]" /></Layout>;
+  }
   if (!post) {
     return <Navigate to="/blog" replace />;
   }
@@ -216,10 +224,10 @@ const BlogPost = () => {
 
             {/* Content */}
             <article className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-foreground prose-h2:heading-section prose-p:text-body prose-a:text-accent hover:prose-a:underline prose-img:rounded-sm prose-img:my-8">
-              {isBuzzlink ? (
+              {isHtmlPost ? (
                 <div
                   className="buzzlink-content"
-                  dangerouslySetInnerHTML={{ __html: post.content }}
+                  dangerouslySetInnerHTML={{ __html: (post as any).contentHtml || post.content }}
                 />
               ) : (
               <>
