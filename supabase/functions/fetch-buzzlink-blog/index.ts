@@ -38,6 +38,58 @@ const stripHtml = (html: string): string =>
     .replace(/\s+/g, " ")
     .trim();
 
+// Aggressively normalise the HTML coming from GHL/Buzzlink so the site's
+// design tokens (Metropolis font, prose styles, charcoal palette) take over
+// instead of the editor's inline Arial/justify/font-size/color overrides.
+const sanitizeHtml = (html: string): string => {
+  if (!html) return "";
+  let out = html;
+
+  // Drop GHL "Custom HTML/CSS/JAVASCRIPT" placeholder rows entirely.
+  out = out.replace(
+    /<table[\s\S]*?Custom HTML\/CSS\/JAVASCRIPT[\s\S]*?<\/table>/gi,
+    "",
+  );
+  out = out.replace(
+    /<tr[\s\S]*?Custom HTML\/CSS\/JAVASCRIPT[\s\S]*?<\/tr>/gi,
+    "",
+  );
+  out = out.replace(
+    /<p[^>]*>\s*Custom HTML\/CSS\/JAVASCRIPT\s*<\/p>/gi,
+    "",
+  );
+
+  // Strip <style>/<script> blocks.
+  out = out.replace(/<style[\s\S]*?<\/style>/gi, "");
+  out = out.replace(/<script[\s\S]*?<\/script>/gi, "");
+
+  // Remove inline style="..." attributes everywhere.
+  out = out.replace(/\s+style="[^"]*"/gi, "");
+  out = out.replace(/\s+style='[^']*'/gi, "");
+
+  // Remove font-related attributes that override the design system.
+  out = out.replace(/\s+(face|color|size|align|valign|width|height|bgcolor|cellpadding|cellspacing|border)="[^"]*"/gi, "");
+  out = out.replace(/\s+data-[a-z0-9-]+="[^"]*"/gi, "");
+  out = out.replace(/\s+class="[^"]*"/gi, "");
+
+  // Unwrap <font> and <span> tags (kept their styles, now meaningless).
+  out = out.replace(/<\/?font[^>]*>/gi, "");
+  out = out.replace(/<span[^>]*>/gi, "");
+  out = out.replace(/<\/span>/gi, "");
+
+  // Remove empty paragraphs and stray <br> stacks.
+  out = out.replace(/<p>\s*(?:<br\s*\/?>\s*)*<\/p>/gi, "");
+  out = out.replace(/(<br\s*\/?>\s*){3,}/gi, "<br><br>");
+
+  // Lists: GHL wraps each <li> body in a <p> which kills bullet rendering.
+  // Unwrap the inner <p> so list items show their bullets normally.
+  out = out.replace(/<li>\s*<p>/gi, "<li>");
+  out = out.replace(/<\/p>\s*<\/li>/gi, "</li>");
+
+  return out.trim();
+};
+
+
 const slugify = (s: string): string =>
   s
     .toLowerCase()
