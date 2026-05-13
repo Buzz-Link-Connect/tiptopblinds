@@ -124,16 +124,13 @@ serve(async (req) => {
     if (!apiKey) throw new Error("GHL_API_KEY is not configured");
     if (!locationId) throw new Error("GHL_LOCATION_ID is not configured");
 
-    // PROBE mode: try multiple GHL endpoint variants and return raw responses.
-    if (new URL(req.url).searchParams.get("probe") === "1") {
-      const blogId = new URL(req.url).searchParams.get("blogId") || "tbbYOLxuZyUQSYji1Ahs";
+    // PROBE2 mode: try fetching a single post by id to find its body field.
+    if (new URL(req.url).searchParams.get("probe") === "2") {
+      const postId = new URL(req.url).searchParams.get("postId") || "6a03c0fd2ea611b5a08409f1";
       const variants = [
-        `/blogs/posts?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0`,
-        `/blogs/posts/all?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0&status=PUBLISHED`,
-        `/blogs/posts/all?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0&status=published`,
-        `/blogs/posts?locationId=${locationId}&blogId=${blogId}&limit=50&offset=0&status=PUBLISHED`,
-        `/blogs/${blogId}/posts?locationId=${locationId}&limit=50&offset=0`,
-        `/blogs/site/${blogId}/posts?locationId=${locationId}&limit=50&offset=0`,
+        `/blogs/posts/${postId}?locationId=${locationId}`,
+        `/blogs/post/${postId}?locationId=${locationId}`,
+        `/blogs/posts/${postId}`,
       ];
       const results: any[] = [];
       for (const v of variants) {
