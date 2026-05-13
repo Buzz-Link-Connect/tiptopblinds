@@ -142,7 +142,7 @@ serve(async (req) => {
             headers: { Authorization: `Bearer ${apiKey}`, Version: GHL_VERSION, Accept: "application/json" },
           });
           const text = await r.text();
-          results.push({ path: v, status: r.status, body: text.slice(0, 500) });
+          results.push({ path: v, status: r.status, body: text });
         } catch (e) {
           results.push({ path: v, error: String(e) });
         }
