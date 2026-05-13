@@ -53,7 +53,7 @@ const Blog = () => {
         post.content.toLowerCase().includes(query);
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, blogPosts]);
 
   return (
     <Layout>
