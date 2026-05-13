@@ -101,6 +101,7 @@ export function DateTimePicker({ value, onChange, className, minDate }: DateTime
             selected={date}
             onSelect={setDatePart}
             initialFocus
+            disabled={minDate ? { before: minDate } : undefined}
             className={cn("p-3 pointer-events-auto")}
           />
           <div className="border-t border-border p-3 flex items-center gap-3">
