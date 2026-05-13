@@ -84,6 +84,25 @@ export default function AdminBlogEditor() {
     if (isNew && title && !slug) setSlug(slugify(title));
   }, [title, isNew, slug]);
 
+  // Schedule validation helpers
+  const THIRTY_MINUTES = 30 * 60 * 1000;
+  const getScheduleValidation = () => {
+    const d = new Date(publishAtLocal);
+    if (isNaN(d.getTime())) return { error: "Invalid date selected." };
+    const now = new Date();
+    if (d < now) return { error: "Cannot schedule a post in the past. Please choose a future date and time." };
+    const diff = d.getTime() - now.getTime();
+    if (diff <= THIRTY_MINUTES) return { warning: "This post is scheduled within the next 30 minutes. It may go live very soon." };
+    return {};
+  };
+
+  const validateSchedule = (): boolean => {
+    const { error, warning } = getScheduleValidation();
+    setScheduleError(error || "");
+    setScheduleWarning(warning || "");
+    return !error;
+  };
+
   const handleUpload = async (file: File) => {
     setUploading(true);
     const ext = file.name.split(".").pop() || "jpg";
