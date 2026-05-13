@@ -136,6 +136,9 @@ const BlogPost = () => {
     };
   }, [post]);
 
+  if (!post && dbLoading) {
+    return <Layout><div className="min-h-[60vh]" /></Layout>;
+  }
   if (!post) {
     return <Navigate to="/blog" replace />;
   }
@@ -221,10 +224,10 @@ const BlogPost = () => {
 
             {/* Content */}
             <article className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-foreground prose-h2:heading-section prose-p:text-body prose-a:text-accent hover:prose-a:underline prose-img:rounded-sm prose-img:my-8">
-              {isBuzzlink ? (
+              {isHtmlPost ? (
                 <div
                   className="buzzlink-content"
-                  dangerouslySetInnerHTML={{ __html: post.content }}
+                  dangerouslySetInnerHTML={{ __html: (post as any).contentHtml || post.content }}
                 />
               ) : (
               <>
