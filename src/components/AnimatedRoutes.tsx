@@ -39,6 +39,9 @@ const SuburbProductPage = lazy(() => import("@/pages/SuburbProductPage"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const BlogRedirect = lazy(() => import("@/pages/BlogRedirect"));
+const Auth = lazy(() => import("@/pages/Auth"));
+const AdminBlog = lazy(() => import("@/pages/admin/AdminBlog"));
+const AdminBlogEditor = lazy(() => import("@/pages/admin/AdminBlogEditor"));
 const LegacyRedirect = lazy(() => import("@/components/LegacyRedirect"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Showroom = lazy(() => import("@/pages/Showroom"));
@@ -128,6 +131,10 @@ const AnimatedRoutes = () => {
           <Route path="/thank-you/brochure" element={<LazyPage><BrochureThankYouPage /></LazyPage>} />
           <Route path="/blog" element={<LazyPage><Blog /></LazyPage>} />
           <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
+          <Route path="/auth" element={<LazyPage><Auth /></LazyPage>} />
+          <Route path="/admin/blog" element={<LazyPage><AdminBlog /></LazyPage>} />
+          <Route path="/admin/blog/new" element={<LazyPage><AdminBlogEditor /></LazyPage>} />
+          <Route path="/admin/blog/:id" element={<LazyPage><AdminBlogEditor /></LazyPage>} />
 
           {/* Redirects for legacy WordPress product URLs (preserve SEO + fix soft-404s) */}
           <Route path="/zipscreen-blinds-melbourne" element={<LazyPage><LegacyRedirect to="/products/outdoor/zipscreens" /></LazyPage>} />
