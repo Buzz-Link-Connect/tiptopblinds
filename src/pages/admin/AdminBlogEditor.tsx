@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { ArrowLeft, Upload, Eye, ExternalLink, Send } from "lucide-react";
 import { nextPublishSlot, slugify, estimateReadTime } from "@/lib/blogSchedule";
+import { DateTimePicker } from "@/components/ui/datetime-picker";
 
 const STATUSES = ["scheduled", "draft", "archived"] as const;
 
@@ -264,7 +265,7 @@ export default function AdminBlogEditor() {
 
             <div>
               <Label>Publish date & time (Melbourne local)</Label>
-              <Input type="datetime-local" value={publishAtLocal} onChange={(e) => setPublishAtLocal(e.target.value)} />
+              <DateTimePicker value={publishAtLocal} onChange={setPublishAtLocal} />
               <p className="text-xs text-muted-foreground mt-1">Defaults to next Mon/Wed/Fri at 9:00 AM. Posts only appear publicly once this time has passed and status is "scheduled".</p>
             </div>
 
