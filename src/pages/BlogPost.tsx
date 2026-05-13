@@ -144,6 +144,31 @@ const BlogPost = () => {
   if (!post && dbLoading) {
     return <Layout><div className="min-h-[60vh]" /></Layout>;
   }
+  if (blockedFromPublic) {
+    return (
+      <Layout>
+        <section className="pt-32 pb-20 md:pt-40 min-h-[60vh]">
+          <div className="container mx-auto px-6 lg:px-8 max-w-2xl text-center">
+            <EyeOff className="w-12 h-12 mx-auto mb-6 text-muted-foreground" />
+            <span className="label-uppercase block mb-4">Public Preview</span>
+            <h1 className="heading-section text-foreground mb-4">Hidden from the public</h1>
+            <p className="text-body mb-8">
+              This post would not be visible to visitors right now. Status is <strong>{dbMatch?.status}</strong>
+              {dbMatch?.status === "scheduled" && new Date(dbMatch.publishAtRaw) > new Date() && (
+                <> and is scheduled to go live on{" "}
+                  <strong>{new Date(dbMatch.publishAtRaw).toLocaleString("en-AU", { dateStyle: "long", timeStyle: "short" })}</strong>
+                </>
+              )}.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Button asChild variant="outline"><Link to={`/blog/${slug}`}>View as admin</Link></Button>
+              <Button asChild><Link to="/admin/blog">Back to admin</Link></Button>
+            </div>
+          </div>
+        </section>
+      </Layout>
+    );
+  }
   if (!post) {
     return <Navigate to="/blog" replace />;
   }
