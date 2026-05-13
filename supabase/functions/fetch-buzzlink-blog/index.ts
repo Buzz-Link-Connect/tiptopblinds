@@ -96,19 +96,25 @@ const normalizePost = (p: any): NormalizedPost => {
     tags[0] ||
     "Insights";
 
+  // GHL list API doesn't return the post body — fall back to description so the
+  // article page still renders meaningful content instead of a blank page.
+  const fallbackBody = !html && p.description
+    ? `<p>${String(p.description)}</p>`
+    : html;
+
   return {
     slug,
-    title,
+    title: title.trim(),
     excerpt,
-    content: html,
+    content: fallbackBody,
     author: p.author || "Tiptop Blinds Team",
     publishedAt,
     updatedAt,
     category: typeof category === "string" ? category : "Insights",
     tags,
     image,
-    readTime: estimateReadTime(plain),
-    metaTitle: p.seoTitle || `${title} | Tip Top Blinds`,
+    readTime: estimateReadTime(plain || excerpt),
+    metaTitle: p.seoTitle || `${title.trim()} | Tip Top Blinds`,
     metaDescription: p.seoDescription || excerpt,
     source: "buzzlink",
   };
