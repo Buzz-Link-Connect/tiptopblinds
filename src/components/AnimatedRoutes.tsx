@@ -62,6 +62,7 @@ const CallbackThankYouPage = lazy(() => import("@/pages/CallbackThankYouPage"));
 const MotorisedBlindsThankYouPage = lazy(() => import("@/pages/MotorisedBlindsThankYouPage"));
 const ZipscreenThankYouPage = lazy(() => import("@/pages/ZipscreenThankYouPage"));
 const BrochureThankYouPage = lazy(() => import("@/pages/BrochureThankYouPage"));
+const ConsultationThankYouPage = lazy(() => import("@/pages/ConsultationThankYouPage"));
 
 const LazyPage = ({ children }: { children: React.ReactNode }) => (
   <PageTransition>
