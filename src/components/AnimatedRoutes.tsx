@@ -62,6 +62,7 @@ const CallbackThankYouPage = lazy(() => import("@/pages/CallbackThankYouPage"));
 const MotorisedBlindsThankYouPage = lazy(() => import("@/pages/MotorisedBlindsThankYouPage"));
 const ZipscreenThankYouPage = lazy(() => import("@/pages/ZipscreenThankYouPage"));
 const BrochureThankYouPage = lazy(() => import("@/pages/BrochureThankYouPage"));
+const ConsultationThankYouPage = lazy(() => import("@/pages/ConsultationThankYouPage"));
 
 const LazyPage = ({ children }: { children: React.ReactNode }) => (
   <PageTransition>
@@ -130,6 +131,7 @@ const AnimatedRoutes = () => {
           <Route path="/thank-you/motorised-blinds-offer" element={<LazyPage><MotorisedBlindsThankYouPage /></LazyPage>} />
           <Route path="/thank-you/zipscreen-offer" element={<LazyPage><ZipscreenThankYouPage /></LazyPage>} />
           <Route path="/thank-you/brochure" element={<LazyPage><BrochureThankYouPage /></LazyPage>} />
+          <Route path="/thank-you/consultation" element={<LazyPage><ConsultationThankYouPage /></LazyPage>} />
           <Route path="/blog" element={<LazyPage><Blog /></LazyPage>} />
           <Route path="/blog/:slug" element={<LazyPage><BlogPost /></LazyPage>} />
           <Route path="/auth" element={<LazyPage><Auth /></LazyPage>} />
