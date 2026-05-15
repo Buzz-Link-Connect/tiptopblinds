@@ -172,6 +172,7 @@ Tiptop Blinds is a Melbourne family business with 65+ years of experience and a 
       }
     ],
   },
+  {
     slug: "top-materials-for-roller-blinds-that-last-through-daily-wear",
     title: "Top Materials for Roller Blinds That Last Through Daily Wear",
     excerpt: "Discover the most durable roller blind fabrics engineered to resist abrasion, UV degradation, and moisture damage for longer service life in busy spaces.",
