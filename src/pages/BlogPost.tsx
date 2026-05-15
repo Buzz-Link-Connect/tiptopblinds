@@ -18,9 +18,11 @@ const BlogPost = () => {
   const blockedFromPublic = asPublic && dbMatch && !publiclyVisible;
   const post = blockedFromPublic ? undefined : (dbMatch || (slug ? getBlogPostBySlug(slug) : undefined));
   const isHtmlPost = !!dbMatch && !blockedFromPublic;
-  const recentPostsSafe = allPosts.filter((p) => p.slug !== slug).slice(0, 3).length
-    ? allPosts.filter((p) => p.slug !== slug).slice(0, 3)
-    : getRecentPosts(3).filter((p) => p.slug !== slug);
+  const relatedPosts = useMemo(() => {
+    const candidates = allPosts.filter((p) => p.slug !== slug);
+    if (candidates.length === 0) return [];
+    return getRelatedPosts(slug || '', allPosts, 3);
+  }, [allPosts, slug]);
 
   useEffect(() => {
     if (!post) return;
