@@ -7,6 +7,7 @@ import VideoPlaceholder from "@/components/VideoPlaceholder";
 import LazyImage from "@/components/LazyImage";
 import type { ResponsivePicture } from "@/components/ResponsiveImage";
 import { getProductBySlug } from "@/data/products";
+import { applySeoMeta } from "@/lib/seoMeta";
 
 
 // Product gallery images
