@@ -7,6 +7,7 @@ import VideoPlaceholder from "@/components/VideoPlaceholder";
 import { getProductBySlug, getSubProductBySlug } from "@/data/products";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
+import { applySeoMeta } from "@/lib/seoMeta";
 
 // Product images for detail pages
 import rollerBlindsImg from "@/assets/products/roller-blinds.jpg?responsive";
