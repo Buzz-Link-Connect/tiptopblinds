@@ -477,17 +477,17 @@ const BlogPost = () => {
       </section>
 
       {/* Related Posts */}
-      {recentPostsSafe.length > 0 && (
+      {relatedPosts.length > 0 && (
         <section className="section-padding bg-secondary">
           <div className="container mx-auto px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="heading-section text-foreground mb-4">
-                More Articles
+                You may also like
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {recentPostsSafe.slice(0, 3).map((relatedPost) => (
+              {relatedPosts.map((relatedPost) => (
                 <Link 
                   key={relatedPost.slug}
                   to={`/blog/${relatedPost.slug}`}
