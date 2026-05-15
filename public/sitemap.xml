@@ -79,6 +79,9 @@
   <url><loc>https://tiptopblinds.com.au/products/blinds/honeycomb-blinds</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tiptopblinds.com.au/products/blinds/panel-glide-blinds</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tiptopblinds.com.au/products/blinds/skylight-blinds</loc><lastmod>2026-04-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://tiptopblinds.com.au/products/blinds/blockout-blinds</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/products/blinds/sheer-roller-blinds</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/products/blinds/double-roller-blinds</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 
   <!-- Product Details - Curtains -->
   <url><loc>https://tiptopblinds.com.au/products/curtains/sheer-curtains</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -87,6 +90,8 @@
   <url><loc>https://tiptopblinds.com.au/products/curtains/pinch-pleat-curtains</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tiptopblinds.com.au/products/curtains/eyelet-curtains</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tiptopblinds.com.au/products/curtains/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/products/curtains/roman-blinds</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/products/curtains/double-curtains</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 
   <!-- Product Details - Shutters -->
   <url><loc>https://tiptopblinds.com.au/products/shutters/basswood-shutters</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
