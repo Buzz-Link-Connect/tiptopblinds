@@ -6,6 +6,32 @@ import { Button } from "@/components/ui/button";
 import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts, getRelatedPosts } from "@/data/blogPosts";
 import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 
+// Map blog tags/categories to the most relevant product category page
+const PRODUCT_LINK_MAP: { match: RegExp; path: string; label: string }[] = [
+  { match: /zip\s?screen|alfresco/i, path: "/products/outdoor/zipscreens", label: "Zip Screens" },
+  { match: /folding arm|retractable awning/i, path: "/products/awnings/folding-arm-awnings", label: "Folding Arm Awnings" },
+  { match: /external venetian/i, path: "/products/outdoor/external-venetians", label: "External Venetians" },
+  { match: /retractable roof|external roof/i, path: "/products/outdoor/external-roof-systems", label: "External Roof Systems" },
+  { match: /awning|outdoor/i, path: "/products/awnings", label: "Awnings" },
+  { match: /skylight/i, path: "/products/blinds/skylight-blinds", label: "Skylight Blinds" },
+  { match: /shutter|plantation/i, path: "/products/shutters", label: "Plantation Shutters" },
+  { match: /sheer curtain/i, path: "/products/curtains/sheer-curtains", label: "Sheer Curtains" },
+  { match: /double curtain|thermal curtain/i, path: "/products/curtains/double-curtains", label: "Double Curtains" },
+  { match: /roman blind/i, path: "/products/curtains/roman-blinds", label: "Roman Blinds" },
+  { match: /sheer roller|sheer blind/i, path: "/products/blinds/sheer-roller-blinds", label: "Sheer Roller Blinds" },
+  { match: /double roller/i, path: "/products/blinds/double-roller-blinds", label: "Double Roller Blinds" },
+  { match: /blockout|blackout/i, path: "/products/blinds/blockout-blinds", label: "Blockout Blinds" },
+  { match: /motoris|smart home|automation|alexa|google home/i, path: "/products/motorisation/motorised-roller-blinds", label: "Motorised Blinds" },
+  { match: /roller blind/i, path: "/products/blinds/roller-blinds", label: "Roller Blinds" },
+  { match: /curtain/i, path: "/products/curtains/sheer-curtains", label: "Curtains" },
+  { match: /blind/i, path: "/products/blinds/roller-blinds", label: "Blinds" },
+];
+
+function getProductLinkForPost(post: { tags?: string[]; category?: string; title?: string }) {
+  const haystack = [post.title, post.category, ...(post.tags || [])].filter(Boolean).join(" ");
+  return PRODUCT_LINK_MAP.find((entry) => entry.match.test(haystack)) || null;
+}
+
 const BlogPost = () => {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
@@ -487,31 +513,49 @@ const BlogPost = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {relatedPosts.map((relatedPost) => (
-                <Link 
-                  key={relatedPost.slug}
-                  to={`/blog/${relatedPost.slug}`}
-                  className="group bg-background rounded-sm overflow-hidden"
-                >
-                  <div className="aspect-video bg-muted overflow-hidden">
-                    <img 
-                      src={relatedPost.image} 
-                      alt={relatedPost.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <span className="label-uppercase text-accent text-xs">{relatedPost.category}</span>
-                    <h3 className="font-serif text-lg font-medium text-foreground mt-2 mb-3 group-hover:text-accent transition-colors">
-                      {relatedPost.title}
-                    </h3>
-                    <span className="text-accent text-sm flex items-center">
-                      Read More
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </div>
-                </Link>
-              ))}
+              {relatedPosts.map((relatedPost) => {
+                const product = getProductLinkForPost(relatedPost);
+                return (
+                  <article
+                    key={relatedPost.slug}
+                    className="group bg-background rounded-sm overflow-hidden flex flex-col"
+                  >
+                    <Link to={`/blog/${relatedPost.slug}`} className="block aspect-video bg-muted overflow-hidden">
+                      <img
+                        src={relatedPost.image}
+                        alt={relatedPost.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </Link>
+                    <div className="p-6 flex flex-col flex-1">
+                      <span className="label-uppercase text-accent text-xs">{relatedPost.category}</span>
+                      <Link to={`/blog/${relatedPost.slug}`}>
+                        <h3 className="font-serif text-lg font-medium text-foreground mt-2 mb-3 hover:text-accent transition-colors">
+                          {relatedPost.title}
+                        </h3>
+                      </Link>
+                      <div className="mt-auto pt-2 flex flex-col gap-2 border-t border-border/60">
+                        <Link
+                          to={`/blog/${relatedPost.slug}`}
+                          className="text-accent text-sm flex items-center hover:translate-x-0.5 transition-transform"
+                        >
+                          Read article
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Link>
+                        {product && (
+                          <Link
+                            to={product.path}
+                            className="text-foreground/80 hover:text-accent text-sm flex items-center transition-colors"
+                          >
+                            Explore {product.label}
+                            <ArrowRight className="w-4 h-4 ml-2" />
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
