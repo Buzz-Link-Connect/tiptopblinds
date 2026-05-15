@@ -59,6 +59,15 @@ const BlogPost = () => {
     }
     ogImage.setAttribute('content', ogImageAbs);
 
+    // og:type
+    let ogType = document.querySelector('meta[property="og:type"]');
+    if (!ogType) {
+      ogType = document.createElement('meta');
+      ogType.setAttribute('property', 'og:type');
+      document.head.appendChild(ogType);
+    }
+    ogType.setAttribute('content', 'article');
+
     // Canonical link
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
