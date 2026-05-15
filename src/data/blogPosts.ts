@@ -57,6 +57,122 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "how-to-choose-window-treatments",
+    title: "How to Choose Window Treatments: A Melbourne Homeowner's Guide",
+    excerpt: "A premium, room-by-room guide to choosing the right blinds, curtains, shutters or awnings for your Melbourne home — light, privacy, insulation and style explained simply.",
+    metaTitle: "How to Choose Window Treatments | Melbourne Guide | Tiptop Blinds",
+    metaDescription: "A simple Melbourne guide to choosing the right window treatments — blinds, curtains, shutters or awnings — by room, light, privacy and budget. Free measure & quote.",
+    content: `
+Choosing window treatments comes down to four things: how much light you want, how much privacy you need, how well the window should insulate, and the style you love. Get those right and the room feels finished. Get them wrong and you'll notice every single day.
+
+This guide walks you through how our team at Tiptop Blinds helps Melbourne homeowners make the call — without the jargon.
+
+## Start With the Job the Window Has to Do
+
+Before you look at fabrics or finishes, ask one question: **what does this window need to do for the room?**
+
+- **Bedrooms** — block light for better sleep, keep the room private at night.
+- **Living and dining** — soften daylight, frame the view, look beautiful in photos.
+- **Kitchens and bathrooms** — handle moisture, wipe clean, give privacy without killing the light.
+- **Home offices** — cut glare on screens without making the room feel like a cave.
+- **Alfresco and outdoor areas** — block sun, wind and Melbourne's afternoon heat.
+
+If a window has more than one job — say, a bedroom that's also a daytime reading nook — that's where **layering** comes in. We'll cover that below.
+
+## The Five Questions We Ask Every Client
+
+When you book a free in-home measure and quote, our consultant works through these five questions with you. You can answer them yourself right now to narrow your shortlist.
+
+1. **How much light do you want, and when?** Full blockout, soft filtered light, or both at different times of day?
+2. **How private does the room need to be?** Street-facing? Overlooked by neighbours? Ground floor?
+3. **Is the window cold in winter or hot in summer?** Energy performance changes the answer.
+4. **What's the room's style?** Minimalist architectural, classic Hamptons, warm contemporary?
+5. **What's your honest budget?** Quality window furnishings are an investment — we'll show you where to spend and where to save.
+
+## Match the Product to the Room
+
+Here's how the most popular options actually perform — written plainly, not in product brochure language.
+
+### Roller Blinds
+The hardest-working, best-value choice for most homes. Choose **blockout** for bedrooms, **sunscreen** for living areas where you want to keep the view, or **double rollers** to get both on one window. Clean lines suit modern architectural homes.
+
+### Sheer Curtains
+The fastest way to make a room feel premium. Sheers soften light beautifully and add height to a space. Pair them with blockout curtains or rollers behind for full light control at night. Best in lounges, master bedrooms and dining rooms with high ceilings.
+
+### Plantation Shutters
+The most timeless choice — and the only window treatment that genuinely adds value when you sell. Excellent for bathrooms, kids' rooms and street-facing windows because they give privacy and light at the same time. Premium investment, lifetime payoff.
+
+### Folding Arm Awnings & Zipscreens
+For alfresco areas, north and west-facing windows, and pergolas. The right outdoor system can drop a room's summer temperature by several degrees. Zipscreens also turn an open alfresco into a usable second living room nine months of the year.
+
+### Motorised Options
+Worth it for hard-to-reach windows (skylights, stairwell voids, two-storey voids), heavy curtains, and anyone who wants their home to feel a little more effortless. Battery, hardwired and smart-home compatible options are all available.
+
+## The Layering Trick That Always Works
+
+The single best move for a premium look in a Melbourne home: **layer two treatments on the same window.**
+
+Common combinations:
+
+- **Sheer curtains + blockout roller blinds** — soft daylight + total blockout at night. The most-requested pairing in our showroom.
+- **Plantation shutters + sheer curtains** — privacy + softness. Hamptons and classic interiors.
+- **Sunscreen rollers + blockout curtains** — keep the view by day, full darkness at night. Great for master bedrooms with a view.
+
+Layering looks expensive but doesn't have to be — getting the proportions right is where a consultant earns their keep.
+
+## Three Mistakes to Avoid
+
+1. **Buying online without a proper measure.** A 10mm error on a recess-fit blind means it doesn't fit. Free measures exist for a reason.
+2. **Choosing fabric on a screen.** Colours look completely different in your actual light. Always handle the sample at home.
+3. **Ignoring the warranty.** Quality blinds and curtains should come with a real warranty backed by a real manufacturer. Ours are made locally and backed for years, not months.
+
+## How to Get a Quote (And What It Costs)
+
+A free in-home measure and quote with Tiptop Blinds takes about 45 minutes per room. Our consultant brings real fabric samples, measures every window properly, and emails you a fixed quote — no pressure, no upselling.
+
+Three ways to start:
+
+- **Visit our Clayton showroom** to see every product working in real light.
+- **Book a free in-home measure and quote** — our consultant comes to you.
+- **Send us your house plans** if you're building or renovating, and we'll quote from there.
+
+---
+
+Tiptop Blinds is a Melbourne family business with 65+ years of experience and a 4.3 Google rating across 1,500+ happy customers. Factory-direct prices, lifetime backing, and an honest opinion when you ask for one.
+
+**Ready to choose the right window treatments for your home? [Book your free in-home measure and quote](/contact) — or [visit our Clayton showroom](/showroom) to see every option in person.**
+    `,
+    author: "The Tiptop Blinds Team",
+    publishedAt: "2026-05-15",
+    updatedAt: "2026-05-15",
+    category: "Buying Guides",
+    tags: ["window treatments", "buying guide", "blinds", "curtains", "shutters", "melbourne"],
+    image: imgRollerSheerBedroom,
+    readTime: 8,
+    faqs: [
+      {
+        question: "How do I choose the right window treatments for my home?",
+        answer: "Start with what each room needs: light control, privacy, insulation and style. Bedrooms usually need blockout, living rooms benefit from sheer curtains or sunscreen rollers, and bathrooms suit shutters. Layering two treatments — like sheers with blockout rollers — gives the most flexibility and a premium look."
+      },
+      {
+        question: "What's the most popular window treatment combination in Melbourne homes?",
+        answer: "Sheer curtains paired with blockout roller blinds is the most-requested combination. You get soft, beautiful daylight through the sheers, and full darkness and privacy at night from the rollers behind them."
+      },
+      {
+        question: "Are plantation shutters worth the investment?",
+        answer: "Yes — plantation shutters are the only window treatment that genuinely adds value when you sell your home. They're a one-time investment that lasts decades, gives privacy and light at the same time, and suits bathrooms, kids' rooms and street-facing windows particularly well."
+      },
+      {
+        question: "How much do quality window treatments cost in Melbourne?",
+        answer: "Pricing varies by product, fabric and window size. Tiptop Blinds offers factory-direct pricing and a free in-home measure and quote so you get a fixed price with no surprises. Book a consultation to get an accurate quote for your specific windows."
+      },
+      {
+        question: "Do I need a free measure and quote, or can I order online?",
+        answer: "A professional measure is essential. Even a 10mm error on a recess-fit blind means it won't fit properly. A free in-home measure and quote also lets you see real fabric samples in your actual light, which looks completely different to a screen."
+      }
+    ],
+  },
+  {
     slug: "top-materials-for-roller-blinds-that-last-through-daily-wear",
     title: "Top Materials for Roller Blinds That Last Through Daily Wear",
     excerpt: "Discover the most durable roller blind fabrics engineered to resist abrasion, UV degradation, and moisture damage for longer service life in busy spaces.",
