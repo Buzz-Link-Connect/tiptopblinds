@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import Layout from "@/components/layout/Layout";
@@ -34,6 +35,59 @@ const ProductCategory = () => {
 
   const galleryImages = productGalleryImages[category || ""] || [];
   const isAwningsPage = category === "awnings";
+
+  const canonicalUrl = `https://tiptopblinds.com.au/products/${category}`;
+
+  useEffect(() => {
+    const collectionLd = {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: `${product.name} | Tiptop Blinds`,
+      description: product.description,
+      url: canonicalUrl,
+      isPartOf: {
+        "@type": "WebSite",
+        name: "Tiptop Blinds",
+        url: "https://tiptopblinds.com.au/",
+      },
+      about: {
+        "@type": "Organization",
+        name: "Tiptop Blinds",
+        url: "https://tiptopblinds.com.au/",
+      },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: product.subProducts.map((sp, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: sp.name,
+          url: `https://tiptopblinds.com.au/products/${product.slug}/${sp.slug}`,
+        })),
+      },
+    };
+    const breadcrumbLd = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au/" },
+        { "@type": "ListItem", position: 2, name: "Products", item: "https://tiptopblinds.com.au/products" },
+        { "@type": "ListItem", position: 3, name: product.name, item: canonicalUrl },
+      ],
+    };
+    const scripts: HTMLScriptElement[] = [];
+    [
+      { id: "product-category-collection-jsonld", data: collectionLd },
+      { id: "product-category-breadcrumb-jsonld", data: breadcrumbLd },
+    ].forEach(({ id, data }) => {
+      const s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.id = id;
+      s.textContent = JSON.stringify(data);
+      document.head.appendChild(s);
+      scripts.push(s);
+    });
+    return () => { scripts.forEach((s) => s.remove()); };
+  }, [product, canonicalUrl]);
 
   return (
     <Layout>

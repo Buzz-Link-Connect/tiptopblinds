@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowRight, Check, ArrowLeft, Star } from "lucide-react";
 import Layout from "@/components/layout/Layout";
@@ -63,6 +64,60 @@ const ProductDetail = () => {
   const productImageSrc =
     typeof productImage === "string" ? productImage : productImage.img.src;
   const testimonials = getFeaturedTestimonials(category);
+
+  const canonicalUrl = `https://tiptopblinds.com.au/products/${category}/${productSlug}`;
+  const absoluteImage = productImageSrc.startsWith("http")
+    ? productImageSrc
+    : `https://tiptopblinds.com.au${productImageSrc}`;
+
+  useEffect(() => {
+    const productLd = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: subProduct.name,
+      description: subProduct.description,
+      image: absoluteImage,
+      brand: { "@type": "Brand", name: "Tiptop Blinds" },
+      category: categoryData.name,
+      url: canonicalUrl,
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "AUD",
+        availability: "https://schema.org/InStock",
+        url: canonicalUrl,
+        seller: { "@type": "Organization", name: "Tiptop Blinds" },
+      },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "4.3",
+        reviewCount: "1500",
+        bestRating: "5",
+      },
+    };
+    const breadcrumbLd = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au/" },
+        { "@type": "ListItem", position: 2, name: "Products", item: "https://tiptopblinds.com.au/products" },
+        { "@type": "ListItem", position: 3, name: categoryData.name, item: `https://tiptopblinds.com.au/products/${category}` },
+        { "@type": "ListItem", position: 4, name: subProduct.name, item: canonicalUrl },
+      ],
+    };
+    const scripts: HTMLScriptElement[] = [];
+    [
+      { id: "product-detail-product-jsonld", data: productLd },
+      { id: "product-detail-breadcrumb-jsonld", data: breadcrumbLd },
+    ].forEach(({ id, data }) => {
+      const s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.id = id;
+      s.textContent = JSON.stringify(data);
+      document.head.appendChild(s);
+      scripts.push(s);
+    });
+    return () => { scripts.forEach((s) => s.remove()); };
+  }, [subProduct.name, subProduct.description, categoryData.name, category, productSlug, absoluteImage, canonicalUrl]);
 
   return (
     <Layout>
