@@ -73,17 +73,15 @@ const ProductDetail = () => {
 
   useEffect(() => {
     const ogDescription = `${subProduct.description.slice(0, 155)}`;
-    import("@/lib/seoMeta").then(({ applySeoMeta }) => {
-      applySeoMeta({
-        title: `${subProduct.name} | ${categoryData.name} | Tiptop Blinds`,
-        description: ogDescription,
-        canonicalUrl,
-        ogTitle: `${subProduct.name} — Tiptop Blinds`,
-        ogDescription,
-        ogUrl: canonicalUrl,
-        ogType: "product",
-        ogImage: absoluteImage,
-      });
+    const cleanupSeo = applySeoMeta({
+      title: `${subProduct.name} | ${categoryData.name} | Tiptop Blinds`,
+      description: ogDescription,
+      canonicalUrl,
+      ogTitle: `${subProduct.name} — Tiptop Blinds`,
+      ogDescription,
+      ogUrl: canonicalUrl,
+      ogType: "product",
+      ogImage: absoluteImage,
     });
 
     const productLd = {
