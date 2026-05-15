@@ -37,8 +37,26 @@ const ProductCategory = () => {
   const isAwningsPage = category === "awnings";
 
   const canonicalUrl = `https://tiptopblinds.com.au/products/${category}`;
+  const heroImageSrc = typeof product.image === "string" ? product.image : (product.image as any)?.img?.src ?? "";
+  const absoluteImage = heroImageSrc.startsWith("http")
+    ? heroImageSrc
+    : heroImageSrc ? `https://tiptopblinds.com.au${heroImageSrc}` : undefined;
 
   useEffect(() => {
+    const desc = product.description.slice(0, 155);
+    import("@/lib/seoMeta").then(({ applySeoMeta }) => {
+      applySeoMeta({
+        title: `${product.name} | Tiptop Blinds`,
+        description: desc,
+        canonicalUrl,
+        ogTitle: `${product.name} — Tiptop Blinds`,
+        ogDescription: desc,
+        ogUrl: canonicalUrl,
+        ogType: "website",
+        ogImage: absoluteImage,
+      });
+    });
+
     const collectionLd = {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -87,7 +105,7 @@ const ProductCategory = () => {
       scripts.push(s);
     });
     return () => { scripts.forEach((s) => s.remove()); };
-  }, [product, canonicalUrl]);
+  }, [product, canonicalUrl, absoluteImage]);
 
   return (
     <Layout>
