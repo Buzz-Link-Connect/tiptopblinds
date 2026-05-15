@@ -487,31 +487,49 @@ const BlogPost = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {relatedPosts.map((relatedPost) => (
-                <Link 
-                  key={relatedPost.slug}
-                  to={`/blog/${relatedPost.slug}`}
-                  className="group bg-background rounded-sm overflow-hidden"
-                >
-                  <div className="aspect-video bg-muted overflow-hidden">
-                    <img 
-                      src={relatedPost.image} 
-                      alt={relatedPost.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <span className="label-uppercase text-accent text-xs">{relatedPost.category}</span>
-                    <h3 className="font-serif text-lg font-medium text-foreground mt-2 mb-3 group-hover:text-accent transition-colors">
-                      {relatedPost.title}
-                    </h3>
-                    <span className="text-accent text-sm flex items-center">
-                      Read More
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </div>
-                </Link>
-              ))}
+              {relatedPosts.map((relatedPost) => {
+                const product = getProductLinkForPost(relatedPost);
+                return (
+                  <article
+                    key={relatedPost.slug}
+                    className="group bg-background rounded-sm overflow-hidden flex flex-col"
+                  >
+                    <Link to={`/blog/${relatedPost.slug}`} className="block aspect-video bg-muted overflow-hidden">
+                      <img
+                        src={relatedPost.image}
+                        alt={relatedPost.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </Link>
+                    <div className="p-6 flex flex-col flex-1">
+                      <span className="label-uppercase text-accent text-xs">{relatedPost.category}</span>
+                      <Link to={`/blog/${relatedPost.slug}`}>
+                        <h3 className="font-serif text-lg font-medium text-foreground mt-2 mb-3 hover:text-accent transition-colors">
+                          {relatedPost.title}
+                        </h3>
+                      </Link>
+                      <div className="mt-auto pt-2 flex flex-col gap-2 border-t border-border/60">
+                        <Link
+                          to={`/blog/${relatedPost.slug}`}
+                          className="text-accent text-sm flex items-center hover:translate-x-0.5 transition-transform"
+                        >
+                          Read article
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Link>
+                        {product && (
+                          <Link
+                            to={product.path}
+                            className="text-foreground/80 hover:text-accent text-sm flex items-center transition-colors"
+                          >
+                            Explore {product.label}
+                            <ArrowRight className="w-4 h-4 ml-2" />
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
