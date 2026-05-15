@@ -6,6 +6,32 @@ import { Button } from "@/components/ui/button";
 import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts, getRelatedPosts } from "@/data/blogPosts";
 import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 
+// Map blog tags/categories to the most relevant product category page
+const PRODUCT_LINK_MAP: { match: RegExp; path: string; label: string }[] = [
+  { match: /zip\s?screen|alfresco/i, path: "/products/outdoor/zipscreens", label: "Zip Screens" },
+  { match: /folding arm|retractable awning/i, path: "/products/awnings/folding-arm-awnings", label: "Folding Arm Awnings" },
+  { match: /external venetian/i, path: "/products/outdoor/external-venetians", label: "External Venetians" },
+  { match: /retractable roof|external roof/i, path: "/products/outdoor/external-roof-systems", label: "External Roof Systems" },
+  { match: /awning|outdoor/i, path: "/products/awnings", label: "Awnings" },
+  { match: /skylight/i, path: "/products/blinds/skylight-blinds", label: "Skylight Blinds" },
+  { match: /shutter|plantation/i, path: "/products/shutters", label: "Plantation Shutters" },
+  { match: /sheer curtain/i, path: "/products/curtains/sheer-curtains", label: "Sheer Curtains" },
+  { match: /double curtain|thermal curtain/i, path: "/products/curtains/double-curtains", label: "Double Curtains" },
+  { match: /roman blind/i, path: "/products/curtains/roman-blinds", label: "Roman Blinds" },
+  { match: /sheer roller|sheer blind/i, path: "/products/blinds/sheer-roller-blinds", label: "Sheer Roller Blinds" },
+  { match: /double roller/i, path: "/products/blinds/double-roller-blinds", label: "Double Roller Blinds" },
+  { match: /blockout|blackout/i, path: "/products/blinds/blockout-blinds", label: "Blockout Blinds" },
+  { match: /motoris|smart home|automation|alexa|google home/i, path: "/products/motorisation/motorised-roller-blinds", label: "Motorised Blinds" },
+  { match: /roller blind/i, path: "/products/blinds/roller-blinds", label: "Roller Blinds" },
+  { match: /curtain/i, path: "/products/curtains/sheer-curtains", label: "Curtains" },
+  { match: /blind/i, path: "/products/blinds/roller-blinds", label: "Blinds" },
+];
+
+function getProductLinkForPost(post: { tags?: string[]; category?: string; title?: string }) {
+  const haystack = [post.title, post.category, ...(post.tags || [])].filter(Boolean).join(" ");
+  return PRODUCT_LINK_MAP.find((entry) => entry.match.test(haystack)) || null;
+}
+
 const BlogPost = () => {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
