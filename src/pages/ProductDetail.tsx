@@ -7,6 +7,7 @@ import VideoPlaceholder from "@/components/VideoPlaceholder";
 import { getProductBySlug, getSubProductBySlug } from "@/data/products";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
+import { applySeoMeta } from "@/lib/seoMeta";
 
 // Product images for detail pages
 import rollerBlindsImg from "@/assets/products/roller-blinds.jpg?responsive";
@@ -72,17 +73,15 @@ const ProductDetail = () => {
 
   useEffect(() => {
     const ogDescription = `${subProduct.description.slice(0, 155)}`;
-    import("@/lib/seoMeta").then(({ applySeoMeta }) => {
-      applySeoMeta({
-        title: `${subProduct.name} | ${categoryData.name} | Tiptop Blinds`,
-        description: ogDescription,
-        canonicalUrl,
-        ogTitle: `${subProduct.name} — Tiptop Blinds`,
-        ogDescription,
-        ogUrl: canonicalUrl,
-        ogType: "product",
-        ogImage: absoluteImage,
-      });
+    const cleanupSeo = applySeoMeta({
+      title: `${subProduct.name} | ${categoryData.name} | Tiptop Blinds`,
+      description: ogDescription,
+      canonicalUrl,
+      ogTitle: `${subProduct.name} — Tiptop Blinds`,
+      ogDescription,
+      ogUrl: canonicalUrl,
+      ogType: "product",
+      ogImage: absoluteImage,
     });
 
     const productLd = {
@@ -130,7 +129,7 @@ const ProductDetail = () => {
       document.head.appendChild(s);
       scripts.push(s);
     });
-    return () => { scripts.forEach((s) => s.remove()); };
+    return () => { scripts.forEach((s) => s.remove()); cleanupSeo(); };
   }, [subProduct.name, subProduct.description, categoryData.name, category, productSlug, absoluteImage, canonicalUrl]);
 
   return (

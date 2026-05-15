@@ -1,0 +1,36 @@
+# Tiptop Blinds
+
+> Melbourne's factory-direct specialist in custom blinds, curtains, shutters and awnings — 65+ years in business with a 4.3 Google rating and 1,500+ happy customers.
+
+Tiptop Blinds designs, manufactures and installs premium window furnishings across Melbourne and Victoria. We specialise in architectural installations including motorised blinds, sheer curtains, plantation shutters, zipscreens and folding arm awnings. Our Clayton showroom serves homeowners across the south-east, eastern and bayside suburbs.
+
+## Pages
+
+- [Home](/): Overview of Tiptop Blinds, products, showroom and consultation pathways.
+- [About](/about): Our 65+ year story, factory-direct model, team and Clayton showroom.
+- [Products](/products): All blinds, curtains, shutters, awnings and outdoor systems.
+- [Showroom](/showroom): Visit our Clayton VIC showroom — hours, address and tour.
+- [Service Areas](/service-areas): Melbourne suburbs we install across Victoria.
+- [Gallery](/gallery): Project photography across residential and commercial work.
+- [Projects](/projects): Featured architectural installations with case studies.
+- [Testimonials](/testimonials): Verified Google reviews and customer stories.
+- [Blog](/blog): Education, buying guides and product comparisons.
+- [Contact](/contact): Phone, email and consultation booking.
+
+## Products
+
+- [Blinds](/products/blinds): Roller, blockout, sheer roller, double roller, venetian and roman blinds.
+- [Curtains](/products/curtains): Sheer curtains, double curtains, motorised curtains and roman blinds.
+- [Shutters](/products/shutters): Plantation shutters in PVC and timber.
+- [Awnings](/products/awnings): Folding arm, zipscreen and external awning systems.
+- [Motorised Blinds](/motorised-blinds): Smart-home compatible motorised window furnishings.
+- [Plantation Shutters](/shutters): Premium plantation shutters made to measure.
+- [Zipscreens](/zipscreens): Outdoor zipscreen blinds for alfresco areas.
+- [Folding Arm Awnings](/folding-arm-awnings): Retractable folding arm awnings.
+
+## Optional
+
+- [Free Brochure](/brochure): Download the product brochure.
+- [Instant Estimator](/estimator): Indicative pricing tool (lead-gen, not indexed).
+- [Privacy Policy](/privacy): Privacy practices.
+- [Terms](/terms): Terms of use.

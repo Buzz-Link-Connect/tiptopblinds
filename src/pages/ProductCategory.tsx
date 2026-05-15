@@ -7,6 +7,7 @@ import VideoPlaceholder from "@/components/VideoPlaceholder";
 import LazyImage from "@/components/LazyImage";
 import type { ResponsivePicture } from "@/components/ResponsiveImage";
 import { getProductBySlug } from "@/data/products";
+import { applySeoMeta } from "@/lib/seoMeta";
 
 
 // Product gallery images
@@ -44,17 +45,15 @@ const ProductCategory = () => {
 
   useEffect(() => {
     const desc = product.description.slice(0, 155);
-    import("@/lib/seoMeta").then(({ applySeoMeta }) => {
-      applySeoMeta({
-        title: `${product.name} | Tiptop Blinds`,
-        description: desc,
-        canonicalUrl,
-        ogTitle: `${product.name} — Tiptop Blinds`,
-        ogDescription: desc,
-        ogUrl: canonicalUrl,
-        ogType: "website",
-        ogImage: absoluteImage,
-      });
+    const cleanupSeo = applySeoMeta({
+      title: `${product.name} | Tiptop Blinds`,
+      description: desc,
+      canonicalUrl,
+      ogTitle: `${product.name} — Tiptop Blinds`,
+      ogDescription: desc,
+      ogUrl: canonicalUrl,
+      ogType: "website",
+      ogImage: absoluteImage,
     });
 
     const collectionLd = {
@@ -104,7 +103,7 @@ const ProductCategory = () => {
       document.head.appendChild(s);
       scripts.push(s);
     });
-    return () => { scripts.forEach((s) => s.remove()); };
+    return () => { scripts.forEach((s) => s.remove()); cleanupSeo(); };
   }, [product, canonicalUrl, absoluteImage]);
 
   return (
