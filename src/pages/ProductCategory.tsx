@@ -103,7 +103,7 @@ const ProductCategory = () => {
       document.head.appendChild(s);
       scripts.push(s);
     });
-    return () => { scripts.forEach((s) => s.remove()); };
+    return () => { scripts.forEach((s) => s.remove()); cleanupSeo(); };
   }, [product, canonicalUrl, absoluteImage]);
 
   return (
