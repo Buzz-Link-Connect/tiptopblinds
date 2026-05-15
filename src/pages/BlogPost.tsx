@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Calendar, Clock, User, Share2, EyeOff } from "lu
 import { useEffect, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts } from "@/data/blogPosts";
+import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts, getRelatedPosts } from "@/data/blogPosts";
 import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 
 const BlogPost = () => {
@@ -18,9 +18,11 @@ const BlogPost = () => {
   const blockedFromPublic = asPublic && dbMatch && !publiclyVisible;
   const post = blockedFromPublic ? undefined : (dbMatch || (slug ? getBlogPostBySlug(slug) : undefined));
   const isHtmlPost = !!dbMatch && !blockedFromPublic;
-  const recentPostsSafe = allPosts.filter((p) => p.slug !== slug).slice(0, 3).length
-    ? allPosts.filter((p) => p.slug !== slug).slice(0, 3)
-    : getRecentPosts(3).filter((p) => p.slug !== slug);
+  const relatedPosts = useMemo(() => {
+    const candidates = allPosts.filter((p) => p.slug !== slug);
+    if (candidates.length === 0) return [];
+    return getRelatedPosts(slug || '', allPosts, 3);
+  }, [allPosts, slug]);
 
   useEffect(() => {
     if (!post) return;
@@ -475,17 +477,17 @@ const BlogPost = () => {
       </section>
 
       {/* Related Posts */}
-      {recentPostsSafe.length > 0 && (
+      {relatedPosts.length > 0 && (
         <section className="section-padding bg-secondary">
           <div className="container mx-auto px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="heading-section text-foreground mb-4">
-                More Articles
+                You may also like
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {recentPostsSafe.slice(0, 3).map((relatedPost) => (
+              {relatedPosts.map((relatedPost) => (
                 <Link 
                   key={relatedPost.slug}
                   to={`/blog/${relatedPost.slug}`}

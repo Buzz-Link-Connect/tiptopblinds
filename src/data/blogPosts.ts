@@ -1538,3 +1538,42 @@ export const getRecentPosts = (count: number = 3): BlogPost[] => {
 export const getAllCategories = (): string[] => {
   return [...new Set(blogPosts.map(post => post.category))];
 };
+
+export const getRelatedPosts = (
+  slug: string,
+  posts: BlogPost[] = blogPosts,
+  count: number = 3
+): BlogPost[] => {
+  const current = posts.find(p => p.slug === slug);
+  if (!current) {
+    return posts
+      .filter(p => p.slug !== slug)
+      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+      .slice(0, count);
+  }
+
+  const currentTags = new Set(current.tags.map(t => t.toLowerCase()));
+
+  const scored = posts
+    .filter(p => p.slug !== slug)
+    .map(post => {
+      let score = 0;
+      // Shared tags (3 points each)
+      const postTags = new Set(post.tags.map(t => t.toLowerCase()));
+      for (const tag of currentTags) {
+        if (postTags.has(tag)) score += 3;
+      }
+      // Same category (2 points)
+      if (post.category === current.category) score += 2;
+      // Recency bonus (up to 1 point)
+      const daysSince = (Date.now() - new Date(post.publishedAt).getTime()) / (1000 * 60 * 60 * 24);
+      if (daysSince < 90) score += 1;
+      return { post, score };
+    })
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return new Date(b.post.publishedAt).getTime() - new Date(a.post.publishedAt).getTime();
+    });
+
+  return scored.slice(0, count).map(s => s.post);
+};
