@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Calendar, Clock, User, Share2, EyeOff } from "lu
 import { useEffect, useMemo } from "react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts } from "@/data/blogPosts";
+import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts, getRelatedPosts } from "@/data/blogPosts";
 import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 
 const BlogPost = () => {
