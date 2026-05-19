@@ -386,6 +386,16 @@ const BlogPost = () => {
                     </p>
                   );
                 }
+                if (trimmed.startsWith('> ')) {
+                  return (
+                    <blockquote
+                      key={index}
+                      className="my-10 md:my-12 pl-6 md:pl-8 border-l-2 border-accent italic font-serif text-xl md:text-2xl leading-relaxed text-foreground/90"
+                    >
+                      {trimmed.replace(/^>\s+/, '')}
+                    </blockquote>
+                  );
+                }
                 if (trimmed.startsWith('- ')) {
                   return (
                     <li key={index} className="text-body ml-6 mb-2">
