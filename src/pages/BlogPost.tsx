@@ -348,19 +348,23 @@ const BlogPost = () => {
                 if (ytMatch) {
                   const isShort = ytMatch[1] === "youtube-short";
                   const videoId = ytMatch[2];
+                  const embedParams = `rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&controls=0&showinfo=0&autoplay=1&mute=1&loop=1&playlist=${videoId}`;
                   return (
                     <div
                       key={index}
-                      className={`my-8 mx-auto rounded-sm overflow-hidden bg-black ${isShort ? "max-w-[280px] sm:max-w-[320px] aspect-[9/16]" : "w-full aspect-video"}`}
+                      className={`relative my-8 mx-auto rounded-sm overflow-hidden bg-black ${isShort ? "max-w-[280px] sm:max-w-[320px] aspect-[9/16]" : "w-full aspect-video"}`}
                     >
                       <iframe
-                        src={`https://www.youtube.com/embed/${videoId}`}
+                        src={`https://www.youtube.com/embed/${videoId}?${embedParams}`}
                         title={`${post.title} – video`}
                         loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
-                        className="w-full h-full border-0"
+                        className="absolute inset-0 w-full h-full border-0"
                       />
+                      {/* Occlude YouTube burnt-in title and bottom chrome */}
+                      <div className="pointer-events-none absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-black/90 via-black/40 to-transparent z-10" />
+                      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10" />
                     </div>
                   );
                 }
