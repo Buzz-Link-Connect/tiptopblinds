@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" 
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Tiptop Blinds Blog</title>
+    <link>https://tiptopblinds.com.au/blog</link>
+    <description>Expert advice, buying guides and inspiration for blinds, curtains, shutters and awnings in Melbourne.</description>
+    <language>en-au</language>
+    <lastBuildDate>2026-05-20T02:06:16.757Z</lastBuildDate>
+    <atom:link href="https://tiptopblinds.com.au/blog/rss.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://tiptopblinds.com.au/favicon.ico</url>
+      <title>Tiptop Blinds Blog</title>
+      <link>https://tiptopblinds.com.au/blog</link>
+    </image>
+    <item>
+      <title>How To Keep Your Melbourne Home Warm In Winter</title>
+      <link>https://tiptopblinds.com.au/blog/how-to-keep-your-melbourne-home-warm-in-winter</link>
+      <guid isPermaLink="true">https://tiptopblinds.com.au/blog/how-to-keep-your-melbourne-home-warm-in-winter</guid>
+      <pubDate>Tue, 19 May 2026 00:00:00 GMT</pubDate>
+      <description>Discover how blockout curtains, double curtains, Roman blinds and layered window furnishings help keep Melbourne homes warm in winter.</description>
+      <media:content url="https://tiptopblinds.com.au/blog/winter-warmth/hero.jpg" medium="image" />
+    </item>
+  </channel>
+</rss>
