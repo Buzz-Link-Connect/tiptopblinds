@@ -83,7 +83,7 @@ const Testimonials = () => {
               <span className="text-sm text-muted-foreground">Years in Business</span>
             </div>
             <div>
-              <span className="font-serif text-5xl font-medium text-accent block mb-2">1,500+</span>
+              <span className="font-serif text-5xl font-medium text-accent block mb-2">15,000+</span>
               <span className="text-sm text-muted-foreground">Happy Customers</span>
             </div>
           </div>
