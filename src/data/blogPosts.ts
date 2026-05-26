@@ -6,6 +6,12 @@ import imgMotorisedRoller from "@/assets/roller-blinds/motorised-roller-blinds.j
 import imgSheerRoller from "@/assets/roller-blinds/light-filtering-roller-blinds.jpg";
 import imgDuoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
 import imgDoubleRoller from "@/assets/roller-blinds/double-roller-blinds-new.jpg";
+import imgDoubleRollerHero from "@/assets/double-roller-blinds/hero-double-roller-blinds.jpg";
+import imgDoubleRollerQuality from "@/assets/double-roller-blinds/quality-blinds-melbourne.jpg";
+import imgDoubleRollerContemporary from "@/assets/double-roller-blinds/contemporary-design-melbourne.jpg";
+import imgDoubleRollerNew from "@/assets/double-roller-blinds/new-blinds-melbourne.jpg";
+import imgDoubleRollerNew2 from "@/assets/double-roller-blinds/new-blinds-melbourne-2.jpg";
+import imgDoubleRollerProducts from "@/assets/double-roller-blinds/quality-products-melbourne.jpg";
 import imgSunscreenRoller from "@/assets/roller-blinds/sunscreen-roller-blinds-new.jpg";
 import imgFoldingArmAwning from "@/assets/awnings/folding-arm-awnings.jpg";
 import imgWindowAwning from "@/assets/awnings/window-awnings.jpg";
@@ -56,6 +62,113 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "double-roller-blinds",
+    title: "Double Roller Blinds Explained: Day & Night Light Control",
+    excerpt: "Double (dual) roller blinds pair sunscreen and blockout on one window for day-and-night control. See how they work and if they suit your home.",
+    metaTitle: "Double Roller Blinds: Day & Night Control | Tiptop Blinds",
+    metaDescription: "Double (dual) roller blinds pair sunscreen and blockout on one window for day-and-night control. See how they work and if they suit your home.",
+    content: `
+If you have ever wished you could enjoy the view and soft daylight during the day, then switch to complete privacy and darkness at night — all from the one window — double roller blinds are designed to do exactly that.
+
+They are one of the most popular window furnishings in Melbourne homes, and for good reason.
+
+![Double roller blinds in a modern Melbourne living room](${imgDoubleRollerHero})
+
+## What are double roller blinds?
+
+Double roller blinds — sometimes called dual roller blinds or day-and-night blinds — are two roller blinds fitted to the same window on a single bracket.
+
+One blind is usually a sunscreen fabric. The other is a blockout fabric.
+
+Because each blind rolls up and down independently, you can choose which layer you want in use at any moment of the day.
+
+It is one window, two fabrics, and complete control over light and privacy.
+
+![Double roller blinds showing sunscreen and blockout layers in a Melbourne home](${imgDoubleRollerQuality})
+
+## How they work, layer by layer
+
+During the day, you lower the sunscreen layer. This softens harsh Melbourne sun, reduces glare on screens and televisions, and protects your furniture and flooring from fading — while still letting you see out to the garden or street.
+
+At night, you lower the blockout layer. This gives you full privacy and room darkening, and helps keep warmth in during cooler months.
+
+The two fabrics sit on separate chains or, when motorised, separate controls — so moving from one to the other takes a moment.
+
+![Sunscreen layer of a double roller blind softening daylight](${imgDoubleRollerContemporary})
+
+## The benefits homeowners notice most
+
+Double roller blinds give you genuinely fine control over a room. The combination tends to suit Melbourne's changeable weather particularly well, where a single morning can move from bright sun to grey cloud.
+
+In practical terms, they help you:
+
+- Keep daytime views and natural light without the glare
+- Switch to complete privacy and darkness at night
+- Reduce heat coming through the glass in summer
+- Hold a little more warmth in during winter
+- Protect furniture, art, and timber floors from UV fading
+
+It is the closest thing to a year-round, all-day solution on a single window.
+
+![Double roller blinds providing privacy and darkness at night](${imgDoubleRollerNew})
+
+## Double or single roller blinds — which do you need?
+
+A single roller blind is a great, economical choice when a room only needs one job done. A sunscreen blind alone suits a study where you mainly want glare control. A blockout blind alone suits a spare room where you only ever want it dark.
+
+Double roller blinds make the most sense in rooms you use throughout the day and night — living rooms, main bedrooms, and open-plan spaces — where your needs change from morning to evening.
+
+They do cost more than a single blind, as you are effectively buying two blinds and a double bracket. For most homeowners, the everyday flexibility is well worth it.
+
+![Quality double roller blinds installed in a Melbourne home](${imgDoubleRollerProducts})
+
+## Best rooms for day-and-night blinds
+
+Living rooms benefit enormously, because you want light and view by day and privacy by night.
+
+Main bedrooms are another natural fit — soft light in the morning, full darkness for sleep.
+
+Kitchens, home offices, and north- or west-facing rooms that catch strong afternoon sun also tend to suit the double setup.
+
+![Double roller blinds in a Melbourne bedroom](${imgDoubleRollerNew2})
+
+Want help choosing the right double roller blinds for your home? [Book a Free Measure & Quote](/contact) with Tiptop Blinds — we measure and advise in your home, anywhere across Melbourne.
+    `,
+    author: "The Tiptop Blinds Team",
+    publishedAt: "2026-05-26",
+    updatedAt: "2026-05-26",
+    category: "Buying Guides",
+    tags: ["double roller blinds", "dual roller blinds", "day and night blinds", "roller blinds", "melbourne"],
+    image: imgDoubleRollerHero,
+    readTime: 5,
+    faqs: [
+      {
+        question: "What are double roller blinds?",
+        answer: "Double roller blinds are two roller blinds mounted on the same window using a single double bracket, usually one sunscreen fabric and one blockout fabric. Each blind operates independently, so a homeowner can use the sunscreen layer for daytime light and views, then the blockout layer for nighttime privacy and darkness."
+      },
+      {
+        question: "Are double roller blinds worth it?",
+        answer: "Double roller blinds are worth it for rooms used both day and night, such as living rooms and main bedrooms, because they handle glare, views, privacy, and darkness from a single window. For a room that only needs one function, a single roller blind is usually the more economical choice."
+      },
+      {
+        question: "Are dual roller blinds, double roller blinds, and day-and-night blinds the same thing?",
+        answer: "Yes. Dual roller blinds, double roller blinds, and day-and-night blinds all describe the same product — two roller blinds, typically a sunscreen and a blockout, fitted to one window so the light and privacy can be changed throughout the day."
+      },
+      {
+        question: "What is the difference between double and single roller blinds?",
+        answer: "A single roller blind is one fabric on one window and performs one role, such as glare control or room darkening. Double roller blinds combine two fabrics on one window, giving both daytime light control and nighttime privacy and darkness from the same bracket."
+      },
+      {
+        question: "Do double roller blinds cost more?",
+        answer: "Double roller blinds cost more than a single roller blind because they include two blinds and a double bracket. The exact difference depends on the window size and the fabrics chosen, which is why Tiptop offers a free in-home measure and quote across Melbourne."
+      },
+      {
+        question: "Which fabrics are used in a double roller blind?",
+        answer: "A double roller blind usually pairs a sunscreen fabric, which filters light and preserves the view, with a blockout fabric, which provides privacy and room darkening. The sunscreen layer is generally used during the day and the blockout layer at night."
+      }
+    ],
+  },
   {
     slug: "how-to-keep-your-melbourne-home-warm-in-winter",
     title: "How To Keep Your Melbourne Home Warm In Winter",
