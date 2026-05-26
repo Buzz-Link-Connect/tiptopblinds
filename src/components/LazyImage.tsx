@@ -44,6 +44,7 @@ const RESPONSIVE_WEBP_EXCLUDES = ["/blog/curtain-images/"];
 const buildPublicWebpSrcSet = (src: string, widths: number[]): string | null => {
   if (!src.startsWith("/")) return null;
   if (!RESPONSIVE_WEBP_PREFIXES.some((prefix) => src.startsWith(prefix))) return null;
+  if (RESPONSIVE_WEBP_EXCLUDES.some((prefix) => src.startsWith(prefix))) return null;
   if (!/\.(jpe?g|png|webp)$/i.test(src)) return null;
   const base = src.replace(/\.(jpe?g|png|webp)$/i, "");
   return widths.map((w) => `${base}-${w}w.webp ${w}w`).join(", ");
