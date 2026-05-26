@@ -322,10 +322,12 @@ const BlogPost = () => {
                   const src = imgMatch[2];
                   const isFirstImage = imageCount === 0;
                   imageCount += 1;
-                  const webpFromJpg = src.startsWith('/blog/') && src.endsWith('.jpg')
+                  // Skip variant sources for curtain-images (no pre-generated siblings)
+                  const hasVariants = src.startsWith('/blog/') && !src.startsWith('/blog/curtain-images/');
+                  const webpFromJpg = hasVariants && src.endsWith('.jpg')
                     ? src.replace(/\.jpg$/, '.webp')
                     : null;
-                  const responsiveBase = src.startsWith('/blog/') && src.endsWith('.webp')
+                  const responsiveBase = hasVariants && src.endsWith('.webp')
                     ? src.replace(/\.webp$/, '')
                     : (webpFromJpg ? webpFromJpg.replace(/\.webp$/, '') : null);
                   const webpSrcSet = responsiveBase
