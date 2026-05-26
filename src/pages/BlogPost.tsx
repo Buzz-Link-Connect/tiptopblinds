@@ -298,7 +298,9 @@ const BlogPost = () => {
                 />
               ) : (
               <>
-              {post.content.split('\n').map((paragraph, index) => {
+              {(() => {
+                let imageCount = 0;
+                return post.content.split('\n').map((paragraph, index) => {
                 const trimmed = paragraph.trim();
                 if (trimmed === '') return null;
 
@@ -307,6 +309,8 @@ const BlogPost = () => {
                 if (imgMatch) {
                   const alt = imgMatch[1] || post.title;
                   const src = imgMatch[2];
+                  const isFirstImage = imageCount === 0;
+                  imageCount += 1;
                   const webpFromJpg = src.startsWith('/blog/') && src.endsWith('.jpg')
                     ? src.replace(/\.jpg$/, '.webp')
                     : null;
@@ -317,28 +321,46 @@ const BlogPost = () => {
                     ? [640, 1024, 1600].map(w => `${responsiveBase}-${w}w.webp ${w}w`).join(', ')
                     : null;
                   return (
-                    <figure key={index} className="my-6 md:my-10 rounded-sm overflow-hidden bg-muted">
-                      <picture>
-                        {webpSrcSet && (
-                          <source
-                            type="image/webp"
-                            sizes="(min-width: 1024px) 768px, 100vw"
-                            srcSet={webpSrcSet}
+                    <figure
+                      key={index}
+                      className="group my-8 md:my-12 -mx-4 sm:mx-0 sm:rounded-md overflow-hidden bg-muted shadow-[0_8px_30px_-12px_hsl(var(--foreground)/0.18)] ring-1 ring-border/40"
+                      itemScope
+                      itemType="https://schema.org/ImageObject"
+                    >
+                      <div className="relative aspect-[16/10] sm:aspect-[3/2] md:aspect-[16/9] overflow-hidden bg-muted">
+                        <picture>
+                          {webpSrcSet && (
+                            <source
+                              type="image/webp"
+                              sizes="(min-width: 1024px) 768px, 100vw"
+                              srcSet={webpSrcSet}
+                            />
+                          )}
+                          {webpFromJpg && !webpSrcSet && (
+                            <source srcSet={webpFromJpg} type="image/webp" />
+                          )}
+                          <img
+                            src={src}
+                            alt={alt}
+                            width={1600}
+                            height={1067}
+                            loading={isFirstImage ? "eager" : "lazy"}
+                            fetchPriority={isFirstImage ? "high" : "auto"}
+                            decoding="async"
+                            itemProp="contentUrl"
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]"
                           />
-                        )}
-                        {webpFromJpg && !webpSrcSet && (
-                          <source srcSet={webpFromJpg} type="image/webp" />
-                        )}
-                        <img
-                          src={src}
-                          alt={alt}
-                          width={1600}
-                          height={1067}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-auto max-h-[80vh] object-contain md:object-cover rounded-sm"
-                        />
-                      </picture>
+                        </picture>
+                      </div>
+                      {alt && alt !== post.title && (
+                        <figcaption
+                          className="px-4 sm:px-5 py-3 text-xs sm:text-sm text-muted-foreground bg-background/60 border-t border-border/40 italic"
+                          itemProp="caption"
+                        >
+                          {alt}
+                        </figcaption>
+                      )}
+                      <meta itemProp="description" content={alt} />
                     </figure>
                   );
                 }
@@ -411,7 +433,6 @@ const BlogPost = () => {
                 // Render inline links and bold within paragraphs
                 const renderInlineMarkdown = (text: string) => {
                   const parts: React.ReactNode[] = [];
-                  // Match [text](url) and **bold**
                   const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
                   let lastIndex = 0;
                   let match;
@@ -420,7 +441,6 @@ const BlogPost = () => {
                       parts.push(text.slice(lastIndex, match.index));
                     }
                     if (match[1] && match[2]) {
-                      // Link
                       const href = match[2].startsWith('/') ? match[2] : match[2];
                       parts.push(
                         <a key={match.index} href={href} className="text-accent hover:underline" target={href.startsWith('/') ? undefined : '_blank'} rel={href.startsWith('/') ? undefined : 'noopener noreferrer'}>
@@ -428,7 +448,6 @@ const BlogPost = () => {
                         </a>
                       );
                     } else if (match[3]) {
-                      // Bold
                       parts.push(<strong key={match.index}>{match[3]}</strong>);
                     }
                     lastIndex = match.index + match[0].length;
@@ -444,10 +463,12 @@ const BlogPost = () => {
                     {renderInlineMarkdown(trimmed)}
                   </p>
                 );
-              })}
+                });
+              })()}
               </>
               )}
             </article>
+
 
             {/* Tags */}
             <div className="mt-12 pt-8 border-t border-border">
