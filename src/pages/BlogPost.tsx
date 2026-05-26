@@ -298,15 +298,19 @@ const BlogPost = () => {
                 />
               ) : (
               <>
-              {post.content.split('\n').map((paragraph, index) => {
+              {(() => { return null; })()}
+              {(() => null)()}
+              {post.content.split('\n').reduce<{ nodes: React.ReactNode[]; imageCount: number }>((acc, paragraph, index) => {
                 const trimmed = paragraph.trim();
-                if (trimmed === '') return null;
+                if (trimmed === '') return acc;
 
                 // Image: ![alt](url)
                 const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
                 if (imgMatch) {
                   const alt = imgMatch[1] || post.title;
                   const src = imgMatch[2];
+                  const isFirstImage = acc.imageCount === 0;
+                  acc.imageCount += 1;
                   const webpFromJpg = src.startsWith('/blog/') && src.endsWith('.jpg')
                     ? src.replace(/\.jpg$/, '.webp')
                     : null;
@@ -316,32 +320,53 @@ const BlogPost = () => {
                   const webpSrcSet = responsiveBase
                     ? [640, 1024, 1600].map(w => `${responsiveBase}-${w}w.webp ${w}w`).join(', ')
                     : null;
-                  return (
-                    <figure key={index} className="my-6 md:my-10 rounded-sm overflow-hidden bg-muted">
-                      <picture>
-                        {webpSrcSet && (
-                          <source
-                            type="image/webp"
-                            sizes="(min-width: 1024px) 768px, 100vw"
-                            srcSet={webpSrcSet}
+                  acc.nodes.push(
+                    <figure
+                      key={index}
+                      className="group my-8 md:my-12 -mx-4 sm:mx-0 sm:rounded-md overflow-hidden bg-muted shadow-[0_8px_30px_-12px_hsl(var(--foreground)/0.18)] ring-1 ring-border/40"
+                      itemScope
+                      itemType="https://schema.org/ImageObject"
+                    >
+                      <div className="relative aspect-[16/10] sm:aspect-[3/2] md:aspect-[16/9] overflow-hidden bg-muted">
+                        <picture>
+                          {webpSrcSet && (
+                            <source
+                              type="image/webp"
+                              sizes="(min-width: 1024px) 768px, 100vw"
+                              srcSet={webpSrcSet}
+                            />
+                          )}
+                          {webpFromJpg && !webpSrcSet && (
+                            <source srcSet={webpFromJpg} type="image/webp" />
+                          )}
+                          <img
+                            src={src}
+                            alt={alt}
+                            width={1600}
+                            height={1067}
+                            loading={isFirstImage ? "eager" : "lazy"}
+                            fetchPriority={isFirstImage ? "high" : "auto"}
+                            decoding="async"
+                            itemProp="contentUrl"
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]"
                           />
-                        )}
-                        {webpFromJpg && !webpSrcSet && (
-                          <source srcSet={webpFromJpg} type="image/webp" />
-                        )}
-                        <img
-                          src={src}
-                          alt={alt}
-                          width={1600}
-                          height={1067}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-auto max-h-[80vh] object-contain md:object-cover rounded-sm"
-                        />
-                      </picture>
+                        </picture>
+                      </div>
+                      {alt && alt !== post.title && (
+                        <figcaption
+                          className="px-4 sm:px-5 py-3 text-xs sm:text-sm text-muted-foreground bg-background/60 border-t border-border/40 italic"
+                          itemProp="caption"
+                        >
+                          {alt}
+                        </figcaption>
+                      )}
+                      <meta itemProp="description" content={alt} />
                     </figure>
                   );
+                  return acc;
                 }
+
+
 
                 // YouTube embed: @[youtube](VIDEO_ID) or @[youtube-short](VIDEO_ID)
                 const ytMatch = trimmed.match(/^@\[(youtube|youtube-short)\]\(([^)]+)\)$/);
