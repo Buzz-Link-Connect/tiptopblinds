@@ -264,29 +264,40 @@ const BlogPost = () => {
           <div className="max-w-3xl mx-auto">
             {/* Featured Image */}
             <div className="aspect-video bg-muted rounded-sm overflow-hidden mb-12">
-              <picture>
-                {post.image.startsWith('/blog/') && post.image.endsWith('.jpg') && (
-                  <source srcSet={post.image.replace(/\.jpg$/, '.webp')} type="image/webp" />
-                )}
-                {post.image.startsWith('/blog/') && post.image.endsWith('.webp') && (
-                  <source
-                    type="image/webp"
-                    sizes="(min-width: 1024px) 768px, 100vw"
-                    srcSet={[640, 1024, 1600]
-                      .map(w => `${post.image.replace(/\.webp$/, `-${w}w.webp`)} ${w}w`)
-                      .join(', ')}
-                  />
-                )}
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  width={1600}
-                  height={900}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-              </picture>
+              {(() => {
+                // Only emit <source> variants for blog images that actually have
+                // pre-generated webp siblings. /blog/curtain-images/* (daily blog
+                // assets) do NOT have variants — browsers will NOT fall back to
+                // <img> if a matched <source> 404s, so we must skip them there.
+                const hasResponsiveVariants =
+                  post.image.startsWith('/blog/') &&
+                  !post.image.startsWith('/blog/curtain-images/');
+                return (
+                  <picture>
+                    {hasResponsiveVariants && post.image.endsWith('.jpg') && (
+                      <source srcSet={post.image.replace(/\.jpg$/, '.webp')} type="image/webp" />
+                    )}
+                    {hasResponsiveVariants && post.image.endsWith('.webp') && (
+                      <source
+                        type="image/webp"
+                        sizes="(min-width: 1024px) 768px, 100vw"
+                        srcSet={[640, 1024, 1600]
+                          .map(w => `${post.image.replace(/\.webp$/, `-${w}w.webp`)} ${w}w`)
+                          .join(', ')}
+                      />
+                    )}
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      width={1600}
+                      height={900}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </picture>
+                );
+              })()}
             </div>
 
             {/* Content */}
@@ -311,10 +322,12 @@ const BlogPost = () => {
                   const src = imgMatch[2];
                   const isFirstImage = imageCount === 0;
                   imageCount += 1;
-                  const webpFromJpg = src.startsWith('/blog/') && src.endsWith('.jpg')
+                  // Skip variant sources for curtain-images (no pre-generated siblings)
+                  const hasVariants = src.startsWith('/blog/') && !src.startsWith('/blog/curtain-images/');
+                  const webpFromJpg = hasVariants && src.endsWith('.jpg')
                     ? src.replace(/\.jpg$/, '.webp')
                     : null;
-                  const responsiveBase = src.startsWith('/blog/') && src.endsWith('.webp')
+                  const responsiveBase = hasVariants && src.endsWith('.webp')
                     ? src.replace(/\.webp$/, '')
                     : (webpFromJpg ? webpFromJpg.replace(/\.webp$/, '') : null);
                   const webpSrcSet = responsiveBase

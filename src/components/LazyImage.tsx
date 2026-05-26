@@ -34,11 +34,17 @@ const DEFAULT_WIDTHS = [640, 1024, 1600];
 // causes the dev server to return the SPA HTML fallback with status 200,
 // which silently breaks <picture> rendering. Add prefixes here when you
 // add a build step that emits the responsive WebP siblings.
+// Only include prefixes whose `-Nw.webp` siblings have actually been pre-generated.
+// Subpaths in EXCLUDES skip the responsive srcSet — browsers do NOT fall back to
+// <img> when a matched <source> 404s, so referencing non-existent variants
+// silently breaks images.
 const RESPONSIVE_WEBP_PREFIXES = ["/blog/"];
+const RESPONSIVE_WEBP_EXCLUDES = ["/blog/curtain-images/"];
 
 const buildPublicWebpSrcSet = (src: string, widths: number[]): string | null => {
   if (!src.startsWith("/")) return null;
   if (!RESPONSIVE_WEBP_PREFIXES.some((prefix) => src.startsWith(prefix))) return null;
+  if (RESPONSIVE_WEBP_EXCLUDES.some((prefix) => src.startsWith(prefix))) return null;
   if (!/\.(jpe?g|png|webp)$/i.test(src)) return null;
   const base = src.replace(/\.(jpe?g|png|webp)$/i, "");
   return widths.map((w) => `${base}-${w}w.webp ${w}w`).join(", ");
