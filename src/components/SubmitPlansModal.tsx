@@ -87,10 +87,15 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
         console.error("Upload error:", error);
         continue;
       }
-      const { data: urlData } = supabase.storage
+      // Bucket is private; generate a long-lived signed URL for admin/CRM access (1 year)
+      const { data: urlData, error: signErr } = await supabase.storage
         .from("contact-plans")
-        .getPublicUrl(path);
-      urls.push(urlData.publicUrl);
+        .createSignedUrl(path, 60 * 60 * 24 * 365);
+      if (signErr || !urlData) {
+        console.error("Signed URL error:", signErr);
+        continue;
+      }
+      urls.push(urlData.signedUrl);
     }
     return urls;
   };
