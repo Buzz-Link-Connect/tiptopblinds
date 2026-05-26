@@ -74,6 +74,57 @@ export type Database = {
         }
         Relationships: []
       }
+      blog_topic_queue: {
+        Row: {
+          category: string | null
+          created_at: string
+          featured_image: string | null
+          generated_at: string | null
+          generated_slug: string | null
+          id: string
+          internal_links: string[] | null
+          outline: string | null
+          primary_keyword: string | null
+          priority: number
+          status: string
+          tags: string[] | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          featured_image?: string | null
+          generated_at?: string | null
+          generated_slug?: string | null
+          id?: string
+          internal_links?: string[] | null
+          outline?: string | null
+          primary_keyword?: string | null
+          priority?: number
+          status?: string
+          tags?: string[] | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          featured_image?: string | null
+          generated_at?: string | null
+          generated_slug?: string | null
+          id?: string
+          internal_links?: string[] | null
+          outline?: string | null
+          primary_keyword?: string | null
+          priority?: number
+          status?: string
+          tags?: string[] | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       brochure_leads: {
         Row: {
           created_at: string
