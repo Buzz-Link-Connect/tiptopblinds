@@ -15,6 +15,7 @@ Tiptop Blinds designs, manufactures and installs premium window furnishings acro
 - [Projects](/projects): Featured architectural installations with case studies.
 - [Testimonials](/testimonials): Verified Google reviews and customer stories.
 - [Blog](/blog): Education, buying guides and product comparisons.
+  - [Double Roller Blinds Explained: Day & Night Light Control](/blog/double-roller-blinds): How dual roller blinds combine sunscreen and blockout fabrics on one window for day-and-night control.
   - [How To Keep Your Melbourne Home Warm In Winter](/blog/how-to-keep-your-melbourne-home-warm-in-winter): How blockout curtains, double curtains, Roman blinds, plantation shutters and roller blinds help keep Melbourne homes warm in winter.
 - [Contact](/contact): Phone, email and consultation booking.
 
