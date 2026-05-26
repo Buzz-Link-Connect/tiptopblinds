@@ -400,7 +400,7 @@ const RomanBlindsPage = () => {
               <img src={romanWellington} alt="Motorised Roman blinds" className="w-full h-full object-cover" />
               <div className="flex items-center justify-center gap-8 absolute bottom-0 left-0 right-0 bg-primary/80 backdrop-blur-sm p-6 text-primary-foreground/80">
                 <div className="text-center">
-                  <p className="text-3xl font-serif font-medium text-accent">1,500+</p>
+                  <p className="text-3xl font-serif font-medium text-accent">15,000+</p>
                   <p className="text-sm">Happy Customers</p>
                 </div>
                 <div className="text-center">

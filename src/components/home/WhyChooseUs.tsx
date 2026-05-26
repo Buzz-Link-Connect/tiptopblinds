@@ -114,7 +114,7 @@ const WhyChooseUs = () => {
           >
             {[
               { value: "70+", label: "Years Experience" },
-              { value: "1,500+", label: "Happy Customers" },
+              { value: "15,000+", label: "Happy Customers" },
               { value: "100%", label: "Custom Made" },
               { value: "5★", label: "Average Rating" },
             ].map((stat, index) => (
