@@ -35,10 +35,10 @@ const DEFAULT_WIDTHS = [640, 1024, 1600];
 // which silently breaks <picture> rendering. Add prefixes here when you
 // add a build step that emits the responsive WebP siblings.
 // Only include prefixes whose `-Nw.webp` siblings have actually been pre-generated.
-// `/blog/curtain-images/` images do NOT have variants — including them here would
-// make <picture> pick a non-existent source and silently fail (browsers do NOT
-// fall back to <img> when a matched <source> 404s).
-const RESPONSIVE_WEBP_PREFIXES: string[] = [];
+// Subpaths in EXCLUDES skip the responsive srcSet — browsers do NOT fall back to
+// <img> when a matched <source> 404s, so referencing non-existent variants
+// silently breaks images.
+const RESPONSIVE_WEBP_PREFIXES = ["/blog/"];
 const RESPONSIVE_WEBP_EXCLUDES = ["/blog/curtain-images/"];
 
 const buildPublicWebpSrcSet = (src: string, widths: number[]): string | null => {
