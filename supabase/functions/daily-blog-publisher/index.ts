@@ -1,6 +1,7 @@
 // Daily auto-publish blog generator.
 // - Picks the next pending topic from blog_topic_queue (highest priority first)
-// - Generates a Tiptop Blinds–voiced article via Lovable AI Gateway
+// - Generates a long-form, SEO-optimised Tiptop Blinds article via Lovable AI Gateway
+// - Injects 3–5 relevant lifestyle photos as inline <figure> blocks
 // - Inserts as a scheduled blog post that auto-publishes when publish_at <= now()
 // - Marks the topic as generated
 // Triggered daily by pg_cron. Also callable manually via POST.
@@ -9,24 +10,146 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const SERVICE_KEY = Deno.env.get("SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY")!;
 
+// ---------------------------------------------------------------------------
+// Topic-relevant image pool. All images are pre-generated landscape lifestyle
+// shots that look great at full width and match the reference winter-warmth post.
+// Tags are matched (case-insensitive substring) against the topic title +
+// primary keyword + category + tags. Each post draws 4 distinct images.
+// ---------------------------------------------------------------------------
+type ImgRef = { src: string; alt: string };
+const W = "/blog/winter-warmth";
+const IMG_POOL: { keys: string[]; images: ImgRef[] }[] = [
+  {
+    keys: ["blockout", "blackout", "winter", "warm", "thermal", "insulat", "double curtain"],
+    images: [
+      { src: `${W}/wellington-004.jpg`, alt: "Wall-to-wall blockout curtains in a modern Melbourne living area" },
+      { src: `${W}/berwick-16.jpg`, alt: "Berwick home with blockout curtains creating an insulating barrier" },
+      { src: `${W}/mounteliza-24.jpg`, alt: "Floor-to-ceiling blockout curtains in a Melbourne home" },
+      { src: `${W}/ercildoune-021.jpg`, alt: "Luxurious full-width blockout curtains in a Melbourne home" },
+      { src: `${W}/stkilda-14.jpg`, alt: "St Kilda East residence with blockout curtains closed for warmth" },
+      { src: `${W}/telford-26.jpg`, alt: "Blockout curtains in a Telford Melbourne home reducing heat loss" },
+      { src: `${W}/hawthorn-20.jpg`, alt: "Hawthorn East home with floor-length blockout curtains" },
+    ],
+  },
+  {
+    keys: ["sheer curtain", "sheer", "privacy", "layer"],
+    images: [
+      { src: `${W}/mounteliza-5.jpg`, alt: "Sheer curtains in a Mount Eliza Melbourne home" },
+      { src: `${W}/mounteliza-25.jpg`, alt: "Double curtain setup with sheer in front and blockout behind" },
+      { src: `${W}/p8318927.jpg`, alt: "Sheer behind a blockout curtain — open view" },
+      { src: `${W}/p8318914.jpg`, alt: "Sheer behind a blockout curtain — closed view" },
+      { src: `${W}/liberty-7.jpg`, alt: "Soft luxurious drapery with hidden blockout lining" },
+    ],
+  },
+  {
+    keys: ["roman blind", "roman"],
+    images: [
+      { src: `${W}/wellington-012.jpg`, alt: "Roman blinds with blockout lining in a Wellington Melbourne home" },
+      { src: `${W}/liberty-52.jpg`, alt: "Plantation shutters paired with curtains for improved winter warmth" },
+      { src: `${W}/ercildoune-004.jpg`, alt: "Light-filled Melbourne home interior with large glazed windows" },
+      { src: `${W}/telford-28.jpg`, alt: "Decorative drapery with blockout lining in a Telford home" },
+    ],
+  },
+  {
+    keys: ["shutter", "plantation"],
+    images: [
+      { src: `${W}/regent-11.jpg`, alt: "Plantation shutters on a window in a Regent Street Melbourne home" },
+      { src: `${W}/liberty-52.jpg`, alt: "Plantation shutters paired with curtains" },
+      { src: `${W}/regent-9.jpg`, alt: "Blockout roller blind in a Regent Street Melbourne home" },
+      { src: `${W}/ercildoune-004.jpg`, alt: "Light-filled Melbourne home interior with large glazed windows" },
+    ],
+  },
+  {
+    keys: ["roller blind", "roller", "double roller"],
+    images: [
+      { src: "/blog/blog-rs2-berwick-19.jpg", alt: "Double roller blinds in a modern Berwick Melbourne home" },
+      { src: "/blog/blog-rs2-berwick-25.jpg", alt: "Roller blinds paired with sheers in a Melbourne living room" },
+      { src: "/blog/blog-rs2-mteliza-35.jpg", alt: "Roller blinds with sheer curtains in a Mount Eliza bedroom" },
+      { src: "/blog/blog-rs2-stkilda-8.jpg", alt: "St Kilda East roller blind installation" },
+      { src: "/blog/blog-rs2-telford-1.jpg", alt: "Telford roller blinds in a Melbourne living space" },
+      { src: `${W}/regent-9.jpg`, alt: "Blockout roller blind in a Regent Street Melbourne home" },
+    ],
+  },
+];
+
+const FALLBACK_IMAGES: ImgRef[] = [
+  { src: `${W}/hero.jpg`, alt: "Tip Top Blinds Melbourne window furnishings" },
+  { src: `${W}/ercildoune-004.jpg`, alt: "Light-filled Melbourne home interior" },
+  { src: `${W}/wellington-004.jpg`, alt: "Modern Melbourne living area with premium window furnishings" },
+  { src: `${W}/mounteliza-5.jpg`, alt: "Sheer curtains in a Mount Eliza Melbourne home" },
+];
+
+function pickImagesForTopic(topic: Record<string, any>, n = 4): ImgRef[] {
+  const haystack = [
+    topic.title,
+    topic.primary_keyword,
+    topic.category,
+    ...(topic.tags || []),
+  ].filter(Boolean).join(" ").toLowerCase();
+
+  const bucket: ImgRef[] = [];
+  const seen = new Set<string>();
+  for (const entry of IMG_POOL) {
+    if (entry.keys.some((k) => haystack.includes(k))) {
+      for (const img of entry.images) {
+        if (!seen.has(img.src)) { bucket.push(img); seen.add(img.src); }
+      }
+    }
+  }
+  const pool = bucket.length >= n ? bucket : [...bucket, ...FALLBACK_IMAGES.filter((i) => !seen.has(i.src))];
+  // Shuffle deterministically per-topic-id for variety yet stable on retry
+  const seed = (topic.id || topic.title || "").toString();
+  const rnd = mulberry32(hashStr(seed));
+  const shuffled = pool.slice().sort(() => rnd() - 0.5);
+  return shuffled.slice(0, n);
+}
+
+function hashStr(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a: number) {
+  return function () {
+    let t = (a += 0x6D2B79F5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ---------------------------------------------------------------------------
+// AI prompt
+// ---------------------------------------------------------------------------
 const SYSTEM_PROMPT = `You are Tiptop Blinds' senior content writer. Tiptop is a 65+ year old, family-run Melbourne window-furnishings business with 15,000+ happy customers, 4.3 Google rating, and factory-direct prices.
 
 Voice rules (mandatory):
 - 5th-grade reading level. Short sentences. Plain words.
 - Helpful, calm, expert. No hype, no salesy adjectives.
-- Australian English spelling (colour, fibre, organise).
+- Australian English spelling (colour, fibre, organise, customise).
 - Focus on solving the homeowner's problem.
 - Never invent products Tiptop doesn't offer. Stay within: roller blinds, double roller blinds, sheer curtains, blockout curtains, double curtains, Roman blinds, plantation shutters, zipscreens, folding arm awnings, external venetians, motorised options.
 - Mention "Melbourne" naturally when relevant.
 
+LENGTH (mandatory):
+- The article body MUST be between 1,000 and 1,400 words of real prose (excluding HTML tags and FAQs).
+- Do NOT pad with fluff — every paragraph must teach something useful.
+
+STRUCTURE (mandatory):
+- Intro: 2 short paragraphs that name the problem and promise the answer.
+- 5–7 H2 sections, each with 2–4 short paragraphs (or a short <ul> where it helps).
+- Include one H2 called "Quick comparison" or similar with a short <ul> of 4–6 bullet trade-offs.
+- After the main body, an H2 "Frequently Asked Questions" followed by 5 H3 questions with 50–80-word answers.
+- After every 1–2 H2 sections, insert the literal placeholder line on its own: <!--IMG-->
+- The publisher will replace each <!--IMG--> with a real lifestyle photo (figure with caption). Insert 4 of these placeholders, evenly spaced through the body.
+
 SEO rules (mandatory):
-- Use the primary keyword in the first paragraph and at least one H2.
-- Include 5 short FAQs (one-paragraph answers, 40–70 words each). Each question repeats keywords naturally.
-- Structure: intro (2 short paras), 4–6 H2 sections with 1–3 short paragraphs each, then "Frequently Asked Questions" H2 followed by 5 H3 questions with paragraph answers.
-- Internal links: where relevant, link to /sheer-curtains, /blockout-curtains, /roller-blinds, /double-roller-blinds, /roman-blinds, /shutters, /awnings, /zipscreens, /contact using <a href="/path">anchor text</a>.
+- Use the primary keyword in the first paragraph, the meta title, the meta description, AND at least one H2.
+- Use related keywords and Melbourne suburb names naturally.
+- Internal links: where relevant, link to /products/curtains/sheer-curtains, /products/curtains/double-curtains, /products/blinds/roller-blinds, /products/blinds/double-roller-blinds, /products/blinds/blockout-blinds, /products/curtains/roman-blinds, /products/shutters, /products/awnings, /products/outdoor/zipscreens, /contact using <a href="/path">descriptive anchor text</a>. At least 3 internal links in the body.
 
 Output JSON only, matching this exact shape:
 {
@@ -34,7 +157,7 @@ Output JSON only, matching this exact shape:
   "meta_title": "Google title tag (under 60 chars, includes primary keyword) | Tiptop",
   "meta_description": "Search snippet under 158 chars, includes primary keyword and a benefit",
   "excerpt": "1–2 sentence summary, 140–180 chars",
-  "content_html": "Full body HTML using <p>, <h2>, <h3>, <a>, <strong>, <em>, <ul>, <li>. No <h1>, no <html>/<body>, no <script>.",
+  "content_html": "Full body HTML using <p>, <h2>, <h3>, <a>, <strong>, <em>, <ul>, <li>. Include exactly 4 <!--IMG--> placeholder lines spaced through the body. No <h1>, no <html>/<body>, no <script>, no <img> tags (the publisher adds images).",
   "faqs": [{"q":"...","a":"..."}, ...exactly 5 items]
 }`;
 
@@ -47,7 +170,7 @@ function slugify(s: string): string {
 }
 
 async function generatePost(topic: Record<string, any>) {
-  const userPrompt = `Write a blog post for Tiptop Blinds.
+  const userPrompt = `Write a long-form blog post for Tiptop Blinds.
 
 Topic: ${topic.title}
 Primary keyword: ${topic.primary_keyword || topic.title}
@@ -55,13 +178,13 @@ Category: ${topic.category}
 ${topic.outline ? `Outline / key points:\n${topic.outline}` : ""}
 ${(topic.internal_links?.length) ? `Suggested internal links: ${topic.internal_links.join(", ")}` : ""}
 
-Return JSON only.`;
+Remember: 1,000–1,400 words of body prose, exactly 4 <!--IMG--> placeholders, 5–7 H2 sections, 5 FAQs. Return JSON only.`;
 
   const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Lovable-API-Key": LOVABLE_API_KEY,
+      "Authorization": `Bearer ${LOVABLE_API_KEY}`,
     },
     body: JSON.stringify({
       model: "google/gemini-2.5-pro",
@@ -80,7 +203,56 @@ Return JSON only.`;
   return JSON.parse(raw);
 }
 
-function buildContentHtml(generated: any): string {
+function figureHtml(img: ImgRef): string {
+  // The .buzzlink-content img CSS already sets width:100%, h:auto — so images
+  // render at full natural ratio, never cropped. We add a <figcaption> for SEO.
+  const safeAlt = img.alt.replace(/"/g, "&quot;");
+  return `<figure class="blog-figure">` +
+    `<img src="${img.src}" alt="${safeAlt}" loading="lazy" decoding="async" />` +
+    `<figcaption>${safeAlt}</figcaption>` +
+    `</figure>`;
+}
+
+function injectImages(body: string, images: ImgRef[]): string {
+  let i = 0;
+  // Replace each <!--IMG--> placeholder with the next image
+  let out = body.replace(/<!--\s*IMG\s*-->/gi, () => {
+    const img = images[i % images.length];
+    i++;
+    return figureHtml(img);
+  });
+
+  // If the model produced fewer/no placeholders, insert images between H2s
+  if (i < Math.min(3, images.length)) {
+    const remaining = images.slice(i);
+    const parts = out.split(/(?=<h2)/i);
+    if (parts.length > 1) {
+      // Skip first chunk (intro), distribute remaining images across H2 boundaries
+      const step = Math.max(1, Math.floor((parts.length - 1) / (remaining.length + 1)));
+      let idx = 0;
+      for (let p = 1; p < parts.length && idx < remaining.length; p += step) {
+        parts[p] = figureHtml(remaining[idx]) + "\n" + parts[p];
+        idx++;
+      }
+      out = parts.join("");
+    } else {
+      out += remaining.map(figureHtml).join("\n");
+    }
+  }
+  return out;
+}
+
+function buildContentHtml(generated: any, images: ImgRef[]): string {
+  // Sanitise: strip any model-generated <script>, <h1>, <html>/<body>, and any
+  // raw <img> the model may have inserted despite instructions.
+  let body = String(generated.content_html || "")
+    .replace(/<\/?(html|body|head)[^>]*>/gi, "")
+    .replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, "")
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<img[^>]*>/gi, "");
+
+  body = injectImages(body, images);
+
   const cta = `<h2>Talk to Tiptop Blinds — Free In-Home Measure &amp; Quote</h2>` +
     `<p>With <strong>65+ years in business</strong>, a <strong>4.3 Google rating</strong>, and over <strong>15,000+ happy Melbourne customers</strong>, ` +
     `Tiptop Blinds brings factory-direct prices and expert measuring to your door. ` +
@@ -98,12 +270,6 @@ function buildContentHtml(generated: any): string {
   };
   const schemaScript = `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>`;
 
-  // Sanitise: strip any model-generated <script> tags except our FAQ schema, strip <h1>
-  let body = String(generated.content_html || "")
-    .replace(/<\/?(html|body|head)[^>]*>/gi, "")
-    .replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, "")
-    .replace(/<script[\s\S]*?<\/script>/gi, "");
-
   return `${body}\n${cta}\n${schemaScript}`;
 }
 
@@ -120,17 +286,23 @@ async function runOnce(supabase: any) {
   const topic = topics[0];
 
   const generated = await generatePost(topic);
+  const images = pickImagesForTopic(topic, 4);
 
   let slug = slugify(generated.title || topic.title);
-  // Ensure uniqueness
   const { data: existing } = await supabase
     .from("blog_posts").select("slug").eq("slug", slug).maybeSingle();
   if (existing) slug = `${slug}-${Date.now().toString(36).slice(-4)}`;
 
-  const content_html = buildContentHtml(generated);
-  const readTime = Math.max(4, Math.min(12, Math.round((content_html.replace(/<[^>]+>/g, " ").split(/\s+/).length) / 200)));
+  const content_html = buildContentHtml(generated, images);
+  const words = content_html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  const readTime = Math.max(5, Math.min(14, Math.round(words / 200)));
 
-  // Publish immediately so the daily cadence is one new post per day.
+  // Prefer a topic-supplied featured image; otherwise use the first picked
+  // lifestyle image so the post leads with a great, full-width photo.
+  const featured = topic.featured_image && topic.featured_image.trim() !== ""
+    ? topic.featured_image
+    : images[0].src;
+
   const publish_at = new Date().toISOString();
 
   const { error: insErr } = await supabase.from("blog_posts").insert({
@@ -139,7 +311,7 @@ async function runOnce(supabase: any) {
     excerpt: generated.excerpt,
     category: topic.category || "General",
     tags: topic.tags && topic.tags.length ? topic.tags : [],
-    featured_image: topic.featured_image || "",
+    featured_image: featured,
     content_html,
     author: "Tiptop Blinds Team",
     meta_title: generated.meta_title,
@@ -156,7 +328,7 @@ async function runOnce(supabase: any) {
     generated_slug: slug,
   }).eq("id", topic.id);
 
-  return { ok: true, slug, title: generated.title, topic_id: topic.id };
+  return { ok: true, slug, title: generated.title, words, images: images.length, topic_id: topic.id };
 }
 
 Deno.serve(async (req) => {
