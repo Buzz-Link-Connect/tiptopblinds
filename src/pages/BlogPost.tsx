@@ -262,18 +262,14 @@ const BlogPost = () => {
       <section className="section-padding">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
-            {/* Featured Image */}
-            <div className="aspect-video bg-muted rounded-sm overflow-hidden mb-12">
+            {/* Featured Image — show full natural ratio, never cropped */}
+            <div className="bg-muted rounded-sm overflow-hidden mb-12 flex items-center justify-center">
               {(() => {
-                // Only emit <source> variants for blog images that actually have
-                // pre-generated webp siblings. /blog/curtain-images/* (daily blog
-                // assets) do NOT have variants — browsers will NOT fall back to
-                // <img> if a matched <source> 404s, so we must skip them there.
                 const hasResponsiveVariants =
                   post.image.startsWith('/blog/') &&
                   !post.image.startsWith('/blog/curtain-images/');
                 return (
-                  <picture>
+                  <picture className="w-full">
                     {hasResponsiveVariants && post.image.endsWith('.jpg') && (
                       <source srcSet={post.image.replace(/\.jpg$/, '.webp')} type="image/webp" />
                     )}
@@ -289,11 +285,9 @@ const BlogPost = () => {
                     <img
                       src={post.image}
                       alt={post.title}
-                      width={1600}
-                      height={900}
                       fetchPriority="high"
                       decoding="async"
-                      className="w-full h-full object-cover"
+                      className="w-full h-auto max-h-[80vh] object-contain mx-auto block"
                     />
                   </picture>
                 );
