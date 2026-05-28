@@ -386,7 +386,7 @@ async function runOnce(supabase: any) {
     .from("blog_posts").select("slug").eq("slug", slug).maybeSingle();
   if (existing) slug = `${slug}-${Date.now().toString(36).slice(-4)}`;
 
-  const content_html = buildContentHtml(generated, images);
+  const content_html = buildContentHtml(generated, images, slug, generated.title || topic.title);
   const words = content_html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   const readTime = Math.max(5, Math.min(14, Math.round(words / 200)));
 
@@ -421,7 +421,24 @@ async function runOnce(supabase: any) {
     generated_slug: slug,
   }).eq("id", topic.id);
 
-  return { ok: true, slug, title: generated.title, words, images: images.length, topic_id: topic.id };
+  // Fire-and-forget IndexNow ping so Bing/ChatGPT/Copilot index the post within minutes.
+  const postUrl = `https://tiptopblinds.com.au/blog/${slug}`;
+  try {
+    await fetch(`${SUPABASE_URL}/functions/v1/index-now-ping`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${SERVICE_KEY}`,
+      },
+      body: JSON.stringify({
+        urls: [postUrl, "https://tiptopblinds.com.au/blog", "https://tiptopblinds.com.au/"],
+      }),
+    });
+  } catch (e) {
+    console.warn("IndexNow ping failed (non-fatal):", String((e as Error).message ?? e));
+  }
+
+  return { ok: true, slug, title: generated.title, words, images: images.length, topic_id: topic.id, indexed: postUrl };
 }
 
 Deno.serve(async (req) => {
