@@ -12,6 +12,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import SuburbLinksSection from "@/components/SuburbLinksSection";
 import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
+import MelbourneSEOSection from "@/components/MelbourneSEOSection";
 
 // Images successfully downloaded
 import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
@@ -1079,6 +1080,39 @@ const RollerBlindsPage = () => {
           </motion.div>
         </div>
       </section>
+      <MelbourneSEOSection
+        keyword="Roller Blinds Melbourne"
+        heading="Melbourne's factory-direct roller blinds — made locally, fitted by our own team"
+        pagePath="/products/roller-blinds"
+        tldr="Roller blinds in Melbourne typically run $150–$450 per window installed, depending on fabric (blockout, sunscreen, or light-filtering) and whether you choose motorisation. Tip Top Blinds makes them in our Clayton factory, measures and fits in-house, and backs every blind with a 5-year warranty — usually delivered within 2–3 weeks."
+        takeaways={[
+          "Factory-direct pricing: typically 20–30% below retail chains because we cut out the middleman",
+          "Three core fabric types: blockout for bedrooms, sunscreen for living areas with views, light-filtering for soft daylight",
+          "Motorisation adds approximately $200–$350 per blind and works with Somfy, hardwired, or rechargeable battery",
+          "Free in-home measure across all Melbourne suburbs — from Brighton and Toorak to Berwick and Werribee",
+          "Lead time 2–3 weeks from measure to install; rush jobs available for property settlements",
+          "5-year warranty on fabric, mechanism, and workmanship",
+        ]}
+        comparison={{
+          heading: "Tip Top Blinds vs. typical Melbourne roller blind supplier",
+          rows: [
+            { feature: "Manufacturing", tiptop: "Made in our Clayton factory", generic: "Imported or outsourced" },
+            { feature: "Installer", tiptop: "Our own employees (not subcontractors)", generic: "Subcontracted installers" },
+            { feature: "Warranty", tiptop: "5 years on fabric & mechanism", generic: "1–2 years typical" },
+            { feature: "Lead time", tiptop: "2–3 weeks", generic: "4–8 weeks" },
+            { feature: "Pricing model", tiptop: "Factory-direct, transparent", generic: "Retail markup" },
+            { feature: "Showroom", tiptop: "Clayton showroom open 7 days", generic: "By appointment only" },
+          ],
+        }}
+        faqs={[
+          { question: "How much do roller blinds cost in Melbourne?", answer: "Most Melbourne homes pay $150 to $450 per window installed. Blockout roller blinds for bedrooms typically sit around $180–$280, sunscreen roller blinds for living rooms $200–$350, and motorised versions add roughly $200–$350 per blind. Tip Top Blinds prices factory-direct, so an average 4-bedroom home in suburbs like Glen Waverley or Doncaster usually quotes between $2,400 and $4,800 fully installed." },
+          { question: "What is the best fabric for Melbourne's climate?", answer: "Sunscreen fabrics in the 3–5% openness range are ideal for Melbourne living rooms — they reject heat in summer without killing the view, and still let warmth through in winter. North and west-facing rooms benefit from a lower openness (3%) to control glare; south-facing rooms can use 5% for more light." },
+          { question: "How long do roller blinds take to install in Melbourne?", answer: "From the free in-home measure to install is usually 2–3 weeks. Because we manufacture in our Clayton factory rather than importing, we can rush settlement jobs in under 10 working days when needed." },
+          { question: "Do you service my Melbourne suburb?", answer: "Yes — we service all of metropolitan Melbourne and the Mornington Peninsula, including Brighton, Toorak, Kew, Camberwell, Glen Waverley, Doncaster, Berwick, Werribee, Point Cook, Mentone, and Frankston. Free in-home measure across the entire metro area." },
+          { question: "Can roller blinds be motorised?", answer: "Yes. We install Somfy hardwired and rechargeable battery motors that work with smartphone apps, Alexa, and Google Home. Battery motors avoid the need for an electrician and recharge once every 6–12 months depending on use." },
+          { question: "Where can I see roller blinds before buying?", answer: "Visit our Clayton showroom at 1/19 Garden Boulevard — open Monday to Sunday. You can touch every fabric, see motorisation demos, and get instant pricing." },
+        ]}
+      />
       <SuburbLinksSection productSlug="roller-blinds" productName="Roller Blinds" />
       <CalendlyDialog />
       <MotorisedBlindsOfferPopup triggerDelay={3000} />
