@@ -135,14 +135,20 @@ Voice rules (mandatory):
 - Mention "Melbourne" naturally when relevant.
 
 LENGTH (mandatory):
-- The article body MUST be between 1,000 and 1,400 words of real prose (excluding HTML tags and FAQs).
+- The article body MUST be between 1,000 and 1,400 words of real prose (excluding HTML tags, FAQs and tldr/takeaways).
 - Do NOT pad with fluff — every paragraph must teach something useful.
 
+AI SEARCH OPTIMISATION (mandatory — this is how ChatGPT, Perplexity and Google AI Overviews quote you):
+- "tldr": 2–3 plain sentences (40–60 words total) that DIRECTLY answer the article's main question. This is what AI engines extract verbatim, so it must stand alone without context.
+- "key_takeaways": exactly 5 short bullet points (8–18 words each), each starting with a strong verb or specific number.
+- "comparison": if the topic compares two or more options (e.g. roller vs roman, sheer vs blockout, manual vs motorised), provide a comparison table with 3–5 rows. Otherwise pass null.
+- "how_to_steps": if the topic naturally lends itself to a how-to (measuring, choosing, installing, caring), provide 4–7 steps with a clear name + 1-sentence text. Otherwise pass null.
+
 STRUCTURE (mandatory):
-- Intro: 2 short paragraphs that name the problem and promise the answer.
+- Intro: 2 short paragraphs that name the problem and promise the answer (after the tldr/takeaways the publisher renders).
 - 5–7 H2 sections, each with 2–4 short paragraphs (or a short <ul> where it helps).
 - Include one H2 called "Quick comparison" or similar with a short <ul> of 4–6 bullet trade-offs.
-- After the main body, an H2 "Frequently Asked Questions" followed by 5 H3 questions with 50–80-word answers.
+- After the main body, an H2 "Frequently Asked Questions" followed by 6 H3 questions with 50–80-word answers.
 - After every 1–2 H2 sections, insert the literal placeholder line on its own: <!--IMG-->
 - The publisher will replace each <!--IMG--> with a real lifestyle photo (figure with caption). Insert 4 of these placeholders, evenly spaced through the body.
 
@@ -157,8 +163,12 @@ Output JSON only, matching this exact shape:
   "meta_title": "Google title tag (under 60 chars, includes primary keyword) | Tiptop",
   "meta_description": "Search snippet under 158 chars, includes primary keyword and a benefit",
   "excerpt": "1–2 sentence summary, 140–180 chars",
+  "tldr": "40–60 word direct answer to the main question.",
+  "key_takeaways": ["...", "...", "...", "...", "..."],
+  "comparison": { "headers": ["Option A","Option B","..."], "rows": [["Feature","Value A","Value B"]] } | null,
+  "how_to_steps": [{ "name": "Step name", "text": "One-sentence instruction." }] | null,
   "content_html": "Full body HTML using <p>, <h2>, <h3>, <a>, <strong>, <em>, <ul>, <li>. Include exactly 4 <!--IMG--> placeholder lines spaced through the body. No <h1>, no <html>/<body>, no <script>, no <img> tags (the publisher adds images).",
-  "faqs": [{"q":"...","a":"..."}, ...exactly 5 items]
+  "faqs": [{"q":"...","a":"..."}, ...exactly 6 items]
 }`;
 
 function slugify(s: string): string {
@@ -242,7 +252,41 @@ function injectImages(body: string, images: ImgRef[]): string {
   return out;
 }
 
-function buildContentHtml(generated: any, images: ImgRef[]): string {
+function escapeHtml(s: string): string {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function tldrBlockHtml(tldr: string, takeaways: string[]): string {
+  if (!tldr && (!takeaways || takeaways.length === 0)) return "";
+  const tldrHtml = tldr
+    ? `<div class="blog-tldr" data-speakable="true">` +
+      `<p class="blog-tldr__label"><strong>TL;DR</strong></p>` +
+      `<p class="blog-tldr__text">${escapeHtml(tldr)}</p>` +
+      `</div>`
+    : "";
+  const takeawaysHtml = takeaways && takeaways.length
+    ? `<div class="blog-takeaways">` +
+      `<p class="blog-takeaways__label"><strong>Key takeaways</strong></p>` +
+      `<ul>${takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>` +
+      `</div>`
+    : "";
+  return `${tldrHtml}\n${takeawaysHtml}\n`;
+}
+
+function comparisonTableHtml(cmp: { headers?: string[]; rows?: string[][] } | null | undefined): string {
+  if (!cmp || !Array.isArray(cmp.headers) || !Array.isArray(cmp.rows) || cmp.rows.length === 0) return "";
+  const thead = `<thead><tr>${cmp.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>`;
+  const tbody = `<tbody>${cmp.rows
+    .map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`)
+    .join("")}</tbody>`;
+  return `<div class="blog-comparison-wrap"><table class="blog-comparison">${thead}${tbody}</table></div>`;
+}
+
+function buildContentHtml(generated: any, images: ImgRef[], slug: string, title: string): string {
   // Sanitise: strip any model-generated <script>, <h1>, <html>/<body>, and any
   // raw <img> the model may have inserted despite instructions.
   let body = String(generated.content_html || "")
@@ -253,24 +297,73 @@ function buildContentHtml(generated: any, images: ImgRef[]): string {
 
   body = injectImages(body, images);
 
+  // Append the comparison table (if any) just before the FAQ
+  const cmpHtml = comparisonTableHtml(generated.comparison);
+  if (cmpHtml) {
+    // Insert before the FAQ H2 if present, else at end of body
+    const faqIdx = body.search(/<h2[^>]*>\s*(Frequently Asked Questions|FAQ|FAQs)/i);
+    if (faqIdx >= 0) {
+      body = body.slice(0, faqIdx) + cmpHtml + "\n" + body.slice(faqIdx);
+    } else {
+      body += "\n" + cmpHtml;
+    }
+  }
+
+  // Prepend the TL;DR + key takeaways block
+  const tldrBlock = tldrBlockHtml(generated.tldr, generated.key_takeaways);
+
   const cta = `<h2>Talk to Tiptop Blinds — Free In-Home Measure &amp; Quote</h2>` +
     `<p>With <strong>65+ years in business</strong>, a <strong>4.3 Google rating</strong>, and over <strong>15,000+ happy Melbourne customers</strong>, ` +
     `Tiptop Blinds brings factory-direct prices and expert measuring to your door. ` +
     `<a href="/contact">Book a free in-home measure &amp; quote</a> or call <a href="tel:+61395444999">(03) 9544 4999</a>.</p>`;
 
+  // ----- JSON-LD: FAQ + optional HowTo + Speakable -----
   const faqs = Array.isArray(generated.faqs) ? generated.faqs : [];
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f: any) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-  const schemaScript = `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>`;
+  const schemas: any[] = [];
 
-  return `${body}\n${cta}\n${schemaScript}`;
+  if (faqs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f: any) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+  }
+
+  if (Array.isArray(generated.how_to_steps) && generated.how_to_steps.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: title,
+      step: generated.how_to_steps.map((s: any, i: number) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        name: s.name,
+        text: s.text,
+      })),
+    });
+  }
+
+  // Speakable — flags the TL;DR + takeaways as the spoken/voice-answer portion
+  // and lets ChatGPT / Google Assistant / Bing surface them as the canonical answer.
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: `https://tiptopblinds.com.au/blog/${slug}`,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".blog-tldr", ".blog-takeaways"],
+    },
+  });
+
+  const schemaScript = schemas
+    .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
+    .join("\n");
+
+  return `${tldrBlock}${body}\n${cta}\n${schemaScript}`;
 }
 
 async function runOnce(supabase: any) {
@@ -293,7 +386,7 @@ async function runOnce(supabase: any) {
     .from("blog_posts").select("slug").eq("slug", slug).maybeSingle();
   if (existing) slug = `${slug}-${Date.now().toString(36).slice(-4)}`;
 
-  const content_html = buildContentHtml(generated, images);
+  const content_html = buildContentHtml(generated, images, slug, generated.title || topic.title);
   const words = content_html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   const readTime = Math.max(5, Math.min(14, Math.round(words / 200)));
 
@@ -328,7 +421,24 @@ async function runOnce(supabase: any) {
     generated_slug: slug,
   }).eq("id", topic.id);
 
-  return { ok: true, slug, title: generated.title, words, images: images.length, topic_id: topic.id };
+  // Fire-and-forget IndexNow ping so Bing/ChatGPT/Copilot index the post within minutes.
+  const postUrl = `https://tiptopblinds.com.au/blog/${slug}`;
+  try {
+    await fetch(`${SUPABASE_URL}/functions/v1/index-now-ping`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${SERVICE_KEY}`,
+      },
+      body: JSON.stringify({
+        urls: [postUrl, "https://tiptopblinds.com.au/blog", "https://tiptopblinds.com.au/"],
+      }),
+    });
+  } catch (e) {
+    console.warn("IndexNow ping failed (non-fatal):", String((e as Error).message ?? e));
+  }
+
+  return { ok: true, slug, title: generated.title, words, images: images.length, topic_id: topic.id, indexed: postUrl };
 }
 
 Deno.serve(async (req) => {

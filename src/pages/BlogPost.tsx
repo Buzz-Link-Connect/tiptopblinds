@@ -135,6 +135,10 @@ const BlogPost = () => {
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": `https://tiptopblinds.com.au/blog/${post.slug}`
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".blog-tldr", ".blog-takeaways", "h1", "article p:first-of-type"]
       }
     };
 
