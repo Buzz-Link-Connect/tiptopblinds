@@ -399,3 +399,42 @@
   font-style: italic !important;
   color: hsl(var(--muted-foreground)) !important;
 }
+
+/* ---- Blog AI-search blocks (TL;DR, Key takeaways, Comparison table) ---- */
+.buzzlink-content .blog-tldr,
+.buzzlink-content .blog-takeaways {
+  background: hsl(var(--secondary) / 0.5) !important;
+  border-left: 3px solid hsl(var(--foreground)) !important;
+  padding: 1.25rem 1.5rem !important;
+  margin: 1.5rem 0 2rem !important;
+  border-radius: 0.25rem !important;
+}
+.buzzlink-content .blog-tldr__label,
+.buzzlink-content .blog-takeaways__label {
+  font-size: 0.75rem !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  margin: 0 0 0.5rem !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+.buzzlink-content .blog-tldr__text { margin: 0 !important; font-size: 1.05rem !important; line-height: 1.6 !important; }
+.buzzlink-content .blog-takeaways ul { margin: 0 !important; padding-left: 1.25rem !important; }
+.buzzlink-content .blog-takeaways li { margin: 0.35rem 0 !important; }
+
+.buzzlink-content .blog-comparison-wrap { overflow-x: auto; margin: 2rem 0; }
+.buzzlink-content table.blog-comparison {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 0.95rem !important;
+}
+.buzzlink-content table.blog-comparison th,
+.buzzlink-content table.blog-comparison td {
+  border: 1px solid hsl(var(--border)) !important;
+  padding: 0.65rem 0.85rem !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+.buzzlink-content table.blog-comparison thead th {
+  background: hsl(var(--secondary)) !important;
+  font-weight: 600 !important;
+}
