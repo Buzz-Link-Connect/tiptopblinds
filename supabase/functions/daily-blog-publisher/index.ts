@@ -252,7 +252,41 @@ function injectImages(body: string, images: ImgRef[]): string {
   return out;
 }
 
-function buildContentHtml(generated: any, images: ImgRef[]): string {
+function escapeHtml(s: string): string {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function tldrBlockHtml(tldr: string, takeaways: string[]): string {
+  if (!tldr && (!takeaways || takeaways.length === 0)) return "";
+  const tldrHtml = tldr
+    ? `<div class="blog-tldr" data-speakable="true">` +
+      `<p class="blog-tldr__label"><strong>TL;DR</strong></p>` +
+      `<p class="blog-tldr__text">${escapeHtml(tldr)}</p>` +
+      `</div>`
+    : "";
+  const takeawaysHtml = takeaways && takeaways.length
+    ? `<div class="blog-takeaways">` +
+      `<p class="blog-takeaways__label"><strong>Key takeaways</strong></p>` +
+      `<ul>${takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>` +
+      `</div>`
+    : "";
+  return `${tldrHtml}\n${takeawaysHtml}\n`;
+}
+
+function comparisonTableHtml(cmp: { headers?: string[]; rows?: string[][] } | null | undefined): string {
+  if (!cmp || !Array.isArray(cmp.headers) || !Array.isArray(cmp.rows) || cmp.rows.length === 0) return "";
+  const thead = `<thead><tr>${cmp.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>`;
+  const tbody = `<tbody>${cmp.rows
+    .map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`)
+    .join("")}</tbody>`;
+  return `<div class="blog-comparison-wrap"><table class="blog-comparison">${thead}${tbody}</table></div>`;
+}
+
+function buildContentHtml(generated: any, images: ImgRef[], slug: string, title: string): string {
   // Sanitise: strip any model-generated <script>, <h1>, <html>/<body>, and any
   // raw <img> the model may have inserted despite instructions.
   let body = String(generated.content_html || "")
@@ -263,24 +297,73 @@ function buildContentHtml(generated: any, images: ImgRef[]): string {
 
   body = injectImages(body, images);
 
+  // Append the comparison table (if any) just before the FAQ
+  const cmpHtml = comparisonTableHtml(generated.comparison);
+  if (cmpHtml) {
+    // Insert before the FAQ H2 if present, else at end of body
+    const faqIdx = body.search(/<h2[^>]*>\s*(Frequently Asked Questions|FAQ|FAQs)/i);
+    if (faqIdx >= 0) {
+      body = body.slice(0, faqIdx) + cmpHtml + "\n" + body.slice(faqIdx);
+    } else {
+      body += "\n" + cmpHtml;
+    }
+  }
+
+  // Prepend the TL;DR + key takeaways block
+  const tldrBlock = tldrBlockHtml(generated.tldr, generated.key_takeaways);
+
   const cta = `<h2>Talk to Tiptop Blinds — Free In-Home Measure &amp; Quote</h2>` +
     `<p>With <strong>65+ years in business</strong>, a <strong>4.3 Google rating</strong>, and over <strong>15,000+ happy Melbourne customers</strong>, ` +
     `Tiptop Blinds brings factory-direct prices and expert measuring to your door. ` +
     `<a href="/contact">Book a free in-home measure &amp; quote</a> or call <a href="tel:+61395444999">(03) 9544 4999</a>.</p>`;
 
+  // ----- JSON-LD: FAQ + optional HowTo + Speakable -----
   const faqs = Array.isArray(generated.faqs) ? generated.faqs : [];
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f: any) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-  const schemaScript = `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>`;
+  const schemas: any[] = [];
 
-  return `${body}\n${cta}\n${schemaScript}`;
+  if (faqs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f: any) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+  }
+
+  if (Array.isArray(generated.how_to_steps) && generated.how_to_steps.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: title,
+      step: generated.how_to_steps.map((s: any, i: number) => ({
+        "@type": "HowToStep",
+        position: i + 1,
+        name: s.name,
+        text: s.text,
+      })),
+    });
+  }
+
+  // Speakable — flags the TL;DR + takeaways as the spoken/voice-answer portion
+  // and lets ChatGPT / Google Assistant / Bing surface them as the canonical answer.
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: `https://tiptopblinds.com.au/blog/${slug}`,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".blog-tldr", ".blog-takeaways"],
+    },
+  });
+
+  const schemaScript = schemas
+    .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
+    .join("\n");
+
+  return `${tldrBlock}${body}\n${cta}\n${schemaScript}`;
 }
 
 async function runOnce(supabase: any) {
