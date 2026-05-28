@@ -29,6 +29,8 @@ interface MelbourneSEOSectionProps {
   comparison?: { heading: string; rows: ComparisonRow[] };
   /** Canonical page path (used inside Speakable schema) */
   pagePath: string;
+  /** Optional link to a deeper pillar page */
+  pillarLink?: { href: string; label: string };
 }
 
 /**
@@ -50,6 +52,7 @@ const MelbourneSEOSection = ({
   faqs,
   comparison,
   pagePath,
+  pillarLink,
 }: MelbourneSEOSectionProps) => {
   const canonical = `https://tiptopblinds.com.au${pagePath}`;
 
@@ -173,6 +176,17 @@ const MelbourneSEOSection = ({
                 </details>
               ))}
             </div>
+            {pillarLink && (
+              <div className="mt-8">
+                <Link
+                  to={pillarLink.href}
+                  className="inline-flex items-center gap-2 text-base font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  {pillarLink.label}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            )}
           </div>
 
           <div className="mt-12 flex items-center gap-2 text-sm text-muted-foreground">

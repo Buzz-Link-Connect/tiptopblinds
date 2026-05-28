@@ -156,7 +156,12 @@ const Index = () => {
           { question: "Do custom blinds include installation?", answer: "Yes — all Tip Top Blinds quotes include measure, manufacture, and professional installation by our own employed installers (not subcontractors). This avoids the DIY hassle of drilling brackets straight, levelling chains, and trimming bottom rails — and it's why our 5-year warranty covers both parts and workmanship." },
           { question: "How do I get a quote for custom blinds in Melbourne?", answer: "Three ways: (1) book a free in-home measure and we come to you anywhere across Melbourne, (2) visit our Clayton showroom 7 days a week to touch fabrics and get instant pricing, or (3) submit your house plans and we'll prepare a quote without an appointment. All three are free and obligation-free." },
         ]}
+        pillarLink={{
+          href: "/custom-blinds-melbourne",
+          label: "Read the full Custom Blinds Melbourne cost & buying guide",
+        }}
       />
+
       <CTASection />
       
       <ExitIntentPopup />
