@@ -1,38 +1,102 @@
 # Tiptop Blinds
 
-> Melbourne's factory-direct specialist in custom blinds, curtains, shutters and awnings — 65+ years in business with a 4.3 Google rating and 15,000+ happy customers.
+> Melbourne's factory-direct specialist in custom blinds, curtains, shutters and awnings — 65+ years in business, 4.3 Google rating, 15,000+ happy customers, based in Clayton VIC.
 
-Tiptop Blinds designs, manufactures and installs premium window furnishings across Melbourne and Victoria. We specialise in architectural installations including motorised blinds, sheer curtains, plantation shutters, zipscreens and folding arm awnings. Our Clayton showroom serves homeowners across the south-east, eastern and bayside suburbs.
+Tiptop Blinds designs, manufactures and installs premium window furnishings across Melbourne and Victoria. As a factory-direct manufacturer (not a reseller), we cut the middleman to deliver higher-end finishes at fair prices. We specialise in architectural installations including motorised blinds, sheer curtains, plantation shutters, zipscreens, folding arm awnings and external venetians. Our Clayton showroom serves homeowners across south-east, eastern and bayside Melbourne with free in-home measure & quote, factory-direct pricing and lifetime support.
+
+Phone: (03) 9544 4999
+Address: 2/8 Garden Road, Clayton VIC 3168, Australia
+Hours: Monday–Sunday (see /showroom for current hours)
 
 ## Pages
 
-- [Home](/): Overview of Tiptop Blinds, products, showroom and consultation pathways.
-- [About](/about): Our 65+ year story, factory-direct model, team and Clayton showroom.
-- [Products](/products): All blinds, curtains, shutters, awnings and outdoor systems.
-- [Showroom](/showroom): Visit our Clayton VIC showroom — hours, address and tour.
-- [Service Areas](/service-areas): Melbourne suburbs we install across Victoria.
+- [Home](/): Overview of products, showroom, factory-direct model and 65-year story.
+- [About](/about): Family-run since 1959, factory-direct manufacturing, the team and showroom.
+- [Products](/products): Full catalogue of blinds, curtains, shutters, awnings and outdoor systems.
+- [Showroom](/showroom): Visit our Clayton VIC showroom — directions, hours and virtual tour.
+- [Service Areas](/service-areas): Every Melbourne suburb we install in across Victoria.
 - [Gallery](/gallery): Project photography across residential and commercial work.
-- [Projects](/projects): Featured architectural installations with case studies.
-- [Testimonials](/testimonials): Verified Google reviews and customer stories.
-- [Blog](/blog): Education, buying guides and product comparisons.
-  - [Double Roller Blinds Explained: Day & Night Light Control](/blog/double-roller-blinds): How dual roller blinds combine sunscreen and blockout fabrics on one window for day-and-night control.
-  - [How To Keep Your Melbourne Home Warm In Winter](/blog/how-to-keep-your-melbourne-home-warm-in-winter): How blockout curtains, double curtains, Roman blinds, plantation shutters and roller blinds help keep Melbourne homes warm in winter.
-- [Contact](/contact): Phone, email and consultation booking.
+- [Projects](/projects): Featured architectural case studies with before/after photography.
+- [Testimonials](/testimonials): Verified Google reviews from Melbourne customers.
+- [Blog](/blog): Buying guides, product comparisons, measuring tutorials and styling advice.
+- [Contact](/contact): Phone, email and free in-home consultation booking.
+- [Free Brochure](/brochure): Download the full product brochure (PDF, name + email required).
 
-## Products
+## Blinds
 
-- [Blinds](/products/blinds): Roller, blockout, sheer roller, double roller, venetian and roman blinds.
-- [Curtains](/products/curtains): Sheer curtains, double curtains, motorised curtains and roman blinds.
-- [Shutters](/products/shutters): Plantation shutters in PVC and timber.
-- [Awnings](/products/awnings): Folding arm, zipscreen and external awning systems.
-- [Motorised Blinds](/motorised-blinds): Smart-home compatible motorised window furnishings.
-- [Plantation Shutters](/shutters): Premium plantation shutters made to measure.
-- [Zipscreens](/zipscreens): Outdoor zipscreen blinds for alfresco areas.
-- [Folding Arm Awnings](/folding-arm-awnings): Retractable folding arm awnings.
+- [Roller Blinds](/products/blinds/roller-blinds): Custom-made roller blinds in blockout, sunscreen and translucent fabrics, manual or motorised.
+- [Blockout Blinds](/products/blinds/blockout-blinds): 100% light-blocking roller blinds for bedrooms, media rooms and west-facing windows.
+- [Sheer Roller Blinds](/products/blinds/sheer-roller-blinds): Day-time light control with privacy — soft diffused light, clear outward view.
+- [Double Roller Blinds](/products/blinds/double-roller-blinds): Two blinds on one bracket — sunscreen by day, blockout by night.
+- [Roman Blinds](/products/curtains/roman-blinds): Tailored fabric blinds with blockout lining option, soft fold and classic fold.
+- [Venetian Blinds](/products/blinds/venetian-blinds): Timber, faux-timber and aluminium slat blinds for precise light tilt.
+- [Skylight Blinds](/products/blinds/skylight-blinds): Made-to-measure skylight blinds for Velux and standard openings.
+
+## Curtains
+
+- [Sheer Curtains](/products/curtains/sheer-curtains): S-fold and pinch-pleat sheer curtains in linen, polyester and blends.
+- [Double Curtains](/products/curtains/double-curtains): Layered sheer + blockout curtains on a single track for full day-night control and winter warmth.
+- [Blockout Curtains](/products/curtains/blockout-curtains): Lined blockout drapery for total darkness and thermal insulation.
+- [Motorised Curtains](/products/curtains/motorised-curtains): Smart-home compatible curtain tracks (Somfy, Alexa, Google Home).
+- [Roman Blinds](/products/curtains/roman-blinds): Fabric blinds that mount inside or outside the recess.
+
+## Shutters
+
+- [Plantation Shutters](/products/shutters): PVC, basswood and hardwood plantation shutters with hinged, bi-fold or sliding tracks.
+
+## Awnings & Outdoor
+
+- [Awnings Overview](/products/awnings): All awning types compared.
+- [Folding Arm Awnings](/products/awnings/folding-arm-awnings): Retractable folding-arm awnings for patios, decks and alfresco areas, manual or motorised.
+- [Zipscreens](/products/outdoor/zipscreens): Outdoor zip-track screens for wind, sun and insect protection.
+- [Alfresco Zip Screens](/products/outdoor/alfresco-zip-screens): Premium alfresco zipscreen installations.
+- [External Venetians](/products/outdoor/external-venetians): Architectural external aluminium venetian blinds.
+- [External Roof Systems](/products/outdoor/external-roof-systems): Retractable louvred and waterproof roof systems.
+
+## Motorisation
+
+- [Motorised Roller Blinds](/products/motorisation/motorised-roller-blinds): Battery, hardwired and solar motorised roller blinds.
+- [Motorised Outdoor Blinds](/products/motorisation/motorised-outdoor-blinds): Motorised zipscreens, awnings and external venetians.
+- [Motorised Accessories](/products/motorisation/motorised-accessories): Remotes, hubs and smart-home integrations.
+
+## Projects (Case Studies)
+
+- [Glen Waverley Project](/projects/glen-waverley): Whole-home architectural window furnishing project.
+- [Kew Project](/projects/kew): Heritage-style installation in Kew.
+- [Mount Eliza Project](/projects/mount-eliza): Coastal home with motorised and layered treatments.
+- [Hawthorn East Project](/projects/hawthorn-east): Family home with double curtains and shutters.
+- [Glen Iris Project](/projects/glen-iris): Modern family home with motorised roller blinds.
+- [Malvern Project](/projects/malvern): Edwardian home with plantation shutters and sheers.
+- [Caulfield North Project](/projects/caulfield-north): Layered window treatments throughout.
+- [Highett Project](/projects/highett): Modern townhouse with double rollers.
+- [Telford Highett Project](/projects/telford-highett): Apartment with full-height blockout curtains.
+- [Commercial Projects](/commercial-projects): Office, hospitality and retail installations.
+- [Residential Projects](/residential-projects): Full residential portfolio.
+
+## Service Areas (representative — 800+ suburb pages available)
+
+- [Glen Waverley](/service-areas/glen-waverley)
+- [Mount Waverley](/service-areas/mount-waverley)
+- [Kew](/service-areas/kew)
+- [Hawthorn](/service-areas/hawthorn)
+- [Brighton](/service-areas/brighton)
+- [Malvern](/service-areas/malvern)
+- [Toorak](/service-areas/toorak)
+- [Camberwell](/service-areas/camberwell)
+- [South Yarra](/service-areas/south-yarra)
+- [Caulfield](/service-areas/caulfield)
+
+## Featured Blog Posts
+
+- [How To Keep Your Melbourne Home Warm In Winter](/blog/how-to-keep-your-melbourne-home-warm-in-winter): Insulating curtains, double curtains, Roman blinds and shutters for cold Melbourne winters.
+- [Double Roller Blinds Explained: Day & Night Light Control](/blog/double-roller-blinds): How dual roller blinds combine sunscreen and blockout fabrics.
+- [Combining Roller Blinds With Sheer Curtains](/blog/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home): Layered window-treatment styling guide.
+- [Window Treatment Trends](/blog/window-treatment-trends-elevate-your-home-decor): Contemporary window-treatment ideas for modern Melbourne homes.
+- [Translucent Blinds: Light vs Privacy](/blog/translucent-blinds-the-fine-balance-between-light-and-privacy): Choosing sheer roller blinds for privacy and natural light.
 
 ## Optional
 
-- [Free Brochure](/brochure): Download the product brochure.
-- [Instant Estimator](/estimator): Indicative pricing tool (lead-gen, not indexed).
 - [Privacy Policy](/privacy): Privacy practices.
 - [Terms](/terms): Terms of use.
+- [Sitemap](/sitemap.xml): Full machine-readable sitemap.
+- [RSS Feed](/blog/rss.xml): Blog RSS feed.
