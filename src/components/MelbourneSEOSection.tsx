@@ -75,10 +75,15 @@ const MelbourneSEOSection = ({
 
   return (
     <section className="bg-secondary/30 py-20 lg:py-28">
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(speakableSchema)}</script>
-      </Helmet>
+      {/* JSON-LD: Google accepts JSON-LD anywhere in the DOM */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
+      />
 
       <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
         <motion.div
