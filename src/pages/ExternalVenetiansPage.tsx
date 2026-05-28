@@ -8,6 +8,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import MelbourneSEOSection from "@/components/MelbourneSEOSection";
 
 // Images
 import heroImg from "@/assets/external-venetians/hero-external-venetians.jpg";
@@ -484,6 +485,39 @@ const ExternalVenetiansPage = () => {
           </div>
         </div>
       </section>
+      <MelbourneSEOSection
+        keyword="Venetian Blinds Melbourne"
+        heading="External venetian blinds — Melbourne's serious answer to summer heat and glare"
+        pagePath="/products/outdoor/external-venetians"
+        tldr="External venetian blinds in Melbourne cost $1,200–$3,500 per window installed, depending on size, motorisation, and slat material (aluminium or timber). Unlike internal venetians, they block up to 90% of solar heat before it hits the glass — cutting room temperatures by up to 10°C and slashing air-con bills in Melbourne's brutal February heat."
+        takeaways={[
+          "Block 90%+ of solar heat — vastly more effective than internal venetians or curtains",
+          "Aluminium slats (Z-90 or C-80 profile) rated for Melbourne's UV and salt-air conditions",
+          "Motorised with wind sensors — auto-retract above 50 km/h to prevent storm damage",
+          "Available in 80+ powder-coat colours to match architect-specified facades",
+          "Adjustable tilt: 0° fully open (view + winter sun) to 90° fully closed (privacy + total blockout)",
+          "10-year warranty on slats and mechanism; 5-year on motor",
+        ]}
+        comparison={{
+          heading: "External venetians vs. internal venetian blinds in Melbourne",
+          rows: [
+            { feature: "Heat rejection", tiptop: "Up to 90% (stops heat at glass)", generic: "30–40% (heat already in room)" },
+            { feature: "Air-con load reduction", tiptop: "~25–35% in summer", generic: "~10% in summer" },
+            { feature: "View when tilted open", tiptop: "Full external view + light", generic: "Slatted view through window" },
+            { feature: "Lifespan in Melbourne sun", tiptop: "15–20 years (powder-coated aluminium)", generic: "8–10 years (timber/PVC)" },
+            { feature: "Cost per window", tiptop: "$1,200–$3,500 installed", generic: "$300–$900 installed" },
+            { feature: "Best for", tiptop: "North/west facades, heat-prone rooms", generic: "Bedrooms, privacy-only" },
+          ],
+        }}
+        faqs={[
+          { question: "How much do external venetian blinds cost in Melbourne?", answer: "Per window, expect $1,200–$3,500 installed. A standard 1.8m × 2.4m bedroom window with motorised C-80 aluminium slats sits around $1,800–$2,400. Larger 3m+ openings with Z-90 slats and wind sensors push toward $3,000–$3,500. Architects often specify them across the entire north and west facade of new builds in Brighton, Toorak, and Hawthorn." },
+          { question: "What's the difference between external and internal venetian blinds?", answer: "External venetians sit outside the window and block sunlight before it hits the glass — they reject up to 90% of solar heat. Internal venetians sit inside the window and only reflect light after it's already entered the room, so they only cut heat by 30–40%. For Melbourne's hot summers and west-facing rooms, external venetians are dramatically more effective." },
+          { question: "Are external venetians suitable for Melbourne weather?", answer: "Yes — when specified correctly. We use marine-grade powder-coated aluminium slats (not timber or PVC) and rate every system for at least 50 km/h wind retraction. We've installed thousands across Melbourne from bayside Brighton to the Dandenongs, and they handle hail, salt air, and summer extremes without issue." },
+          { question: "Can external venetian blinds be motorised?", answer: "Yes — and we strongly recommend it. Motorisation lets you tilt the slats from open (winter sun) to closed (summer blockout) at the touch of a button. Integration with Somfy TaHoma, Apple HomeKit, and Google Home is standard. Sun sensors can auto-deploy them when temperatures climb." },
+          { question: "Do I need council approval to install external venetians in Melbourne?", answer: "In most cases no — they're considered a window furnishing, not a structural addition. Heritage overlays in suburbs like Carlton, Fitzroy, and parts of Hawthorn may require a planning permit. We handle the heritage liaison if needed." },
+          { question: "How long do external venetians last?", answer: "Powder-coated aluminium slats from German and Italian manufacturers (we use Warema and Schenker componentry) typically last 15–20 years in Melbourne conditions. Motors are warranted 5 years; we've seen them run 10+ years without service." },
+        ]}
+      />
       <CalendlyDialog />
     </Layout>
   );
