@@ -135,14 +135,20 @@ Voice rules (mandatory):
 - Mention "Melbourne" naturally when relevant.
 
 LENGTH (mandatory):
-- The article body MUST be between 1,000 and 1,400 words of real prose (excluding HTML tags and FAQs).
+- The article body MUST be between 1,000 and 1,400 words of real prose (excluding HTML tags, FAQs and tldr/takeaways).
 - Do NOT pad with fluff — every paragraph must teach something useful.
 
+AI SEARCH OPTIMISATION (mandatory — this is how ChatGPT, Perplexity and Google AI Overviews quote you):
+- "tldr": 2–3 plain sentences (40–60 words total) that DIRECTLY answer the article's main question. This is what AI engines extract verbatim, so it must stand alone without context.
+- "key_takeaways": exactly 5 short bullet points (8–18 words each), each starting with a strong verb or specific number.
+- "comparison": if the topic compares two or more options (e.g. roller vs roman, sheer vs blockout, manual vs motorised), provide a comparison table with 3–5 rows. Otherwise pass null.
+- "how_to_steps": if the topic naturally lends itself to a how-to (measuring, choosing, installing, caring), provide 4–7 steps with a clear name + 1-sentence text. Otherwise pass null.
+
 STRUCTURE (mandatory):
-- Intro: 2 short paragraphs that name the problem and promise the answer.
+- Intro: 2 short paragraphs that name the problem and promise the answer (after the tldr/takeaways the publisher renders).
 - 5–7 H2 sections, each with 2–4 short paragraphs (or a short <ul> where it helps).
 - Include one H2 called "Quick comparison" or similar with a short <ul> of 4–6 bullet trade-offs.
-- After the main body, an H2 "Frequently Asked Questions" followed by 5 H3 questions with 50–80-word answers.
+- After the main body, an H2 "Frequently Asked Questions" followed by 6 H3 questions with 50–80-word answers.
 - After every 1–2 H2 sections, insert the literal placeholder line on its own: <!--IMG-->
 - The publisher will replace each <!--IMG--> with a real lifestyle photo (figure with caption). Insert 4 of these placeholders, evenly spaced through the body.
 
@@ -157,8 +163,12 @@ Output JSON only, matching this exact shape:
   "meta_title": "Google title tag (under 60 chars, includes primary keyword) | Tiptop",
   "meta_description": "Search snippet under 158 chars, includes primary keyword and a benefit",
   "excerpt": "1–2 sentence summary, 140–180 chars",
+  "tldr": "40–60 word direct answer to the main question.",
+  "key_takeaways": ["...", "...", "...", "...", "..."],
+  "comparison": { "headers": ["Option A","Option B","..."], "rows": [["Feature","Value A","Value B"]] } | null,
+  "how_to_steps": [{ "name": "Step name", "text": "One-sentence instruction." }] | null,
   "content_html": "Full body HTML using <p>, <h2>, <h3>, <a>, <strong>, <em>, <ul>, <li>. Include exactly 4 <!--IMG--> placeholder lines spaced through the body. No <h1>, no <html>/<body>, no <script>, no <img> tags (the publisher adds images).",
-  "faqs": [{"q":"...","a":"..."}, ...exactly 5 items]
+  "faqs": [{"q":"...","a":"..."}, ...exactly 6 items]
 }`;
 
 function slugify(s: string): string {
