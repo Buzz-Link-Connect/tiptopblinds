@@ -9,6 +9,7 @@ import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
+import MelbourneSEOSection from "@/components/MelbourneSEOSection";
 
 // Images
 const heroBanner = "/images/folding-arm-awnings/hero-banner.jpg";
@@ -1058,6 +1059,39 @@ const FoldingArmAwningsPage = () => {
           </div>
         </div>
       </section>
+      <MelbourneSEOSection
+        keyword="Retractable Awnings Melbourne"
+        heading="Retractable awnings built for Melbourne's four-seasons-in-a-day weather"
+        pagePath="/products/awnings/folding-arm-awnings"
+        tldr="Retractable folding-arm awnings in Melbourne typically cost $2,500–$6,500 fully installed, depending on width, motorisation, and fabric. Tip Top Blinds supplies German-engineered components, Australian-made acrylic fabrics rated for 10+ years of UV, and motorised wind sensors that auto-retract in gusts above 40 km/h — protecting alfresco areas from Melbourne's summer sun and sudden squalls."
+        takeaways={[
+          "Span up to 7m wide and 4m projection — covers most Melbourne alfresco and deck areas in a single unit",
+          "Motorised with wind & sun sensors: auto-extends in sun, auto-retracts in wind — essential for Melbourne's volatile weather",
+          "10-year UV-rated acrylic fabric (Sunbrella, Docril) — won't fade like cheap polyester awnings",
+          "Cuts indoor temperatures behind glass by up to 15°C — reduces summer air-con bills",
+          "Free in-home measure across Melbourne metro; install lead time 4–6 weeks",
+          "5-year warranty on mechanism, 10-year warranty on fabric",
+        ]}
+        comparison={{
+          heading: "Folding-arm awnings vs. fixed pergolas vs. shade sails",
+          rows: [
+            { feature: "Retractable", tiptop: "Yes — full retract in seconds", generic: "No (fixed) / partial (sails)" },
+            { feature: "Wind protection", tiptop: "Auto-retract sensors", generic: "Permanent exposure" },
+            { feature: "Council approval", tiptop: "Usually not required", generic: "Often required for pergolas" },
+            { feature: "Winter sun", tiptop: "Retract to let sun in", generic: "Blocks year-round" },
+            { feature: "Lifespan", tiptop: "15–20 years", generic: "8–12 years (shade sails)" },
+            { feature: "Cost (4m unit)", tiptop: "$3,500–$5,500 installed", generic: "$8,000+ for fixed pergola" },
+          ],
+        }}
+        faqs={[
+          { question: "How much does a retractable awning cost in Melbourne?", answer: "A motorised folding-arm awning for a typical Melbourne alfresco (4m wide × 3m projection) runs $3,500–$5,500 fully installed. Larger 6m units with wind and sun sensors are $5,500–$7,500. Manual-crank versions save around $400–$600 but most Melbourne customers choose motorised because of how often the weather changes." },
+          { question: "Will my retractable awning survive Melbourne wind?", answer: "Yes — folding-arm awnings are rated for use up to roughly 40 km/h sustained wind. We strongly recommend a wind sensor that auto-retracts the awning before damage occurs. Sensors add about $250 and pay for themselves the first time a Melbourne southerly buster rolls through." },
+          { question: "Do I need council permission for a retractable awning in Melbourne?", answer: "In most Melbourne councils (Boroondara, Stonnington, Glen Eira, Bayside, Monash) retractable awnings under 20m² don't need a permit because they're not permanent structures. Heritage overlays are the exception — we check before quoting." },
+          { question: "How long does installation take?", answer: "From measure to install is typically 4–6 weeks. Manufacturing takes 3–4 weeks (we use German-engineered Markilux and Weinor components) and install on-site is half a day for most units." },
+          { question: "Can the awning be motorised and integrated with smart home?", answer: "Yes. We install Somfy io-homecontrol motors that integrate with TaHoma, Apple HomeKit, Google Home, and Alexa. Add a sun sensor and the awning extends automatically when sun hits the deck." },
+          { question: "What fabric should I choose for Melbourne UV?", answer: "Sunbrella or Docril acrylic — both carry 10-year fade warranties and are designed for Australian UV. Avoid polyester awnings sold cheaply online; they typically fade and degrade within 3–5 years in Melbourne sun." },
+        ]}
+      />
       <CalendlyDialog />
     </Layout>
   );
