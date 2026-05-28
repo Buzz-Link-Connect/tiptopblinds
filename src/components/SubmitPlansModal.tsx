@@ -77,9 +77,11 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
 
   const uploadFiles = async (): Promise<string[]> => {
     const urls: string[] = [];
+    const submissionId = (crypto as any).randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     for (const file of files) {
-      const ext = file.name.split(".").pop();
-      const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const safeName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const path = `${submissionId}/${safeName}`;
       const { error } = await supabase.storage
         .from("contact-plans")
         .upload(path, file);
