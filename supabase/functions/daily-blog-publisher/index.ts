@@ -95,7 +95,7 @@ const FALLBACK_IMAGES: ImgRef[] = [
   { src: `${W}/mounteliza-5.jpg`, alt: "Sheer curtains in a Mount Eliza Melbourne home" },
 ];
 
-function pickImagesForTopic(topic: Record<string, any>, n = 4): ImgRef[] {
+function pickImagesForTopic(topic: Record<string, any>, n = 4, exclude: Set<string> = new Set()): ImgRef[] {
   const haystack = [
     topic.title,
     topic.primary_keyword,
@@ -112,13 +112,26 @@ function pickImagesForTopic(topic: Record<string, any>, n = 4): ImgRef[] {
       }
     }
   }
-  const pool = bucket.length >= n ? bucket : [...bucket, ...FALLBACK_IMAGES.filter((i) => !seen.has(i.src))];
+  // Prefer images that have not been used by any previous post (no duplicates).
+  const freshBucket = bucket.filter((i) => !exclude.has(i.src));
+  const freshFallback = FALLBACK_IMAGES.filter((i) => !seen.has(i.src) && !exclude.has(i.src));
+  let pool = freshBucket.length >= n ? freshBucket : [...freshBucket, ...freshFallback];
+  // If we still don't have enough unique images, fall back to the matched
+  // category pool (allowing reuse only as a last resort) so a post always
+  // gets relevant pictures.
+  if (pool.length < n) {
+    const topUp = bucket.length >= n ? bucket : [...bucket, ...FALLBACK_IMAGES.filter((i) => !seen.has(i.src))];
+    for (const img of topUp) {
+      if (!pool.some((p) => p.src === img.src)) pool.push(img);
+    }
+  }
   // Shuffle deterministically per-topic-id for variety yet stable on retry
   const seed = (topic.id || topic.title || "").toString();
   const rnd = mulberry32(hashStr(seed));
   const shuffled = pool.slice().sort(() => rnd() - 0.5);
   return shuffled.slice(0, n);
 }
+
 
 function hashStr(s: string): number {
   let h = 2166136261;
