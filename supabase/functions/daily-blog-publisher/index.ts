@@ -32,6 +32,9 @@ const IMG_POOL: { keys: string[]; images: ImgRef[] }[] = [
       { src: `${W}/stkilda-14.jpg`, alt: "St Kilda East residence with blockout curtains closed for warmth" },
       { src: `${W}/telford-26.jpg`, alt: "Blockout curtains in a Telford Melbourne home reducing heat loss" },
       { src: `${W}/hawthorn-20.jpg`, alt: "Hawthorn East home with floor-length blockout curtains" },
+      { src: "/blog/curtain-images/05-blockout-buying-guide.jpg", alt: "Blockout curtains buying guide for Melbourne homes" },
+      { src: "/blog/curtain-images/07-custom-curtains-cost.jpg", alt: "Custom curtains in a Melbourne home" },
+      { src: "/blog/curtain-images/08-winter-warmth.jpg", alt: "Warm Melbourne living room with blockout curtains in winter" },
     ],
   },
   {
@@ -42,15 +45,21 @@ const IMG_POOL: { keys: string[]; images: ImgRef[] }[] = [
       { src: `${W}/p8318927.jpg`, alt: "Sheer behind a blockout curtain — open view" },
       { src: `${W}/p8318914.jpg`, alt: "Sheer behind a blockout curtain — closed view" },
       { src: `${W}/liberty-7.jpg`, alt: "Soft luxurious drapery with hidden blockout lining" },
+      { src: "/blog/curtain-images/01-sheer-curtains-guide.jpg", alt: "Sheer curtains guide for Melbourne homes" },
+      { src: "/blog/curtain-images/02-sheer-privacy.jpg", alt: "Sheer curtains providing daytime privacy" },
+      { src: "/blog/curtain-images/03-sheer-over-roller.jpg", alt: "Sheer curtains layered over roller blinds" },
+      { src: "/blog/curtain-images/04-layer-sheer-blockout.jpg", alt: "Layered sheer and blockout curtains in a Melbourne home" },
     ],
   },
   {
     keys: ["roman blind", "roman"],
     images: [
       { src: `${W}/wellington-012.jpg`, alt: "Roman blinds with blockout lining in a Wellington Melbourne home" },
-      { src: `${W}/liberty-52.jpg`, alt: "Plantation shutters paired with curtains for improved winter warmth" },
-      { src: `${W}/ercildoune-004.jpg`, alt: "Light-filled Melbourne home interior with large glazed windows" },
       { src: `${W}/telford-28.jpg`, alt: "Decorative drapery with blockout lining in a Telford home" },
+      { src: "/blog/curtain-images/09-roman-blinds-guide.jpg", alt: "Roman blinds guide for Melbourne homes" },
+      { src: "/blog/curtain-images/10-soft-vs-classic-roman.jpg", alt: "Soft versus classic Roman blinds compared" },
+      { src: "/blog/curtain-images/11-roman-insulation.jpg", alt: "Roman blinds adding insulation to a Melbourne window" },
+      { src: "/blog/curtain-images/12-roman-vs-roller.jpg", alt: "Roman blinds compared with roller blinds" },
     ],
   },
   {
@@ -70,6 +79,10 @@ const IMG_POOL: { keys: string[]; images: ImgRef[] }[] = [
       { src: "/blog/blog-rs2-mteliza-35.jpg", alt: "Roller blinds with sheer curtains in a Mount Eliza bedroom" },
       { src: "/blog/blog-rs2-stkilda-8.jpg", alt: "St Kilda East roller blind installation" },
       { src: "/blog/blog-rs2-telford-1.jpg", alt: "Telford roller blinds in a Melbourne living space" },
+      { src: "/blog/blog-rs2-berwick-23.jpg", alt: "Roller blinds in a Berwick Melbourne home" },
+      { src: "/blog/blog-rs2-berwick-29.jpg", alt: "Modern roller blinds in a Berwick living space" },
+      { src: "/blog/blog-rs2-stkilda-9.jpg", alt: "Roller blinds in a St Kilda East Melbourne home" },
+      { src: "/blog/roller-blinds-sheer-curtains-mount-eliza.jpg", alt: "Roller blinds with sheer curtains in a Mount Eliza home" },
       { src: `${W}/regent-9.jpg`, alt: "Blockout roller blind in a Regent Street Melbourne home" },
     ],
   },
@@ -82,7 +95,7 @@ const FALLBACK_IMAGES: ImgRef[] = [
   { src: `${W}/mounteliza-5.jpg`, alt: "Sheer curtains in a Mount Eliza Melbourne home" },
 ];
 
-function pickImagesForTopic(topic: Record<string, any>, n = 4): ImgRef[] {
+function pickImagesForTopic(topic: Record<string, any>, n = 4, exclude: Set<string> = new Set()): ImgRef[] {
   const haystack = [
     topic.title,
     topic.primary_keyword,
@@ -99,13 +112,26 @@ function pickImagesForTopic(topic: Record<string, any>, n = 4): ImgRef[] {
       }
     }
   }
-  const pool = bucket.length >= n ? bucket : [...bucket, ...FALLBACK_IMAGES.filter((i) => !seen.has(i.src))];
+  // Prefer images that have not been used by any previous post (no duplicates).
+  const freshBucket = bucket.filter((i) => !exclude.has(i.src));
+  const freshFallback = FALLBACK_IMAGES.filter((i) => !seen.has(i.src) && !exclude.has(i.src));
+  let pool = freshBucket.length >= n ? freshBucket : [...freshBucket, ...freshFallback];
+  // If we still don't have enough unique images, fall back to the matched
+  // category pool (allowing reuse only as a last resort) so a post always
+  // gets relevant pictures.
+  if (pool.length < n) {
+    const topUp = bucket.length >= n ? bucket : [...bucket, ...FALLBACK_IMAGES.filter((i) => !seen.has(i.src))];
+    for (const img of topUp) {
+      if (!pool.some((p) => p.src === img.src)) pool.push(img);
+    }
+  }
   // Shuffle deterministically per-topic-id for variety yet stable on retry
   const seed = (topic.id || topic.title || "").toString();
   const rnd = mulberry32(hashStr(seed));
   const shuffled = pool.slice().sort(() => rnd() - 0.5);
   return shuffled.slice(0, n);
 }
+
 
 function hashStr(s: string): number {
   let h = 2166136261;
@@ -379,7 +405,20 @@ async function runOnce(supabase: any) {
   const topic = topics[0];
 
   const generated = await generatePost(topic);
-  const images = pickImagesForTopic(topic, 4);
+
+  // Collect every image already used by existing posts (featured + inline)
+  // so we never repeat a picture across the blog.
+  const usedImages = new Set<string>();
+  const { data: priorPosts } = await supabase
+    .from("blog_posts")
+    .select("featured_image, content_html");
+  for (const p of priorPosts || []) {
+    if (p.featured_image) usedImages.add(p.featured_image);
+    const matches = String(p.content_html || "").matchAll(/<img[^>]+src="([^"]+)"/gi);
+    for (const m of matches) usedImages.add(m[1]);
+  }
+
+  const images = pickImagesForTopic(topic, 4, usedImages);
 
   let slug = slugify(generated.title || topic.title);
   const { data: existing } = await supabase
