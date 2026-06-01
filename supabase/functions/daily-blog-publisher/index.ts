@@ -405,7 +405,20 @@ async function runOnce(supabase: any) {
   const topic = topics[0];
 
   const generated = await generatePost(topic);
-  const images = pickImagesForTopic(topic, 4);
+
+  // Collect every image already used by existing posts (featured + inline)
+  // so we never repeat a picture across the blog.
+  const usedImages = new Set<string>();
+  const { data: priorPosts } = await supabase
+    .from("blog_posts")
+    .select("featured_image, content_html");
+  for (const p of priorPosts || []) {
+    if (p.featured_image) usedImages.add(p.featured_image);
+    const matches = String(p.content_html || "").matchAll(/<img[^>]+src="([^"]+)"/gi);
+    for (const m of matches) usedImages.add(m[1]);
+  }
+
+  const images = pickImagesForTopic(topic, 4, usedImages);
 
   let slug = slugify(generated.title || topic.title);
   const { data: existing } = await supabase
