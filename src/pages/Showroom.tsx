@@ -10,7 +10,6 @@ import { useToast } from "@/hooks/use-toast";
 import LazyImage from "@/components/LazyImage";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import ShowroomVideoSlider from "@/components/ShowroomVideoSlider";
-import { useCalendly } from "@/components/CalendlyPopup";
 
 // Images - using existing + newly downloaded
 import showroomHero from "@/assets/showroom/showroom-hero-banner.png";
@@ -32,8 +31,8 @@ import factoryWorker1Img from "@/assets/showroom/factory-worker-1.jpg";
 import factoryWorker2Img from "@/assets/showroom/factory-worker-2.jpg";
 
 const Showroom = () => {
-  const { openCalendly, CalendlyDialog } = useCalendly();
   const { toast } = useToast();
+  const calendlyRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -43,6 +42,15 @@ const Showroom = () => {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (document.querySelector('script[src="https://assets.calendly.com/assets/external/widget.js"]')) return;
+    const script = document.createElement("script");
+    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => { script.remove(); };
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -201,8 +209,8 @@ const Showroom = () => {
                   Visit Our Designer Showroom
                 </h1>
               </div>
-              <Button size="lg" className="hidden md:inline-flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6" onClick={openCalendly}>
-                Book a Visit
+              <Button size="lg" className="hidden md:inline-flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6" asChild>
+                <a href="#book-showroom-visit">Book a Visit</a>
               </Button>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 text-background/80 text-xs md:text-sm whitespace-nowrap">
@@ -219,8 +227,8 @@ const Showroom = () => {
                 <a href="tel:95444999" className="text-accent hover:underline font-medium">9544 4999</a>
               </div>
             </div>
-            <Button size="lg" className="md:hidden w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" onClick={openCalendly}>
-              Book a Showroom Visit
+            <Button size="lg" className="md:hidden w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" asChild>
+              <a href="#book-showroom-visit">Book a Showroom Visit</a>
             </Button>
           </motion.div>
         </div>
@@ -278,9 +286,11 @@ const Showroom = () => {
                 </p>
               </div>
               <div className="flex flex-wrap gap-4 mt-8">
-                <Button variant="premium" size="lg" onClick={openCalendly}>
+                <Button variant="premium" size="lg" asChild>
+                  <a href="#book-showroom-visit">
                     Visit Clayton Showroom
                     <ArrowRight className="w-4 h-4 ml-2" />
+                  </a>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
                   <Link to="/contact">
@@ -394,9 +404,11 @@ const Showroom = () => {
                 </p>
               </div>
               <div className="flex flex-wrap gap-4 mt-8">
-                <Button variant="premium" size="lg" onClick={openCalendly}>
+                <Button variant="premium" size="lg" asChild>
+                  <a href="#book-showroom-visit">
                     Visit Clayton Showroom
                     <ArrowRight className="w-4 h-4 ml-2" />
+                  </a>
                 </Button>
               </div>
             </motion.div>
@@ -481,7 +493,7 @@ const Showroom = () => {
                 Located directly in front of the Clayton factory, the Tiptop Blinds showroom showcases window furnishings and outdoor shade solutions crafted by our skilled team, manufacturing quality products since 1956. Customers are encouraged to visit, say hello, and see firsthand where their blinds, curtains, shutters, and awnings are expertly made by our dedicated staff.
               </p>
               <Button variant="premium" size="lg" className="mt-8" asChild>
-                <a href="#booking-form">
+                <a href="#book-showroom-visit">
                   Book Your Visit
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </a>
@@ -601,15 +613,17 @@ const Showroom = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.15 }}
             >
-              <div id="book-showroom-visit" className="bg-background p-8 md:p-10 rounded-sm shadow-sm scroll-mt-24">
+              <div id="book-showroom-visit" className="bg-background p-6 md:p-8 rounded-sm shadow-sm scroll-mt-24">
                 <h3 className="text-2xl font-medium text-foreground mb-2">Book a Showroom Visit</h3>
-                <p className="text-sm text-muted-foreground mb-8">
+                <p className="text-sm text-muted-foreground mb-6">
                   Reserve a time with one of our design consultants for a personalised tour.
                 </p>
-                <Button variant="premium" size="lg" className="w-full" onClick={openCalendly}>
-                  Book My Visit
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
+                <div
+                  ref={calendlyRef}
+                  className="calendly-inline-widget"
+                  data-url="https://calendly.com/tiptop-blinds/tiptop-blinds-showroom-visit"
+                  style={{ minWidth: "320px", height: "700px" }}
+                />
                 <p className="text-xs text-muted-foreground text-center mt-4">
                   Walk-ins are also welcome during opening hours.
                 </p>
@@ -630,7 +644,6 @@ const Showroom = () => {
           title="Tip Top Blinds Clayton Showroom Location"
         />
       </section>
-      <CalendlyDialog />
     </Layout>
   );
 };
