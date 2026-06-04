@@ -438,3 +438,43 @@
   background: hsl(var(--secondary)) !important;
   font-weight: 600 !important;
 }
+
+/* Inline video embeds for HTML blog posts (YouTube shorts/landscape) */
+.buzzlink-content .blog-video {
+  position: relative;
+  margin: 2rem auto;
+  border-radius: 0.125rem;
+  overflow: hidden;
+  background: #000;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.buzzlink-content .blog-video--short {
+  max-width: 320px;
+  aspect-ratio: 9 / 16;
+}
+.buzzlink-content .blog-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+.buzzlink-content .blog-video::before,
+.buzzlink-content .blog-video::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4rem;
+  z-index: 10;
+  pointer-events: none;
+}
+.buzzlink-content .blog-video::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.4), transparent);
+}
+.buzzlink-content .blog-video::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.4), transparent);
+}
