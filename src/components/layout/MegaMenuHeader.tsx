@@ -176,12 +176,17 @@ const MegaMenuHeader = () => {
                   key={link.name}
                   to={link.path}
                   className={`text-sm font-medium transition-colors duration-300 hover:text-accent ${
-                    location.pathname === link.path 
-                      ? "text-accent" 
-                      : "text-foreground/70"
+                    link.highlight
+                      ? "relative px-3 py-1.5 rounded-full border border-accent/40 text-accent bg-accent/5 animate-shimmer-pulse"
+                      : location.pathname === link.path
+                        ? "text-accent"
+                        : "text-foreground/70"
                   }`}
                 >
-                  {link.name}
+                  {link.highlight && (
+                    <span className="absolute inset-0 rounded-full border border-accent/30 animate-ping-slow opacity-40" />
+                  )}
+                  <span className="relative">{link.name}</span>
                 </Link>
               ))}
               
@@ -332,10 +337,19 @@ const MegaMenuHeader = () => {
               key={link.name}
               to={link.path}
               className={`block py-2.5 text-base font-medium transition-colors ${
-                location.pathname === link.path ? "text-accent" : "text-foreground/80"
+                link.highlight
+                  ? "text-accent font-semibold"
+                  : location.pathname === link.path
+                    ? "text-accent"
+                    : "text-foreground/80"
               }`}
             >
               {link.name}
+              {link.highlight && (
+                <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-accent/10 text-accent border border-accent/20">
+                  Visit us
+                </span>
+              )}
             </Link>
           ))}
           
