@@ -621,7 +621,7 @@ const Showroom = () => {
                 <div
                   ref={calendlyRef}
                   className="calendly-inline-widget"
-                  data-url="https://calendly.com/tiptop-blinds/tiptop-blinds-showroom-visit"
+                  data-url="https://calendly.com/tiptop-blinds/tiptop-blinds-showroom-visit?hide_event_type_details=1&hide_gdpr_banner=1"
                   style={{ minWidth: "320px", height: "700px" }}
                 />
                 <p className="text-xs text-muted-foreground text-center mt-4">
