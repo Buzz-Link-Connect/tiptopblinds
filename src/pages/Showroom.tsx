@@ -31,8 +31,8 @@ import factoryWorker1Img from "@/assets/showroom/factory-worker-1.jpg";
 import factoryWorker2Img from "@/assets/showroom/factory-worker-2.jpg";
 
 const Showroom = () => {
-  const { openCalendly, CalendlyDialog } = useCalendly();
   const { toast } = useToast();
+  const calendlyRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -42,6 +42,15 @@ const Showroom = () => {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (document.querySelector('script[src="https://assets.calendly.com/assets/external/widget.js"]')) return;
+    const script = document.createElement("script");
+    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => { script.remove(); };
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
