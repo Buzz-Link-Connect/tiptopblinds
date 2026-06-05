@@ -135,9 +135,9 @@ const MegaMenuHeader = () => {
       }`}
     >
       {/* Rotating Announcement Bar */}
-      <div className="bg-secondary text-foreground text-center py-2 px-4 relative overflow-hidden h-9">
+      <div className="bg-red-600 text-white text-center py-2 px-4 relative overflow-hidden h-12 shadow-md">
         {announcements.map((ann, i) => {
-          const className = `text-xs sm:text-sm font-semibold uppercase tracking-wide hover:underline absolute inset-0 flex items-center justify-center transition-all duration-500 ${
+          const className = `text-sm sm:text-base font-bold uppercase tracking-wide hover:underline absolute inset-0 flex items-center justify-center transition-all duration-500 ${
             i === announcementIndex ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
           }`;
           if (ann.href) {
