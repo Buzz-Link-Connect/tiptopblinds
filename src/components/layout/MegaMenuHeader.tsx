@@ -142,7 +142,23 @@ const MegaMenuHeader = () => {
           }`;
           if (ann.href) {
             return (
-              <a key={ann.id} href={ann.href} target="_blank" rel="noopener noreferrer" className={className}>
+              <a
+                key={ann.id}
+                href={ann.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={className}
+                onClick={() => {
+                  window.dataLayer = window.dataLayer || [];
+                  window.dataLayer.push({
+                    event: 'banner_click',
+                    banner_id: ann.id,
+                    banner_text: ann.text,
+                    banner_link: ann.href,
+                    page_location: window.location.pathname,
+                  });
+                }}
+              >
                 {ann.text}
               </a>
             );
