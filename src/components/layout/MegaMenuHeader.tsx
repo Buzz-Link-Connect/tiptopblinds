@@ -136,20 +136,30 @@ const MegaMenuHeader = () => {
     >
       {/* Rotating Announcement Bar */}
       <div className="bg-secondary text-foreground text-center py-2 px-4 relative overflow-hidden h-9">
-        {announcements.map((ann, i) => (
-          <button
-            key={ann.id}
-            onClick={() => {
-              if (ann.popup === "zipscreen") setShowOfferPopup(true);
-              else setShowMotorisedPopup(true);
-            }}
-            className={`text-xs sm:text-sm font-semibold uppercase tracking-wide hover:underline absolute inset-0 flex items-center justify-center transition-all duration-500 ${
-              i === announcementIndex ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
-            }`}
-          >
-            {ann.text}
-          </button>
-        ))}
+        {announcements.map((ann, i) => {
+          const className = `text-xs sm:text-sm font-semibold uppercase tracking-wide hover:underline absolute inset-0 flex items-center justify-center transition-all duration-500 ${
+            i === announcementIndex ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+          }`;
+          if (ann.href) {
+            return (
+              <a key={ann.id} href={ann.href} target="_blank" rel="noopener noreferrer" className={className}>
+                {ann.text}
+              </a>
+            );
+          }
+          return (
+            <button
+              key={ann.id}
+              onClick={() => {
+                if (ann.popup === "zipscreen") setShowOfferPopup(true);
+                else setShowMotorisedPopup(true);
+              }}
+              className={className}
+            >
+              {ann.text}
+            </button>
+          );
+        })}
       </div>
 
       {/* Offer Popups triggered from announcement bar */}
