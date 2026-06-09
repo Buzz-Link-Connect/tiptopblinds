@@ -23,7 +23,9 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
-import promoImage from "@/assets/motorised-blinds-offer.png";
+import promoImage from "@/assets/eofy-offer.png";
+
+const LANDING_PAGE_URL = "https://eofy.tiptopblinds.com.au/";
 
 const leadSchema = z.object({
   name: z
