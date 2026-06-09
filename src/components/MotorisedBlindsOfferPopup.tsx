@@ -248,7 +248,7 @@ const MotorisedBlindsOfferPopup = ({
                     <div className="flex items-center justify-center gap-2 mb-1.5 md:mb-2">
                       <Clock className="w-3 h-3 md:w-3.5 md:h-3.5 text-destructive" />
                       <span className="text-[9px] md:text-[10px] font-medium uppercase tracking-wider text-destructive">
-                        Offer Ends 30 April
+                        Offer Ends 30 June
                       </span>
                     </div>
                     <div className="grid grid-cols-4 gap-1 md:gap-1.5 text-center">
