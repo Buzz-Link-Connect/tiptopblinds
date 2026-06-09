@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { X, ArrowRight, Clock } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -23,7 +22,9 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
-import promoImage from "@/assets/motorised-blinds-offer.png";
+import promoImage from "@/assets/eofy-offer.png";
+
+const LANDING_PAGE_URL = "https://eofy.tiptopblinds.com.au/";
 
 const leadSchema = z.object({
   name: z
@@ -51,7 +52,7 @@ const COOLDOWN_HOURS = 1;
 const COOLDOWN_MS = COOLDOWN_HOURS * 60 * 60 * 1000; // 1 hour in milliseconds
 
 const getEndOfOffer = () => {
-  return new Date(2026, 3, 30, 23, 59, 59); // April 30, 2026
+  return new Date(2026, 5, 30, 23, 59, 59); // June 30, 2026 (EOFY)
 };
 
 const calculateTimeLeft = () => {
@@ -98,7 +99,6 @@ const MotorisedBlindsOfferPopup = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
   const { toast } = useToast();
-  const navigate = useNavigate();
 
   const form = useForm<LeadFormData>({
     resolver: zodResolver(leadSchema),
@@ -150,7 +150,7 @@ const MotorisedBlindsOfferPopup = ({
         email: data.email,
         phone: data.phone,
         suburb: "",
-        source_page: "Motorised Roller Blinds 40% Off Offer Popup",
+        source_page: "EOFY 20% Off All Curtains & Blinds Offer Popup",
       });
 
       if (error) throw error;
@@ -162,7 +162,7 @@ const MotorisedBlindsOfferPopup = ({
             email: data.email,
             phone: data.phone,
             suburb: "",
-            sourcePage: "Motorised Roller Blinds - 40% Off Offer",
+            sourcePage: "EOFY - 20% Off All Curtains & Blinds",
             formType: "motorised_blinds_offer",
             website: (document.getElementById("motorised-website") as HTMLInputElement)?.value || "",
             company: (document.getElementById("motorised-company") as HTMLInputElement)?.value || "",
@@ -173,18 +173,18 @@ const MotorisedBlindsOfferPopup = ({
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: 'form_submission',
-        form_name: 'motorised_blinds_offer',
+        form_name: 'eofy_20_off_offer',
         form_location: window.location.pathname,
       });
 
       toast({
         title: "Thank you!",
-        description: "We'll be in touch shortly about your motorised roller blinds quote.",
+        description: "We'll be in touch shortly about your 20% off EOFY quote.",
       });
 
       form.reset();
       setIsOpen(false);
-      navigate("/thank-you/motorised-blinds-offer");
+      window.location.href = LANDING_PAGE_URL;
     } catch (error) {
       console.error("Error saving lead:", error);
       toast({
@@ -221,7 +221,7 @@ const MotorisedBlindsOfferPopup = ({
                 <div className="relative bg-muted flex items-center justify-center overflow-hidden">
                   <motion.img
                     src={promoImage}
-                    alt="40% Off Motorised Roller Blinds - Limited Time Offer"
+                    alt="20% Off All Curtains & Blinds - EOFY Sale Limited Time Offer"
                     className="w-full h-auto object-contain max-h-[35vh] md:max-h-none"
                     initial={{ scale: 1.15, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
@@ -232,13 +232,13 @@ const MotorisedBlindsOfferPopup = ({
                 <div className="p-5 md:p-8 bg-card flex flex-col justify-center">
                   <DialogHeader className="mb-2 md:mb-3">
                     <span className="inline-block px-3 py-1 bg-destructive/10 text-destructive text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
-                      Limited Time Offer
+                      Limited Time EOFY Offer
                     </span>
                     <DialogTitle className="font-serif text-lg md:text-2xl text-foreground mb-1">
-                      40% Off Motorised Roller Blinds
+                      20% Off All Curtains & Blinds
                     </DialogTitle>
                     <p className="text-muted-foreground text-xs md:text-sm">
-                      Battery-operated motorised roller blinds with remote control. No electrician, no hardwiring, no drilling required.
+                      Our End of Financial Year sale is on now. Save 20% across our entire range of curtains and blinds — factory direct prices.
                     </p>
                   </DialogHeader>
 
@@ -246,7 +246,7 @@ const MotorisedBlindsOfferPopup = ({
                     <div className="flex items-center justify-center gap-2 mb-1.5 md:mb-2">
                       <Clock className="w-3 h-3 md:w-3.5 md:h-3.5 text-destructive" />
                       <span className="text-[9px] md:text-[10px] font-medium uppercase tracking-wider text-destructive">
-                        Offer Ends 30 April
+                        Offer Ends 30 June
                       </span>
                     </div>
                     <div className="grid grid-cols-4 gap-1 md:gap-1.5 text-center">
@@ -312,7 +312,7 @@ const MotorisedBlindsOfferPopup = ({
                       <Button type="submit" variant="premium" className="w-full h-10 text-sm mt-1" disabled={isSubmitting}>
                         {isSubmitting ? "Processing..." : (
                           <>
-                            Claim Your 40% Discount
+                            Claim Your 20% Discount
                             <ArrowRight className="w-4 h-4 ml-2" />
                           </>
                         )}
@@ -332,7 +332,7 @@ const MotorisedBlindsOfferPopup = ({
                   </Form>
 
                   <p className="text-[8px] md:text-[9px] text-muted-foreground text-center mt-3">
-                    *Terms & conditions apply. Battery-operated motorised roller blinds only. Offer ends 30 April 2026.
+                    *Terms & conditions apply. 20% off all curtains and blinds. Offer ends 30 June 2026.
                   </p>
                 </div>
               </div>
