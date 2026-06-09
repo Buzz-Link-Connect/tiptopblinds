@@ -53,7 +53,7 @@ const COOLDOWN_HOURS = 1;
 const COOLDOWN_MS = COOLDOWN_HOURS * 60 * 60 * 1000; // 1 hour in milliseconds
 
 const getEndOfOffer = () => {
-  return new Date(2026, 3, 30, 23, 59, 59); // April 30, 2026
+  return new Date(2026, 5, 30, 23, 59, 59); // June 30, 2026 (EOFY)
 };
 
 const calculateTimeLeft = () => {
