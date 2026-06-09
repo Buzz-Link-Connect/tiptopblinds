@@ -100,7 +100,6 @@ const MotorisedBlindsOfferPopup = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
   const { toast } = useToast();
-  const navigate = useNavigate();
 
   const form = useForm<LeadFormData>({
     resolver: zodResolver(leadSchema),
