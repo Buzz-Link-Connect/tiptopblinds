@@ -223,7 +223,7 @@ const MotorisedBlindsOfferPopup = ({
                 <div className="relative bg-muted flex items-center justify-center overflow-hidden">
                   <motion.img
                     src={promoImage}
-                    alt="40% Off Motorised Roller Blinds - Limited Time Offer"
+                    alt="20% Off All Curtains & Blinds - EOFY Sale Limited Time Offer"
                     className="w-full h-auto object-contain max-h-[35vh] md:max-h-none"
                     initial={{ scale: 1.15, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
@@ -234,13 +234,13 @@ const MotorisedBlindsOfferPopup = ({
                 <div className="p-5 md:p-8 bg-card flex flex-col justify-center">
                   <DialogHeader className="mb-2 md:mb-3">
                     <span className="inline-block px-3 py-1 bg-destructive/10 text-destructive text-[10px] md:text-xs font-medium uppercase tracking-wider rounded-full mb-2 w-fit">
-                      Limited Time Offer
+                      Limited Time EOFY Offer
                     </span>
                     <DialogTitle className="font-serif text-lg md:text-2xl text-foreground mb-1">
-                      40% Off Motorised Roller Blinds
+                      20% Off All Curtains & Blinds
                     </DialogTitle>
                     <p className="text-muted-foreground text-xs md:text-sm">
-                      Battery-operated motorised roller blinds with remote control. No electrician, no hardwiring, no drilling required.
+                      Our End of Financial Year sale is on now. Save 20% across our entire range of curtains and blinds — factory direct prices.
                     </p>
                   </DialogHeader>
 
