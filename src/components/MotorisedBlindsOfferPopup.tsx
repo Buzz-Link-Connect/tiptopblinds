@@ -334,7 +334,7 @@ const MotorisedBlindsOfferPopup = ({
                   </Form>
 
                   <p className="text-[8px] md:text-[9px] text-muted-foreground text-center mt-3">
-                    *Terms & conditions apply. Battery-operated motorised roller blinds only. Offer ends 30 April 2026.
+                    *Terms & conditions apply. 20% off all curtains and blinds. Offer ends 30 June 2026.
                   </p>
                 </div>
               </div>
