@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { X, ArrowRight, Clock } from "lucide-react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
