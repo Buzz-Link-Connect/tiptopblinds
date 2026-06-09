@@ -152,7 +152,7 @@ const MotorisedBlindsOfferPopup = ({
         email: data.email,
         phone: data.phone,
         suburb: "",
-        source_page: "Motorised Roller Blinds 40% Off Offer Popup",
+        source_page: "EOFY 20% Off All Curtains & Blinds Offer Popup",
       });
 
       if (error) throw error;
@@ -164,7 +164,7 @@ const MotorisedBlindsOfferPopup = ({
             email: data.email,
             phone: data.phone,
             suburb: "",
-            sourcePage: "Motorised Roller Blinds - 40% Off Offer",
+            sourcePage: "EOFY - 20% Off All Curtains & Blinds",
             formType: "motorised_blinds_offer",
             website: (document.getElementById("motorised-website") as HTMLInputElement)?.value || "",
             company: (document.getElementById("motorised-company") as HTMLInputElement)?.value || "",
@@ -175,18 +175,18 @@ const MotorisedBlindsOfferPopup = ({
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: 'form_submission',
-        form_name: 'motorised_blinds_offer',
+        form_name: 'eofy_20_off_offer',
         form_location: window.location.pathname,
       });
 
       toast({
         title: "Thank you!",
-        description: "We'll be in touch shortly about your motorised roller blinds quote.",
+        description: "We'll be in touch shortly about your 20% off EOFY quote.",
       });
 
       form.reset();
       setIsOpen(false);
-      navigate("/thank-you/motorised-blinds-offer");
+      window.location.href = LANDING_PAGE_URL;
     } catch (error) {
       console.error("Error saving lead:", error);
       toast({
