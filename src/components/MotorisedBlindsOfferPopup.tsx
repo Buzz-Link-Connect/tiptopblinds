@@ -314,7 +314,7 @@ const MotorisedBlindsOfferPopup = ({
                       <Button type="submit" variant="premium" className="w-full h-10 text-sm mt-1" disabled={isSubmitting}>
                         {isSubmitting ? "Processing..." : (
                           <>
-                            Claim Your 40% Discount
+                            Claim Your 20% Discount
                             <ArrowRight className="w-4 h-4 ml-2" />
                           </>
                         )}
