@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import showroomPreview from "@/assets/showroom-calendly-preview.jpg";
 
-const CALENDLY_URL = "https://calendly.com/tiptop-blinds/tiptop-blinds-showroom-visit?back=1&month=2026-04";
+const CALENDLY_URL = "https://calendly.com/tiptop-blinds/tiptop-blinds-showroom-visit?hide_event_type_details=1&hide_gdpr_banner=1";
 
 interface CalendlyPopupProps {
   open: boolean;
