@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import LazyImage from "@/components/LazyImage";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import ShowroomVideoSlider from "@/components/ShowroomVideoSlider";
+import { useCalendly } from "@/components/CalendlyPopup";
 
 // Images - using existing + newly downloaded
 import showroomHero from "@/assets/showroom/showroom-hero-banner.png";
@@ -32,6 +33,7 @@ import factoryWorker2Img from "@/assets/showroom/factory-worker-2.jpg";
 
 const Showroom = () => {
   const { toast } = useToast();
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const calendlyRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     name: "",
