@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import LazyImage from "@/components/LazyImage";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import ShowroomVideoSlider from "@/components/ShowroomVideoSlider";
+import { useCalendly } from "@/components/CalendlyPopup";
 
 // Images - using existing + newly downloaded
 import showroomHero from "@/assets/showroom/showroom-hero-banner.png";
@@ -32,6 +33,7 @@ import factoryWorker2Img from "@/assets/showroom/factory-worker-2.jpg";
 
 const Showroom = () => {
   const { toast } = useToast();
+  const { openCalendly, CalendlyDialog } = useCalendly();
   const calendlyRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     name: "",
@@ -209,8 +211,8 @@ const Showroom = () => {
                   Visit Our Designer Showroom
                 </h1>
               </div>
-              <Button size="lg" className="hidden md:inline-flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6" asChild>
-                <a href="#book-showroom-visit">Book a Visit</a>
+              <Button size="lg" className="hidden md:inline-flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6" onClick={openCalendly}>
+                Book a Visit
               </Button>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 text-background/80 text-xs md:text-sm whitespace-nowrap">
@@ -227,8 +229,8 @@ const Showroom = () => {
                 <a href="tel:95444999" className="text-accent hover:underline font-medium">9544 4999</a>
               </div>
             </div>
-            <Button size="lg" className="md:hidden w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" asChild>
-              <a href="#book-showroom-visit">Book a Showroom Visit</a>
+            <Button size="lg" className="md:hidden w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" onClick={openCalendly}>
+              Book a Showroom Visit
             </Button>
           </motion.div>
         </div>
@@ -644,6 +646,7 @@ const Showroom = () => {
           title="Tip Top Blinds Clayton Showroom Location"
         />
       </section>
+      <CalendlyDialog />
     </Layout>
   );
 };
