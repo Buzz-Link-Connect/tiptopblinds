@@ -38,6 +38,7 @@ import imgShowroomFAA from "@/assets/showroom/folding-arm-awnings-display.jpg";
 import imgShowroomZipscreen from "@/assets/zipscreens/zipscreen-alfresco.png";
 import imgShowroomFabric from "@/assets/showroom/fabric-library.png";
 import imgRollerSheerBedroom from "@/assets/blog/roller-blinds-sheer-curtains-bedroom.jpg";
+import imgBlindsVsCurtains from "@/assets/blog/curtains-vs-blinds.jpg";
 
 export interface FaqItem {
   question: string;
