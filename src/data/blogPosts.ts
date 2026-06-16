@@ -64,6 +64,112 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "blinds-vs-curtains-melbourne",
+    title: "Blinds vs Curtains: The Practical Choice for Melbourne Homes",
+    excerpt: "Blinds or curtains? A clear, practical comparison for Melbourne's weather — covering warmth, light control, privacy, and style to help you choose with confidence.",
+    metaTitle: "Blinds vs Curtains: Best Choice for Melbourne Homes | Tiptop",
+    metaDescription: "Blinds vs curtains compared for Melbourne weather — thermal insulation, light control, privacy, and style. A practical guide to choosing the right window furnishing.",
+    content: `
+Choosing between blinds and curtains is one of the first decisions homeowners face when finishing a room — and in Melbourne, where a single day can swing from frosty mornings to bright afternoons, the right choice makes a real difference to comfort.
+
+This guide compares blinds and curtains in plain terms, so you can pick what suits your rooms, your budget, and our local weather.
+
+![Blinds and curtains compared in a Melbourne living room](${imgBlindsVsCurtains})
+
+## The quick answer
+
+There is no single winner. Blinds and curtains each do some jobs better than the other.
+
+- **Blinds** give precise light control, a clean modern look, and suit smaller or wet areas.
+- **Curtains** add warmth, softness, and the best insulation against Melbourne's cold winter nights.
+
+Many of the best-looking Melbourne homes use both — for example, sheer curtains layered over roller blinds — so you get softness and control on the same window.
+
+## Thermal insulation: which keeps you warmer?
+
+This matters more in Melbourne than people expect. Our winters are cold and damp, and a lot of a home's heat escapes through glass.
+
+**Curtains are the stronger insulator.** Floor-to-ceiling curtains with a quality lining trap a layer of air against the window, slowing heat loss at night. Blockout and thermal-lined curtains are especially good at holding warmth in during winter and keeping summer heat out.
+
+**Blinds help, but less so.** A snug-fitting blockout roller blind or honeycomb-style blind reduces heat transfer, but the small gaps around the edges let more warm air slip away than a generous curtain does.
+
+If winter warmth and lower heating bills are a priority, lean towards curtains — or pair blinds with curtains for the best result.
+
+## Light control: which wins?
+
+**Blinds give you finer control.** With roller, venetian, or sheer blinds you can dial in exactly how much light enters — filtering glare during the day while keeping a view, then closing fully at night.
+
+**Curtains are more all-or-nothing.** They are either open or drawn, though sheer curtains soften daylight beautifully and blockout curtains darken a room completely for sleep.
+
+For a home office, media room, or any space where you fight glare on screens, blinds usually have the edge.
+
+## Privacy
+
+Both can deliver full privacy. Blockout blinds and blockout curtains both close out the view at night.
+
+The key difference is daytime privacy with a view: **sunscreen roller blinds and sheer curtains** both let you see out while limiting what passers-by can see in. Sheers do this with a softer, more elegant feel; sunscreen blinds do it with a crisper, more modern line.
+
+## Style and Melbourne home types
+
+**Blinds** suit contemporary homes, apartments, and renovated spaces with clean lines. They sit neatly within the window recess and keep a minimal, uncluttered look — a good fit for the many modern builds across Melbourne's south-east.
+
+**Curtains** bring softness, height, and a sense of luxury. They flatter period homes, Federation and Edwardian houses, and any room where you want warmth and drama. Floor-to-ceiling sheers make ceilings feel taller and rooms feel calmer.
+
+For character homes around Melbourne, curtains often feel right. For modern open-plan living, blinds — or a layered blind-and-sheer combination — tend to win.
+
+## Practical factors: rooms, cleaning, and cost
+
+- **Kitchens and bathrooms:** Blinds handle moisture and steam far better than fabric curtains.
+- **Bedrooms:** Blockout curtains or blockout blinds both work; curtains add extra warmth for cold Melbourne nights.
+- **Living and dining:** A layered look — sheer curtains over roller blinds — gives you the most flexibility through the day.
+- **Cleaning:** Blinds wipe down easily; curtains need occasional washing or professional cleaning.
+- **Cost:** Simple roller blinds are often the most budget-friendly starting point, while quality lined curtains cost more but add warmth and a premium feel.
+
+## So, blinds or curtains for your Melbourne home?
+
+Choose **blinds** if you want precise light control, a modern look, or coverings for kitchens, bathrooms, and studies.
+
+Choose **curtains** if winter warmth, softness, and a premium finish matter most.
+
+Choose **both** if you want the complete package — the insulation and elegance of curtains with the everyday control of blinds.
+
+The best way to decide is to see and feel the fabrics for your own rooms. Tiptop offers a free in-home measure and quote across Melbourne, so you can compare options against your windows, light, and style before you commit.
+`,
+    author: "The Tiptop Blinds Team",
+    publishedAt: "2026-06-15",
+    updatedAt: "2026-06-15",
+    category: "Buying Guides",
+    tags: ["blinds vs curtains", "curtains vs blinds", "thermal insulation", "window furnishings", "melbourne"],
+    image: imgBlindsVsCurtains,
+    readTime: 6,
+    faqs: [
+      {
+        question: "Are blinds or curtains better for Melbourne winters?",
+        answer: "Curtains are generally better for Melbourne winters because floor-to-ceiling lined or blockout curtains trap a layer of air against the glass and reduce heat loss at night. Blinds help with insulation too, but the small gaps around the edges let more warm air escape, so curtains — or blinds paired with curtains — keep a room warmer."
+      },
+      {
+        question: "Can you use blinds and curtains together?",
+        answer: "Yes, and it is a popular choice in Melbourne homes. A common combination is sheer curtains layered over roller blinds, which gives soft daytime light and a premium look from the curtains, plus precise light control and privacy from the blinds on the same window."
+      },
+      {
+        question: "Which is cheaper, blinds or curtains?",
+        answer: "Simple roller blinds are usually the more budget-friendly starting point, while quality lined or blockout curtains cost more because of the fabric and making. The final price depends on window size, fabric, and whether the covering is motorised, which is why Tiptop offers a free measure and quote."
+      },
+      {
+        question: "Are blinds or curtains better for light control?",
+        answer: "Blinds give finer light control because roller, venetian, and sheer blinds let you adjust exactly how much light enters and reduce glare while keeping a view. Curtains are more all-or-nothing, though sheers soften daylight and blockout curtains darken a room fully for sleep."
+      },
+      {
+        question: "Which is best for bathrooms and kitchens?",
+        answer: "Blinds are usually the better choice for bathrooms and kitchens because they handle moisture, steam, and splashes far better than fabric curtains and are easier to wipe clean. Blockout or sunscreen roller blinds are common picks for these wet areas."
+      },
+      {
+        question: "Do blinds or curtains suit Melbourne period homes?",
+        answer: "Curtains often suit Melbourne's period, Federation, and Edwardian homes because they add height, softness, and a sense of warmth and luxury that complements traditional architecture. Blinds suit contemporary homes and apartments with clean lines, and a layered blind-and-sheer combination works well across both styles."
+      }
+    ],
+  },
+  {
     slug: "double-roller-blinds",
     title: "Double Roller Blinds Explained: Day & Night Light Control",
     excerpt: "Double (dual) roller blinds pair sunscreen and blockout on one window for day-and-night control. See how they work and if they suit your home.",
