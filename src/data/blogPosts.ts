@@ -64,6 +64,257 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "traditional-window-furnishings-period-homes",
+    title: "Traditional Window Furnishings for Period Homes: Curtains, Drapery & Decorative Rods",
+    excerpt: "Heritage and period homes deserve window furnishings that respect their architecture. See how pinch pleat curtains, pencil pleat curtains and decorative rods elevate traditional Melbourne interiors.",
+    metaTitle: "Traditional Window Furnishings for Period Homes | Tiptop Blinds",
+    metaDescription: "Pinch pleat curtains, pencil pleat curtains and decorative curtain rods for traditional and heritage Melbourne homes. Real project examples in Malvern, Williamstown, Hawthorn & Elsternwick.",
+    content: `
+While contemporary S-Fold sheers and minimalist roller blinds are often the default choice in modern interiors, many Australian homes are far more suited to a traditional approach. Heritage homes, period renovations and classically styled interiors demand window furnishings that respect architectural detail rather than override it.
+
+At Tiptop Blinds, we specialise in designing window treatments that align with the era, proportions and character of a home. Instead of applying a one-size-fits-all solution, we consider how each space should feel—whether that is formal, elegant, relaxed or contemporary—and select curtain styles, rods and finishes accordingly.
+
+For traditional homes, this often means pinch pleat curtains, pencil pleat curtains and decorative curtain rods with finials, rather than purely minimalist systems. The result is a layered, considered interior where window furnishings feel like part of the architecture, not an afterthought.
+
+![Traditional sheer curtains in a classic Melbourne period home](/blog/curtain-images/traditional-hero.jpg)
+
+## A Traditional Malvern Home by Liberty Interiors
+
+![A traditional renovated Malvern home styled by Liberty Interiors](/blog/curtain-images/liberty-malvern-4.jpg)
+
+One of the finest examples of this approach is the personal residence of Nicole Rosenberg from Liberty Interiors, located in the leafy suburb of Malvern.
+
+This beautifully renovated traditional home demonstrates how window furnishings can elevate period architecture when carefully considered.
+
+### Formal Living Spaces
+
+@[youtube-short](t61PeuS_moY)
+
+In the formal lounge and living rooms, plantation shutters were installed on the original windows, providing daytime privacy and filtered light while maintaining the integrity of the home's traditional structure.
+
+To add softness and warmth, blockout-lined curtains in Warwick Linia Linesta (cream tone) were installed over the shutters. These curtains are hung on matte black decorative curtain rods by Vanda, finished with elegant ball finials.
+
+The combination of structured shutters, tailored curtains and decorative hardware creates a layered window solution that feels both functional and highly refined. The black rods contrast beautifully against the soft fabric tones and echo other architectural details such as fireplaces, joinery and hardware throughout the home.
+
+![Blockout-lined curtains over plantation shutters on black decorative rods](/blog/curtain-images/liberty-1.jpg)
+
+![Layered shutters and tailored curtains in a Malvern formal living room](/blog/curtain-images/liberty-7.jpg)
+
+![Decorative black curtain rod with ball finials over cream curtains](/blog/curtain-images/liberty-2.jpg)
+
+![Formal lounge with shutters and curtains in a traditional Malvern home](/blog/curtain-images/liberty-17.jpg)
+
+![Refined living space layering shutters, curtains and decorative hardware](/blog/curtain-images/liberty-20.jpg)
+
+![Tailored cream curtains framing original period windows](/blog/curtain-images/liberty-15.jpg)
+
+![Black decorative rods echoing architectural detail in a Malvern home](/blog/curtain-images/liberty-10.jpg)
+
+![Structured shutters and soft curtains creating a layered window solution](/blog/curtain-images/liberty-12.jpg)
+
+![Elegant ball finials on a matte black curtain rod](/blog/curtain-images/liberty-14.jpg)
+
+### Master Bedroom
+
+@[youtube-short](lPv6qi-ZeL0)
+
+The master bedroom continues this language of softness and elegance. Full-length pinch pleat curtains frame the windows, adding warmth, insulation and a sense of quiet luxury.
+
+The room's palette of creams and off-whites, paired with plush carpet, upholstered furniture and refined bedside styling, allows the curtains to become a key architectural feature rather than simply a functional element.
+
+![Full-length pinch pleat curtains in a cream master bedroom](/blog/curtain-images/liberty-45.jpg)
+
+![Pinch pleat curtains adding warmth and luxury to a Malvern bedroom](/blog/curtain-images/liberty-52.jpg)
+
+![Soft cream curtains framing master bedroom windows](/blog/curtain-images/liberty-51.jpg)
+
+![Refined master bedroom with pinch pleat curtains as a feature](/blog/curtain-images/liberty-50.jpg)
+
+### Contemporary Rear Extension
+
+@[youtube-short](cPnvhEx29M4)
+
+At the rear of the home, the architectural language shifts to a more modern extension. Here, S-Fold sheer curtains on minimalist white tracks were used to complement the contemporary glazing and open-plan living.
+
+This contrast between traditional front rooms and modern rear spaces highlights an important principle: window furnishings should respond to architecture, not override it.
+
+![S-Fold sheer curtains on minimalist white tracks in a modern rear extension](/blog/curtain-images/liberty-44.jpg)
+
+![Contemporary open-plan living with S-Fold sheer curtains](/blog/curtain-images/liberty-38.jpg)
+
+![Sheer curtains complementing contemporary glazing in a Malvern home](/blog/curtain-images/liberty-41.jpg)
+
+## Williamstown Project by Lisa Hunter Interiors
+
+![Coastal Williamstown renovation styled by Lisa Hunter Interiors](/blog/curtain-images/williamstown-15.jpg)
+
+In this coastal renovation, linen sheer curtains with a contemporary S-Fold heading were installed on black decorative curtain rods.
+
+Rather than running wall-to-wall, the curtains were carefully positioned to frame each window, extending slightly beyond the glazing. This approach respects the original proportions of the home while still introducing a modern softness.
+
+A standout feature of this project is the use of soft Roman blinds in a pinstripe linen fabric for a beach-facing window seat. The Roman blinds provide a practical solution where floor-length curtains were not suitable, while still maintaining a soft, tailored aesthetic.
+
+Together, the layered sheers, decorative rods and Roman blinds create a balanced interior that blends traditional detailing with coastal contemporary living.
+
+![Linen sheer curtains on black decorative rods framing a window](/blog/curtain-images/williamstown-2.jpg)
+
+![Sheer curtains positioned to frame each window in a coastal home](/blog/curtain-images/williamstown-12.jpg)
+
+![Soft Roman blinds in pinstripe linen on a beach-facing window seat](/blog/curtain-images/williamstown-21.jpg)
+
+![Layered sheers, decorative rods and Roman blinds in Williamstown](/blog/curtain-images/williamstown-24.jpg)
+
+## East Hawthorn Project by Studio Mira
+
+![Heritage East Hawthorn renovation by Studio Mira](/blog/curtain-images/hawthorn-7.jpg)
+
+This heritage renovation by Studio Mira demonstrates how traditional and modern window furnishings can coexist within the same home.
+
+In the formal living areas, linen sheers were installed on black decorative curtain rods with finials. The rods echo other black design elements in the room, such as furniture and décor, creating a cohesive and grounded aesthetic.
+
+The sheers soften natural light while preserving the elegance of the space, enhancing the home's traditional character.
+
+In the informal living zones, a more contemporary approach was taken with double roller blinds in textured linen-look fabrics. These provide practical light control and privacy while maintaining a minimal visual presence.
+
+![Linen sheers on black decorative rods with finials in a Hawthorn home](/blog/curtain-images/hawthorn-1.jpg)
+
+![Black decorative rods echoing design elements in a formal living area](/blog/curtain-images/hawthorn-2.jpg)
+
+![Sheers softening natural light in a heritage Hawthorn living space](/blog/curtain-images/hawthorn-7-1.jpg)
+
+![Cohesive grounded aesthetic with black hardware and linen sheers](/blog/curtain-images/hawthorn-8.jpg)
+
+![Double roller blinds in textured linen-look fabric in an informal zone](/blog/curtain-images/hawthorn-13.jpg)
+
+![Minimal double roller blinds providing practical light control](/blog/curtain-images/hawthorn-11.jpg)
+
+## Elsternwick Heritage Renovation
+
+![100-year-old Edwardian home in Elsternwick with sheer curtains](/blog/curtain-images/elsternwick-20.jpg)
+
+This beautiful 100-year-old Edwardian home in Elsternwick demonstrates how important it is to respect original architecture when selecting window furnishings.
+
+In the formal lounge room, asphalt sheer curtains were installed on black decorative curtain rods with traditional tiebacks. The rods act as a feature element, while the sheers frame the original windows and highlight the home's period detailing. The result is a refined and elegant space that feels authentic to the home's era.
+
+In the master bedroom, a sheer curtain was installed in front of a built-in window seat beneath an original leadlight (coloured glass) window. Traditional holdbacks allow the fabric to be drawn back during the day, showcasing the decorative glass while maintaining softness and privacy.
+
+In contrast, the rear extension of the home embraces a fully contemporary aesthetic. Here, ceiling-to-floor sheer curtains were installed on discreet tracks, paired with blockout roller blinds behind for complete control of heat, light and privacy. This layering allows the modern addition to function independently while still feeling connected to the original home.
+
+![Asphalt sheer curtains on black decorative rods with traditional tiebacks](/blog/curtain-images/elsternwick-17.jpg)
+
+![Sheers framing original windows in an Edwardian Elsternwick lounge](/blog/curtain-images/elsternwick-19.jpg)
+
+![Sheer curtain over a built-in window seat beneath a leadlight window](/blog/curtain-images/elsternwick-10.jpg)
+
+![Traditional holdbacks drawing back a master bedroom sheer curtain](/blog/curtain-images/elsternwick-8.jpg)
+
+![Refined period detailing with decorative rods and tiebacks](/blog/curtain-images/elsternwick-7.jpg)
+
+![Ceiling-to-floor sheer curtains on discreet tracks in a rear extension](/blog/curtain-images/elsternwick-9.jpg)
+
+![Layered sheers and blockout roller blinds in a contemporary addition](/blog/curtain-images/elsternwick-1.jpg)
+
+![Heritage and contemporary window furnishings coexisting in one home](/blog/curtain-images/elsternwick-4.jpg)
+
+## Visit Our Clayton Showroom: Decorative Curtain Rods & Traditional Curtain Styles
+
+Our Clayton showroom is designed to help customers understand the impact of curtain hardware and heading styles in real life.
+
+On display, you will find:
+
+- Pencil pleat blackout linen curtains on a black decorative rod with flat end caps
+- Pinch pleat sheer curtains in James Dunlop Laconia Air, gently puddling on the floor, installed on a black rod with rings and flat end caps
+
+This allows customers to compare how different curtain headings completely change the look and feel of a space, even when using similar fabrics.
+
+We also showcase a wide range of decorative curtain rods and finials, including:
+
+- Ball finials
+- Mushroom finials
+- Flat end caps
+- Classic and contemporary rod profiles
+
+Available finishes include black, white, champagne, brass and other designer tones, allowing complete alignment with both traditional and modern interiors.
+
+## Window Furnishings Designed for Architecture, Not Just Windows
+
+The most successful window furnishings are not chosen from a catalogue trend—they are selected in response to architecture.
+
+Pinch pleat curtains, pencil pleat curtains and decorative curtain rods remain some of the most appropriate solutions for traditional and heritage homes. These styles bring structure, softness and detail that align naturally with period interiors, fireplaces, cornices and original joinery.
+
+At Tiptop Blinds, we focus on creating custom window furnishing solutions that respect the era of each home while enhancing comfort, privacy and light control.
+`,
+    author: "The Tiptop Blinds Team",
+    publishedAt: "2026-06-23",
+    updatedAt: "2026-06-23",
+    category: "Buying Guides",
+    tags: ["pinch pleat curtains", "pencil pleat curtains", "decorative curtain rods", "period homes", "heritage", "sheer curtains", "melbourne"],
+    image: "/blog/curtain-images/traditional-hero.jpg",
+    readTime: 9,
+    faqs: [
+      {
+        question: "What are pinch pleat curtains?",
+        answer: "Pinch pleat curtains are a structured curtain style where fabric is permanently stitched into evenly spaced pleats. They create a tailored, formal look ideal for traditional and heritage homes."
+      },
+      {
+        question: "What is the difference between pinch pleat and pencil pleat curtains?",
+        answer: "Pinch pleat curtains have sewn-in pleats for a more structured appearance, while pencil pleat curtains use gathered tape to create a softer, more flexible heading."
+      },
+      {
+        question: "Are pinch pleat curtains still in style?",
+        answer: "Yes. Pinch pleat curtains remain highly popular in traditional, classic and heritage homes due to their timeless and tailored appearance."
+      },
+      {
+        question: "What curtain styles suit traditional homes?",
+        answer: "Pinch pleat and pencil pleat curtains paired with decorative curtain rods are the most suitable styles for traditional homes."
+      },
+      {
+        question: "What are decorative curtain rods?",
+        answer: "Decorative curtain rods are visible curtain poles designed to be a feature within the room, often finished with finials or end caps."
+      },
+      {
+        question: "What is the purpose of curtain finials?",
+        answer: "Finials are decorative ends placed on curtain rods that complete the design and add character to the window furnishing."
+      },
+      {
+        question: "What are ball finials on curtain rods?",
+        answer: "Ball finials are simple spherical ends that suit a wide range of traditional and transitional interiors."
+      },
+      {
+        question: "Are black curtain rods suitable for traditional homes?",
+        answer: "Yes. Black curtain rods create contrast and definition while complementing classic architectural features and interior detailing."
+      },
+      {
+        question: "How high should curtain rods be installed?",
+        answer: "Typically, decorative rods are installed 100–200mm below the cornice or ceiling line to enhance proportion and height."
+      },
+      {
+        question: "Should curtains be on rods or tracks in traditional homes?",
+        answer: "Decorative rods are often preferred in traditional homes as they add visible design detail, while tracks are more suited to minimalist contemporary interiors."
+      },
+      {
+        question: "What is the difference between curtain rods and curtain tracks?",
+        answer: "Curtain rods are visible and decorative, often featuring finials and rings. Curtain tracks are hidden systems designed for a minimal, contemporary look."
+      },
+      {
+        question: "What are flat end caps on curtain rods?",
+        answer: "Flat end caps are simple, modern finishes used instead of traditional finials for a more understated appearance."
+      },
+      {
+        question: "What are the best window furnishings for Victorian, Edwardian and Federation homes?",
+        answer: "Pinch pleat curtains, pencil pleat curtains and decorative curtain rods are the most commonly used solutions for these architectural styles."
+      },
+      {
+        question: "Why do designers use decorative curtain rods?",
+        answer: "They add detail, texture and architectural interest, turning the curtain hardware into part of the overall interior design."
+      },
+      {
+        question: "Are decorative curtain rods available in different colours?",
+        answer: "Yes. They are available in finishes such as black, white, champagne, brass, bronze and other designer colours."
+      }
+    ],
+  },
+  {
     slug: "blinds-vs-curtains-melbourne",
     title: "Blinds vs Curtains: The Practical Choice for Melbourne Homes",
     excerpt: "Blinds or curtains? A clear, practical comparison for Melbourne's weather — covering warmth, light control, privacy, and style to help you choose with confidence.",
