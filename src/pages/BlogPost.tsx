@@ -338,7 +338,7 @@ const BlogPost = () => {
                       itemScope
                       itemType="https://schema.org/ImageObject"
                     >
-                      <div className="relative aspect-[16/10] sm:aspect-[3/2] md:aspect-[16/9] overflow-hidden bg-muted">
+                      <div className="relative overflow-hidden bg-muted">
                         <picture>
                           {webpSrcSet && (
                             <source
@@ -359,7 +359,7 @@ const BlogPost = () => {
                             fetchPriority={isFirstImage ? "high" : "auto"}
                             decoding="async"
                             itemProp="contentUrl"
-                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]"
+                            className="w-full h-auto object-contain transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]"
                           />
                         </picture>
                       </div>
