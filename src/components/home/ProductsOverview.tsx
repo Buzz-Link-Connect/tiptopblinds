@@ -14,7 +14,7 @@ import motorisationImg from "@/assets/products/motorisation-new.jpg?responsive";
 const products = [
   { name: "Indoor", image: blindsImage, slug: "indoor", tagline: "Interior solutions" },
   { name: "Rollers", image: rollerBlindsImg, slug: "blinds/roller-blinds", tagline: "Sleek & versatile" },
-  { name: "Outdoor", image: outdoorImg, slug: "outdoor", tagline: "Weather protection" },
+  { name: "Outdoor", image: outdoorImg, slug: "awnings/folding-arm-awnings", tagline: "Weather protection" },
   { name: "Curtains", image: curtainsImage, slug: "curtains/sheer-curtains", tagline: "Timeless luxury" },
   { name: "Awnings", image: awningsImage, slug: "awnings", tagline: "Alfresco living" },
   { name: "Shutters", image: shuttersImage, slug: "shutters", tagline: "Enduring elegance" },
