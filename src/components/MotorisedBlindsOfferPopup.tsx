@@ -52,7 +52,7 @@ const COOLDOWN_HOURS = 1;
 const COOLDOWN_MS = COOLDOWN_HOURS * 60 * 60 * 1000; // 1 hour in milliseconds
 
 const getEndOfOffer = () => {
-  return new Date(2026, 5, 30, 23, 59, 59); // June 30, 2026 (EOFY)
+  return new Date(2026, 6, 15, 23, 59, 59); // July 15, 2026 (EOFY)
 };
 
 const calculateTimeLeft = () => {
@@ -246,7 +246,7 @@ const MotorisedBlindsOfferPopup = ({
                     <div className="flex items-center justify-center gap-2 mb-1.5 md:mb-2">
                       <Clock className="w-3 h-3 md:w-3.5 md:h-3.5 text-destructive" />
                       <span className="text-[9px] md:text-[10px] font-medium uppercase tracking-wider text-destructive">
-                        Offer Ends 30 June
+                        Offer Ends 15 July
                       </span>
                     </div>
                     <div className="grid grid-cols-4 gap-1 md:gap-1.5 text-center">
@@ -332,7 +332,7 @@ const MotorisedBlindsOfferPopup = ({
                   </Form>
 
                   <p className="text-[8px] md:text-[9px] text-muted-foreground text-center mt-3">
-                    *Terms & conditions apply. 20% off all curtains and blinds. Offer ends 30 June 2026.
+                    *Terms & conditions apply. 20% off all curtains and blinds. Offer ends 15 July 2026.
                   </p>
                 </div>
               </div>
