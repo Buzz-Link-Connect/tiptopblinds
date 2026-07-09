@@ -119,6 +119,13 @@
   <url><loc>https://tiptopblinds.com.au/products/outdoor/external-venetians</loc><lastmod>2026-04-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://tiptopblinds.com.au/products/outdoor/external-roof-systems</loc><lastmod>2026-04-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 
+  <!-- Product Details - Motorisation -->
+  <url><loc>https://tiptopblinds.com.au/products/motorisation/motorised-roller-blinds</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/products/motorisation/motorised-curtains</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/products/motorisation/motorised-outdoor-blinds</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tiptopblinds.com.au/products/motorisation/accessories</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+
+
   <!-- All 37 Service Area Pages -->
   <!-- Clayton & Surrounds (8 suburbs) -->
   <url><loc>https://tiptopblinds.com.au/service-areas/clayton</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
