@@ -80,7 +80,7 @@ const TestimonialsSection = () => {
                   <p className="text-primary-foreground font-medium text-sm">
                     {testimonials[currentIndex].author}
                   </p>
-                  <p className="text-primary-foreground/60 text-xs">
+                  <p className="text-primary-foreground/80 text-xs">
                     {testimonials[currentIndex].location} • {testimonials[currentIndex].product}
                   </p>
                 </div>
@@ -92,7 +92,7 @@ const TestimonialsSection = () => {
           <div className="flex items-center justify-center space-x-4 mt-6">
             <motion.button
               onClick={prevTestimonial}
-              className="p-2 rounded-full border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground/40 transition-colors"
+              className="p-2 rounded-full border border-primary-foreground/20 text-primary-foreground/80 hover:text-primary-foreground hover:border-primary-foreground/40 transition-colors"
               aria-label="Previous testimonial"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
@@ -122,7 +122,7 @@ const TestimonialsSection = () => {
             
             <motion.button
               onClick={nextTestimonial}
-              className="p-2 rounded-full border border-primary-foreground/20 text-primary-foreground/60 hover:text-primary-foreground hover:border-primary-foreground/40 transition-colors"
+              className="p-2 rounded-full border border-primary-foreground/20 text-primary-foreground/80 hover:text-primary-foreground hover:border-primary-foreground/40 transition-colors"
               aria-label="Next testimonial"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
