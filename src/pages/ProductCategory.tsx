@@ -144,9 +144,9 @@ const ProductCategory = () => {
                 {product.description}
               </p>
               
-              <h3 className="heading-subsection text-foreground mb-6">
+              <h2 className="heading-subsection text-foreground mb-6">
                 Key Benefits
-              </h3>
+              </h2>
               <ul className="space-y-4 mb-12">
                 {product.benefits.map((benefit) => (
                   <li key={benefit} className="flex items-start">
@@ -160,7 +160,7 @@ const ProductCategory = () => {
 
               {/* Video Placeholder */}
               <div className="mb-12">
-                <h3 className="heading-subsection text-foreground mb-6">
+                <h2 className="heading-subsection text-foreground mb-6">
                   Why Choose Our {product.name}?
                 </h3>
                 <VideoPlaceholder 
@@ -169,9 +169,9 @@ const ProductCategory = () => {
                 />
               </div>
 
-              <h3 className="heading-subsection text-foreground mb-6">
+              <h2 className="heading-subsection text-foreground mb-6">
                 Explore Our {product.name} Range
-              </h3>
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
                 {product.subProducts.map((subProduct) => (
                   <Link
