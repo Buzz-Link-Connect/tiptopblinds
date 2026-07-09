@@ -108,6 +108,8 @@ const Gallery = () => {
               {(["All", ...curtainSubcategories] as const).map((sub) => (
                 <button
                   key={sub}
+                  aria-pressed={activeSubcategory === sub}
+                  aria-label={`${sub} (${subcategoryCounts[sub] ?? 0} images)`}
                   onClick={() => {
                     setActiveSubcategory(sub);
                     setSelectedImage(null);
