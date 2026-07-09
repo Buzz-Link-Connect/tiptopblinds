@@ -162,7 +162,7 @@ const ProductCategory = () => {
               <div className="mb-12">
                 <h2 className="heading-subsection text-foreground mb-6">
                   Why Choose Our {product.name}?
-                </h3>
+                </h2>
                 <VideoPlaceholder 
                   title={`Discover the Benefits of ${product.name}`}
                   description={`Watch our video guide to learn about the features, styles, and customisation options available for our premium ${product.name.toLowerCase()}.`}
