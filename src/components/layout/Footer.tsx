@@ -27,7 +27,7 @@ const Footer = () => {
                 href="https://www.facebook.com/tiptopblinds"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-foreground/60 hover:text-accent transition-colors"
+                className="text-primary-foreground/80 hover:text-accent transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="w-5 h-5" />
@@ -36,7 +36,7 @@ const Footer = () => {
                 href="https://www.instagram.com/tiptopblinds"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-foreground/60 hover:text-accent transition-colors"
+                className="text-primary-foreground/80 hover:text-accent transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="w-5 h-5" />
@@ -45,7 +45,7 @@ const Footer = () => {
                 href="https://au.linkedin.com/company/tiptop-blinds"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-foreground/60 hover:text-accent transition-colors"
+                className="text-primary-foreground/80 hover:text-accent transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-5 h-5" />
@@ -161,19 +161,19 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-primary-foreground/10">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-sm text-primary-foreground/60">
+            <p className="text-sm text-primary-foreground/80">
               © {currentYear} Tip Top Blinds. All rights reserved.
             </p>
             <div className="flex space-x-6">
               <Link
                 to="/privacy"
-                className="text-sm text-primary-foreground/60 hover:text-accent transition-colors"
+                className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
               >
                 Privacy Policy
               </Link>
               <Link
                 to="/terms"
-                className="text-sm text-primary-foreground/60 hover:text-accent transition-colors"
+                className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
               >
                 Terms of Service
               </Link>
