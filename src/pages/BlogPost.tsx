@@ -169,6 +169,16 @@ const BlogPost = () => {
     document.head.appendChild(articleScript);
     scripts.push(articleScript);
 
+    const breadcrumbScript = document.createElement('script');
+    breadcrumbScript.type = 'application/ld+json';
+    breadcrumbScript.id = 'blog-breadcrumb-jsonld';
+    breadcrumbScript.textContent = JSON.stringify(breadcrumbSchema);
+    const existingBreadcrumb = document.getElementById('blog-breadcrumb-jsonld');
+    if (existingBreadcrumb) existingBreadcrumb.remove();
+    document.head.appendChild(breadcrumbScript);
+    scripts.push(breadcrumbScript);
+
+
     // FAQ schema if post has FAQs
     if (post.faqs && post.faqs.length > 0) {
       const faqSchema = {
