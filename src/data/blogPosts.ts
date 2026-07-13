@@ -2338,8 +2338,8 @@ Not necessarily — cost depends on fabric, size and finish as much as furnishin
 Ready to compare options for your own windows? [Book a free measure & quote](/contact) and our team will help you choose the right furnishing for every room.
     `,
     author: "Tiptop Blinds",
-    publishedAt: "${todayIso}",
-    updatedAt: "${todayIso}",
+    publishedAt: "2026-07-13",
+    updatedAt: "2026-07-13",
     category: "Buying Guides",
     tags: ["curtains", "blinds", "shutters", "roller blinds", "plantation shutters", "blockout", "melbourne"],
     image: "/images/blog/curtains-vs-blinds-vs-shutters-melbourne/blockout-curtains-melbourne.jpg",
