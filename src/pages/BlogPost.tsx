@@ -139,8 +139,24 @@ const BlogPost = () => {
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [".blog-tldr", ".blog-takeaways", "h1", "article p:first-of-type"]
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Melbourne"
       }
     };
+
+    // BreadcrumbList schema
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tiptopblinds.com.au/blog" },
+        { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://tiptopblinds.com.au/blog/${post.slug}` }
+      ]
+    };
+
 
     const scripts: HTMLScriptElement[] = [];
 
@@ -152,6 +168,16 @@ const BlogPost = () => {
     if (existingArticle) existingArticle.remove();
     document.head.appendChild(articleScript);
     scripts.push(articleScript);
+
+    const breadcrumbScript = document.createElement('script');
+    breadcrumbScript.type = 'application/ld+json';
+    breadcrumbScript.id = 'blog-breadcrumb-jsonld';
+    breadcrumbScript.textContent = JSON.stringify(breadcrumbSchema);
+    const existingBreadcrumb = document.getElementById('blog-breadcrumb-jsonld');
+    if (existingBreadcrumb) existingBreadcrumb.remove();
+    document.head.appendChild(breadcrumbScript);
+    scripts.push(breadcrumbScript);
+
 
     // FAQ schema if post has FAQs
     if (post.faqs && post.faqs.length > 0) {
