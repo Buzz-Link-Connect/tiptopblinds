@@ -141,24 +141,26 @@ const CONSULT_PATHS = [
 
 const CustomBlindsMelbournePage = () => {
   useEffect(() => {
-    document.title = "Custom Blinds Melbourne | Cost & Buying Guide ★4.3 | Tip Top Blinds";
+    const pageTitle = "Custom Blinds Melbourne | Cost & Buying Guide | Tiptop";
+    const pageDesc = "Custom blinds Melbourne cost & buying guide — pricing, custom vs off-the-shelf & lead times. 65+ years, ★4.3, factory-direct. Free measure & quote.";
+    const pageUrl = "https://tiptopblinds.com.au/custom-blinds-melbourne";
+    document.title = pageTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc)
-      metaDesc.setAttribute(
-        "content",
-        "Custom Blinds Melbourne — how much custom blinds cost, what to expect and why made-to-measure beats off-the-shelf. 65+ years family-owned, ★4.3, factory-direct prices. Free measure & quote: (03) 9544 4999."
-      );
+    if (metaDesc) metaDesc.setAttribute("content", pageDesc);
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", "Custom Blinds Melbourne | Cost & Buying Guide | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute("content", pageTitle);
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc)
-      ogDesc.setAttribute("content", "Custom Blinds Melbourne cost guide — pricing per window, custom vs off-the-shelf, lead times. ★4.3, factory-direct, free measure & quote.");
+    if (ogDesc) ogDesc.setAttribute("content", pageDesc);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", pageUrl);
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", "https://tiptopblinds.com.au/custom-blinds-melbourne");
+    if (canonical) canonical.setAttribute("href", pageUrl);
     return () => {
       document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+      if (ogUrl) ogUrl.setAttribute("content", "https://tiptopblinds.com.au");
     };
   }, []);
+
 
   useEffect(() => {
     const script = document.createElement("script");

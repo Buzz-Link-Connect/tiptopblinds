@@ -257,19 +257,41 @@ const AwningsPage = () => {
 
 
   useEffect(() => {
-    document.title = "Awnings Melbourne | Window & Outdoor Awnings | Tip Top Blinds";
+    const pageTitle = "Awnings Melbourne | Window & Outdoor | Tip Top Blinds";
+    const pageUrl = "https://tiptopblinds.com.au/products/awnings";
+    document.title = pageTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Awnings Melbourne | Window & Outdoor Awnings | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', pageTitle);
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', pageUrl);
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/awnings");
+    if (canonical) canonical.setAttribute('href', pageUrl);
+
+    const faqLd = document.createElement("script");
+    faqLd.type = "application/ld+json";
+    faqLd.id = "awnings-faq-jsonld";
+    faqLd.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+    document.head.appendChild(faqLd);
+
     return () => {
       document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+      document.getElementById("awnings-faq-jsonld")?.remove();
+      if (ogUrl) ogUrl.setAttribute('content', "https://tiptopblinds.com.au");
     };
   }, []);
+
 
   return (
     <Layout>

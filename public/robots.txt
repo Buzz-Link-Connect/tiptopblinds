@@ -1,12 +1,12 @@
 User-agent: Googlebot
 Allow: /
-Disallow: /estimator
+Disallow: /estimate
 Disallow: /privacy
 Disallow: /terms
 
 User-agent: Bingbot
 Allow: /
-Disallow: /estimator
+Disallow: /estimate
 Disallow: /privacy
 Disallow: /terms
 
@@ -18,7 +18,7 @@ Allow: /
 
 User-agent: *
 Allow: /
-Disallow: /estimator
+Disallow: /estimate
 Disallow: /privacy
 Disallow: /terms
 
