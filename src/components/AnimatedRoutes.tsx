@@ -28,6 +28,7 @@ const FoldingArmAwningsPage = lazy(() => import("@/pages/FoldingArmAwningsPage")
 const ZipScreensPage = lazy(() => import("@/pages/ZipScreensPage"));
 const ExternalVenetiansPage = lazy(() => import("@/pages/ExternalVenetiansPage"));
 const CustomBlindsMelbournePage = lazy(() => import("@/pages/CustomBlindsMelbournePage"));
+const VenetianBlindsMelbourneGuidePage = lazy(() => import("@/pages/VenetianBlindsMelbourneGuidePage"));
 const ExternalRoofSystemsPage = lazy(() => import("@/pages/ExternalRoofSystemsPage"));
 const EstimatorPage = lazy(() => import("@/pages/EstimatorPage"));
 const About = lazy(() => import("@/pages/About"));
@@ -91,6 +92,7 @@ const AnimatedRoutes = () => {
           <Route path="/products/blinds/double-roller-blinds" element={<LazyPage><DoubleRollerBlindsPage /></LazyPage>} />
           <Route path="/products/curtains/roman-blinds" element={<LazyPage><RomanBlindsPage /></LazyPage>} />
           <Route path="/products/blinds/skylight-blinds" element={<LazyPage><SkylightBlindsPage /></LazyPage>} />
+          <Route path="/products/blinds/venetian-blinds-melbourne-guide" element={<LazyPage><VenetianBlindsMelbourneGuidePage /></LazyPage>} />
           <Route path="/products/curtains/double-curtains" element={<LazyPage><DoubleCurtainsPage /></LazyPage>} />
           <Route path="/products/shutters" element={<LazyPage><ShuttersPage /></LazyPage>} />
           <Route path="/products/motorisation/motorised-roller-blinds" element={<LazyPage><MotorisedRollerBlindsPage /></LazyPage>} />
