@@ -139,8 +139,24 @@ const BlogPost = () => {
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [".blog-tldr", ".blog-takeaways", "h1", "article p:first-of-type"]
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Melbourne"
       }
     };
+
+    // BreadcrumbList schema
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tiptopblinds.com.au/blog" },
+        { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://tiptopblinds.com.au/blog/${post.slug}` }
+      ]
+    };
+
 
     const scripts: HTMLScriptElement[] = [];
 
