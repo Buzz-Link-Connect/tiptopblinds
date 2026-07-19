@@ -6,7 +6,11 @@ import AwningsOfferPopup from "@/components/AwningsOfferPopup";
 import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
 import logo from "@/assets/logo.png";
 
-const announcements = [
+type Announcement =
+  | { id: string; text: string; popup: "zipscreen"; href?: undefined }
+  | { id: string; text: string; href: string; popup?: undefined };
+
+const announcements: Announcement[] = [
   { id: "zipscreen", text: "🔥 Save $1,000 on Zipscreen Blinds — Install Before Winter", popup: "zipscreen" as const },
 ];
 
