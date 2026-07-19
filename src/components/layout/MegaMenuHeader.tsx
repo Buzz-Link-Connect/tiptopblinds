@@ -8,7 +8,6 @@ import logo from "@/assets/logo.png";
 
 const announcements = [
   { id: "zipscreen", text: "🔥 Save $1,000 on Zipscreen Blinds — Install Before Winter", popup: "zipscreen" as const },
-  { id: "eofy", text: "⚡ EOFY Sale — 20% Off All Curtains & Blinds — Ends 15 July 2026", href: "https://eofy.tiptopblinds.com.au/" },
 ];
 
 // Navigation structure based on customer feedback
