@@ -82,7 +82,7 @@ interface MotorisedBlindsOfferPopupProps {
 
 const MotorisedBlindsOfferPopup = ({
   triggerDelay = 5000,
-  showOnLoad = true,
+  showOnLoad = false,
   alwaysShow = false,
   externalOpen,
   onExternalOpenChange,
