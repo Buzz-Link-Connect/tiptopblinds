@@ -335,9 +335,69 @@ const BlogPost = () => {
               <>
               {(() => {
                 let imageCount = 0;
-                return post.content.split('\n').map((paragraph, index) => {
+                // Pre-process: group consecutive markdown table lines into one synthetic line
+                const rawLines = post.content.split('\n');
+                const lines: string[] = [];
+                for (let i = 0; i < rawLines.length; i++) {
+                  const line = rawLines[i];
+                  const t = line.trim();
+                  const isTableRow = t.startsWith('|') && t.endsWith('|');
+                  if (isTableRow) {
+                    const block: string[] = [t];
+                    while (i + 1 < rawLines.length) {
+                      const nt = rawLines[i + 1].trim();
+                      if (nt.startsWith('|') && nt.endsWith('|')) {
+                        block.push(nt);
+                        i++;
+                      } else break;
+                    }
+                    if (block.length >= 2) {
+                      lines.push('@@TABLE@@' + JSON.stringify(block));
+                      continue;
+                    }
+                    block.forEach(b => lines.push(b));
+                    continue;
+                  }
+                  lines.push(line);
+                }
+                return lines.map((paragraph, index) => {
                 const trimmed = paragraph.trim();
                 if (trimmed === '') return null;
+
+                // Markdown table block
+                if (trimmed.startsWith('@@TABLE@@')) {
+                  const rows: string[] = JSON.parse(trimmed.slice('@@TABLE@@'.length));
+                  const parseRow = (row: string) =>
+                    row.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+                  const header = parseRow(rows[0]);
+                  const bodyRows = rows.slice(2).map(parseRow);
+                  return (
+                    <div key={index} className="my-8 overflow-x-auto border border-border rounded-sm">
+                      <table className="w-full text-left border-collapse">
+                        <thead className="bg-secondary">
+                          <tr>
+                            {header.map((h, hi) => (
+                              <th key={hi} className="p-3 md:p-4 text-sm font-semibold text-foreground border-b border-border">
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {bodyRows.map((r, ri) => (
+                            <tr key={ri} className="border-t border-border">
+                              {r.map((c, ci) => (
+                                <td key={ci} className="p-3 md:p-4 text-sm text-body align-top">
+                                  {c}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                }
 
                 // Image: ![alt](url)
                 const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
