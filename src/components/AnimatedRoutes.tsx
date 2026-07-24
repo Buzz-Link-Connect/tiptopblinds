@@ -35,6 +35,8 @@ const About = lazy(() => import("@/pages/About"));
 const Gallery = lazy(() => import("@/pages/Gallery"));
 const Testimonials = lazy(() => import("@/pages/Testimonials"));
 const Contact = lazy(() => import("@/pages/Contact"));
+const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("@/pages/TermsOfService"));
 const ServiceAreas = lazy(() => import("@/pages/ServiceAreas"));
 const SuburbPage = lazy(() => import("@/pages/SuburbPage"));
 const SuburbProductPage = lazy(() => import("@/pages/SuburbProductPage"));
@@ -117,6 +119,8 @@ const AnimatedRoutes = () => {
           <Route path="/gallery" element={<LazyPage><Gallery /></LazyPage>} />
           <Route path="/testimonials" element={<LazyPage><Testimonials /></LazyPage>} />
           <Route path="/contact" element={<LazyPage><Contact /></LazyPage>} />
+          <Route path="/privacy" element={<LazyPage><PrivacyPolicy /></LazyPage>} />
+          <Route path="/terms" element={<LazyPage><TermsOfService /></LazyPage>} />
           <Route path="/showroom" element={<LazyPage><Showroom /></LazyPage>} />
           <Route path="/projects" element={<LazyPage><ProjectsPage /></LazyPage>} />
           <Route path="/projects/commercial" element={<LazyPage><CommercialProjectsPage /></LazyPage>} />
