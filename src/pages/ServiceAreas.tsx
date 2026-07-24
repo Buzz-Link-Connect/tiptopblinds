@@ -30,12 +30,12 @@ const ServiceAreas = () => {
         <div className="container mx-auto px-6 lg:px-8 text-center">
           <span className="label-uppercase block mb-4">Service Areas</span>
           <h1 className="heading-display text-foreground mb-6">
-            Serving Melbourne's South East
+            Serving All of Melbourne
           </h1>
           <p className="text-body-lg max-w-2xl mx-auto mb-8">
             Based in Clayton, Victoria, Tip Top Blinds provides premium window furnishings 
-            to homes and businesses within a 15km radius. Our expert consultants offer free 
-            in-home measure and quote services in your area.
+            to homes and businesses across all of Melbourne. Our expert consultants offer free 
+            in-home measure and quote services throughout the metropolitan area.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button asChild variant="premium" size="lg">
