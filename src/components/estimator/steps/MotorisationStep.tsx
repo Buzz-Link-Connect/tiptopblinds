@@ -90,7 +90,7 @@ const MotorisationStep = ({ state, updateState, onNext, onBack }: MotorisationSt
               'w-full p-5 rounded-xl border text-left transition-all duration-200',
               state.motorisationPreference === opt.value
                 ? 'border-primary bg-primary/5 shadow-md'
-                : 'border-border bg-card hover:border-accent hover:shadow-sm'
+                : 'border-border bg-card hover:border-accent hover:shadow-xs'
             )}
           >
             <p className="font-medium text-foreground">{opt.label}</p>
