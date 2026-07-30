@@ -41,7 +41,7 @@ export const Route = createFileRoute("/blog/$slug")({
         title: dbPost.meta_title || `${dbPost.title} | Tip Top Blinds Blog`,
         description: dbPost.meta_description || dbPost.excerpt || undefined,
         image: dbPost.featured_image || undefined,
-        publishedAt: dbPost.publish_at,
+        publishedAt: dbPost.publish_at ?? undefined,
         found: true,
       };
     }
