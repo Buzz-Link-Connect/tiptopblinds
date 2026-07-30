@@ -294,7 +294,7 @@ const AnimatedSection = ({
                 {mobileImageUrl && <motion.img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
                 <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
                 {caption && (
-                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
                   </div>
                 )}
@@ -308,7 +308,7 @@ const AnimatedSection = ({
                 {mobileImageUrl && <motion.img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
                 <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
                 {caption && (
-                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
                   </div>
                 )}

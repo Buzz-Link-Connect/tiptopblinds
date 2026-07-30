@@ -66,12 +66,12 @@ const Mp4Slide = ({ src, title }: Mp4Video) => {
       <button
         onClick={toggleMute}
         aria-label={muted ? "Unmute video" : "Mute video"}
-        className="absolute bottom-3 right-3 z-10 bg-foreground/70 hover:bg-foreground/90 text-background rounded-full p-2.5 transition-all duration-200 backdrop-blur-sm"
+        className="absolute bottom-3 right-3 z-10 bg-foreground/70 hover:bg-foreground/90 text-background rounded-full p-2.5 transition-all duration-200 backdrop-blur-xs"
       >
         {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
       </button>
       <div className="absolute bottom-3 left-3 z-10">
-        <span className="text-xs font-medium text-white/90 bg-black/40 backdrop-blur-sm px-2 py-1 rounded">
+        <span className="text-xs font-medium text-white/90 bg-black/40 backdrop-blur-xs px-2 py-1 rounded">
           {title}
         </span>
       </div>

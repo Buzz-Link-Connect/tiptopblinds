@@ -143,7 +143,7 @@ const AnimatedSection = ({
                     className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
                     style={{ scale }}
                   />
-                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption || "Sheer Curtains • Melbourne Project"}</p>
                   </div>
                 </motion.div>
@@ -181,7 +181,7 @@ const AnimatedSection = ({
                     className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
                     style={{ scale }}
                   />
-                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption || "Sheer Curtains • Melbourne Project"}</p>
                   </div>
                 </motion.div>
@@ -245,7 +245,7 @@ const DualImageSection = ({
             <div className="relative overflow-hidden rounded-sm w-full h-full">
               <img src={image1} alt="" className="w-full h-full object-cover" />
               {caption1 && (
-                <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+                <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                   <p className="text-xs text-muted-foreground">{caption1}</p>
                 </div>
               )}
@@ -255,7 +255,7 @@ const DualImageSection = ({
             <div className="relative overflow-hidden rounded-sm w-full h-full">
               <img src={image2} alt="" className="w-full h-full object-cover" />
               {(caption2 || caption) && (
-                <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+                <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                   <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
                 </div>
               )}
@@ -267,7 +267,7 @@ const DualImageSection = ({
           <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
             <img src={image1} alt="" className="w-full h-full object-cover" />
             {caption1 && (
-              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">{caption1}</p>
               </div>
             )}
@@ -275,7 +275,7 @@ const DualImageSection = ({
           <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y2 }}>
             <img src={image2} alt="" className="w-full h-full object-cover" />
             {(caption2 || caption) && (
-              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
               </div>
             )}
@@ -351,7 +351,7 @@ const LinenCrossfadeSection = ({
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${showFirst ? 'opacity-0' : 'opacity-100'}`}
             />
             {caption && (
-              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm">
                 <p className="text-xs text-muted-foreground">{caption}</p>
               </div>
             )}
@@ -672,7 +672,7 @@ const SheerCurtainsPage = () => {
                 alt="Linen sheer curtains installation in Albert Park Melbourne home"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">Pure Linen Sheers • Albert Park</p>
               </div>
             </div>
@@ -696,7 +696,7 @@ const SheerCurtainsPage = () => {
                 alt="Linen blend sheer curtains in Melbourne interior"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">Linen Blend Sheers • Melbourne</p>
               </div>
             </div>

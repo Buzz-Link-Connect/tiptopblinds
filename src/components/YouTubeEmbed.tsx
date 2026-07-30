@@ -105,7 +105,7 @@ const YouTubeEmbed = ({ videoId, title, className = "", aspectRatioPadding = fal
       <button
         onClick={toggleMute}
         aria-label={isMuted ? "Unmute video" : "Mute video"}
-        className="absolute bottom-3 right-3 z-10 bg-foreground/70 hover:bg-foreground/90 text-background rounded-full p-2.5 transition-all duration-200 backdrop-blur-sm"
+        className="absolute bottom-3 right-3 z-10 bg-foreground/70 hover:bg-foreground/90 text-background rounded-full p-2.5 transition-all duration-200 backdrop-blur-xs"
       >
         {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
       </button>

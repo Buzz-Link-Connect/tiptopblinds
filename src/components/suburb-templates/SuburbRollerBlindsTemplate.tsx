@@ -101,7 +101,7 @@ const AnimatedSection = ({
                 style={{ y }}
               >
                 <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
-                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                   <p className="text-xs text-muted-foreground">{caption || "Roller Blinds • Melbourne Project"}</p>
                 </div>
               </motion.div>
@@ -131,7 +131,7 @@ const AnimatedSection = ({
                 ) : (
                   <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
                 )}
-                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                   <p className="text-xs text-muted-foreground">{caption || "Roller Blinds • Melbourne Project"}</p>
                 </div>
               </motion.div>

@@ -615,7 +615,7 @@ const Showroom = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.15 }}
             >
-              <div id="book-showroom-visit" className="bg-background p-6 md:p-8 rounded-sm shadow-sm scroll-mt-24">
+              <div id="book-showroom-visit" className="bg-background p-6 md:p-8 rounded-sm shadow-xs scroll-mt-24">
                 <h3 className="text-2xl font-medium text-foreground mb-2">Book a Showroom Visit</h3>
                 <p className="text-sm text-muted-foreground mb-6">
                   Reserve a time with one of our design consultants for a personalised tour.

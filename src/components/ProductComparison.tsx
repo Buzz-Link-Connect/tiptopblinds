@@ -92,7 +92,7 @@ const ProductComparison = ({ isOpen, onClose, initialProducts = [] }: ProductCom
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 bg-background/95 backdrop-blur-sm overflow-y-auto"
+        className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xs overflow-y-auto"
       >
         <div className="container mx-auto px-6 py-8">
           {/* Header */}
