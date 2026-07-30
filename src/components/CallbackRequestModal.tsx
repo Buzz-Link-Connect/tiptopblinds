@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { sendToGhl } from "@/lib/sendToGhl";
 
 interface CallbackRequestModalProps {
   open: boolean;
@@ -72,8 +73,7 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
       }
 
       // Send to GHL webhook
-      const { error: ghlError } = await supabase.functions.invoke("send-to-ghl", {
-        body: {
+      const { error: ghlError } = await sendToGhl({
           name: formData.name.trim(),
           phone: formData.phone.trim(),
           message: formData.message.trim(),
@@ -82,7 +82,6 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
           // Honeypot fields
           website: (document.getElementById("callback-website") as HTMLInputElement)?.value || "",
           company: (document.getElementById("callback-company") as HTMLInputElement)?.value || "",
-        },
       });
 
       if (ghlError) {

@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { sendToGhl } from "@/lib/sendToGhl";
 
 const ACCEPTED_FILE_TYPES = ".pdf,.jpg,.jpeg,.png,.dwg,.dxf";
 const MAX_FILE_SIZE_MB = 20;
@@ -124,8 +125,7 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
       const fileUrls = await uploadFiles();
 
       // Send to Buzzlink CRM via edge function
-      const { error } = await supabase.functions.invoke("send-to-ghl", {
-        body: {
+      const { error } = await sendToGhl({
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
@@ -134,7 +134,6 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
           formType: "plans_upload",
           sourcePage: window.location.pathname,
           fileUrls,
-        },
       });
 
       if (error) {
