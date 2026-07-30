@@ -64,7 +64,7 @@ const Contact = () => {
                 Request a Consultation
               </h2>
               
-              <div className="rounded-sm overflow-hidden bg-background border border-border" style={{ minHeight: "1078px" }}>
+              <div suppressHydrationWarning className="rounded-sm overflow-hidden bg-background border border-border" style={{ minHeight: "1078px" }}>
                 <iframe
                   src="https://link.tiptopblinds.co/widget/form/eFXJ1mQ90nIU05ujtdGA"
                   style={{ width: "100%", minHeight: "1078px", height: "1078px", border: "none", borderRadius: "4px", display: "block" }}
