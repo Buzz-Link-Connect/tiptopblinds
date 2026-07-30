@@ -59,7 +59,7 @@ const RoomStep = ({ state, updateState, onNext, onBack }: RoomStepProps) => {
                 'relative px-4 py-4 rounded-lg border text-left transition-all duration-200',
                 selected
                   ? 'border-primary bg-primary/5 shadow-md'
-                  : 'border-border bg-card hover:border-accent hover:shadow-sm'
+                  : 'border-border bg-card hover:border-accent hover:shadow-xs'
               )}
             >
               {selected && (

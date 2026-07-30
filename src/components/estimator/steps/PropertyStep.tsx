@@ -34,7 +34,7 @@ const SelectionGrid = ({
             'px-4 py-3 rounded-lg border text-sm font-medium transition-all duration-200',
             value === opt
               ? 'border-primary bg-primary text-primary-foreground shadow-md'
-              : 'border-border bg-card text-foreground hover:border-accent hover:shadow-sm'
+              : 'border-border bg-card text-foreground hover:border-accent hover:shadow-xs'
           )}
         >
           {opt}

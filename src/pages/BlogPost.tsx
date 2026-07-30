@@ -1,4 +1,4 @@
-import { Link, useParams, Navigate, useSearchParams } from "react-router-dom";
+import { Link, useParams, Navigate, useSearchParams } from "@/lib/router-compat";
 import { ArrowLeft, ArrowRight, Calendar, Clock, User, Share2, EyeOff } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import Layout from "@/components/layout/Layout";

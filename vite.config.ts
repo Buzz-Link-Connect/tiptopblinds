@@ -1,16 +1,16 @@
-import { defineConfig, type Plugin } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
+// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
+// or the app will break with duplicate plugins:
+//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
+//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
+//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
+import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import type { Plugin } from "vite";
 import { execSync } from "node:child_process";
-import { componentTagger } from "lovable-tagger";
 import { imagetools } from "vite-imagetools";
 
 /**
  * Build-time check: enforce that the Skylight Blinds FAQ Accordion and the
  * FAQPage JSON-LD remain in sync (Google rich-result requirement).
- *
- * Runs once when Vite starts (both `dev` and `build`). Fails the build
- * synchronously if `scripts/check-skylight-faq-parity.mjs` exits non-zero.
  */
 const skylightFaqParityCheck = (): Plugin => ({
   name: "skylight-faq-parity-check",
@@ -19,7 +19,6 @@ const skylightFaqParityCheck = (): Plugin => ({
     try {
       execSync("node scripts/check-skylight-faq-parity.mjs", { stdio: "inherit" });
     } catch {
-      // execSync already piped stderr; just abort the build.
       throw new Error(
         "Skylight FAQ parity check failed — Accordion and FAQPage JSON-LD have drifted. " +
           "See output above.",
@@ -28,34 +27,29 @@ const skylightFaqParityCheck = (): Plugin => ({
   },
 });
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
+export default defineConfig({
+  tanstackStart: {
+    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+    // nitro/vite builds from this
+    server: { entry: "server" },
   },
-  plugins: [
-    skylightFaqParityCheck(),
-    react(),
-    imagetools({
-      defaultDirectives: (url) => {
-        // Apply default responsive transforms when imported with ?responsive
-        if (url.searchParams.has("responsive")) {
-          return new URLSearchParams({
-            format: "webp",
-            w: "640;1024;1600",
-            quality: "78",
-            as: "picture",
-          });
-        }
-        return new URLSearchParams();
-      },
-    }),
-    mode === "development" && componentTagger(),
-  ].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
+  vite: {
+    plugins: [
+      skylightFaqParityCheck(),
+      imagetools({
+        defaultDirectives: (url) => {
+          // Apply default responsive transforms when imported with ?responsive
+          if (url.searchParams.has("responsive")) {
+            return new URLSearchParams({
+              format: "webp",
+              w: "640;1024;1600",
+              quality: "78",
+              as: "picture",
+            });
+          }
+          return new URLSearchParams();
+        },
+      }),
+    ],
   },
-}));
+});

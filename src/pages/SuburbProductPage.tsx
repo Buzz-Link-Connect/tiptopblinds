@@ -1,4 +1,4 @@
-import { Link, useParams, Navigate } from "react-router-dom";
+import { Link, useParams, Navigate } from "@/lib/router-compat";
 import { ArrowRight, Check, MapPin, Phone, Star, Home, Shield, Truck, HelpCircle } from "lucide-react";
 import { useEffect, useRef, useMemo } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -95,7 +95,7 @@ const AnimatedSection = ({
                   style={{ scale }}
                 />
                 {caption && (
-                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
                   </div>
                 )}
@@ -114,7 +114,7 @@ const AnimatedSection = ({
                   style={{ scale }}
                 />
                 {caption && (
-                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
                   </div>
                 )}

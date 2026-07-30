@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, Sun, Droplets, DollarSign, ShieldCheck, HelpCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
@@ -45,7 +45,7 @@ const AnimatedSection = ({
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img src={imageUrl} alt={caption || "Venetian blinds Melbourne"} className="w-full h-full object-cover" style={{ scale }} loading="lazy" width={1200} height={1504} />
                 {caption && (
-                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
                   </div>
                 )}
@@ -56,7 +56,7 @@ const AnimatedSection = ({
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img src={imageUrl} alt={caption || "Venetian blinds Melbourne"} className="w-full h-full object-cover" style={{ scale }} loading="lazy" width={1200} height={1504} />
                 {caption && (
-                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
                   </div>
                 )}

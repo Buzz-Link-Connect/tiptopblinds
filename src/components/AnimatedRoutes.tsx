@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation } from "@/lib/router-compat";
 import { AnimatePresence } from "framer-motion";
 import PageTransition from "./PageTransition";
 import ScrollToTop from "./ScrollToTop";

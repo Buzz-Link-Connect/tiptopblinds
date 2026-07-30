@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, MapPin, Phone, Star, Home, Shield, Truck, ChevronLeft, ChevronRight, HelpCircle } from "lucide-react";
 import { useEffect, useRef, useCallback, useState, useMemo } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -132,7 +132,7 @@ const AnimatedSection = ({
                     className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
                     style={{ scale }}
                   />
-                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption || "Sheer Curtains • Melbourne Project"}</p>
                   </div>
                 </motion.div>
@@ -168,7 +168,7 @@ const AnimatedSection = ({
                     className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
                     style={{ scale }}
                   />
-                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                  <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption || "Sheer Curtains • Melbourne Project"}</p>
                   </div>
                 </motion.div>
@@ -229,7 +229,7 @@ const DualImageSection = ({
             <div className="relative overflow-hidden rounded-sm w-full h-full">
               <img src={image1} alt="" className="w-full h-full object-cover" />
               {caption1 && (
-                <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+                <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                   <p className="text-xs text-muted-foreground">{caption1}</p>
                 </div>
               )}
@@ -239,7 +239,7 @@ const DualImageSection = ({
             <div className="relative overflow-hidden rounded-sm w-full h-full">
               <img src={image2} alt="" className="w-full h-full object-cover" />
               {(caption2 || caption) && (
-                <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+                <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                   <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
                 </div>
               )}
@@ -251,7 +251,7 @@ const DualImageSection = ({
           <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
             <img src={image1} alt="" className="w-full h-full object-cover" />
             {caption1 && (
-              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">{caption1}</p>
               </div>
             )}
@@ -259,7 +259,7 @@ const DualImageSection = ({
           <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y2 }}>
             <img src={image2} alt="" className="w-full h-full object-cover" />
             {(caption2 || caption) && (
-              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm hidden md:block">
+              <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
               </div>
             )}
@@ -1138,7 +1138,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
                 <Link
                   key={product.slug}
                   to={`/service-areas/${suburb.slug}/${product.slug}`}
-                  className="group bg-background rounded-sm overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                  className="group bg-background rounded-sm overflow-hidden shadow-xs hover:shadow-md transition-shadow"
                 >
                   <div className="p-6">
                     <h3 className="font-semibold text-foreground group-hover:text-accent transition-colors mb-2">{product.name}</h3>

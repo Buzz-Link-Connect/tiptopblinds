@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, MapPin, Phone, Star, Home, Shield, Truck, Droplets, Sun, Paintbrush, HelpCircle } from "lucide-react";
 import { useEffect, useRef, useMemo } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -86,7 +86,7 @@ const AnimatedSection = ({
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
-                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                   <p className="text-xs text-muted-foreground">{caption || "Plantation Shutters • Melbourne Project"}</p>
                 </div>
               </motion.div>
@@ -95,7 +95,7 @@ const AnimatedSection = ({
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
-                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-2 rounded-sm">
+                <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                   <p className="text-xs text-muted-foreground">{caption || "Plantation Shutters • Melbourne Project"}</p>
                 </div>
               </motion.div>
@@ -149,7 +149,7 @@ const DualImageSection = ({
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
         <img src={image2} alt="" className="w-full h-full object-cover" />
         {caption && (
-          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-sm px-3 py-2 rounded-sm">
+          <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm">
             <p className="text-xs text-muted-foreground">{caption}</p>
           </div>
         )}

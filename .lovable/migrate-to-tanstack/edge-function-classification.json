@@ -1,0 +1,10 @@
+{
+  "functions": [
+    { "name": "admin-seed-blog-posts", "classification": "unknown", "signal": "no internal call sites; one-off admin seeding tool", "outcome": "left" },
+    { "name": "blog-share", "classification": "custom response", "signal": "fixed public URL used in social posts; verify_jwt=false; external crawler callers", "outcome": "left" },
+    { "name": "daily-blog-publisher", "classification": "cron target", "signal": "daily-* name; pg_cron/pg_net extensions created in supabase/migrations/20260526131315; schedule created outside repo", "outcome": "left" },
+    { "name": "estimator-tips", "classification": "internal-only", "signal": "called from src/components/estimator/AiTips.tsx; depends on LOVABLE_API_KEY secret provisioned only in Supabase runtime", "outcome": "left" },
+    { "name": "index-now-ping", "classification": "cron target", "signal": "called by daily-blog-publisher via /functions/v1/ URL; fixed-URL callee of a left function", "outcome": "left" },
+    { "name": "send-to-ghl", "classification": "internal-only", "signal": "called from src/ lead-capture forms; depends on GHL_API_KEY/GHL_WEBHOOK_URL/GHL_LOCATION_ID secrets provisioned only in Supabase runtime — moving mid-migration risks breaking live lead flow", "outcome": "left" }
+  ]
+}

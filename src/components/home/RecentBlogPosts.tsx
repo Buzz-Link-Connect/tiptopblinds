@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
 import LazyImage from "@/components/LazyImage";
@@ -25,7 +25,7 @@ const RecentBlogPosts = () => {
             <Link
               key={post.slug}
               to={`/blog/${post.slug}`}
-              className="group bg-background rounded-sm overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
+              className="group bg-background rounded-sm overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-300"
             >
               <div className="aspect-[16/10] overflow-hidden">
                 <LazyImage

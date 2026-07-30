@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "@/lib/router-compat";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AwningsOfferPopup from "@/components/AwningsOfferPopup";
@@ -134,7 +134,7 @@ const MegaMenuHeader = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
           ? "bg-background/98 backdrop-blur-md shadow-soft"
-          : "bg-background/95 backdrop-blur-sm"
+          : "bg-background/95 backdrop-blur-xs"
       }`}
     >
       {/* Rotating Announcement Bar */}

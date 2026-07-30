@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Star, ExternalLink } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -41,7 +41,7 @@ const Testimonials = () => {
             href="https://www.google.com/maps/place/Tip+Top+Blinds/@-37.9222,145.1194,17z/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 bg-background rounded-full shadow-sm border border-border hover:shadow-md transition-shadow"
+            className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 bg-background rounded-full shadow-xs border border-border hover:shadow-md transition-shadow"
           >
             <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z" fill="#4285F4"/>
