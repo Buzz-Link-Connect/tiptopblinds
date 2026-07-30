@@ -1,8 +1,13 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Phone, Mail, MapPin, Clock, Check } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 
 const Contact = () => {
+  // The Buzzlink embed script rewrites the iframe's DOM, so only render it
+  // after hydration to keep server and client markup identical.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   // Load Buzzlink form embed script once
   useEffect(() => {
     const SRC = "https://link.tiptopblinds.co/js/form_embed.js";
@@ -64,24 +69,26 @@ const Contact = () => {
                 Request a Consultation
               </h2>
               
-              <div className="rounded-sm overflow-hidden bg-background border border-border" style={{ minHeight: "1078px" }}>
-                <iframe
-                  src="https://link.tiptopblinds.co/widget/form/eFXJ1mQ90nIU05ujtdGA"
-                  style={{ width: "100%", minHeight: "1078px", height: "1078px", border: "none", borderRadius: "4px", display: "block" }}
-                  id="inline-eFXJ1mQ90nIU05ujtdGA"
-                  data-layout="{'id':'INLINE'}"
-                  data-trigger-type="alwaysShow"
-                  data-trigger-value=""
-                  data-activation-type="alwaysActivated"
-                  data-activation-value=""
-                  data-deactivation-type="neverDeactivate"
-                  data-deactivation-value=""
-                  data-form-name="B-008-CUF. Contact Us Form (on the website)"
-                  data-height="1078"
-                  data-layout-iframe-id="inline-eFXJ1mQ90nIU05ujtdGA"
-                  data-form-id="eFXJ1mQ90nIU05ujtdGA"
-                  title="B-008-CUF. Contact Us Form (on the website)"
-                />
+              <div suppressHydrationWarning className="rounded-sm overflow-hidden bg-background border border-border" style={{ minHeight: "1078px" }}>
+                {mounted && (
+                  <iframe
+                    src="https://link.tiptopblinds.co/widget/form/eFXJ1mQ90nIU05ujtdGA"
+                    style={{ width: "100%", minHeight: "1078px", height: "1078px", border: "none", borderRadius: "4px", display: "block" }}
+                    id="inline-eFXJ1mQ90nIU05ujtdGA"
+                    data-layout="{'id':'INLINE'}"
+                    data-trigger-type="alwaysShow"
+                    data-trigger-value=""
+                    data-activation-type="alwaysActivated"
+                    data-activation-value=""
+                    data-deactivation-type="neverDeactivate"
+                    data-deactivation-value=""
+                    data-form-name="B-008-CUF. Contact Us Form (on the website)"
+                    data-height="1078"
+                    data-layout-iframe-id="inline-eFXJ1mQ90nIU05ujtdGA"
+                    data-form-id="eFXJ1mQ90nIU05ujtdGA"
+                    title="B-008-CUF. Contact Us Form (on the website)"
+                  />
+                )}
               </div>
 
               <p className="text-xs text-muted-foreground text-center mt-4">
