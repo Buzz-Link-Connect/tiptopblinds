@@ -1,6 +1,92 @@
 import { createFileRoute } from "@tanstack/react-router";
 import BlogPost from "@/pages/BlogPost";
+import { getBlogPostBySlug } from "@/data/blogPosts";
+import { supabase } from "@/integrations/supabase/client";
+
+interface PostMeta {
+  title: string;
+  description?: string;
+  image?: string;
+  publishedAt?: string;
+  found: boolean;
+}
 
 export const Route = createFileRoute("/blog/$slug")({
+  // Runs on the server during SSR so crawlers get real per-post metadata,
+  // including posts published from the database rather than static data.
+  loader: async ({ params }): Promise<PostMeta> => {
+    const staticPost = getBlogPostBySlug(params.slug);
+
+    let dbPost: {
+      title?: string | null;
+      meta_title?: string | null;
+      excerpt?: string | null;
+      meta_description?: string | null;
+      featured_image?: string | null;
+      publish_at?: string | null;
+    } | null = null;
+    try {
+      const { data } = await supabase
+        .from("blog_posts")
+        .select("title, meta_title, excerpt, meta_description, featured_image, publish_at")
+        .eq("slug", params.slug)
+        .maybeSingle();
+      dbPost = data ?? null;
+    } catch {
+      dbPost = null;
+    }
+
+    if (dbPost) {
+      return {
+        title: dbPost.meta_title || `${dbPost.title} | Tip Top Blinds Blog`,
+        description: dbPost.meta_description || dbPost.excerpt || undefined,
+        image: dbPost.featured_image || undefined,
+        publishedAt: dbPost.publish_at ?? undefined,
+        found: true,
+      };
+    }
+
+    if (staticPost) {
+      return {
+        title: staticPost.metaTitle || `${staticPost.title} | Tip Top Blinds Blog`,
+        description: staticPost.metaDescription || staticPost.excerpt || undefined,
+        image: staticPost.image || undefined,
+        publishedAt: staticPost.publishedAt,
+        found: true,
+      };
+    }
+
+    return { title: "Blog | Tip Top Blinds", found: false };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return { meta: [{ title: "Blog | Tip Top Blinds" }] };
+    }
+    if (!loaderData.found) {
+      return {
+        meta: [
+          { title: "Post not found | Tip Top Blinds Blog" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
+    const { title, description, image } = loaderData;
+    const absImage = image
+      ? image.startsWith("http")
+        ? image
+        : `https://tiptopblinds.com.au${image}`
+      : undefined;
+    return {
+      meta: [
+        { title },
+        ...(description ? [{ name: "description", content: description }] : []),
+        { property: "og:title", content: title },
+        ...(description ? [{ property: "og:description", content: description }] : []),
+        { property: "og:type", content: "article" },
+        ...(absImage ? [{ property: "og:image", content: absImage }] : []),
+        ...(absImage ? [{ name: "twitter:image", content: absImage }] : []),
+      ],
+    };
+  },
   component: BlogPost,
 });

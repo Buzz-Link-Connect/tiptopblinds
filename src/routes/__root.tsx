@@ -65,8 +65,10 @@ const SEARCHATLAS_SNIPPET =
 
 // Third-party integrations loaded async (LeadConnector chat widget + Buzzlink form embed),
 // appended via JS so custom data-* attributes survive the head manager unchanged.
+// This runs as a <head> script, so document.body may not exist yet — defer until
+// DOM ready before appending.
 const THIRD_PARTY_LOADERS_SNIPPET =
-  '(function(){var c=document.createElement("script");c.src="https://beta.leadconnectorhq.com/loader.js";c.setAttribute("data-resources-url","https://beta.leadconnectorhq.com/chat-widget/loader.js");c.setAttribute("data-widget-id","68fb2e0abb21f104767757db");c.async=true;c.crossOrigin="anonymous";document.body.appendChild(c);var f=document.createElement("script");f.src="https://link.tiptopblinds.co/js/form_embed.js";f.async=true;f.crossOrigin="anonymous";document.body.appendChild(f);})();';
+  '(function(){function load(){var t=document.body;if(!t)return;var c=document.createElement("script");c.src="https://beta.leadconnectorhq.com/loader.js";c.setAttribute("data-resources-url","https://beta.leadconnectorhq.com/chat-widget/loader.js");c.setAttribute("data-widget-id","68fb2e0abb21f104767757db");c.async=true;c.crossOrigin="anonymous";t.appendChild(c);var f=document.createElement("script");f.src="https://link.tiptopblinds.co/js/form_embed.js";f.async=true;f.crossOrigin="anonymous";t.appendChild(f);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",load);}else{load();}})();';
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
