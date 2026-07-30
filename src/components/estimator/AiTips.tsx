@@ -25,11 +25,11 @@ const AiTips = ({ products, rooms, propertyType, motorisation, priorities, total
   useEffect(() => {
     const fetchTips = async () => {
       try {
-        const { data, error } = await supabase.functions.invoke('estimator-tips', {
-          body: { products, rooms, propertyType, motorisation, priorities, totalLow, totalHigh },
+        const data = await getEstimatorTips({
+          data: { products, rooms, propertyType, motorisation, priorities, totalLow, totalHigh },
         });
 
-        if (!error && data?.tips?.length) {
+        if (data?.tips?.length) {
           setTips(data.tips);
         }
       } catch (e) {
