@@ -1,4 +1,4 @@
-import { Navigate, useLocation, useParams } from "react-router-dom";
+import { Navigate, useLocation, useParams } from "@/lib/router-compat";
 
 /**
  * Redirects old root-level blog URLs (e.g. /combining-roller-blinds-with-sheer-curtains-for-a-stylish-home)

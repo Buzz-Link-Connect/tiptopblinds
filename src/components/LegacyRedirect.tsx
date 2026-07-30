@@ -1,4 +1,4 @@
-import { Navigate } from "react-router-dom";
+import { Navigate } from "@/lib/router-compat";
 
 /**
  * Generic redirect component for legacy product/category URLs (old WordPress paths).

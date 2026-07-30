@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, Ruler, Factory, Wrench, Star, Home, CalendarCheck, FileText } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";

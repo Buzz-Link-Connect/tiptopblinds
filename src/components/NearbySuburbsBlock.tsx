@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { MapPin, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { getAllSuburbs } from "@/data/serviceAreas";

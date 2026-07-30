@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { motion, Variants } from "framer-motion";
 import LazyImage from "@/components/LazyImage";
 import blindsImage from "@/assets/blinds-living.jpg?responsive";

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Phone, Check, ArrowRight, BookOpen, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";

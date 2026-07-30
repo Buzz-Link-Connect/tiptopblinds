@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, MapPin, Phone, Star, Home, Shield, Truck, ChevronLeft, ChevronRight, HelpCircle } from "lucide-react";
 import { useEffect, useRef, useCallback, useState, useMemo } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
