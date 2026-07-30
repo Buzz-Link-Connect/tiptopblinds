@@ -18,12 +18,12 @@ export const Route = createFileRoute("/blog/$slug")({
     const staticPost = getBlogPostBySlug(params.slug);
 
     let dbPost: {
-      title?: string;
-      meta_title?: string;
-      excerpt?: string;
-      meta_description?: string;
-      featured_image?: string;
-      publish_at?: string;
+      title?: string | null;
+      meta_title?: string | null;
+      excerpt?: string | null;
+      meta_description?: string | null;
+      featured_image?: string | null;
+      publish_at?: string | null;
     } | null = null;
     try {
       const { data } = await supabase
