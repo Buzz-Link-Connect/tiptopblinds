@@ -3,6 +3,6 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 // Legacy URL — permanent redirect preserved from the original route config.
 export const Route = createFileRoute("/sheer-curtains-mt-waverley")({
   beforeLoad: () => {
-    throw redirect({ to: "/service-areas/mount-waverley/sheer-curtains", statusCode: 301 });
+    throw redirect({ to: "/service-areas/$suburb/$product", params: { suburb: "mount-waverley", product: "sheer-curtains" }, statusCode: 301 });
   },
 });
