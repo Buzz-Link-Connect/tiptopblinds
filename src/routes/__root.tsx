@@ -1,0 +1,252 @@
+import { useEffect } from "react";
+import type { QueryClient } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
+import {
+  createRootRouteWithContext,
+  HeadContent,
+  Outlet,
+  Scripts,
+  useRouter,
+  useRouterState,
+} from "@tanstack/react-router";
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { AuthProvider } from "@/hooks/useAuth";
+import PageTransition from "@/components/PageTransition";
+import NotFound from "@/pages/NotFound";
+import { reportLovableError } from "@/lib/lovable-error-reporting";
+import appCss from "../styles.css?url";
+
+const SITE_TITLE = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+const SITE_DESCRIPTION =
+  "Melbourne's trusted window furnishings specialist. Custom blinds, curtains, shutters & awnings. Free measure & quote. Showroom in Clayton.";
+const OG_IMAGE =
+  "https://storage.googleapis.com/gpt-engineer-file-uploads/MCH9uWd79RRsWSq12842ClA2Jsm1/social-images/social-1776068197249-external-venetians-external-collections-extensive-range-tiptop-blinds-melbourne-4.webp";
+
+const LOCAL_BUSINESS_JSONLD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Tip Top Blinds",
+  description:
+    "Premium window furnishings for Melbourne homes. Quality blinds, curtains, shutters and awnings with free measure and quote.",
+  url: "https://tiptopblinds.com.au",
+  telephone: "(03) 9544 4999",
+  email: "info@tiptopblinds.com.au",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "46-50 Buckland Street",
+    addressLocality: "Clayton",
+    addressRegion: "VIC",
+    postalCode: "3168",
+    addressCountry: "AU",
+  },
+  areaServed: "Melbourne",
+  priceRange: "$$",
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.9",
+    reviewCount: "150",
+    bestRating: "5",
+  },
+});
+
+// Google Tag Manager bootstrap (ported from index.html)
+const GTM_SNIPPET =
+  "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NBBDWNMG');";
+
+// Google Analytics (ported from index.html)
+const GA_SNIPPET =
+  "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-6HM8PL1YK9');";
+
+// SearchAtlas Dynamic Optimization loader (decoded from the base64 loader in index.html)
+const SEARCHATLAS_SNIPPET =
+  'var script = document.createElement("script");script.setAttribute("nowprocket", "");script.setAttribute("nitro-exclude", "");script.src = "https://aiseo.buzzlink.com.au/scripts/dynamic_optimization.js";script.dataset.uuid = "1251c9e4-0f4b-43f9-9d07-ca0d9a152ef2";script.id = "sa-dynamic-optimization-loader";document.head.appendChild(script);';
+
+// Third-party integrations loaded async (LeadConnector chat widget + Buzzlink form embed),
+// appended via JS so custom data-* attributes survive the head manager unchanged.
+const THIRD_PARTY_LOADERS_SNIPPET =
+  '(function(){var c=document.createElement("script");c.src="https://beta.leadconnectorhq.com/loader.js";c.setAttribute("data-resources-url","https://beta.leadconnectorhq.com/chat-widget/loader.js");c.setAttribute("data-widget-id","68fb2e0abb21f104767757db");c.async=true;c.crossOrigin="anonymous";document.body.appendChild(c);var f=document.createElement("script");f.src="https://link.tiptopblinds.co/js/form_embed.js";f.async=true;f.crossOrigin="anonymous";document.body.appendChild(f);})();';
+
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      {
+        name: "google-site-verification",
+        content: "SDKBPVNpAVjQY1kH1dqzBhJugCJeycrg5iy3zmeWEqA",
+      },
+      { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { name: "author", content: "Tip Top Blinds" },
+      {
+        name: "keywords",
+        content:
+          "blinds, curtains, shutters, awnings, window furnishings, Melbourne, custom blinds, plantation shutters, Clayton",
+      },
+      { name: "geo.region", content: "AU-VIC" },
+      { name: "geo.placename", content: "Clayton, Melbourne" },
+      { name: "geo.position", content: "-37.9254;145.1209" },
+      { name: "ICBM", content: "-37.9254, 145.1209" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://tiptopblinds.com.au" },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:locale", content: "en_AU" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE },
+    ],
+    links: [
+      { rel: "preconnect", href: "https://cdn.jsdelivr.net", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://cdn.jsdelivr.net/npm/@xz/fonts@1/serve/metropolis.min.css",
+      },
+      { rel: "stylesheet", href: appCss },
+      { rel: "canonical", href: "https://tiptopblinds.com.au" },
+      { rel: "alternate", hrefLang: "en-au", href: "https://tiptopblinds.com.au" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://tiptopblinds.com.au" },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "Tiptop Blinds Blog",
+        href: "https://tiptopblinds.com.au/blog/rss.xml",
+      },
+    ],
+    scripts: [
+      { children: GTM_SNIPPET },
+      { src: "https://www.googletagmanager.com/gtag/js?id=G-6HM8PL1YK9", async: true },
+      { children: GA_SNIPPET },
+      { type: "application/ld+json", children: LOCAL_BUSINESS_JSONLD },
+      { children: SEARCHATLAS_SNIPPET },
+      { children: THIRD_PARTY_LOADERS_SNIPPET },
+    ],
+  }),
+  shellComponent: RootShell,
+  component: RootComponent,
+  notFoundComponent: NotFound,
+  errorComponent: ErrorComponent,
+});
+
+function RootShell({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {/* Google Tag Manager (noscript) — ported from index.html */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-NBBDWNMG"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+function RootComponent() {
+  const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  // ported from App.tsx — GTM click tracking for tel/mailto/outbound links
+  useEffect(() => {
+    const handleLinkClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const telAnchor = target.closest('a[href^="tel:"]');
+      if (telAnchor) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "phone_click",
+          phone_number: (telAnchor as HTMLAnchorElement).href.replace("tel:", ""),
+          click_location: window.location.pathname,
+        });
+      }
+      const mailAnchor = target.closest('a[href^="mailto:"]');
+      if (mailAnchor) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "email_click",
+          email_address: (mailAnchor as HTMLAnchorElement).href.replace("mailto:", ""),
+          click_location: window.location.pathname,
+        });
+      }
+      const anchor = target.closest("a") as HTMLAnchorElement | null;
+      if (
+        anchor &&
+        anchor.href &&
+        anchor.hostname &&
+        anchor.hostname !== window.location.hostname &&
+        !anchor.href.startsWith("tel:") &&
+        !anchor.href.startsWith("mailto:")
+      ) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "outbound_click",
+          outbound_url: anchor.href,
+          outbound_text: anchor.textContent?.trim() || "",
+          click_location: window.location.pathname,
+        });
+      }
+    };
+    document.addEventListener("click", handleLinkClick);
+    return () => document.removeEventListener("click", handleLinkClick);
+  }, []);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <AuthProvider>
+          <PageTransition key={pathname}>
+            <Outlet />
+          </PageTransition>
+        </AuthProvider>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+  console.error(error);
+  const router = useRouter();
+  useEffect(() => {
+    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+  }, [error]);
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-background px-6">
+      <div className="max-w-md w-full text-center">
+        <h1 className="heading-subsection text-foreground mb-3">This page didn't load</h1>
+        <p className="text-body mb-8">
+          Something went wrong on our end. You can try again or head back home.
+        </p>
+        <div className="flex items-center justify-center gap-3 flex-wrap">
+          <button
+            type="button"
+            className="btn-premium"
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+          >
+            Try again
+          </button>
+          <a href="/" className="btn-outline-premium">
+            Go home
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
