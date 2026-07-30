@@ -94,9 +94,7 @@ const ExitIntentPopup = () => {
       if (error) throw error;
 
       // Send to GoHighLevel CRM
-      supabase.functions
-        .invoke("send-to-ghl", {
-          body: {
+      sendToGhl({
             name: data.name,
             email: data.email,
             phone: data.phone,

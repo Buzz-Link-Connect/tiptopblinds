@@ -155,9 +155,7 @@ const MotorisedBlindsOfferPopup = ({
 
       if (error) throw error;
 
-      supabase.functions
-        .invoke("send-to-ghl", {
-          body: {
+      sendToGhl({
             name: data.name,
             email: data.email,
             phone: data.phone,

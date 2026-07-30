@@ -72,8 +72,7 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
       }
 
       // Send to GHL webhook
-      const { error: ghlError } = await supabase.functions.invoke("send-to-ghl", {
-        body: {
+      const { error: ghlError } = await sendToGhl({
           name: formData.name.trim(),
           phone: formData.phone.trim(),
           message: formData.message.trim(),

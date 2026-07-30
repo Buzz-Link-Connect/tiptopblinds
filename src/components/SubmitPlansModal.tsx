@@ -124,8 +124,7 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
       const fileUrls = await uploadFiles();
 
       // Send to Buzzlink CRM via edge function
-      const { error } = await supabase.functions.invoke("send-to-ghl", {
-        body: {
+      const { error } = await sendToGhl({
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
