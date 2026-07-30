@@ -1,8 +1,13 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Phone, Mail, MapPin, Clock, Check } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 
 const Contact = () => {
+  // The Buzzlink embed script rewrites the iframe's DOM, so only render it
+  // after hydration to keep server and client markup identical.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   // Load Buzzlink form embed script once
   useEffect(() => {
     const SRC = "https://link.tiptopblinds.co/js/form_embed.js";
