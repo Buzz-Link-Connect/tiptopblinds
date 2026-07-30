@@ -23,6 +23,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
 import promoImage from "@/assets/eofy-offer.png";
+import { sendToGhl } from "@/lib/sendToGhl";
 
 const LANDING_PAGE_URL = "https://eofy.tiptopblinds.com.au/";
 
@@ -164,9 +165,7 @@ const MotorisedBlindsOfferPopup = ({
             formType: "motorised_blinds_offer",
             website: (document.getElementById("motorised-website") as HTMLInputElement)?.value || "",
             company: (document.getElementById("motorised-company") as HTMLInputElement)?.value || "",
-          },
-        })
-        .catch(console.error);
+      }).catch(console.error);
 
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({

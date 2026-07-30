@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { sendToGhl } from "@/lib/sendToGhl";
 
 const ACCEPTED_FILE_TYPES = ".pdf,.jpg,.jpeg,.png,.dwg,.dxf";
 const MAX_FILE_SIZE_MB = 20;
@@ -133,7 +134,6 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
           formType: "plans_upload",
           sourcePage: window.location.pathname,
           fileUrls,
-        },
       });
 
       if (error) {

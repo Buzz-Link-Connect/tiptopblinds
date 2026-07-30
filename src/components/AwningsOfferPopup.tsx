@@ -24,6 +24,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { motion, AnimatePresence } from "framer-motion";
 import promoImage from "@/assets/zipscreen-autumn-offer.jpg";
+import { sendToGhl } from "@/lib/sendToGhl";
 
 const leadSchema = z.object({
   name: z
@@ -144,9 +145,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
             formType: "zipscreen_offer",
             website: (document.getElementById("zipscreen-website") as HTMLInputElement)?.value || "",
             company: (document.getElementById("zipscreen-company") as HTMLInputElement)?.value || "",
-          },
-        })
-        .catch(console.error);
+      }).catch(console.error);
 
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
