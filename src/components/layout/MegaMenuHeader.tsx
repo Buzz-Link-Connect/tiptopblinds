@@ -213,7 +213,7 @@ const MegaMenuHeader = () => {
                   }`}
                 >
                   {link.highlight && (
-                    <span className="absolute inset-0 rounded-full border border-accent/30 animate-ping-slow opacity-40" />
+                    <span className="pointer-events-none absolute inset-0 rounded-full border border-accent/30 animate-ping-slow opacity-40" />
                   )}
                   <span className="relative">{link.name}</span>
                 </Link>
