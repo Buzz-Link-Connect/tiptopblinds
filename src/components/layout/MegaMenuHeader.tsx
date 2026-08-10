@@ -315,7 +315,7 @@ const MegaMenuHeader = () => {
       {/* Mobile Menu */}
       <div
         className={`lg:hidden overflow-hidden transition-all duration-300 ${
-          isMobileMenuOpen ? "max-h-[80vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0"
+          isMobileMenuOpen ? "max-h-[80vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >
         {/* Product Categories - Dark background matching desktop */}
