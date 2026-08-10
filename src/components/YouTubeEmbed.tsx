@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useId } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
 interface YouTubeEmbedProps {
