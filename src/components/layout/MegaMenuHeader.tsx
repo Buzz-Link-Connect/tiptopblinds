@@ -213,7 +213,7 @@ const MegaMenuHeader = () => {
                   }`}
                 >
                   {link.highlight && (
-                    <span className="absolute inset-0 rounded-full border border-accent/30 animate-ping-slow opacity-40" />
+                    <span className="pointer-events-none absolute inset-0 rounded-full border border-accent/30 animate-ping-slow opacity-40" />
                   )}
                   <span className="relative">{link.name}</span>
                 </Link>
@@ -315,7 +315,7 @@ const MegaMenuHeader = () => {
       {/* Mobile Menu */}
       <div
         className={`lg:hidden overflow-hidden transition-all duration-300 ${
-          isMobileMenuOpen ? "max-h-[80vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0"
+          isMobileMenuOpen ? "max-h-[80vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >
         {/* Product Categories - Dark background matching desktop */}
@@ -365,6 +365,7 @@ const MegaMenuHeader = () => {
             <Link
               key={link.name}
               to={link.path}
+              onClick={() => setIsMobileMenuOpen(false)}
               className={`block py-2.5 text-base font-medium transition-colors ${
                 link.highlight
                   ? "text-accent font-semibold"

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useId } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
 interface YouTubeEmbedProps {
@@ -44,7 +44,8 @@ const YouTubeEmbed = ({ videoId, title, className = "", aspectRatioPadding = fal
   const [isMuted, setIsMuted] = useState(true);
   const playerRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const playerDivId = useRef(`yt-${videoId}-${Math.random().toString(36).slice(2, 8)}`);
+  const reactId = useId().replace(/[:]/g, "");
+  const playerDivId = useRef(`yt-${videoId}-${reactId}`);
 
   const initPlayer = useCallback(() => {
     if (!window.YT?.Player || playerRef.current) return;
