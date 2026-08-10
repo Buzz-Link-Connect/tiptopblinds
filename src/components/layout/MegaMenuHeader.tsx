@@ -365,6 +365,7 @@ const MegaMenuHeader = () => {
             <Link
               key={link.name}
               to={link.path}
+              onClick={() => setIsMobileMenuOpen(false)}
               className={`block py-2.5 text-base font-medium transition-colors ${
                 link.highlight
                   ? "text-accent font-semibold"
