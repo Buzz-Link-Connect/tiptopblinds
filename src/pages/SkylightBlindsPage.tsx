@@ -484,7 +484,7 @@ const SkylightBlindsPage = () => {
       >
         <span className="label-uppercase block mb-4">Effortless Motorisation</span>
         <h2 className="heading-section text-foreground mb-6">
-          Design and Motorisation Options <em className="italic">to Suit You</em>
+          Motorised Skylight Blind <em className="italic">Solutions</em>
         </h2>
         <p className="text-body mb-6">
           Tiptop offers motorisation for skylight blinds, ensuring the hard-to-reach location presents no inconvenience. With a range of high-quality fabrics matched to complementary hardware for a sleek, contemporary finish, our range of premium skylight blinds are an impressive design statement.
@@ -512,7 +512,7 @@ const SkylightBlindsPage = () => {
       >
         <span className="label-uppercase block mb-4">Expert Installation</span>
         <h2 className="heading-section text-foreground mb-6">
-          Ensure a <em className="italic">Perfect Fit</em>
+          Professional Skylight Blind <em className="italic">Installation in Melbourne</em>
         </h2>
         <p className="text-body mb-6">
           Our team of experts will measure and install your skylight blinds to ensure the perfect fit every time. Whether you want to fit inside your window reveal or mount in a plaster pelmet to conceal a header, our technicians provide expert advice and an exact measure and fit.

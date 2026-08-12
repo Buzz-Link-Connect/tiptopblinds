@@ -92,7 +92,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "geo.position", content: "-37.9254;145.1209" },
       { name: "ICBM", content: "-37.9254, 145.1209" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://tiptopblinds.com.au" },
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:image", content: OG_IMAGE },
@@ -109,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://cdn.jsdelivr.net/npm/@xz/fonts@1/serve/metropolis.min.css",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "canonical", href: "https://tiptopblinds.com.au" },
+      
       { rel: "alternate", hrefLang: "en-au", href: "https://tiptopblinds.com.au" },
       { rel: "alternate", hrefLang: "x-default", href: "https://tiptopblinds.com.au" },
       {
@@ -134,11 +133,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const SITE_ORIGIN = "https://tiptopblinds.com.au";
+
 function RootShell({ children }: { children: React.ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Self-referencing canonical / og:url so every route points at itself, not the homepage.
+  const cleanPath = pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  const canonicalUrl = cleanPath === "/" ? SITE_ORIGIN : `${SITE_ORIGIN}${cleanPath}`;
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:url" content={canonicalUrl} />
       </head>
       <body>
         {/* Google Tag Manager (noscript) — ported from index.html */}
