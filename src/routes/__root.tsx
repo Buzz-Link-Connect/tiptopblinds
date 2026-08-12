@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://cdn.jsdelivr.net/npm/@xz/fonts@1/serve/metropolis.min.css",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "canonical", href: "https://tiptopblinds.com.au" },
+      
       { rel: "alternate", hrefLang: "en-au", href: "https://tiptopblinds.com.au" },
       { rel: "alternate", hrefLang: "x-default", href: "https://tiptopblinds.com.au" },
       {
