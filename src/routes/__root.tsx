@@ -133,11 +133,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const SITE_ORIGIN = "https://tiptopblinds.com.au";
+
 function RootShell({ children }: { children: React.ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Self-referencing canonical / og:url so every route points at itself, not the homepage.
+  const cleanPath = pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  const canonicalUrl = cleanPath === "/" ? SITE_ORIGIN : `${SITE_ORIGIN}${cleanPath}`;
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:url" content={canonicalUrl} />
       </head>
       <body>
         {/* Google Tag Manager (noscript) — ported from index.html */}
