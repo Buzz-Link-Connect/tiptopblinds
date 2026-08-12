@@ -92,7 +92,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "geo.position", content: "-37.9254;145.1209" },
       { name: "ICBM", content: "-37.9254, 145.1209" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://tiptopblinds.com.au" },
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:image", content: OG_IMAGE },
