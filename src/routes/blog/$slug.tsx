@@ -70,7 +70,7 @@ export const Route = createFileRoute("/blog/$slug")({
         ],
       };
     }
-    const { title, description, image } = loaderData;
+    const { title, description, image, publishedAt } = loaderData;
     const absImage = image
       ? image.startsWith("http")
         ? image
@@ -85,6 +85,25 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:type", content: "article" },
         ...(absImage ? [{ property: "og:image", content: absImage }] : []),
         ...(absImage ? [{ name: "twitter:image", content: absImage }] : []),
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: title,
+            ...(description ? { description } : {}),
+            ...(absImage ? { image: [absImage] } : {}),
+            ...(publishedAt ? { datePublished: publishedAt, dateModified: publishedAt } : {}),
+            author: { "@type": "Organization", name: "Tiptop Blinds Team" },
+            publisher: {
+              "@type": "Organization",
+              name: "Tip Top Blinds",
+              url: "https://tiptopblinds.com.au",
+            },
+          }),
+        },
       ],
     };
   },
