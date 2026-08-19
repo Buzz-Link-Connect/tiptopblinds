@@ -18,61 +18,96 @@ import { Route as AlfrescoBlindsRouteImport } from './routes/alfresco-blinds'
 import { Route as AlfrescoBlindsMelbourneRouteImport } from './routes/alfresco-blinds-melbourne'
 import { Route as AlfrescoZipScreensRouteImport } from './routes/alfresco-zip-screens'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AwningsRouteImport } from './routes/awnings'
 import { Route as AwningsMelbourneRouteImport } from './routes/awnings-melbourne'
+import { Route as BerwickBeautySheerCurtainsRouteImport } from './routes/berwick-beauty-sheer-curtains'
 import { Route as BeyondTheShadeAwningsThatRedefineOutdoorLivingRouteImport } from './routes/beyond-the-shade-awnings-that-redefine-outdoor-living'
 import { Route as BlindsMelbourneRouteImport } from './routes/blinds-melbourne'
+import { Route as BlockoutBlindsRouteImport } from './routes/blockout-blinds'
 import { Route as BlockoutRollerBlindsRouteImport } from './routes/blockout-roller-blinds'
 import { Route as BlockoutRollerBlindsMelbourneRouteImport } from './routes/blockout-roller-blinds-melbourne'
 import { Route as BlockoutSkylightBlindsRouteImport } from './routes/blockout-skylight-blinds'
 import { Route as ChoosingTheRightBlindsRouteImport } from './routes/choosing-the-right-blinds'
 import { Route as CombiningRollerBlindsWithSheerCurtainsForAStylishHomeRouteImport } from './routes/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home'
+import { Route as CommercialProjectsRouteImport } from './routes/commercial-projects'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CurtainsRouteImport } from './routes/curtains'
 import { Route as CustomBlindsRouteImport } from './routes/custom-blinds'
 import { Route as CustomBlindsMelbourneRouteImport } from './routes/custom-blinds-melbourne'
 import { Route as CustomMadeBlindsRouteImport } from './routes/custom-made-blinds'
 import { Route as CustomMadeBlindsMelbourneRouteImport } from './routes/custom-made-blinds-melbourne'
 import { Route as DiscoverTheBenefitsOfBlockoutRollerBlindsMelbourneRouteImport } from './routes/discover-the-benefits-of-blockout-roller-blinds-melbourne'
 import { Route as DiscoverTheInnovativeFeaturesOfMotorisedRollerBlindsRouteImport } from './routes/discover-the-innovative-features-of-motorised-roller-blinds'
+import { Route as DoubleCurtainsRouteImport } from './routes/double-curtains'
+import { Route as DoubleRollerBlindsRouteImport } from './routes/double-roller-blinds'
 import { Route as EnergySavingWindowTreatmentsForMaximumHeatRetentionRouteImport } from './routes/energy-saving-window-treatments-for-maximum-heat-retention'
 import { Route as EstimateRouteImport } from './routes/estimate'
+import { Route as ExternalRouteImport } from './routes/external'
 import { Route as ExternalRoofSystemsRouteImport } from './routes/external-roof-systems'
 import { Route as ExternalVenetiansRouteImport } from './routes/external-venetians'
+import { Route as EynesburyPrimarySchoolRouteImport } from './routes/eynesbury-primary-school'
+import { Route as FerrisStreetMontagueSquareRouteImport } from './routes/ferris-street-montague-square'
 import { Route as FoldingArmAwningsRouteImport } from './routes/folding-arm-awnings'
 import { Route as FoldingArmAwningsMelbourneRouteImport } from './routes/folding-arm-awnings-melbourne'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as GoogleReviewsRouteImport } from './routes/google-reviews'
 import { Route as HollandBlindsRouteImport } from './routes/holland-blinds'
 import { Route as HollandBlindsMelbourneRouteImport } from './routes/holland-blinds-melbourne'
 import { Route as HyattProjectRouteImport } from './routes/hyatt-project'
+import { Route as LaTrobeUniversityNursingSchoolRouteImport } from './routes/la-trobe-university-nursing-school'
 import { Route as LightFilteringBlindsRouteImport } from './routes/light-filtering-blinds'
 import { Route as MadeToMeasureBlindsMelbourneRouteImport } from './routes/made-to-measure-blinds-melbourne'
 import { Route as MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRouteImport } from './routes/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
+import { Route as MolesworthMelbourneProjectRouteImport } from './routes/molesworth-melbourne-project'
+import { Route as MonashMedicalCentreRouteImport } from './routes/monash-medical-centre'
+import { Route as MotorisarionAccessoriesRouteImport } from './routes/motorisarion-accessories'
+import { Route as MotorisationRouteImport } from './routes/motorisation'
+import { Route as MotorisedCurtainsRouteImport } from './routes/motorised-curtains'
+import { Route as MotorisedRollerBlindsRouteImport } from './routes/motorised-roller-blinds'
 import { Route as MotorisedSkylightBlindsRouteImport } from './routes/motorised-skylight-blinds'
 import { Route as MotorisedSkylightBlindsMelbourneRouteImport } from './routes/motorised-skylight-blinds-melbourne'
 import { Route as MountWaverleySheerCurtainsRouteImport } from './routes/mount-waverley-sheer-curtains'
+import { Route as NaturalLightHavenRouteImport } from './routes/natural-light-haven'
 import { Route as OutdoorAwningsMelbourneRouteImport } from './routes/outdoor-awnings-melbourne'
 import { Route as OutdoorBlindsRouteImport } from './routes/outdoor-blinds'
 import { Route as OutdoorBlindsMelbourneRouteImport } from './routes/outdoor-blinds-melbourne'
+import { Route as OutdoorMotorisedBlindsRouteImport } from './routes/outdoor-motorised-blinds'
+import { Route as ParkdaleYachtClubRouteImport } from './routes/parkdale-yacht-club'
 import { Route as PatioAwningsRouteImport } from './routes/patio-awnings'
 import { Route as PatioAwningsMelbourneRouteImport } from './routes/patio-awnings-melbourne'
 import { Route as PatioAwningsVsPergolaBlindsRouteImport } from './routes/patio-awnings-vs-pergola-blinds'
+import { Route as PeriodCharmRouteImport } from './routes/period-charm'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as Refund_returnsRouteImport } from './routes/refund_returns'
+import { Route as ResidentialProjectsRouteImport } from './routes/residential-projects'
 import { Route as RetractableAwningsRouteImport } from './routes/retractable-awnings'
 import { Route as RetractableAwningsMelbourneRouteImport } from './routes/retractable-awnings-melbourne'
+import { Route as RipponleaApartmentElementFiveRouteImport } from './routes/ripponlea-apartment-element-five'
+import { Route as RiverViewLuxuryRouteImport } from './routes/river-view-luxury'
+import { Route as RollerBlindGuideRouteImport } from './routes/roller-blind-guide'
 import { Route as RollerBlindsRouteImport } from './routes/roller-blinds'
 import { Route as RollerBlindsMelbourneRouteImport } from './routes/roller-blinds-melbourne'
+import { Route as RomanBlindsRouteImport } from './routes/roman-blinds'
 import { Route as RoofWindowBlindsRouteImport } from './routes/roof-window-blinds'
 import { Route as RoofWindowBlindsMelbourneRouteImport } from './routes/roof-window-blinds-melbourne'
+import { Route as SheerBlindsRouteImport } from './routes/sheer-blinds'
 import { Route as SheerBlindsForEnhancingNaturalLightRouteImport } from './routes/sheer-blinds-for-enhancing-natural-light'
+import { Route as SheerCurtainsRouteImport } from './routes/sheer-curtains'
 import { Route as SheerCurtainsMountWaverleyRouteImport } from './routes/sheer-curtains-mount-waverley'
 import { Route as SheerCurtainsMtWaverleyRouteImport } from './routes/sheer-curtains-mt-waverley'
+import { Route as ShopRangeTestRouteImport } from './routes/shop-range-test'
 import { Route as ShowroomRouteImport } from './routes/showroom'
+import { Route as ShuttersRouteImport } from './routes/shutters'
 import { Route as SkylightBlindRouteImport } from './routes/skylight-blind'
 import { Route as SkylightBlindsRouteImport } from './routes/skylight-blinds'
 import { Route as SkylightBlindsMelbourneRouteImport } from './routes/skylight-blinds-melbourne'
 import { Route as SkylightRollerBlindsRouteImport } from './routes/skylight-roller-blinds'
 import { Route as SkylightRollerBlindsMelbourneRouteImport } from './routes/skylight-roller-blinds-melbourne'
 import { Route as SmartLivingTransformYourHomeWithMotorisedWindowTreatmentsRouteImport } from './routes/smart-living-transform-your-home-with-motorised-window-treatments'
+import { Route as SpotOnCafeRouteImport } from './routes/spot-on-cafe'
 import { Route as SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRouteImport } from './routes/spring-into-alfresco-living-with-outdoor-awnings-more'
+import { Route as StJohnsRegionalCollegeRouteImport } from './routes/st-johns-regional-college'
 import { Route as SunscreenRollerBlindsRouteImport } from './routes/sunscreen-roller-blinds'
 import { Route as SunscreenRollerBlindsMelbourneRouteImport } from './routes/sunscreen-roller-blinds-melbourne'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -86,6 +121,8 @@ import { Route as TranslucentBlindsTheFineBalanceBetweenLightAndPrivacyRouteImpo
 import { Route as UltimateLightControlTopSheerRollerBlindsOptionsRouteImport } from './routes/ultimate-light-control-top-sheer-roller-blinds-options'
 import { Route as VeluxBlindsRouteImport } from './routes/velux-blinds'
 import { Route as VeluxBlindsMelbourneRouteImport } from './routes/velux-blinds-melbourne'
+import { Route as VenetianBlindsRouteImport } from './routes/venetian-blinds'
+import { Route as VideoReviewsRouteImport } from './routes/video-reviews'
 import { Route as WhatAreThePopularOptionsForBlindsRouteImport } from './routes/what-are-the-popular-options-for-blinds'
 import { Route as WhyBlackoutBlindsAreYourBestBetForRestRouteImport } from './routes/why-blackout-blinds-are-your-best-bet-for-rest'
 import { Route as WindowTreatmentTrendsElevateYourHomeDecorRouteImport } from './routes/window-treatment-trends-elevate-your-home-decor'
@@ -96,10 +133,14 @@ import { Route as ZipscreenBlindsMelbourneRouteImport } from './routes/zipscreen
 import { Route as ZipscreensRouteImport } from './routes/zipscreens'
 import { Route as ZiptrakBlindsRouteImport } from './routes/ziptrak-blinds'
 import { Route as ZiptrakBlindsMelbourneRouteImport } from './routes/ziptrak-blinds-melbourne'
+import { Route as BlindsIndexRouteImport } from './routes/blinds/index'
 import { Route as BlindsRollerBlindsRouteImport } from './routes/blinds/roller-blinds'
 import { Route as BlindsSkylightBlindsRouteImport } from './routes/blinds/skylight-blinds'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as CategoryResidentialProjectsRouteImport } from './routes/category/residential-projects'
+import { Route as GalleryBlindsRouteImport } from './routes/gallery/blinds'
+import { Route as GalleryCurtainsRouteImport } from './routes/gallery/curtains'
 import { Route as ProductsIndexRouteImport } from './routes/products/index'
 import { Route as ProductsFoldingArmAwningsRouteImport } from './routes/products/folding-arm-awnings'
 import { Route as ProductsRollerBlindsRouteImport } from './routes/products/roller-blinds'
@@ -116,6 +157,15 @@ import { Route as ProjectsKewRouteImport } from './routes/projects/kew'
 import { Route as ProjectsMalvernRouteImport } from './routes/projects/malvern'
 import { Route as ProjectsMountElizaRouteImport } from './routes/projects/mount-eliza'
 import { Route as ServiceAreasIndexRouteImport } from './routes/service-areas/index'
+import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as ServicesArchitectsDesignersRouteImport } from './routes/services/architects-designers'
+import { Route as ServicesBuildersRouteImport } from './routes/services/builders'
+import { Route as ServicesCommunityHousingRouteImport } from './routes/services/community-housing'
+import { Route as ServicesDevelopersRouteImport } from './routes/services/developers'
+import { Route as ServicesInvestorsRouteImport } from './routes/services/investors'
+import { Route as ServicesRealEstatePropertyMaintenanceRouteImport } from './routes/services/real-estate-property-maintenance'
+import { Route as TagContemporaryRouteImport } from './routes/tag/contemporary'
+import { Route as TagWindowFurnishingsRouteImport } from './routes/tag/window-furnishings'
 import { Route as ThankYouBrochureRouteImport } from './routes/thank-you/brochure'
 import { Route as ThankYouCallbackRouteImport } from './routes/thank-you/callback'
 import { Route as ThankYouConsultationRouteImport } from './routes/thank-you/consultation'
@@ -204,11 +254,22 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AwningsRoute = AwningsRouteImport.update({
+  id: '/awnings',
+  path: '/awnings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AwningsMelbourneRoute = AwningsMelbourneRouteImport.update({
   id: '/awnings-melbourne',
   path: '/awnings-melbourne',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BerwickBeautySheerCurtainsRoute =
+  BerwickBeautySheerCurtainsRouteImport.update({
+    id: '/berwick-beauty-sheer-curtains',
+    path: '/berwick-beauty-sheer-curtains',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BeyondTheShadeAwningsThatRedefineOutdoorLivingRoute =
   BeyondTheShadeAwningsThatRedefineOutdoorLivingRouteImport.update({
     id: '/beyond-the-shade-awnings-that-redefine-outdoor-living',
@@ -218,6 +279,11 @@ const BeyondTheShadeAwningsThatRedefineOutdoorLivingRoute =
 const BlindsMelbourneRoute = BlindsMelbourneRouteImport.update({
   id: '/blinds-melbourne',
   path: '/blinds-melbourne',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlockoutBlindsRoute = BlockoutBlindsRouteImport.update({
+  id: '/blockout-blinds',
+  path: '/blockout-blinds',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlockoutRollerBlindsRoute = BlockoutRollerBlindsRouteImport.update({
@@ -247,9 +313,19 @@ const CombiningRollerBlindsWithSheerCurtainsForAStylishHomeRoute =
     path: '/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CommercialProjectsRoute = CommercialProjectsRouteImport.update({
+  id: '/commercial-projects',
+  path: '/commercial-projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CurtainsRoute = CurtainsRouteImport.update({
+  id: '/curtains',
+  path: '/curtains',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CustomBlindsRoute = CustomBlindsRouteImport.update({
@@ -285,6 +361,16 @@ const DiscoverTheInnovativeFeaturesOfMotorisedRollerBlindsRoute =
     path: '/discover-the-innovative-features-of-motorised-roller-blinds',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DoubleCurtainsRoute = DoubleCurtainsRouteImport.update({
+  id: '/double-curtains',
+  path: '/double-curtains',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoubleRollerBlindsRoute = DoubleRollerBlindsRouteImport.update({
+  id: '/double-roller-blinds',
+  path: '/double-roller-blinds',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnergySavingWindowTreatmentsForMaximumHeatRetentionRoute =
   EnergySavingWindowTreatmentsForMaximumHeatRetentionRouteImport.update({
     id: '/energy-saving-window-treatments-for-maximum-heat-retention',
@@ -294,6 +380,11 @@ const EnergySavingWindowTreatmentsForMaximumHeatRetentionRoute =
 const EstimateRoute = EstimateRouteImport.update({
   id: '/estimate',
   path: '/estimate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExternalRoute = ExternalRouteImport.update({
+  id: '/external',
+  path: '/external',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExternalRoofSystemsRoute = ExternalRoofSystemsRouteImport.update({
@@ -306,6 +397,17 @@ const ExternalVenetiansRoute = ExternalVenetiansRouteImport.update({
   path: '/external-venetians',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EynesburyPrimarySchoolRoute = EynesburyPrimarySchoolRouteImport.update({
+  id: '/eynesbury-primary-school',
+  path: '/eynesbury-primary-school',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FerrisStreetMontagueSquareRoute =
+  FerrisStreetMontagueSquareRouteImport.update({
+    id: '/ferris-street-montague-square',
+    path: '/ferris-street-montague-square',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FoldingArmAwningsRoute = FoldingArmAwningsRouteImport.update({
   id: '/folding-arm-awnings',
   path: '/folding-arm-awnings',
@@ -320,6 +422,11 @@ const FoldingArmAwningsMelbourneRoute =
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GoogleReviewsRoute = GoogleReviewsRouteImport.update({
+  id: '/google-reviews',
+  path: '/google-reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HollandBlindsRoute = HollandBlindsRouteImport.update({
@@ -337,6 +444,12 @@ const HyattProjectRoute = HyattProjectRouteImport.update({
   path: '/hyatt-project',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LaTrobeUniversityNursingSchoolRoute =
+  LaTrobeUniversityNursingSchoolRouteImport.update({
+    id: '/la-trobe-university-nursing-school',
+    path: '/la-trobe-university-nursing-school',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LightFilteringBlindsRoute = LightFilteringBlindsRouteImport.update({
   id: '/light-filtering-blinds',
   path: '/light-filtering-blinds',
@@ -354,6 +467,37 @@ const MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute =
     path: '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution',
     getParentRoute: () => rootRouteImport,
   } as any)
+const MolesworthMelbourneProjectRoute =
+  MolesworthMelbourneProjectRouteImport.update({
+    id: '/molesworth-melbourne-project',
+    path: '/molesworth-melbourne-project',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MonashMedicalCentreRoute = MonashMedicalCentreRouteImport.update({
+  id: '/monash-medical-centre',
+  path: '/monash-medical-centre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MotorisarionAccessoriesRoute = MotorisarionAccessoriesRouteImport.update({
+  id: '/motorisarion-accessories',
+  path: '/motorisarion-accessories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MotorisationRoute = MotorisationRouteImport.update({
+  id: '/motorisation',
+  path: '/motorisation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MotorisedCurtainsRoute = MotorisedCurtainsRouteImport.update({
+  id: '/motorised-curtains',
+  path: '/motorised-curtains',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MotorisedRollerBlindsRoute = MotorisedRollerBlindsRouteImport.update({
+  id: '/motorised-roller-blinds',
+  path: '/motorised-roller-blinds',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MotorisedSkylightBlindsRoute = MotorisedSkylightBlindsRouteImport.update({
   id: '/motorised-skylight-blinds',
   path: '/motorised-skylight-blinds',
@@ -371,6 +515,11 @@ const MountWaverleySheerCurtainsRoute =
     path: '/mount-waverley-sheer-curtains',
     getParentRoute: () => rootRouteImport,
   } as any)
+const NaturalLightHavenRoute = NaturalLightHavenRouteImport.update({
+  id: '/natural-light-haven',
+  path: '/natural-light-haven',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OutdoorAwningsMelbourneRoute = OutdoorAwningsMelbourneRouteImport.update({
   id: '/outdoor-awnings-melbourne',
   path: '/outdoor-awnings-melbourne',
@@ -384,6 +533,16 @@ const OutdoorBlindsRoute = OutdoorBlindsRouteImport.update({
 const OutdoorBlindsMelbourneRoute = OutdoorBlindsMelbourneRouteImport.update({
   id: '/outdoor-blinds-melbourne',
   path: '/outdoor-blinds-melbourne',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OutdoorMotorisedBlindsRoute = OutdoorMotorisedBlindsRouteImport.update({
+  id: '/outdoor-motorised-blinds',
+  path: '/outdoor-motorised-blinds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParkdaleYachtClubRoute = ParkdaleYachtClubRouteImport.update({
+  id: '/parkdale-yacht-club',
+  path: '/parkdale-yacht-club',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PatioAwningsRoute = PatioAwningsRouteImport.update({
@@ -402,9 +561,29 @@ const PatioAwningsVsPergolaBlindsRoute =
     path: '/patio-awnings-vs-pergola-blinds',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PeriodCharmRoute = PeriodCharmRouteImport.update({
+  id: '/period-charm',
+  path: '/period-charm',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Refund_returnsRoute = Refund_returnsRouteImport.update({
+  id: '/refund_returns',
+  path: '/refund_returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResidentialProjectsRoute = ResidentialProjectsRouteImport.update({
+  id: '/residential-projects',
+  path: '/residential-projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RetractableAwningsRoute = RetractableAwningsRouteImport.update({
@@ -418,6 +597,22 @@ const RetractableAwningsMelbourneRoute =
     path: '/retractable-awnings-melbourne',
     getParentRoute: () => rootRouteImport,
   } as any)
+const RipponleaApartmentElementFiveRoute =
+  RipponleaApartmentElementFiveRouteImport.update({
+    id: '/ripponlea-apartment-element-five',
+    path: '/ripponlea-apartment-element-five',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RiverViewLuxuryRoute = RiverViewLuxuryRouteImport.update({
+  id: '/river-view-luxury',
+  path: '/river-view-luxury',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RollerBlindGuideRoute = RollerBlindGuideRouteImport.update({
+  id: '/roller-blind-guide',
+  path: '/roller-blind-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RollerBlindsRoute = RollerBlindsRouteImport.update({
   id: '/roller-blinds',
   path: '/roller-blinds',
@@ -426,6 +621,11 @@ const RollerBlindsRoute = RollerBlindsRouteImport.update({
 const RollerBlindsMelbourneRoute = RollerBlindsMelbourneRouteImport.update({
   id: '/roller-blinds-melbourne',
   path: '/roller-blinds-melbourne',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RomanBlindsRoute = RomanBlindsRouteImport.update({
+  id: '/roman-blinds',
+  path: '/roman-blinds',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoofWindowBlindsRoute = RoofWindowBlindsRouteImport.update({
@@ -439,12 +639,22 @@ const RoofWindowBlindsMelbourneRoute =
     path: '/roof-window-blinds-melbourne',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SheerBlindsRoute = SheerBlindsRouteImport.update({
+  id: '/sheer-blinds',
+  path: '/sheer-blinds',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SheerBlindsForEnhancingNaturalLightRoute =
   SheerBlindsForEnhancingNaturalLightRouteImport.update({
     id: '/sheer-blinds-for-enhancing-natural-light',
     path: '/sheer-blinds-for-enhancing-natural-light',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SheerCurtainsRoute = SheerCurtainsRouteImport.update({
+  id: '/sheer-curtains',
+  path: '/sheer-curtains',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SheerCurtainsMountWaverleyRoute =
   SheerCurtainsMountWaverleyRouteImport.update({
     id: '/sheer-curtains-mount-waverley',
@@ -456,9 +666,19 @@ const SheerCurtainsMtWaverleyRoute = SheerCurtainsMtWaverleyRouteImport.update({
   path: '/sheer-curtains-mt-waverley',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopRangeTestRoute = ShopRangeTestRouteImport.update({
+  id: '/shop-range-test',
+  path: '/shop-range-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShowroomRoute = ShowroomRouteImport.update({
   id: '/showroom',
   path: '/showroom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShuttersRoute = ShuttersRouteImport.update({
+  id: '/shutters',
+  path: '/shutters',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SkylightBlindRoute = SkylightBlindRouteImport.update({
@@ -493,12 +713,22 @@ const SmartLivingTransformYourHomeWithMotorisedWindowTreatmentsRoute =
     path: '/smart-living-transform-your-home-with-motorised-window-treatments',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SpotOnCafeRoute = SpotOnCafeRouteImport.update({
+  id: '/spot-on-cafe',
+  path: '/spot-on-cafe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRoute =
   SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRouteImport.update({
     id: '/spring-into-alfresco-living-with-outdoor-awnings-more',
     path: '/spring-into-alfresco-living-with-outdoor-awnings-more',
     getParentRoute: () => rootRouteImport,
   } as any)
+const StJohnsRegionalCollegeRoute = StJohnsRegionalCollegeRouteImport.update({
+  id: '/st-johns-regional-college',
+  path: '/st-johns-regional-college',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SunscreenRollerBlindsRoute = SunscreenRollerBlindsRouteImport.update({
   id: '/sunscreen-roller-blinds',
   path: '/sunscreen-roller-blinds',
@@ -572,6 +802,16 @@ const VeluxBlindsMelbourneRoute = VeluxBlindsMelbourneRouteImport.update({
   path: '/velux-blinds-melbourne',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VenetianBlindsRoute = VenetianBlindsRouteImport.update({
+  id: '/venetian-blinds',
+  path: '/venetian-blinds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoReviewsRoute = VideoReviewsRouteImport.update({
+  id: '/video-reviews',
+  path: '/video-reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhatAreThePopularOptionsForBlindsRoute =
   WhatAreThePopularOptionsForBlindsRouteImport.update({
     id: '/what-are-the-popular-options-for-blinds',
@@ -626,6 +866,11 @@ const ZiptrakBlindsMelbourneRoute = ZiptrakBlindsMelbourneRouteImport.update({
   path: '/ziptrak-blinds-melbourne',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlindsIndexRoute = BlindsIndexRouteImport.update({
+  id: '/blinds/',
+  path: '/blinds/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlindsRollerBlindsRoute = BlindsRollerBlindsRouteImport.update({
   id: '/blinds/roller-blinds',
   path: '/blinds/roller-blinds',
@@ -645,6 +890,22 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const CategoryResidentialProjectsRoute =
+  CategoryResidentialProjectsRouteImport.update({
+    id: '/category/residential-projects',
+    path: '/category/residential-projects',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GalleryBlindsRoute = GalleryBlindsRouteImport.update({
+  id: '/blinds',
+  path: '/blinds',
+  getParentRoute: () => GalleryRoute,
+} as any)
+const GalleryCurtainsRoute = GalleryCurtainsRouteImport.update({
+  id: '/curtains',
+  path: '/curtains',
+  getParentRoute: () => GalleryRoute,
 } as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
   id: '/products/',
@@ -725,6 +986,54 @@ const ProjectsMountElizaRoute = ProjectsMountElizaRouteImport.update({
 const ServiceAreasIndexRoute = ServiceAreasIndexRouteImport.update({
   id: '/service-areas/',
   path: '/service-areas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesArchitectsDesignersRoute =
+  ServicesArchitectsDesignersRouteImport.update({
+    id: '/services/architects-designers',
+    path: '/services/architects-designers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesBuildersRoute = ServicesBuildersRouteImport.update({
+  id: '/services/builders',
+  path: '/services/builders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesCommunityHousingRoute =
+  ServicesCommunityHousingRouteImport.update({
+    id: '/services/community-housing',
+    path: '/services/community-housing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesDevelopersRoute = ServicesDevelopersRouteImport.update({
+  id: '/services/developers',
+  path: '/services/developers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesInvestorsRoute = ServicesInvestorsRouteImport.update({
+  id: '/services/investors',
+  path: '/services/investors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRealEstatePropertyMaintenanceRoute =
+  ServicesRealEstatePropertyMaintenanceRouteImport.update({
+    id: '/services/real-estate-property-maintenance',
+    path: '/services/real-estate-property-maintenance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TagContemporaryRoute = TagContemporaryRouteImport.update({
+  id: '/tag/contemporary',
+  path: '/tag/contemporary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TagWindowFurnishingsRoute = TagWindowFurnishingsRouteImport.update({
+  id: '/tag/window-furnishings',
+  path: '/tag/window-furnishings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThankYouBrochureRoute = ThankYouBrochureRouteImport.update({
@@ -970,61 +1279,96 @@ export interface FileRoutesByFullPath {
   '/alfresco-blinds-melbourne': typeof AlfrescoBlindsMelbourneRoute
   '/alfresco-zip-screens': typeof AlfrescoZipScreensRoute
   '/auth': typeof AuthRoute
+  '/awnings': typeof AwningsRoute
   '/awnings-melbourne': typeof AwningsMelbourneRoute
+  '/berwick-beauty-sheer-curtains': typeof BerwickBeautySheerCurtainsRoute
   '/beyond-the-shade-awnings-that-redefine-outdoor-living': typeof BeyondTheShadeAwningsThatRedefineOutdoorLivingRoute
   '/blinds-melbourne': typeof BlindsMelbourneRoute
+  '/blockout-blinds': typeof BlockoutBlindsRoute
   '/blockout-roller-blinds': typeof BlockoutRollerBlindsRoute
   '/blockout-roller-blinds-melbourne': typeof BlockoutRollerBlindsMelbourneRoute
   '/blockout-skylight-blinds': typeof BlockoutSkylightBlindsRoute
   '/choosing-the-right-blinds': typeof ChoosingTheRightBlindsRoute
   '/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home': typeof CombiningRollerBlindsWithSheerCurtainsForAStylishHomeRoute
+  '/commercial-projects': typeof CommercialProjectsRoute
   '/contact': typeof ContactRoute
+  '/curtains': typeof CurtainsRoute
   '/custom-blinds': typeof CustomBlindsRoute
   '/custom-blinds-melbourne': typeof CustomBlindsMelbourneRoute
   '/custom-made-blinds': typeof CustomMadeBlindsRoute
   '/custom-made-blinds-melbourne': typeof CustomMadeBlindsMelbourneRoute
   '/discover-the-benefits-of-blockout-roller-blinds-melbourne': typeof DiscoverTheBenefitsOfBlockoutRollerBlindsMelbourneRoute
   '/discover-the-innovative-features-of-motorised-roller-blinds': typeof DiscoverTheInnovativeFeaturesOfMotorisedRollerBlindsRoute
+  '/double-curtains': typeof DoubleCurtainsRoute
+  '/double-roller-blinds': typeof DoubleRollerBlindsRoute
   '/energy-saving-window-treatments-for-maximum-heat-retention': typeof EnergySavingWindowTreatmentsForMaximumHeatRetentionRoute
   '/estimate': typeof EstimateRoute
+  '/external': typeof ExternalRoute
   '/external-roof-systems': typeof ExternalRoofSystemsRoute
   '/external-venetians': typeof ExternalVenetiansRoute
+  '/eynesbury-primary-school': typeof EynesburyPrimarySchoolRoute
+  '/ferris-street-montague-square': typeof FerrisStreetMontagueSquareRoute
   '/folding-arm-awnings': typeof FoldingArmAwningsRoute
   '/folding-arm-awnings-melbourne': typeof FoldingArmAwningsMelbourneRoute
-  '/gallery': typeof GalleryRoute
+  '/gallery': typeof GalleryRouteWithChildren
+  '/google-reviews': typeof GoogleReviewsRoute
   '/holland-blinds': typeof HollandBlindsRoute
   '/holland-blinds-melbourne': typeof HollandBlindsMelbourneRoute
   '/hyatt-project': typeof HyattProjectRoute
+  '/la-trobe-university-nursing-school': typeof LaTrobeUniversityNursingSchoolRoute
   '/light-filtering-blinds': typeof LightFilteringBlindsRoute
   '/made-to-measure-blinds-melbourne': typeof MadeToMeasureBlindsMelbourneRoute
   '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution': typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
+  '/molesworth-melbourne-project': typeof MolesworthMelbourneProjectRoute
+  '/monash-medical-centre': typeof MonashMedicalCentreRoute
+  '/motorisarion-accessories': typeof MotorisarionAccessoriesRoute
+  '/motorisation': typeof MotorisationRoute
+  '/motorised-curtains': typeof MotorisedCurtainsRoute
+  '/motorised-roller-blinds': typeof MotorisedRollerBlindsRoute
   '/motorised-skylight-blinds': typeof MotorisedSkylightBlindsRoute
   '/motorised-skylight-blinds-melbourne': typeof MotorisedSkylightBlindsMelbourneRoute
   '/mount-waverley-sheer-curtains': typeof MountWaverleySheerCurtainsRoute
+  '/natural-light-haven': typeof NaturalLightHavenRoute
   '/outdoor-awnings-melbourne': typeof OutdoorAwningsMelbourneRoute
   '/outdoor-blinds': typeof OutdoorBlindsRoute
   '/outdoor-blinds-melbourne': typeof OutdoorBlindsMelbourneRoute
+  '/outdoor-motorised-blinds': typeof OutdoorMotorisedBlindsRoute
+  '/parkdale-yacht-club': typeof ParkdaleYachtClubRoute
   '/patio-awnings': typeof PatioAwningsRoute
   '/patio-awnings-melbourne': typeof PatioAwningsMelbourneRoute
   '/patio-awnings-vs-pergola-blinds': typeof PatioAwningsVsPergolaBlindsRoute
+  '/period-charm': typeof PeriodCharmRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund_returns': typeof Refund_returnsRoute
+  '/residential-projects': typeof ResidentialProjectsRoute
   '/retractable-awnings': typeof RetractableAwningsRoute
   '/retractable-awnings-melbourne': typeof RetractableAwningsMelbourneRoute
+  '/ripponlea-apartment-element-five': typeof RipponleaApartmentElementFiveRoute
+  '/river-view-luxury': typeof RiverViewLuxuryRoute
+  '/roller-blind-guide': typeof RollerBlindGuideRoute
   '/roller-blinds': typeof RollerBlindsRoute
   '/roller-blinds-melbourne': typeof RollerBlindsMelbourneRoute
+  '/roman-blinds': typeof RomanBlindsRoute
   '/roof-window-blinds': typeof RoofWindowBlindsRoute
   '/roof-window-blinds-melbourne': typeof RoofWindowBlindsMelbourneRoute
+  '/sheer-blinds': typeof SheerBlindsRoute
   '/sheer-blinds-for-enhancing-natural-light': typeof SheerBlindsForEnhancingNaturalLightRoute
+  '/sheer-curtains': typeof SheerCurtainsRoute
   '/sheer-curtains-mount-waverley': typeof SheerCurtainsMountWaverleyRoute
   '/sheer-curtains-mt-waverley': typeof SheerCurtainsMtWaverleyRoute
+  '/shop-range-test': typeof ShopRangeTestRoute
   '/showroom': typeof ShowroomRoute
+  '/shutters': typeof ShuttersRoute
   '/skylight-blind': typeof SkylightBlindRoute
   '/skylight-blinds': typeof SkylightBlindsRoute
   '/skylight-blinds-melbourne': typeof SkylightBlindsMelbourneRoute
   '/skylight-roller-blinds': typeof SkylightRollerBlindsRoute
   '/skylight-roller-blinds-melbourne': typeof SkylightRollerBlindsMelbourneRoute
   '/smart-living-transform-your-home-with-motorised-window-treatments': typeof SmartLivingTransformYourHomeWithMotorisedWindowTreatmentsRoute
+  '/spot-on-cafe': typeof SpotOnCafeRoute
   '/spring-into-alfresco-living-with-outdoor-awnings-more': typeof SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRoute
+  '/st-johns-regional-college': typeof StJohnsRegionalCollegeRoute
   '/sunscreen-roller-blinds': typeof SunscreenRollerBlindsRoute
   '/sunscreen-roller-blinds-melbourne': typeof SunscreenRollerBlindsMelbourneRoute
   '/terms': typeof TermsRoute
@@ -1038,6 +1382,8 @@ export interface FileRoutesByFullPath {
   '/ultimate-light-control-top-sheer-roller-blinds-options': typeof UltimateLightControlTopSheerRollerBlindsOptionsRoute
   '/velux-blinds': typeof VeluxBlindsRoute
   '/velux-blinds-melbourne': typeof VeluxBlindsMelbourneRoute
+  '/venetian-blinds': typeof VenetianBlindsRoute
+  '/video-reviews': typeof VideoReviewsRoute
   '/what-are-the-popular-options-for-blinds': typeof WhatAreThePopularOptionsForBlindsRoute
   '/why-blackout-blinds-are-your-best-bet-for-rest': typeof WhyBlackoutBlindsAreYourBestBetForRestRoute
   '/window-treatment-trends-elevate-your-home-decor': typeof WindowTreatmentTrendsElevateYourHomeDecorRoute
@@ -1051,6 +1397,9 @@ export interface FileRoutesByFullPath {
   '/blinds/roller-blinds': typeof BlindsRollerBlindsRoute
   '/blinds/skylight-blinds': typeof BlindsSkylightBlindsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/category/residential-projects': typeof CategoryResidentialProjectsRoute
+  '/gallery/blinds': typeof GalleryBlindsRoute
+  '/gallery/curtains': typeof GalleryCurtainsRoute
   '/products/folding-arm-awnings': typeof ProductsFoldingArmAwningsRoute
   '/products/roller-blinds': typeof ProductsRollerBlindsRoute
   '/products/shutters': typeof ProductsShuttersRoute
@@ -1064,15 +1413,25 @@ export interface FileRoutesByFullPath {
   '/projects/kew': typeof ProjectsKewRoute
   '/projects/malvern': typeof ProjectsMalvernRoute
   '/projects/mount-eliza': typeof ProjectsMountElizaRoute
+  '/services/architects-designers': typeof ServicesArchitectsDesignersRoute
+  '/services/builders': typeof ServicesBuildersRoute
+  '/services/community-housing': typeof ServicesCommunityHousingRoute
+  '/services/developers': typeof ServicesDevelopersRoute
+  '/services/investors': typeof ServicesInvestorsRoute
+  '/services/real-estate-property-maintenance': typeof ServicesRealEstatePropertyMaintenanceRoute
+  '/tag/contemporary': typeof TagContemporaryRoute
+  '/tag/window-furnishings': typeof TagWindowFurnishingsRoute
   '/thank-you/brochure': typeof ThankYouBrochureRoute
   '/thank-you/callback': typeof ThankYouCallbackRoute
   '/thank-you/consultation': typeof ThankYouConsultationRoute
   '/thank-you/motorised-blinds-offer': typeof ThankYouMotorisedBlindsOfferRoute
   '/thank-you/zipscreen-offer': typeof ThankYouZipscreenOfferRoute
+  '/blinds/': typeof BlindsIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/service-areas/': typeof ServiceAreasIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/admin/blog/$id': typeof AdminBlogIdRoute
   '/admin/blog/bulk': typeof AdminBlogBulkRoute
   '/admin/blog/new': typeof AdminBlogNewRoute
@@ -1120,61 +1479,96 @@ export interface FileRoutesByTo {
   '/alfresco-blinds-melbourne': typeof AlfrescoBlindsMelbourneRoute
   '/alfresco-zip-screens': typeof AlfrescoZipScreensRoute
   '/auth': typeof AuthRoute
+  '/awnings': typeof AwningsRoute
   '/awnings-melbourne': typeof AwningsMelbourneRoute
+  '/berwick-beauty-sheer-curtains': typeof BerwickBeautySheerCurtainsRoute
   '/beyond-the-shade-awnings-that-redefine-outdoor-living': typeof BeyondTheShadeAwningsThatRedefineOutdoorLivingRoute
   '/blinds-melbourne': typeof BlindsMelbourneRoute
+  '/blockout-blinds': typeof BlockoutBlindsRoute
   '/blockout-roller-blinds': typeof BlockoutRollerBlindsRoute
   '/blockout-roller-blinds-melbourne': typeof BlockoutRollerBlindsMelbourneRoute
   '/blockout-skylight-blinds': typeof BlockoutSkylightBlindsRoute
   '/choosing-the-right-blinds': typeof ChoosingTheRightBlindsRoute
   '/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home': typeof CombiningRollerBlindsWithSheerCurtainsForAStylishHomeRoute
+  '/commercial-projects': typeof CommercialProjectsRoute
   '/contact': typeof ContactRoute
+  '/curtains': typeof CurtainsRoute
   '/custom-blinds': typeof CustomBlindsRoute
   '/custom-blinds-melbourne': typeof CustomBlindsMelbourneRoute
   '/custom-made-blinds': typeof CustomMadeBlindsRoute
   '/custom-made-blinds-melbourne': typeof CustomMadeBlindsMelbourneRoute
   '/discover-the-benefits-of-blockout-roller-blinds-melbourne': typeof DiscoverTheBenefitsOfBlockoutRollerBlindsMelbourneRoute
   '/discover-the-innovative-features-of-motorised-roller-blinds': typeof DiscoverTheInnovativeFeaturesOfMotorisedRollerBlindsRoute
+  '/double-curtains': typeof DoubleCurtainsRoute
+  '/double-roller-blinds': typeof DoubleRollerBlindsRoute
   '/energy-saving-window-treatments-for-maximum-heat-retention': typeof EnergySavingWindowTreatmentsForMaximumHeatRetentionRoute
   '/estimate': typeof EstimateRoute
+  '/external': typeof ExternalRoute
   '/external-roof-systems': typeof ExternalRoofSystemsRoute
   '/external-venetians': typeof ExternalVenetiansRoute
+  '/eynesbury-primary-school': typeof EynesburyPrimarySchoolRoute
+  '/ferris-street-montague-square': typeof FerrisStreetMontagueSquareRoute
   '/folding-arm-awnings': typeof FoldingArmAwningsRoute
   '/folding-arm-awnings-melbourne': typeof FoldingArmAwningsMelbourneRoute
-  '/gallery': typeof GalleryRoute
+  '/gallery': typeof GalleryRouteWithChildren
+  '/google-reviews': typeof GoogleReviewsRoute
   '/holland-blinds': typeof HollandBlindsRoute
   '/holland-blinds-melbourne': typeof HollandBlindsMelbourneRoute
   '/hyatt-project': typeof HyattProjectRoute
+  '/la-trobe-university-nursing-school': typeof LaTrobeUniversityNursingSchoolRoute
   '/light-filtering-blinds': typeof LightFilteringBlindsRoute
   '/made-to-measure-blinds-melbourne': typeof MadeToMeasureBlindsMelbourneRoute
   '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution': typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
+  '/molesworth-melbourne-project': typeof MolesworthMelbourneProjectRoute
+  '/monash-medical-centre': typeof MonashMedicalCentreRoute
+  '/motorisarion-accessories': typeof MotorisarionAccessoriesRoute
+  '/motorisation': typeof MotorisationRoute
+  '/motorised-curtains': typeof MotorisedCurtainsRoute
+  '/motorised-roller-blinds': typeof MotorisedRollerBlindsRoute
   '/motorised-skylight-blinds': typeof MotorisedSkylightBlindsRoute
   '/motorised-skylight-blinds-melbourne': typeof MotorisedSkylightBlindsMelbourneRoute
   '/mount-waverley-sheer-curtains': typeof MountWaverleySheerCurtainsRoute
+  '/natural-light-haven': typeof NaturalLightHavenRoute
   '/outdoor-awnings-melbourne': typeof OutdoorAwningsMelbourneRoute
   '/outdoor-blinds': typeof OutdoorBlindsRoute
   '/outdoor-blinds-melbourne': typeof OutdoorBlindsMelbourneRoute
+  '/outdoor-motorised-blinds': typeof OutdoorMotorisedBlindsRoute
+  '/parkdale-yacht-club': typeof ParkdaleYachtClubRoute
   '/patio-awnings': typeof PatioAwningsRoute
   '/patio-awnings-melbourne': typeof PatioAwningsMelbourneRoute
   '/patio-awnings-vs-pergola-blinds': typeof PatioAwningsVsPergolaBlindsRoute
+  '/period-charm': typeof PeriodCharmRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund_returns': typeof Refund_returnsRoute
+  '/residential-projects': typeof ResidentialProjectsRoute
   '/retractable-awnings': typeof RetractableAwningsRoute
   '/retractable-awnings-melbourne': typeof RetractableAwningsMelbourneRoute
+  '/ripponlea-apartment-element-five': typeof RipponleaApartmentElementFiveRoute
+  '/river-view-luxury': typeof RiverViewLuxuryRoute
+  '/roller-blind-guide': typeof RollerBlindGuideRoute
   '/roller-blinds': typeof RollerBlindsRoute
   '/roller-blinds-melbourne': typeof RollerBlindsMelbourneRoute
+  '/roman-blinds': typeof RomanBlindsRoute
   '/roof-window-blinds': typeof RoofWindowBlindsRoute
   '/roof-window-blinds-melbourne': typeof RoofWindowBlindsMelbourneRoute
+  '/sheer-blinds': typeof SheerBlindsRoute
   '/sheer-blinds-for-enhancing-natural-light': typeof SheerBlindsForEnhancingNaturalLightRoute
+  '/sheer-curtains': typeof SheerCurtainsRoute
   '/sheer-curtains-mount-waverley': typeof SheerCurtainsMountWaverleyRoute
   '/sheer-curtains-mt-waverley': typeof SheerCurtainsMtWaverleyRoute
+  '/shop-range-test': typeof ShopRangeTestRoute
   '/showroom': typeof ShowroomRoute
+  '/shutters': typeof ShuttersRoute
   '/skylight-blind': typeof SkylightBlindRoute
   '/skylight-blinds': typeof SkylightBlindsRoute
   '/skylight-blinds-melbourne': typeof SkylightBlindsMelbourneRoute
   '/skylight-roller-blinds': typeof SkylightRollerBlindsRoute
   '/skylight-roller-blinds-melbourne': typeof SkylightRollerBlindsMelbourneRoute
   '/smart-living-transform-your-home-with-motorised-window-treatments': typeof SmartLivingTransformYourHomeWithMotorisedWindowTreatmentsRoute
+  '/spot-on-cafe': typeof SpotOnCafeRoute
   '/spring-into-alfresco-living-with-outdoor-awnings-more': typeof SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRoute
+  '/st-johns-regional-college': typeof StJohnsRegionalCollegeRoute
   '/sunscreen-roller-blinds': typeof SunscreenRollerBlindsRoute
   '/sunscreen-roller-blinds-melbourne': typeof SunscreenRollerBlindsMelbourneRoute
   '/terms': typeof TermsRoute
@@ -1188,6 +1582,8 @@ export interface FileRoutesByTo {
   '/ultimate-light-control-top-sheer-roller-blinds-options': typeof UltimateLightControlTopSheerRollerBlindsOptionsRoute
   '/velux-blinds': typeof VeluxBlindsRoute
   '/velux-blinds-melbourne': typeof VeluxBlindsMelbourneRoute
+  '/venetian-blinds': typeof VenetianBlindsRoute
+  '/video-reviews': typeof VideoReviewsRoute
   '/what-are-the-popular-options-for-blinds': typeof WhatAreThePopularOptionsForBlindsRoute
   '/why-blackout-blinds-are-your-best-bet-for-rest': typeof WhyBlackoutBlindsAreYourBestBetForRestRoute
   '/window-treatment-trends-elevate-your-home-decor': typeof WindowTreatmentTrendsElevateYourHomeDecorRoute
@@ -1201,6 +1597,9 @@ export interface FileRoutesByTo {
   '/blinds/roller-blinds': typeof BlindsRollerBlindsRoute
   '/blinds/skylight-blinds': typeof BlindsSkylightBlindsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/category/residential-projects': typeof CategoryResidentialProjectsRoute
+  '/gallery/blinds': typeof GalleryBlindsRoute
+  '/gallery/curtains': typeof GalleryCurtainsRoute
   '/products/folding-arm-awnings': typeof ProductsFoldingArmAwningsRoute
   '/products/roller-blinds': typeof ProductsRollerBlindsRoute
   '/products/shutters': typeof ProductsShuttersRoute
@@ -1214,15 +1613,25 @@ export interface FileRoutesByTo {
   '/projects/kew': typeof ProjectsKewRoute
   '/projects/malvern': typeof ProjectsMalvernRoute
   '/projects/mount-eliza': typeof ProjectsMountElizaRoute
+  '/services/architects-designers': typeof ServicesArchitectsDesignersRoute
+  '/services/builders': typeof ServicesBuildersRoute
+  '/services/community-housing': typeof ServicesCommunityHousingRoute
+  '/services/developers': typeof ServicesDevelopersRoute
+  '/services/investors': typeof ServicesInvestorsRoute
+  '/services/real-estate-property-maintenance': typeof ServicesRealEstatePropertyMaintenanceRoute
+  '/tag/contemporary': typeof TagContemporaryRoute
+  '/tag/window-furnishings': typeof TagWindowFurnishingsRoute
   '/thank-you/brochure': typeof ThankYouBrochureRoute
   '/thank-you/callback': typeof ThankYouCallbackRoute
   '/thank-you/consultation': typeof ThankYouConsultationRoute
   '/thank-you/motorised-blinds-offer': typeof ThankYouMotorisedBlindsOfferRoute
   '/thank-you/zipscreen-offer': typeof ThankYouZipscreenOfferRoute
+  '/blinds': typeof BlindsIndexRoute
   '/blog': typeof BlogIndexRoute
   '/products': typeof ProductsIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/service-areas': typeof ServiceAreasIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/admin/blog/$id': typeof AdminBlogIdRoute
   '/admin/blog/bulk': typeof AdminBlogBulkRoute
   '/admin/blog/new': typeof AdminBlogNewRoute
@@ -1271,61 +1680,96 @@ export interface FileRoutesById {
   '/alfresco-blinds-melbourne': typeof AlfrescoBlindsMelbourneRoute
   '/alfresco-zip-screens': typeof AlfrescoZipScreensRoute
   '/auth': typeof AuthRoute
+  '/awnings': typeof AwningsRoute
   '/awnings-melbourne': typeof AwningsMelbourneRoute
+  '/berwick-beauty-sheer-curtains': typeof BerwickBeautySheerCurtainsRoute
   '/beyond-the-shade-awnings-that-redefine-outdoor-living': typeof BeyondTheShadeAwningsThatRedefineOutdoorLivingRoute
   '/blinds-melbourne': typeof BlindsMelbourneRoute
+  '/blockout-blinds': typeof BlockoutBlindsRoute
   '/blockout-roller-blinds': typeof BlockoutRollerBlindsRoute
   '/blockout-roller-blinds-melbourne': typeof BlockoutRollerBlindsMelbourneRoute
   '/blockout-skylight-blinds': typeof BlockoutSkylightBlindsRoute
   '/choosing-the-right-blinds': typeof ChoosingTheRightBlindsRoute
   '/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home': typeof CombiningRollerBlindsWithSheerCurtainsForAStylishHomeRoute
+  '/commercial-projects': typeof CommercialProjectsRoute
   '/contact': typeof ContactRoute
+  '/curtains': typeof CurtainsRoute
   '/custom-blinds': typeof CustomBlindsRoute
   '/custom-blinds-melbourne': typeof CustomBlindsMelbourneRoute
   '/custom-made-blinds': typeof CustomMadeBlindsRoute
   '/custom-made-blinds-melbourne': typeof CustomMadeBlindsMelbourneRoute
   '/discover-the-benefits-of-blockout-roller-blinds-melbourne': typeof DiscoverTheBenefitsOfBlockoutRollerBlindsMelbourneRoute
   '/discover-the-innovative-features-of-motorised-roller-blinds': typeof DiscoverTheInnovativeFeaturesOfMotorisedRollerBlindsRoute
+  '/double-curtains': typeof DoubleCurtainsRoute
+  '/double-roller-blinds': typeof DoubleRollerBlindsRoute
   '/energy-saving-window-treatments-for-maximum-heat-retention': typeof EnergySavingWindowTreatmentsForMaximumHeatRetentionRoute
   '/estimate': typeof EstimateRoute
+  '/external': typeof ExternalRoute
   '/external-roof-systems': typeof ExternalRoofSystemsRoute
   '/external-venetians': typeof ExternalVenetiansRoute
+  '/eynesbury-primary-school': typeof EynesburyPrimarySchoolRoute
+  '/ferris-street-montague-square': typeof FerrisStreetMontagueSquareRoute
   '/folding-arm-awnings': typeof FoldingArmAwningsRoute
   '/folding-arm-awnings-melbourne': typeof FoldingArmAwningsMelbourneRoute
-  '/gallery': typeof GalleryRoute
+  '/gallery': typeof GalleryRouteWithChildren
+  '/google-reviews': typeof GoogleReviewsRoute
   '/holland-blinds': typeof HollandBlindsRoute
   '/holland-blinds-melbourne': typeof HollandBlindsMelbourneRoute
   '/hyatt-project': typeof HyattProjectRoute
+  '/la-trobe-university-nursing-school': typeof LaTrobeUniversityNursingSchoolRoute
   '/light-filtering-blinds': typeof LightFilteringBlindsRoute
   '/made-to-measure-blinds-melbourne': typeof MadeToMeasureBlindsMelbourneRoute
   '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution': typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
+  '/molesworth-melbourne-project': typeof MolesworthMelbourneProjectRoute
+  '/monash-medical-centre': typeof MonashMedicalCentreRoute
+  '/motorisarion-accessories': typeof MotorisarionAccessoriesRoute
+  '/motorisation': typeof MotorisationRoute
+  '/motorised-curtains': typeof MotorisedCurtainsRoute
+  '/motorised-roller-blinds': typeof MotorisedRollerBlindsRoute
   '/motorised-skylight-blinds': typeof MotorisedSkylightBlindsRoute
   '/motorised-skylight-blinds-melbourne': typeof MotorisedSkylightBlindsMelbourneRoute
   '/mount-waverley-sheer-curtains': typeof MountWaverleySheerCurtainsRoute
+  '/natural-light-haven': typeof NaturalLightHavenRoute
   '/outdoor-awnings-melbourne': typeof OutdoorAwningsMelbourneRoute
   '/outdoor-blinds': typeof OutdoorBlindsRoute
   '/outdoor-blinds-melbourne': typeof OutdoorBlindsMelbourneRoute
+  '/outdoor-motorised-blinds': typeof OutdoorMotorisedBlindsRoute
+  '/parkdale-yacht-club': typeof ParkdaleYachtClubRoute
   '/patio-awnings': typeof PatioAwningsRoute
   '/patio-awnings-melbourne': typeof PatioAwningsMelbourneRoute
   '/patio-awnings-vs-pergola-blinds': typeof PatioAwningsVsPergolaBlindsRoute
+  '/period-charm': typeof PeriodCharmRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund_returns': typeof Refund_returnsRoute
+  '/residential-projects': typeof ResidentialProjectsRoute
   '/retractable-awnings': typeof RetractableAwningsRoute
   '/retractable-awnings-melbourne': typeof RetractableAwningsMelbourneRoute
+  '/ripponlea-apartment-element-five': typeof RipponleaApartmentElementFiveRoute
+  '/river-view-luxury': typeof RiverViewLuxuryRoute
+  '/roller-blind-guide': typeof RollerBlindGuideRoute
   '/roller-blinds': typeof RollerBlindsRoute
   '/roller-blinds-melbourne': typeof RollerBlindsMelbourneRoute
+  '/roman-blinds': typeof RomanBlindsRoute
   '/roof-window-blinds': typeof RoofWindowBlindsRoute
   '/roof-window-blinds-melbourne': typeof RoofWindowBlindsMelbourneRoute
+  '/sheer-blinds': typeof SheerBlindsRoute
   '/sheer-blinds-for-enhancing-natural-light': typeof SheerBlindsForEnhancingNaturalLightRoute
+  '/sheer-curtains': typeof SheerCurtainsRoute
   '/sheer-curtains-mount-waverley': typeof SheerCurtainsMountWaverleyRoute
   '/sheer-curtains-mt-waverley': typeof SheerCurtainsMtWaverleyRoute
+  '/shop-range-test': typeof ShopRangeTestRoute
   '/showroom': typeof ShowroomRoute
+  '/shutters': typeof ShuttersRoute
   '/skylight-blind': typeof SkylightBlindRoute
   '/skylight-blinds': typeof SkylightBlindsRoute
   '/skylight-blinds-melbourne': typeof SkylightBlindsMelbourneRoute
   '/skylight-roller-blinds': typeof SkylightRollerBlindsRoute
   '/skylight-roller-blinds-melbourne': typeof SkylightRollerBlindsMelbourneRoute
   '/smart-living-transform-your-home-with-motorised-window-treatments': typeof SmartLivingTransformYourHomeWithMotorisedWindowTreatmentsRoute
+  '/spot-on-cafe': typeof SpotOnCafeRoute
   '/spring-into-alfresco-living-with-outdoor-awnings-more': typeof SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRoute
+  '/st-johns-regional-college': typeof StJohnsRegionalCollegeRoute
   '/sunscreen-roller-blinds': typeof SunscreenRollerBlindsRoute
   '/sunscreen-roller-blinds-melbourne': typeof SunscreenRollerBlindsMelbourneRoute
   '/terms': typeof TermsRoute
@@ -1339,6 +1783,8 @@ export interface FileRoutesById {
   '/ultimate-light-control-top-sheer-roller-blinds-options': typeof UltimateLightControlTopSheerRollerBlindsOptionsRoute
   '/velux-blinds': typeof VeluxBlindsRoute
   '/velux-blinds-melbourne': typeof VeluxBlindsMelbourneRoute
+  '/venetian-blinds': typeof VenetianBlindsRoute
+  '/video-reviews': typeof VideoReviewsRoute
   '/what-are-the-popular-options-for-blinds': typeof WhatAreThePopularOptionsForBlindsRoute
   '/why-blackout-blinds-are-your-best-bet-for-rest': typeof WhyBlackoutBlindsAreYourBestBetForRestRoute
   '/window-treatment-trends-elevate-your-home-decor': typeof WindowTreatmentTrendsElevateYourHomeDecorRoute
@@ -1352,6 +1798,9 @@ export interface FileRoutesById {
   '/blinds/roller-blinds': typeof BlindsRollerBlindsRoute
   '/blinds/skylight-blinds': typeof BlindsSkylightBlindsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/category/residential-projects': typeof CategoryResidentialProjectsRoute
+  '/gallery/blinds': typeof GalleryBlindsRoute
+  '/gallery/curtains': typeof GalleryCurtainsRoute
   '/products/folding-arm-awnings': typeof ProductsFoldingArmAwningsRoute
   '/products/roller-blinds': typeof ProductsRollerBlindsRoute
   '/products/shutters': typeof ProductsShuttersRoute
@@ -1365,15 +1814,25 @@ export interface FileRoutesById {
   '/projects/kew': typeof ProjectsKewRoute
   '/projects/malvern': typeof ProjectsMalvernRoute
   '/projects/mount-eliza': typeof ProjectsMountElizaRoute
+  '/services/architects-designers': typeof ServicesArchitectsDesignersRoute
+  '/services/builders': typeof ServicesBuildersRoute
+  '/services/community-housing': typeof ServicesCommunityHousingRoute
+  '/services/developers': typeof ServicesDevelopersRoute
+  '/services/investors': typeof ServicesInvestorsRoute
+  '/services/real-estate-property-maintenance': typeof ServicesRealEstatePropertyMaintenanceRoute
+  '/tag/contemporary': typeof TagContemporaryRoute
+  '/tag/window-furnishings': typeof TagWindowFurnishingsRoute
   '/thank-you/brochure': typeof ThankYouBrochureRoute
   '/thank-you/callback': typeof ThankYouCallbackRoute
   '/thank-you/consultation': typeof ThankYouConsultationRoute
   '/thank-you/motorised-blinds-offer': typeof ThankYouMotorisedBlindsOfferRoute
   '/thank-you/zipscreen-offer': typeof ThankYouZipscreenOfferRoute
+  '/blinds/': typeof BlindsIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/service-areas/': typeof ServiceAreasIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/admin/blog/$id': typeof AdminBlogIdRoute
   '/admin/blog/bulk': typeof AdminBlogBulkRoute
   '/admin/blog/new': typeof AdminBlogNewRoute
@@ -1423,61 +1882,96 @@ export interface FileRouteTypes {
     | '/alfresco-blinds-melbourne'
     | '/alfresco-zip-screens'
     | '/auth'
+    | '/awnings'
     | '/awnings-melbourne'
+    | '/berwick-beauty-sheer-curtains'
     | '/beyond-the-shade-awnings-that-redefine-outdoor-living'
     | '/blinds-melbourne'
+    | '/blockout-blinds'
     | '/blockout-roller-blinds'
     | '/blockout-roller-blinds-melbourne'
     | '/blockout-skylight-blinds'
     | '/choosing-the-right-blinds'
     | '/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home'
+    | '/commercial-projects'
     | '/contact'
+    | '/curtains'
     | '/custom-blinds'
     | '/custom-blinds-melbourne'
     | '/custom-made-blinds'
     | '/custom-made-blinds-melbourne'
     | '/discover-the-benefits-of-blockout-roller-blinds-melbourne'
     | '/discover-the-innovative-features-of-motorised-roller-blinds'
+    | '/double-curtains'
+    | '/double-roller-blinds'
     | '/energy-saving-window-treatments-for-maximum-heat-retention'
     | '/estimate'
+    | '/external'
     | '/external-roof-systems'
     | '/external-venetians'
+    | '/eynesbury-primary-school'
+    | '/ferris-street-montague-square'
     | '/folding-arm-awnings'
     | '/folding-arm-awnings-melbourne'
     | '/gallery'
+    | '/google-reviews'
     | '/holland-blinds'
     | '/holland-blinds-melbourne'
     | '/hyatt-project'
+    | '/la-trobe-university-nursing-school'
     | '/light-filtering-blinds'
     | '/made-to-measure-blinds-melbourne'
     | '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
+    | '/molesworth-melbourne-project'
+    | '/monash-medical-centre'
+    | '/motorisarion-accessories'
+    | '/motorisation'
+    | '/motorised-curtains'
+    | '/motorised-roller-blinds'
     | '/motorised-skylight-blinds'
     | '/motorised-skylight-blinds-melbourne'
     | '/mount-waverley-sheer-curtains'
+    | '/natural-light-haven'
     | '/outdoor-awnings-melbourne'
     | '/outdoor-blinds'
     | '/outdoor-blinds-melbourne'
+    | '/outdoor-motorised-blinds'
+    | '/parkdale-yacht-club'
     | '/patio-awnings'
     | '/patio-awnings-melbourne'
     | '/patio-awnings-vs-pergola-blinds'
+    | '/period-charm'
     | '/privacy'
+    | '/privacy-policy'
+    | '/refund_returns'
+    | '/residential-projects'
     | '/retractable-awnings'
     | '/retractable-awnings-melbourne'
+    | '/ripponlea-apartment-element-five'
+    | '/river-view-luxury'
+    | '/roller-blind-guide'
     | '/roller-blinds'
     | '/roller-blinds-melbourne'
+    | '/roman-blinds'
     | '/roof-window-blinds'
     | '/roof-window-blinds-melbourne'
+    | '/sheer-blinds'
     | '/sheer-blinds-for-enhancing-natural-light'
+    | '/sheer-curtains'
     | '/sheer-curtains-mount-waverley'
     | '/sheer-curtains-mt-waverley'
+    | '/shop-range-test'
     | '/showroom'
+    | '/shutters'
     | '/skylight-blind'
     | '/skylight-blinds'
     | '/skylight-blinds-melbourne'
     | '/skylight-roller-blinds'
     | '/skylight-roller-blinds-melbourne'
     | '/smart-living-transform-your-home-with-motorised-window-treatments'
+    | '/spot-on-cafe'
     | '/spring-into-alfresco-living-with-outdoor-awnings-more'
+    | '/st-johns-regional-college'
     | '/sunscreen-roller-blinds'
     | '/sunscreen-roller-blinds-melbourne'
     | '/terms'
@@ -1491,6 +1985,8 @@ export interface FileRouteTypes {
     | '/ultimate-light-control-top-sheer-roller-blinds-options'
     | '/velux-blinds'
     | '/velux-blinds-melbourne'
+    | '/venetian-blinds'
+    | '/video-reviews'
     | '/what-are-the-popular-options-for-blinds'
     | '/why-blackout-blinds-are-your-best-bet-for-rest'
     | '/window-treatment-trends-elevate-your-home-decor'
@@ -1504,6 +2000,9 @@ export interface FileRouteTypes {
     | '/blinds/roller-blinds'
     | '/blinds/skylight-blinds'
     | '/blog/$slug'
+    | '/category/residential-projects'
+    | '/gallery/blinds'
+    | '/gallery/curtains'
     | '/products/folding-arm-awnings'
     | '/products/roller-blinds'
     | '/products/shutters'
@@ -1517,15 +2016,25 @@ export interface FileRouteTypes {
     | '/projects/kew'
     | '/projects/malvern'
     | '/projects/mount-eliza'
+    | '/services/architects-designers'
+    | '/services/builders'
+    | '/services/community-housing'
+    | '/services/developers'
+    | '/services/investors'
+    | '/services/real-estate-property-maintenance'
+    | '/tag/contemporary'
+    | '/tag/window-furnishings'
     | '/thank-you/brochure'
     | '/thank-you/callback'
     | '/thank-you/consultation'
     | '/thank-you/motorised-blinds-offer'
     | '/thank-you/zipscreen-offer'
+    | '/blinds/'
     | '/blog/'
     | '/products/'
     | '/projects/'
     | '/service-areas/'
+    | '/services/'
     | '/admin/blog/$id'
     | '/admin/blog/bulk'
     | '/admin/blog/new'
@@ -1573,61 +2082,96 @@ export interface FileRouteTypes {
     | '/alfresco-blinds-melbourne'
     | '/alfresco-zip-screens'
     | '/auth'
+    | '/awnings'
     | '/awnings-melbourne'
+    | '/berwick-beauty-sheer-curtains'
     | '/beyond-the-shade-awnings-that-redefine-outdoor-living'
     | '/blinds-melbourne'
+    | '/blockout-blinds'
     | '/blockout-roller-blinds'
     | '/blockout-roller-blinds-melbourne'
     | '/blockout-skylight-blinds'
     | '/choosing-the-right-blinds'
     | '/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home'
+    | '/commercial-projects'
     | '/contact'
+    | '/curtains'
     | '/custom-blinds'
     | '/custom-blinds-melbourne'
     | '/custom-made-blinds'
     | '/custom-made-blinds-melbourne'
     | '/discover-the-benefits-of-blockout-roller-blinds-melbourne'
     | '/discover-the-innovative-features-of-motorised-roller-blinds'
+    | '/double-curtains'
+    | '/double-roller-blinds'
     | '/energy-saving-window-treatments-for-maximum-heat-retention'
     | '/estimate'
+    | '/external'
     | '/external-roof-systems'
     | '/external-venetians'
+    | '/eynesbury-primary-school'
+    | '/ferris-street-montague-square'
     | '/folding-arm-awnings'
     | '/folding-arm-awnings-melbourne'
     | '/gallery'
+    | '/google-reviews'
     | '/holland-blinds'
     | '/holland-blinds-melbourne'
     | '/hyatt-project'
+    | '/la-trobe-university-nursing-school'
     | '/light-filtering-blinds'
     | '/made-to-measure-blinds-melbourne'
     | '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
+    | '/molesworth-melbourne-project'
+    | '/monash-medical-centre'
+    | '/motorisarion-accessories'
+    | '/motorisation'
+    | '/motorised-curtains'
+    | '/motorised-roller-blinds'
     | '/motorised-skylight-blinds'
     | '/motorised-skylight-blinds-melbourne'
     | '/mount-waverley-sheer-curtains'
+    | '/natural-light-haven'
     | '/outdoor-awnings-melbourne'
     | '/outdoor-blinds'
     | '/outdoor-blinds-melbourne'
+    | '/outdoor-motorised-blinds'
+    | '/parkdale-yacht-club'
     | '/patio-awnings'
     | '/patio-awnings-melbourne'
     | '/patio-awnings-vs-pergola-blinds'
+    | '/period-charm'
     | '/privacy'
+    | '/privacy-policy'
+    | '/refund_returns'
+    | '/residential-projects'
     | '/retractable-awnings'
     | '/retractable-awnings-melbourne'
+    | '/ripponlea-apartment-element-five'
+    | '/river-view-luxury'
+    | '/roller-blind-guide'
     | '/roller-blinds'
     | '/roller-blinds-melbourne'
+    | '/roman-blinds'
     | '/roof-window-blinds'
     | '/roof-window-blinds-melbourne'
+    | '/sheer-blinds'
     | '/sheer-blinds-for-enhancing-natural-light'
+    | '/sheer-curtains'
     | '/sheer-curtains-mount-waverley'
     | '/sheer-curtains-mt-waverley'
+    | '/shop-range-test'
     | '/showroom'
+    | '/shutters'
     | '/skylight-blind'
     | '/skylight-blinds'
     | '/skylight-blinds-melbourne'
     | '/skylight-roller-blinds'
     | '/skylight-roller-blinds-melbourne'
     | '/smart-living-transform-your-home-with-motorised-window-treatments'
+    | '/spot-on-cafe'
     | '/spring-into-alfresco-living-with-outdoor-awnings-more'
+    | '/st-johns-regional-college'
     | '/sunscreen-roller-blinds'
     | '/sunscreen-roller-blinds-melbourne'
     | '/terms'
@@ -1641,6 +2185,8 @@ export interface FileRouteTypes {
     | '/ultimate-light-control-top-sheer-roller-blinds-options'
     | '/velux-blinds'
     | '/velux-blinds-melbourne'
+    | '/venetian-blinds'
+    | '/video-reviews'
     | '/what-are-the-popular-options-for-blinds'
     | '/why-blackout-blinds-are-your-best-bet-for-rest'
     | '/window-treatment-trends-elevate-your-home-decor'
@@ -1654,6 +2200,9 @@ export interface FileRouteTypes {
     | '/blinds/roller-blinds'
     | '/blinds/skylight-blinds'
     | '/blog/$slug'
+    | '/category/residential-projects'
+    | '/gallery/blinds'
+    | '/gallery/curtains'
     | '/products/folding-arm-awnings'
     | '/products/roller-blinds'
     | '/products/shutters'
@@ -1667,15 +2216,25 @@ export interface FileRouteTypes {
     | '/projects/kew'
     | '/projects/malvern'
     | '/projects/mount-eliza'
+    | '/services/architects-designers'
+    | '/services/builders'
+    | '/services/community-housing'
+    | '/services/developers'
+    | '/services/investors'
+    | '/services/real-estate-property-maintenance'
+    | '/tag/contemporary'
+    | '/tag/window-furnishings'
     | '/thank-you/brochure'
     | '/thank-you/callback'
     | '/thank-you/consultation'
     | '/thank-you/motorised-blinds-offer'
     | '/thank-you/zipscreen-offer'
+    | '/blinds'
     | '/blog'
     | '/products'
     | '/projects'
     | '/service-areas'
+    | '/services'
     | '/admin/blog/$id'
     | '/admin/blog/bulk'
     | '/admin/blog/new'
@@ -1723,61 +2282,96 @@ export interface FileRouteTypes {
     | '/alfresco-blinds-melbourne'
     | '/alfresco-zip-screens'
     | '/auth'
+    | '/awnings'
     | '/awnings-melbourne'
+    | '/berwick-beauty-sheer-curtains'
     | '/beyond-the-shade-awnings-that-redefine-outdoor-living'
     | '/blinds-melbourne'
+    | '/blockout-blinds'
     | '/blockout-roller-blinds'
     | '/blockout-roller-blinds-melbourne'
     | '/blockout-skylight-blinds'
     | '/choosing-the-right-blinds'
     | '/combining-roller-blinds-with-sheer-curtains-for-a-stylish-home'
+    | '/commercial-projects'
     | '/contact'
+    | '/curtains'
     | '/custom-blinds'
     | '/custom-blinds-melbourne'
     | '/custom-made-blinds'
     | '/custom-made-blinds-melbourne'
     | '/discover-the-benefits-of-blockout-roller-blinds-melbourne'
     | '/discover-the-innovative-features-of-motorised-roller-blinds'
+    | '/double-curtains'
+    | '/double-roller-blinds'
     | '/energy-saving-window-treatments-for-maximum-heat-retention'
     | '/estimate'
+    | '/external'
     | '/external-roof-systems'
     | '/external-venetians'
+    | '/eynesbury-primary-school'
+    | '/ferris-street-montague-square'
     | '/folding-arm-awnings'
     | '/folding-arm-awnings-melbourne'
     | '/gallery'
+    | '/google-reviews'
     | '/holland-blinds'
     | '/holland-blinds-melbourne'
     | '/hyatt-project'
+    | '/la-trobe-university-nursing-school'
     | '/light-filtering-blinds'
     | '/made-to-measure-blinds-melbourne'
     | '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
+    | '/molesworth-melbourne-project'
+    | '/monash-medical-centre'
+    | '/motorisarion-accessories'
+    | '/motorisation'
+    | '/motorised-curtains'
+    | '/motorised-roller-blinds'
     | '/motorised-skylight-blinds'
     | '/motorised-skylight-blinds-melbourne'
     | '/mount-waverley-sheer-curtains'
+    | '/natural-light-haven'
     | '/outdoor-awnings-melbourne'
     | '/outdoor-blinds'
     | '/outdoor-blinds-melbourne'
+    | '/outdoor-motorised-blinds'
+    | '/parkdale-yacht-club'
     | '/patio-awnings'
     | '/patio-awnings-melbourne'
     | '/patio-awnings-vs-pergola-blinds'
+    | '/period-charm'
     | '/privacy'
+    | '/privacy-policy'
+    | '/refund_returns'
+    | '/residential-projects'
     | '/retractable-awnings'
     | '/retractable-awnings-melbourne'
+    | '/ripponlea-apartment-element-five'
+    | '/river-view-luxury'
+    | '/roller-blind-guide'
     | '/roller-blinds'
     | '/roller-blinds-melbourne'
+    | '/roman-blinds'
     | '/roof-window-blinds'
     | '/roof-window-blinds-melbourne'
+    | '/sheer-blinds'
     | '/sheer-blinds-for-enhancing-natural-light'
+    | '/sheer-curtains'
     | '/sheer-curtains-mount-waverley'
     | '/sheer-curtains-mt-waverley'
+    | '/shop-range-test'
     | '/showroom'
+    | '/shutters'
     | '/skylight-blind'
     | '/skylight-blinds'
     | '/skylight-blinds-melbourne'
     | '/skylight-roller-blinds'
     | '/skylight-roller-blinds-melbourne'
     | '/smart-living-transform-your-home-with-motorised-window-treatments'
+    | '/spot-on-cafe'
     | '/spring-into-alfresco-living-with-outdoor-awnings-more'
+    | '/st-johns-regional-college'
     | '/sunscreen-roller-blinds'
     | '/sunscreen-roller-blinds-melbourne'
     | '/terms'
@@ -1791,6 +2385,8 @@ export interface FileRouteTypes {
     | '/ultimate-light-control-top-sheer-roller-blinds-options'
     | '/velux-blinds'
     | '/velux-blinds-melbourne'
+    | '/venetian-blinds'
+    | '/video-reviews'
     | '/what-are-the-popular-options-for-blinds'
     | '/why-blackout-blinds-are-your-best-bet-for-rest'
     | '/window-treatment-trends-elevate-your-home-decor'
@@ -1804,6 +2400,9 @@ export interface FileRouteTypes {
     | '/blinds/roller-blinds'
     | '/blinds/skylight-blinds'
     | '/blog/$slug'
+    | '/category/residential-projects'
+    | '/gallery/blinds'
+    | '/gallery/curtains'
     | '/products/folding-arm-awnings'
     | '/products/roller-blinds'
     | '/products/shutters'
@@ -1817,15 +2416,25 @@ export interface FileRouteTypes {
     | '/projects/kew'
     | '/projects/malvern'
     | '/projects/mount-eliza'
+    | '/services/architects-designers'
+    | '/services/builders'
+    | '/services/community-housing'
+    | '/services/developers'
+    | '/services/investors'
+    | '/services/real-estate-property-maintenance'
+    | '/tag/contemporary'
+    | '/tag/window-furnishings'
     | '/thank-you/brochure'
     | '/thank-you/callback'
     | '/thank-you/consultation'
     | '/thank-you/motorised-blinds-offer'
     | '/thank-you/zipscreen-offer'
+    | '/blinds/'
     | '/blog/'
     | '/products/'
     | '/projects/'
     | '/service-areas/'
+    | '/services/'
     | '/admin/blog/$id'
     | '/admin/blog/bulk'
     | '/admin/blog/new'
@@ -1874,61 +2483,96 @@ export interface RootRouteChildren {
   AlfrescoBlindsMelbourneRoute: typeof AlfrescoBlindsMelbourneRoute
   AlfrescoZipScreensRoute: typeof AlfrescoZipScreensRoute
   AuthRoute: typeof AuthRoute
+  AwningsRoute: typeof AwningsRoute
   AwningsMelbourneRoute: typeof AwningsMelbourneRoute
+  BerwickBeautySheerCurtainsRoute: typeof BerwickBeautySheerCurtainsRoute
   BeyondTheShadeAwningsThatRedefineOutdoorLivingRoute: typeof BeyondTheShadeAwningsThatRedefineOutdoorLivingRoute
   BlindsMelbourneRoute: typeof BlindsMelbourneRoute
+  BlockoutBlindsRoute: typeof BlockoutBlindsRoute
   BlockoutRollerBlindsRoute: typeof BlockoutRollerBlindsRoute
   BlockoutRollerBlindsMelbourneRoute: typeof BlockoutRollerBlindsMelbourneRoute
   BlockoutSkylightBlindsRoute: typeof BlockoutSkylightBlindsRoute
   ChoosingTheRightBlindsRoute: typeof ChoosingTheRightBlindsRoute
   CombiningRollerBlindsWithSheerCurtainsForAStylishHomeRoute: typeof CombiningRollerBlindsWithSheerCurtainsForAStylishHomeRoute
+  CommercialProjectsRoute: typeof CommercialProjectsRoute
   ContactRoute: typeof ContactRoute
+  CurtainsRoute: typeof CurtainsRoute
   CustomBlindsRoute: typeof CustomBlindsRoute
   CustomBlindsMelbourneRoute: typeof CustomBlindsMelbourneRoute
   CustomMadeBlindsRoute: typeof CustomMadeBlindsRoute
   CustomMadeBlindsMelbourneRoute: typeof CustomMadeBlindsMelbourneRoute
   DiscoverTheBenefitsOfBlockoutRollerBlindsMelbourneRoute: typeof DiscoverTheBenefitsOfBlockoutRollerBlindsMelbourneRoute
   DiscoverTheInnovativeFeaturesOfMotorisedRollerBlindsRoute: typeof DiscoverTheInnovativeFeaturesOfMotorisedRollerBlindsRoute
+  DoubleCurtainsRoute: typeof DoubleCurtainsRoute
+  DoubleRollerBlindsRoute: typeof DoubleRollerBlindsRoute
   EnergySavingWindowTreatmentsForMaximumHeatRetentionRoute: typeof EnergySavingWindowTreatmentsForMaximumHeatRetentionRoute
   EstimateRoute: typeof EstimateRoute
+  ExternalRoute: typeof ExternalRoute
   ExternalRoofSystemsRoute: typeof ExternalRoofSystemsRoute
   ExternalVenetiansRoute: typeof ExternalVenetiansRoute
+  EynesburyPrimarySchoolRoute: typeof EynesburyPrimarySchoolRoute
+  FerrisStreetMontagueSquareRoute: typeof FerrisStreetMontagueSquareRoute
   FoldingArmAwningsRoute: typeof FoldingArmAwningsRoute
   FoldingArmAwningsMelbourneRoute: typeof FoldingArmAwningsMelbourneRoute
-  GalleryRoute: typeof GalleryRoute
+  GalleryRoute: typeof GalleryRouteWithChildren
+  GoogleReviewsRoute: typeof GoogleReviewsRoute
   HollandBlindsRoute: typeof HollandBlindsRoute
   HollandBlindsMelbourneRoute: typeof HollandBlindsMelbourneRoute
   HyattProjectRoute: typeof HyattProjectRoute
+  LaTrobeUniversityNursingSchoolRoute: typeof LaTrobeUniversityNursingSchoolRoute
   LightFilteringBlindsRoute: typeof LightFilteringBlindsRoute
   MadeToMeasureBlindsMelbourneRoute: typeof MadeToMeasureBlindsMelbourneRoute
   MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute: typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
+  MolesworthMelbourneProjectRoute: typeof MolesworthMelbourneProjectRoute
+  MonashMedicalCentreRoute: typeof MonashMedicalCentreRoute
+  MotorisarionAccessoriesRoute: typeof MotorisarionAccessoriesRoute
+  MotorisationRoute: typeof MotorisationRoute
+  MotorisedCurtainsRoute: typeof MotorisedCurtainsRoute
+  MotorisedRollerBlindsRoute: typeof MotorisedRollerBlindsRoute
   MotorisedSkylightBlindsRoute: typeof MotorisedSkylightBlindsRoute
   MotorisedSkylightBlindsMelbourneRoute: typeof MotorisedSkylightBlindsMelbourneRoute
   MountWaverleySheerCurtainsRoute: typeof MountWaverleySheerCurtainsRoute
+  NaturalLightHavenRoute: typeof NaturalLightHavenRoute
   OutdoorAwningsMelbourneRoute: typeof OutdoorAwningsMelbourneRoute
   OutdoorBlindsRoute: typeof OutdoorBlindsRoute
   OutdoorBlindsMelbourneRoute: typeof OutdoorBlindsMelbourneRoute
+  OutdoorMotorisedBlindsRoute: typeof OutdoorMotorisedBlindsRoute
+  ParkdaleYachtClubRoute: typeof ParkdaleYachtClubRoute
   PatioAwningsRoute: typeof PatioAwningsRoute
   PatioAwningsMelbourneRoute: typeof PatioAwningsMelbourneRoute
   PatioAwningsVsPergolaBlindsRoute: typeof PatioAwningsVsPergolaBlindsRoute
+  PeriodCharmRoute: typeof PeriodCharmRoute
   PrivacyRoute: typeof PrivacyRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  Refund_returnsRoute: typeof Refund_returnsRoute
+  ResidentialProjectsRoute: typeof ResidentialProjectsRoute
   RetractableAwningsRoute: typeof RetractableAwningsRoute
   RetractableAwningsMelbourneRoute: typeof RetractableAwningsMelbourneRoute
+  RipponleaApartmentElementFiveRoute: typeof RipponleaApartmentElementFiveRoute
+  RiverViewLuxuryRoute: typeof RiverViewLuxuryRoute
+  RollerBlindGuideRoute: typeof RollerBlindGuideRoute
   RollerBlindsRoute: typeof RollerBlindsRoute
   RollerBlindsMelbourneRoute: typeof RollerBlindsMelbourneRoute
+  RomanBlindsRoute: typeof RomanBlindsRoute
   RoofWindowBlindsRoute: typeof RoofWindowBlindsRoute
   RoofWindowBlindsMelbourneRoute: typeof RoofWindowBlindsMelbourneRoute
+  SheerBlindsRoute: typeof SheerBlindsRoute
   SheerBlindsForEnhancingNaturalLightRoute: typeof SheerBlindsForEnhancingNaturalLightRoute
+  SheerCurtainsRoute: typeof SheerCurtainsRoute
   SheerCurtainsMountWaverleyRoute: typeof SheerCurtainsMountWaverleyRoute
   SheerCurtainsMtWaverleyRoute: typeof SheerCurtainsMtWaverleyRoute
+  ShopRangeTestRoute: typeof ShopRangeTestRoute
   ShowroomRoute: typeof ShowroomRoute
+  ShuttersRoute: typeof ShuttersRoute
   SkylightBlindRoute: typeof SkylightBlindRoute
   SkylightBlindsRoute: typeof SkylightBlindsRoute
   SkylightBlindsMelbourneRoute: typeof SkylightBlindsMelbourneRoute
   SkylightRollerBlindsRoute: typeof SkylightRollerBlindsRoute
   SkylightRollerBlindsMelbourneRoute: typeof SkylightRollerBlindsMelbourneRoute
   SmartLivingTransformYourHomeWithMotorisedWindowTreatmentsRoute: typeof SmartLivingTransformYourHomeWithMotorisedWindowTreatmentsRoute
+  SpotOnCafeRoute: typeof SpotOnCafeRoute
   SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRoute: typeof SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRoute
+  StJohnsRegionalCollegeRoute: typeof StJohnsRegionalCollegeRoute
   SunscreenRollerBlindsRoute: typeof SunscreenRollerBlindsRoute
   SunscreenRollerBlindsMelbourneRoute: typeof SunscreenRollerBlindsMelbourneRoute
   TermsRoute: typeof TermsRoute
@@ -1942,6 +2586,8 @@ export interface RootRouteChildren {
   UltimateLightControlTopSheerRollerBlindsOptionsRoute: typeof UltimateLightControlTopSheerRollerBlindsOptionsRoute
   VeluxBlindsRoute: typeof VeluxBlindsRoute
   VeluxBlindsMelbourneRoute: typeof VeluxBlindsMelbourneRoute
+  VenetianBlindsRoute: typeof VenetianBlindsRoute
+  VideoReviewsRoute: typeof VideoReviewsRoute
   WhatAreThePopularOptionsForBlindsRoute: typeof WhatAreThePopularOptionsForBlindsRoute
   WhyBlackoutBlindsAreYourBestBetForRestRoute: typeof WhyBlackoutBlindsAreYourBestBetForRestRoute
   WindowTreatmentTrendsElevateYourHomeDecorRoute: typeof WindowTreatmentTrendsElevateYourHomeDecorRoute
@@ -1955,6 +2601,7 @@ export interface RootRouteChildren {
   BlindsRollerBlindsRoute: typeof BlindsRollerBlindsRoute
   BlindsSkylightBlindsRoute: typeof BlindsSkylightBlindsRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CategoryResidentialProjectsRoute: typeof CategoryResidentialProjectsRoute
   ProductsFoldingArmAwningsRoute: typeof ProductsFoldingArmAwningsRoute
   ProductsRollerBlindsRoute: typeof ProductsRollerBlindsRoute
   ProductsShuttersRoute: typeof ProductsShuttersRoute
@@ -1968,15 +2615,25 @@ export interface RootRouteChildren {
   ProjectsKewRoute: typeof ProjectsKewRoute
   ProjectsMalvernRoute: typeof ProjectsMalvernRoute
   ProjectsMountElizaRoute: typeof ProjectsMountElizaRoute
+  ServicesArchitectsDesignersRoute: typeof ServicesArchitectsDesignersRoute
+  ServicesBuildersRoute: typeof ServicesBuildersRoute
+  ServicesCommunityHousingRoute: typeof ServicesCommunityHousingRoute
+  ServicesDevelopersRoute: typeof ServicesDevelopersRoute
+  ServicesInvestorsRoute: typeof ServicesInvestorsRoute
+  ServicesRealEstatePropertyMaintenanceRoute: typeof ServicesRealEstatePropertyMaintenanceRoute
+  TagContemporaryRoute: typeof TagContemporaryRoute
+  TagWindowFurnishingsRoute: typeof TagWindowFurnishingsRoute
   ThankYouBrochureRoute: typeof ThankYouBrochureRoute
   ThankYouCallbackRoute: typeof ThankYouCallbackRoute
   ThankYouConsultationRoute: typeof ThankYouConsultationRoute
   ThankYouMotorisedBlindsOfferRoute: typeof ThankYouMotorisedBlindsOfferRoute
   ThankYouZipscreenOfferRoute: typeof ThankYouZipscreenOfferRoute
+  BlindsIndexRoute: typeof BlindsIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   ServiceAreasIndexRoute: typeof ServiceAreasIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   AdminBlogIdRoute: typeof AdminBlogIdRoute
   AdminBlogBulkRoute: typeof AdminBlogBulkRoute
   AdminBlogNewRoute: typeof AdminBlogNewRoute
@@ -2080,11 +2737,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/awnings': {
+      id: '/awnings'
+      path: '/awnings'
+      fullPath: '/awnings'
+      preLoaderRoute: typeof AwningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/awnings-melbourne': {
       id: '/awnings-melbourne'
       path: '/awnings-melbourne'
       fullPath: '/awnings-melbourne'
       preLoaderRoute: typeof AwningsMelbourneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/berwick-beauty-sheer-curtains': {
+      id: '/berwick-beauty-sheer-curtains'
+      path: '/berwick-beauty-sheer-curtains'
+      fullPath: '/berwick-beauty-sheer-curtains'
+      preLoaderRoute: typeof BerwickBeautySheerCurtainsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/beyond-the-shade-awnings-that-redefine-outdoor-living': {
@@ -2099,6 +2770,13 @@ declare module '@tanstack/react-router' {
       path: '/blinds-melbourne'
       fullPath: '/blinds-melbourne'
       preLoaderRoute: typeof BlindsMelbourneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blockout-blinds': {
+      id: '/blockout-blinds'
+      path: '/blockout-blinds'
+      fullPath: '/blockout-blinds'
+      preLoaderRoute: typeof BlockoutBlindsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blockout-roller-blinds': {
@@ -2136,11 +2814,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CombiningRollerBlindsWithSheerCurtainsForAStylishHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/commercial-projects': {
+      id: '/commercial-projects'
+      path: '/commercial-projects'
+      fullPath: '/commercial-projects'
+      preLoaderRoute: typeof CommercialProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/curtains': {
+      id: '/curtains'
+      path: '/curtains'
+      fullPath: '/curtains'
+      preLoaderRoute: typeof CurtainsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/custom-blinds': {
@@ -2185,6 +2877,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DiscoverTheInnovativeFeaturesOfMotorisedRollerBlindsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/double-curtains': {
+      id: '/double-curtains'
+      path: '/double-curtains'
+      fullPath: '/double-curtains'
+      preLoaderRoute: typeof DoubleCurtainsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/double-roller-blinds': {
+      id: '/double-roller-blinds'
+      path: '/double-roller-blinds'
+      fullPath: '/double-roller-blinds'
+      preLoaderRoute: typeof DoubleRollerBlindsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/energy-saving-window-treatments-for-maximum-heat-retention': {
       id: '/energy-saving-window-treatments-for-maximum-heat-retention'
       path: '/energy-saving-window-treatments-for-maximum-heat-retention'
@@ -2199,6 +2905,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EstimateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/external': {
+      id: '/external'
+      path: '/external'
+      fullPath: '/external'
+      preLoaderRoute: typeof ExternalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/external-roof-systems': {
       id: '/external-roof-systems'
       path: '/external-roof-systems'
@@ -2211,6 +2924,20 @@ declare module '@tanstack/react-router' {
       path: '/external-venetians'
       fullPath: '/external-venetians'
       preLoaderRoute: typeof ExternalVenetiansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eynesbury-primary-school': {
+      id: '/eynesbury-primary-school'
+      path: '/eynesbury-primary-school'
+      fullPath: '/eynesbury-primary-school'
+      preLoaderRoute: typeof EynesburyPrimarySchoolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ferris-street-montague-square': {
+      id: '/ferris-street-montague-square'
+      path: '/ferris-street-montague-square'
+      fullPath: '/ferris-street-montague-square'
+      preLoaderRoute: typeof FerrisStreetMontagueSquareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/folding-arm-awnings': {
@@ -2234,6 +2961,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/google-reviews': {
+      id: '/google-reviews'
+      path: '/google-reviews'
+      fullPath: '/google-reviews'
+      preLoaderRoute: typeof GoogleReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/holland-blinds': {
       id: '/holland-blinds'
       path: '/holland-blinds'
@@ -2253,6 +2987,13 @@ declare module '@tanstack/react-router' {
       path: '/hyatt-project'
       fullPath: '/hyatt-project'
       preLoaderRoute: typeof HyattProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/la-trobe-university-nursing-school': {
+      id: '/la-trobe-university-nursing-school'
+      path: '/la-trobe-university-nursing-school'
+      fullPath: '/la-trobe-university-nursing-school'
+      preLoaderRoute: typeof LaTrobeUniversityNursingSchoolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/light-filtering-blinds': {
@@ -2276,6 +3017,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/molesworth-melbourne-project': {
+      id: '/molesworth-melbourne-project'
+      path: '/molesworth-melbourne-project'
+      fullPath: '/molesworth-melbourne-project'
+      preLoaderRoute: typeof MolesworthMelbourneProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/monash-medical-centre': {
+      id: '/monash-medical-centre'
+      path: '/monash-medical-centre'
+      fullPath: '/monash-medical-centre'
+      preLoaderRoute: typeof MonashMedicalCentreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/motorisarion-accessories': {
+      id: '/motorisarion-accessories'
+      path: '/motorisarion-accessories'
+      fullPath: '/motorisarion-accessories'
+      preLoaderRoute: typeof MotorisarionAccessoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/motorisation': {
+      id: '/motorisation'
+      path: '/motorisation'
+      fullPath: '/motorisation'
+      preLoaderRoute: typeof MotorisationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/motorised-curtains': {
+      id: '/motorised-curtains'
+      path: '/motorised-curtains'
+      fullPath: '/motorised-curtains'
+      preLoaderRoute: typeof MotorisedCurtainsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/motorised-roller-blinds': {
+      id: '/motorised-roller-blinds'
+      path: '/motorised-roller-blinds'
+      fullPath: '/motorised-roller-blinds'
+      preLoaderRoute: typeof MotorisedRollerBlindsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/motorised-skylight-blinds': {
       id: '/motorised-skylight-blinds'
       path: '/motorised-skylight-blinds'
@@ -2295,6 +3078,13 @@ declare module '@tanstack/react-router' {
       path: '/mount-waverley-sheer-curtains'
       fullPath: '/mount-waverley-sheer-curtains'
       preLoaderRoute: typeof MountWaverleySheerCurtainsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/natural-light-haven': {
+      id: '/natural-light-haven'
+      path: '/natural-light-haven'
+      fullPath: '/natural-light-haven'
+      preLoaderRoute: typeof NaturalLightHavenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/outdoor-awnings-melbourne': {
@@ -2318,6 +3108,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OutdoorBlindsMelbourneRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/outdoor-motorised-blinds': {
+      id: '/outdoor-motorised-blinds'
+      path: '/outdoor-motorised-blinds'
+      fullPath: '/outdoor-motorised-blinds'
+      preLoaderRoute: typeof OutdoorMotorisedBlindsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parkdale-yacht-club': {
+      id: '/parkdale-yacht-club'
+      path: '/parkdale-yacht-club'
+      fullPath: '/parkdale-yacht-club'
+      preLoaderRoute: typeof ParkdaleYachtClubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/patio-awnings': {
       id: '/patio-awnings'
       path: '/patio-awnings'
@@ -2339,11 +3143,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PatioAwningsVsPergolaBlindsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/period-charm': {
+      id: '/period-charm'
+      path: '/period-charm'
+      fullPath: '/period-charm'
+      preLoaderRoute: typeof PeriodCharmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund_returns': {
+      id: '/refund_returns'
+      path: '/refund_returns'
+      fullPath: '/refund_returns'
+      preLoaderRoute: typeof Refund_returnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/residential-projects': {
+      id: '/residential-projects'
+      path: '/residential-projects'
+      fullPath: '/residential-projects'
+      preLoaderRoute: typeof ResidentialProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/retractable-awnings': {
@@ -2360,6 +3192,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RetractableAwningsMelbourneRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ripponlea-apartment-element-five': {
+      id: '/ripponlea-apartment-element-five'
+      path: '/ripponlea-apartment-element-five'
+      fullPath: '/ripponlea-apartment-element-five'
+      preLoaderRoute: typeof RipponleaApartmentElementFiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/river-view-luxury': {
+      id: '/river-view-luxury'
+      path: '/river-view-luxury'
+      fullPath: '/river-view-luxury'
+      preLoaderRoute: typeof RiverViewLuxuryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roller-blind-guide': {
+      id: '/roller-blind-guide'
+      path: '/roller-blind-guide'
+      fullPath: '/roller-blind-guide'
+      preLoaderRoute: typeof RollerBlindGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/roller-blinds': {
       id: '/roller-blinds'
       path: '/roller-blinds'
@@ -2372,6 +3225,13 @@ declare module '@tanstack/react-router' {
       path: '/roller-blinds-melbourne'
       fullPath: '/roller-blinds-melbourne'
       preLoaderRoute: typeof RollerBlindsMelbourneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roman-blinds': {
+      id: '/roman-blinds'
+      path: '/roman-blinds'
+      fullPath: '/roman-blinds'
+      preLoaderRoute: typeof RomanBlindsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/roof-window-blinds': {
@@ -2388,11 +3248,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoofWindowBlindsMelbourneRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sheer-blinds': {
+      id: '/sheer-blinds'
+      path: '/sheer-blinds'
+      fullPath: '/sheer-blinds'
+      preLoaderRoute: typeof SheerBlindsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sheer-blinds-for-enhancing-natural-light': {
       id: '/sheer-blinds-for-enhancing-natural-light'
       path: '/sheer-blinds-for-enhancing-natural-light'
       fullPath: '/sheer-blinds-for-enhancing-natural-light'
       preLoaderRoute: typeof SheerBlindsForEnhancingNaturalLightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sheer-curtains': {
+      id: '/sheer-curtains'
+      path: '/sheer-curtains'
+      fullPath: '/sheer-curtains'
+      preLoaderRoute: typeof SheerCurtainsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sheer-curtains-mount-waverley': {
@@ -2409,11 +3283,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SheerCurtainsMtWaverleyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop-range-test': {
+      id: '/shop-range-test'
+      path: '/shop-range-test'
+      fullPath: '/shop-range-test'
+      preLoaderRoute: typeof ShopRangeTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/showroom': {
       id: '/showroom'
       path: '/showroom'
       fullPath: '/showroom'
       preLoaderRoute: typeof ShowroomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shutters': {
+      id: '/shutters'
+      path: '/shutters'
+      fullPath: '/shutters'
+      preLoaderRoute: typeof ShuttersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/skylight-blind': {
@@ -2458,11 +3346,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SmartLivingTransformYourHomeWithMotorisedWindowTreatmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/spot-on-cafe': {
+      id: '/spot-on-cafe'
+      path: '/spot-on-cafe'
+      fullPath: '/spot-on-cafe'
+      preLoaderRoute: typeof SpotOnCafeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spring-into-alfresco-living-with-outdoor-awnings-more': {
       id: '/spring-into-alfresco-living-with-outdoor-awnings-more'
       path: '/spring-into-alfresco-living-with-outdoor-awnings-more'
       fullPath: '/spring-into-alfresco-living-with-outdoor-awnings-more'
       preLoaderRoute: typeof SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/st-johns-regional-college': {
+      id: '/st-johns-regional-college'
+      path: '/st-johns-regional-college'
+      fullPath: '/st-johns-regional-college'
+      preLoaderRoute: typeof StJohnsRegionalCollegeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sunscreen-roller-blinds': {
@@ -2556,6 +3458,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VeluxBlindsMelbourneRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/venetian-blinds': {
+      id: '/venetian-blinds'
+      path: '/venetian-blinds'
+      fullPath: '/venetian-blinds'
+      preLoaderRoute: typeof VenetianBlindsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-reviews': {
+      id: '/video-reviews'
+      path: '/video-reviews'
+      fullPath: '/video-reviews'
+      preLoaderRoute: typeof VideoReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/what-are-the-popular-options-for-blinds': {
       id: '/what-are-the-popular-options-for-blinds'
       path: '/what-are-the-popular-options-for-blinds'
@@ -2626,6 +3542,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZiptrakBlindsMelbourneRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blinds/': {
+      id: '/blinds/'
+      path: '/blinds'
+      fullPath: '/blinds/'
+      preLoaderRoute: typeof BlindsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blinds/roller-blinds': {
       id: '/blinds/roller-blinds'
       path: '/blinds/roller-blinds'
@@ -2653,6 +3576,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/category/residential-projects': {
+      id: '/category/residential-projects'
+      path: '/category/residential-projects'
+      fullPath: '/category/residential-projects'
+      preLoaderRoute: typeof CategoryResidentialProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery/blinds': {
+      id: '/gallery/blinds'
+      path: '/blinds'
+      fullPath: '/gallery/blinds'
+      preLoaderRoute: typeof GalleryBlindsRouteImport
+      parentRoute: typeof GalleryRoute
+    }
+    '/gallery/curtains': {
+      id: '/gallery/curtains'
+      path: '/curtains'
+      fullPath: '/gallery/curtains'
+      preLoaderRoute: typeof GalleryCurtainsRouteImport
+      parentRoute: typeof GalleryRoute
     }
     '/products/': {
       id: '/products/'
@@ -2764,6 +3708,69 @@ declare module '@tanstack/react-router' {
       path: '/service-areas'
       fullPath: '/service-areas/'
       preLoaderRoute: typeof ServiceAreasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/architects-designers': {
+      id: '/services/architects-designers'
+      path: '/services/architects-designers'
+      fullPath: '/services/architects-designers'
+      preLoaderRoute: typeof ServicesArchitectsDesignersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/builders': {
+      id: '/services/builders'
+      path: '/services/builders'
+      fullPath: '/services/builders'
+      preLoaderRoute: typeof ServicesBuildersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/community-housing': {
+      id: '/services/community-housing'
+      path: '/services/community-housing'
+      fullPath: '/services/community-housing'
+      preLoaderRoute: typeof ServicesCommunityHousingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/developers': {
+      id: '/services/developers'
+      path: '/services/developers'
+      fullPath: '/services/developers'
+      preLoaderRoute: typeof ServicesDevelopersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/investors': {
+      id: '/services/investors'
+      path: '/services/investors'
+      fullPath: '/services/investors'
+      preLoaderRoute: typeof ServicesInvestorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/real-estate-property-maintenance': {
+      id: '/services/real-estate-property-maintenance'
+      path: '/services/real-estate-property-maintenance'
+      fullPath: '/services/real-estate-property-maintenance'
+      preLoaderRoute: typeof ServicesRealEstatePropertyMaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tag/contemporary': {
+      id: '/tag/contemporary'
+      path: '/tag/contemporary'
+      fullPath: '/tag/contemporary'
+      preLoaderRoute: typeof TagContemporaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tag/window-furnishings': {
+      id: '/tag/window-furnishings'
+      path: '/tag/window-furnishings'
+      fullPath: '/tag/window-furnishings'
+      preLoaderRoute: typeof TagWindowFurnishingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thank-you/brochure': {
@@ -3056,6 +4063,19 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface GalleryRouteChildren {
+  GalleryBlindsRoute: typeof GalleryBlindsRoute
+  GalleryCurtainsRoute: typeof GalleryCurtainsRoute
+}
+
+const GalleryRouteChildren: GalleryRouteChildren = {
+  GalleryBlindsRoute: GalleryBlindsRoute,
+  GalleryCurtainsRoute: GalleryCurtainsRoute,
+}
+
+const GalleryRouteWithChildren =
+  GalleryRoute._addFileChildren(GalleryRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R13aTelfordHighettRoute: R13aTelfordHighettRoute,
@@ -3066,17 +4086,22 @@ const rootRouteChildren: RootRouteChildren = {
   AlfrescoBlindsMelbourneRoute: AlfrescoBlindsMelbourneRoute,
   AlfrescoZipScreensRoute: AlfrescoZipScreensRoute,
   AuthRoute: AuthRoute,
+  AwningsRoute: AwningsRoute,
   AwningsMelbourneRoute: AwningsMelbourneRoute,
+  BerwickBeautySheerCurtainsRoute: BerwickBeautySheerCurtainsRoute,
   BeyondTheShadeAwningsThatRedefineOutdoorLivingRoute:
     BeyondTheShadeAwningsThatRedefineOutdoorLivingRoute,
   BlindsMelbourneRoute: BlindsMelbourneRoute,
+  BlockoutBlindsRoute: BlockoutBlindsRoute,
   BlockoutRollerBlindsRoute: BlockoutRollerBlindsRoute,
   BlockoutRollerBlindsMelbourneRoute: BlockoutRollerBlindsMelbourneRoute,
   BlockoutSkylightBlindsRoute: BlockoutSkylightBlindsRoute,
   ChoosingTheRightBlindsRoute: ChoosingTheRightBlindsRoute,
   CombiningRollerBlindsWithSheerCurtainsForAStylishHomeRoute:
     CombiningRollerBlindsWithSheerCurtainsForAStylishHomeRoute,
+  CommercialProjectsRoute: CommercialProjectsRoute,
   ContactRoute: ContactRoute,
+  CurtainsRoute: CurtainsRoute,
   CustomBlindsRoute: CustomBlindsRoute,
   CustomBlindsMelbourneRoute: CustomBlindsMelbourneRoute,
   CustomMadeBlindsRoute: CustomMadeBlindsRoute,
@@ -3085,42 +4110,70 @@ const rootRouteChildren: RootRouteChildren = {
     DiscoverTheBenefitsOfBlockoutRollerBlindsMelbourneRoute,
   DiscoverTheInnovativeFeaturesOfMotorisedRollerBlindsRoute:
     DiscoverTheInnovativeFeaturesOfMotorisedRollerBlindsRoute,
+  DoubleCurtainsRoute: DoubleCurtainsRoute,
+  DoubleRollerBlindsRoute: DoubleRollerBlindsRoute,
   EnergySavingWindowTreatmentsForMaximumHeatRetentionRoute:
     EnergySavingWindowTreatmentsForMaximumHeatRetentionRoute,
   EstimateRoute: EstimateRoute,
+  ExternalRoute: ExternalRoute,
   ExternalRoofSystemsRoute: ExternalRoofSystemsRoute,
   ExternalVenetiansRoute: ExternalVenetiansRoute,
+  EynesburyPrimarySchoolRoute: EynesburyPrimarySchoolRoute,
+  FerrisStreetMontagueSquareRoute: FerrisStreetMontagueSquareRoute,
   FoldingArmAwningsRoute: FoldingArmAwningsRoute,
   FoldingArmAwningsMelbourneRoute: FoldingArmAwningsMelbourneRoute,
-  GalleryRoute: GalleryRoute,
+  GalleryRoute: GalleryRouteWithChildren,
+  GoogleReviewsRoute: GoogleReviewsRoute,
   HollandBlindsRoute: HollandBlindsRoute,
   HollandBlindsMelbourneRoute: HollandBlindsMelbourneRoute,
   HyattProjectRoute: HyattProjectRoute,
+  LaTrobeUniversityNursingSchoolRoute: LaTrobeUniversityNursingSchoolRoute,
   LightFilteringBlindsRoute: LightFilteringBlindsRoute,
   MadeToMeasureBlindsMelbourneRoute: MadeToMeasureBlindsMelbourneRoute,
   MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute:
     MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute,
+  MolesworthMelbourneProjectRoute: MolesworthMelbourneProjectRoute,
+  MonashMedicalCentreRoute: MonashMedicalCentreRoute,
+  MotorisarionAccessoriesRoute: MotorisarionAccessoriesRoute,
+  MotorisationRoute: MotorisationRoute,
+  MotorisedCurtainsRoute: MotorisedCurtainsRoute,
+  MotorisedRollerBlindsRoute: MotorisedRollerBlindsRoute,
   MotorisedSkylightBlindsRoute: MotorisedSkylightBlindsRoute,
   MotorisedSkylightBlindsMelbourneRoute: MotorisedSkylightBlindsMelbourneRoute,
   MountWaverleySheerCurtainsRoute: MountWaverleySheerCurtainsRoute,
+  NaturalLightHavenRoute: NaturalLightHavenRoute,
   OutdoorAwningsMelbourneRoute: OutdoorAwningsMelbourneRoute,
   OutdoorBlindsRoute: OutdoorBlindsRoute,
   OutdoorBlindsMelbourneRoute: OutdoorBlindsMelbourneRoute,
+  OutdoorMotorisedBlindsRoute: OutdoorMotorisedBlindsRoute,
+  ParkdaleYachtClubRoute: ParkdaleYachtClubRoute,
   PatioAwningsRoute: PatioAwningsRoute,
   PatioAwningsMelbourneRoute: PatioAwningsMelbourneRoute,
   PatioAwningsVsPergolaBlindsRoute: PatioAwningsVsPergolaBlindsRoute,
+  PeriodCharmRoute: PeriodCharmRoute,
   PrivacyRoute: PrivacyRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  Refund_returnsRoute: Refund_returnsRoute,
+  ResidentialProjectsRoute: ResidentialProjectsRoute,
   RetractableAwningsRoute: RetractableAwningsRoute,
   RetractableAwningsMelbourneRoute: RetractableAwningsMelbourneRoute,
+  RipponleaApartmentElementFiveRoute: RipponleaApartmentElementFiveRoute,
+  RiverViewLuxuryRoute: RiverViewLuxuryRoute,
+  RollerBlindGuideRoute: RollerBlindGuideRoute,
   RollerBlindsRoute: RollerBlindsRoute,
   RollerBlindsMelbourneRoute: RollerBlindsMelbourneRoute,
+  RomanBlindsRoute: RomanBlindsRoute,
   RoofWindowBlindsRoute: RoofWindowBlindsRoute,
   RoofWindowBlindsMelbourneRoute: RoofWindowBlindsMelbourneRoute,
+  SheerBlindsRoute: SheerBlindsRoute,
   SheerBlindsForEnhancingNaturalLightRoute:
     SheerBlindsForEnhancingNaturalLightRoute,
+  SheerCurtainsRoute: SheerCurtainsRoute,
   SheerCurtainsMountWaverleyRoute: SheerCurtainsMountWaverleyRoute,
   SheerCurtainsMtWaverleyRoute: SheerCurtainsMtWaverleyRoute,
+  ShopRangeTestRoute: ShopRangeTestRoute,
   ShowroomRoute: ShowroomRoute,
+  ShuttersRoute: ShuttersRoute,
   SkylightBlindRoute: SkylightBlindRoute,
   SkylightBlindsRoute: SkylightBlindsRoute,
   SkylightBlindsMelbourneRoute: SkylightBlindsMelbourneRoute,
@@ -3128,8 +4181,10 @@ const rootRouteChildren: RootRouteChildren = {
   SkylightRollerBlindsMelbourneRoute: SkylightRollerBlindsMelbourneRoute,
   SmartLivingTransformYourHomeWithMotorisedWindowTreatmentsRoute:
     SmartLivingTransformYourHomeWithMotorisedWindowTreatmentsRoute,
+  SpotOnCafeRoute: SpotOnCafeRoute,
   SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRoute:
     SpringIntoAlfrescoLivingWithOutdoorAwningsMoreRoute,
+  StJohnsRegionalCollegeRoute: StJohnsRegionalCollegeRoute,
   SunscreenRollerBlindsRoute: SunscreenRollerBlindsRoute,
   SunscreenRollerBlindsMelbourneRoute: SunscreenRollerBlindsMelbourneRoute,
   TermsRoute: TermsRoute,
@@ -3149,6 +4204,8 @@ const rootRouteChildren: RootRouteChildren = {
     UltimateLightControlTopSheerRollerBlindsOptionsRoute,
   VeluxBlindsRoute: VeluxBlindsRoute,
   VeluxBlindsMelbourneRoute: VeluxBlindsMelbourneRoute,
+  VenetianBlindsRoute: VenetianBlindsRoute,
+  VideoReviewsRoute: VideoReviewsRoute,
   WhatAreThePopularOptionsForBlindsRoute:
     WhatAreThePopularOptionsForBlindsRoute,
   WhyBlackoutBlindsAreYourBestBetForRestRoute:
@@ -3165,6 +4222,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlindsRollerBlindsRoute: BlindsRollerBlindsRoute,
   BlindsSkylightBlindsRoute: BlindsSkylightBlindsRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CategoryResidentialProjectsRoute: CategoryResidentialProjectsRoute,
   ProductsFoldingArmAwningsRoute: ProductsFoldingArmAwningsRoute,
   ProductsRollerBlindsRoute: ProductsRollerBlindsRoute,
   ProductsShuttersRoute: ProductsShuttersRoute,
@@ -3178,15 +4236,26 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsKewRoute: ProjectsKewRoute,
   ProjectsMalvernRoute: ProjectsMalvernRoute,
   ProjectsMountElizaRoute: ProjectsMountElizaRoute,
+  ServicesArchitectsDesignersRoute: ServicesArchitectsDesignersRoute,
+  ServicesBuildersRoute: ServicesBuildersRoute,
+  ServicesCommunityHousingRoute: ServicesCommunityHousingRoute,
+  ServicesDevelopersRoute: ServicesDevelopersRoute,
+  ServicesInvestorsRoute: ServicesInvestorsRoute,
+  ServicesRealEstatePropertyMaintenanceRoute:
+    ServicesRealEstatePropertyMaintenanceRoute,
+  TagContemporaryRoute: TagContemporaryRoute,
+  TagWindowFurnishingsRoute: TagWindowFurnishingsRoute,
   ThankYouBrochureRoute: ThankYouBrochureRoute,
   ThankYouCallbackRoute: ThankYouCallbackRoute,
   ThankYouConsultationRoute: ThankYouConsultationRoute,
   ThankYouMotorisedBlindsOfferRoute: ThankYouMotorisedBlindsOfferRoute,
   ThankYouZipscreenOfferRoute: ThankYouZipscreenOfferRoute,
+  BlindsIndexRoute: BlindsIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
   ServiceAreasIndexRoute: ServiceAreasIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   AdminBlogIdRoute: AdminBlogIdRoute,
   AdminBlogBulkRoute: AdminBlogBulkRoute,
   AdminBlogNewRoute: AdminBlogNewRoute,
