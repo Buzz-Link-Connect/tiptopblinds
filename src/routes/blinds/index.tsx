@@ -3,6 +3,6 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 // Legacy URL from the previous website — permanent 301 redirect to the current page.
 export const Route = createFileRoute("/blinds/")({
   beforeLoad: () => {
-    throw redirect({ to: "/products/blinds", statusCode: 301 });
+    throw redirect({ to: "/products/$category", params: { category: "blinds" }, statusCode: 301 });
   },
 });
