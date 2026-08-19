@@ -139,8 +139,8 @@ import { Route as BlindsSkylightBlindsRouteImport } from './routes/blinds/skylig
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CategoryResidentialProjectsRouteImport } from './routes/category/residential-projects'
-import { Route as GalleryBlindsRouteImport } from './routes/gallery/blinds'
-import { Route as GalleryCurtainsRouteImport } from './routes/gallery/curtains'
+import { Route as GalleryBlindsRouteImport } from './routes/gallery_.blinds'
+import { Route as GalleryCurtainsRouteImport } from './routes/gallery_.curtains'
 import { Route as ProductsIndexRouteImport } from './routes/products/index'
 import { Route as ProductsFoldingArmAwningsRouteImport } from './routes/products/folding-arm-awnings'
 import { Route as ProductsRollerBlindsRouteImport } from './routes/products/roller-blinds'
@@ -898,14 +898,14 @@ const CategoryResidentialProjectsRoute =
     getParentRoute: () => rootRouteImport,
   } as any)
 const GalleryBlindsRoute = GalleryBlindsRouteImport.update({
-  id: '/blinds',
-  path: '/blinds',
-  getParentRoute: () => GalleryRoute,
+  id: '/gallery_/blinds',
+  path: '/gallery/blinds',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryCurtainsRoute = GalleryCurtainsRouteImport.update({
-  id: '/curtains',
-  path: '/curtains',
-  getParentRoute: () => GalleryRoute,
+  id: '/gallery_/curtains',
+  path: '/gallery/curtains',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
   id: '/products/',
@@ -1310,7 +1310,7 @@ export interface FileRoutesByFullPath {
   '/ferris-street-montague-square': typeof FerrisStreetMontagueSquareRoute
   '/folding-arm-awnings': typeof FoldingArmAwningsRoute
   '/folding-arm-awnings-melbourne': typeof FoldingArmAwningsMelbourneRoute
-  '/gallery': typeof GalleryRouteWithChildren
+  '/gallery': typeof GalleryRoute
   '/google-reviews': typeof GoogleReviewsRoute
   '/holland-blinds': typeof HollandBlindsRoute
   '/holland-blinds-melbourne': typeof HollandBlindsMelbourneRoute
@@ -1510,7 +1510,7 @@ export interface FileRoutesByTo {
   '/ferris-street-montague-square': typeof FerrisStreetMontagueSquareRoute
   '/folding-arm-awnings': typeof FoldingArmAwningsRoute
   '/folding-arm-awnings-melbourne': typeof FoldingArmAwningsMelbourneRoute
-  '/gallery': typeof GalleryRouteWithChildren
+  '/gallery': typeof GalleryRoute
   '/google-reviews': typeof GoogleReviewsRoute
   '/holland-blinds': typeof HollandBlindsRoute
   '/holland-blinds-melbourne': typeof HollandBlindsMelbourneRoute
@@ -1711,7 +1711,7 @@ export interface FileRoutesById {
   '/ferris-street-montague-square': typeof FerrisStreetMontagueSquareRoute
   '/folding-arm-awnings': typeof FoldingArmAwningsRoute
   '/folding-arm-awnings-melbourne': typeof FoldingArmAwningsMelbourneRoute
-  '/gallery': typeof GalleryRouteWithChildren
+  '/gallery': typeof GalleryRoute
   '/google-reviews': typeof GoogleReviewsRoute
   '/holland-blinds': typeof HollandBlindsRoute
   '/holland-blinds-melbourne': typeof HollandBlindsMelbourneRoute
@@ -1799,8 +1799,8 @@ export interface FileRoutesById {
   '/blinds/skylight-blinds': typeof BlindsSkylightBlindsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/residential-projects': typeof CategoryResidentialProjectsRoute
-  '/gallery/blinds': typeof GalleryBlindsRoute
-  '/gallery/curtains': typeof GalleryCurtainsRoute
+  '/gallery_/blinds': typeof GalleryBlindsRoute
+  '/gallery_/curtains': typeof GalleryCurtainsRoute
   '/products/folding-arm-awnings': typeof ProductsFoldingArmAwningsRoute
   '/products/roller-blinds': typeof ProductsRollerBlindsRoute
   '/products/shutters': typeof ProductsShuttersRoute
@@ -2401,8 +2401,8 @@ export interface FileRouteTypes {
     | '/blinds/skylight-blinds'
     | '/blog/$slug'
     | '/category/residential-projects'
-    | '/gallery/blinds'
-    | '/gallery/curtains'
+    | '/gallery_/blinds'
+    | '/gallery_/curtains'
     | '/products/folding-arm-awnings'
     | '/products/roller-blinds'
     | '/products/shutters'
@@ -2514,7 +2514,7 @@ export interface RootRouteChildren {
   FerrisStreetMontagueSquareRoute: typeof FerrisStreetMontagueSquareRoute
   FoldingArmAwningsRoute: typeof FoldingArmAwningsRoute
   FoldingArmAwningsMelbourneRoute: typeof FoldingArmAwningsMelbourneRoute
-  GalleryRoute: typeof GalleryRouteWithChildren
+  GalleryRoute: typeof GalleryRoute
   GoogleReviewsRoute: typeof GoogleReviewsRoute
   HollandBlindsRoute: typeof HollandBlindsRoute
   HollandBlindsMelbourneRoute: typeof HollandBlindsMelbourneRoute
@@ -2602,6 +2602,8 @@ export interface RootRouteChildren {
   BlindsSkylightBlindsRoute: typeof BlindsSkylightBlindsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CategoryResidentialProjectsRoute: typeof CategoryResidentialProjectsRoute
+  GalleryBlindsRoute: typeof GalleryBlindsRoute
+  GalleryCurtainsRoute: typeof GalleryCurtainsRoute
   ProductsFoldingArmAwningsRoute: typeof ProductsFoldingArmAwningsRoute
   ProductsRollerBlindsRoute: typeof ProductsRollerBlindsRoute
   ProductsShuttersRoute: typeof ProductsShuttersRoute
@@ -3584,19 +3586,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategoryResidentialProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/gallery/blinds': {
-      id: '/gallery/blinds'
-      path: '/blinds'
+    '/gallery_/blinds': {
+      id: '/gallery_/blinds'
+      path: '/gallery/blinds'
       fullPath: '/gallery/blinds'
       preLoaderRoute: typeof GalleryBlindsRouteImport
-      parentRoute: typeof GalleryRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/gallery/curtains': {
-      id: '/gallery/curtains'
-      path: '/curtains'
+    '/gallery_/curtains': {
+      id: '/gallery_/curtains'
+      path: '/gallery/curtains'
       fullPath: '/gallery/curtains'
       preLoaderRoute: typeof GalleryCurtainsRouteImport
-      parentRoute: typeof GalleryRoute
+      parentRoute: typeof rootRouteImport
     }
     '/products/': {
       id: '/products/'
@@ -4063,19 +4065,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface GalleryRouteChildren {
-  GalleryBlindsRoute: typeof GalleryBlindsRoute
-  GalleryCurtainsRoute: typeof GalleryCurtainsRoute
-}
-
-const GalleryRouteChildren: GalleryRouteChildren = {
-  GalleryBlindsRoute: GalleryBlindsRoute,
-  GalleryCurtainsRoute: GalleryCurtainsRoute,
-}
-
-const GalleryRouteWithChildren =
-  GalleryRoute._addFileChildren(GalleryRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R13aTelfordHighettRoute: R13aTelfordHighettRoute,
@@ -4122,7 +4111,7 @@ const rootRouteChildren: RootRouteChildren = {
   FerrisStreetMontagueSquareRoute: FerrisStreetMontagueSquareRoute,
   FoldingArmAwningsRoute: FoldingArmAwningsRoute,
   FoldingArmAwningsMelbourneRoute: FoldingArmAwningsMelbourneRoute,
-  GalleryRoute: GalleryRouteWithChildren,
+  GalleryRoute: GalleryRoute,
   GoogleReviewsRoute: GoogleReviewsRoute,
   HollandBlindsRoute: HollandBlindsRoute,
   HollandBlindsMelbourneRoute: HollandBlindsMelbourneRoute,
@@ -4223,6 +4212,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlindsSkylightBlindsRoute: BlindsSkylightBlindsRoute,
   BlogSlugRoute: BlogSlugRoute,
   CategoryResidentialProjectsRoute: CategoryResidentialProjectsRoute,
+  GalleryBlindsRoute: GalleryBlindsRoute,
+  GalleryCurtainsRoute: GalleryCurtainsRoute,
   ProductsFoldingArmAwningsRoute: ProductsFoldingArmAwningsRoute,
   ProductsRollerBlindsRoute: ProductsRollerBlindsRoute,
   ProductsShuttersRoute: ProductsShuttersRoute,

@@ -4,10 +4,10 @@ import AwningsPage from "@/pages/AwningsPage";
 export const Route = createFileRoute("/products/awnings/")({
   head: () => ({
     meta: [
-      { title: "Tip Top Blinds | Premium Window Furnishings Melbourne" },
-      { name: "description", content: "Premium folding arm awnings, window awnings and outdoor blinds. UV protection and weather resistance, custom made and professionally installed across Melbourne." },
-      { property: "og:title", content: "Tip Top Blinds | Premium Window Furnishings Melbourne" },
-      { property: "og:description", content: "Premium folding arm awnings, window awnings and outdoor blinds. UV protection and weather resistance, custom made and professionally installed across Melbourne." },
+      { title: "Folding Arm & Outdoor Awnings Melbourne | Tip Top Blinds" },
+      { name: "description", content: "Custom folding arm, straight drop and outdoor awnings in Melbourne. Australian-made, professionally measured and installed. Free measure and quote." },
+      { property: "og:title", content: "Folding Arm & Outdoor Awnings Melbourne | Tip Top Blinds" },
+      { property: "og:description", content: "Custom folding arm, straight drop and outdoor awnings in Melbourne. Australian-made, professionally measured and installed. Free measure and quote." },
     ],
   }),
   component: AwningsPage,
