@@ -1,5 +1,7 @@
 import "./lib/error-capture";
 
+import { LEGACY_REDIRECTS } from "./lib/legacyRedirects";
+
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -64,9 +66,11 @@ function canonicalRedirect(request: Request): Response | undefined {
     return Response.redirect(`https://tiptopblinds.com.au${pathname}${url.search}`, 301);
   }
   if (pathname !== url.pathname) {
+    // Collapse "legacy path with trailing slash" into ONE 301 to the final target.
+    const target = LEGACY_REDIRECTS[pathname] ?? pathname;
     return new Response(null, {
       status: 301,
-      headers: { location: `${pathname}${url.search}` },
+      headers: { location: `${target}${url.search}` },
     });
   }
   return undefined;
