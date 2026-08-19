@@ -1,5 +1,7 @@
 import "./lib/error-capture";
 
+import { LEGACY_REDIRECTS } from "./lib/legacyRedirects";
+
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -44,9 +46,42 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Single-hop canonicalisation for SEO:
+//  - http:// and www. requests on the production domain go straight to
+//    https://tiptopblinds.com.au in ONE 301 (no chained redirects)
+//  - trailing-slash URLs (legacy WordPress style) 301 to the slash-less path
+//    instead of the router's default 307, so ranking signal is preserved.
+function canonicalRedirect(request: Request): Response | undefined {
+  const url = new URL(request.url);
+  const host = (request.headers.get("host") ?? url.host).toLowerCase();
+  const proto = (request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "")).toLowerCase();
+  const isProdDomain = host === "tiptopblinds.com.au" || host === "www.tiptopblinds.com.au";
+
+  let pathname = url.pathname;
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    pathname = pathname.replace(/\/+$/, "") || "/";
+  }
+
+  if (isProdDomain && (proto !== "https" || host.startsWith("www."))) {
+    return Response.redirect(`https://tiptopblinds.com.au${pathname}${url.search}`, 301);
+  }
+  if (pathname !== url.pathname) {
+    // Collapse "legacy path with trailing slash" into ONE 301 to the final target.
+    const target = LEGACY_REDIRECTS[pathname] ?? pathname;
+    return new Response(null, {
+      status: 301,
+      headers: { location: `${target}${url.search}` },
+    });
+  }
+  return undefined;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const canonical = canonicalRedirect(request);
+      if (canonical) return canonical;
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
