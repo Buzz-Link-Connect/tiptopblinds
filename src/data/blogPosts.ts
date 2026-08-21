@@ -122,6 +122,10 @@ For most Melbourne homes the practical win is not the app itself but the automat
 
 Modern tubular motors are quiet enough that conversation carries on over them, and a typical blind or awning takes well under a minute to travel its full length. There's no crank handle to store, no reaching over furniture, and no difference in effort between the smallest blind and the widest one. For anyone with limited mobility, or for any opening that sits above head height, that alone can be the deciding factor.
 
+## What happens in a power cut
+
+A common question is what a motorised blind or awning does when the power drops out. In practice they simply stay where they are — nothing falls or unwinds. Battery and solar motors keep working normally, and hardwired motors resume as soon as power returns. If the awning happens to be out when a storm knocks out the power, that's the one scenario worth planning for, and it's another reason wide or exposed awnings are usually fitted with a wind sensor.
+
 ## Frequently asked questions
 
 ### Are motorised outdoor blinds worth it?
@@ -302,6 +306,10 @@ If the blinds are motorised with a wind sensor fitted, this happens by itself. T
 ## Rain, pooling and drainage
 
 Water running off a blind or awning has to go somewhere. On a fully enclosed alfresco, that's usually straight down the outside face of the fabric to the ground, which is fine on paving but worth thinking about if the runoff lands on a garden bed or a walkway. On awnings, a slight pitch is set during installation so water sheds forward rather than pooling in the middle of the fabric — pooling is the single most common cause of awning damage in heavy rain, and correct pitch is what prevents it.
+
+## Signs a blind isn't coping with the weather
+
+An outdoor blind that's struggling usually tells you before anything breaks. Fabric that flaps or bellies out in moderate wind, a blind that won't sit square in its track, water sitting in a fold rather than running off, or a motor straining on the way up are all worth acting on early. Most of these come down to a track needing cleaning or a tension adjustment rather than a replacement, and catching them early is far cheaper than dealing with torn fabric after a storm.
 
 ## Frequently asked questions
 
@@ -605,6 +613,12 @@ Running costs are minimal for both. Motorised units draw very little power, and 
 
 Both products are built for outdoor use, but they age differently. A zip-track blind spends most of its life in a protected channel and is rolled up into a headbox when not in use. A folding arm awning has moving arms and a larger span of exposed fabric, so it benefits from being retracted whenever the weather turns. A full cassette awning closes the fabric away completely and holds up especially well for that reason. In both cases, the biggest factor is not the product — it's whether it gets retracted when the wind picks up.
 
+## Matching the product to the structure you already have
+
+The structure over your outdoor area often narrows the choice on its own. A solid roofed verandah or a built pergola gives you posts and beams on either side, which is exactly what Zipscreen tracks need to fix to. An open deck or a bare wall with nothing above it gives an awning something to mount to and a blind almost nothing.
+
+If you're still at the planning stage of a build or renovation, this is worth raising early. Adding a beam or a post in the right place while the structure is going up costs very little, and it keeps both options open when the time comes to fit the shade.
+
 ## Frequently asked questions
 
 ### What is the difference between an awning and outdoor blind?
@@ -736,7 +750,7 @@ Every home is different, and the right awning depends on your wall structure, su
     category: "Buying Guides",
     tags: ["folding arm awnings", "awning prices", "melbourne", "motorised awnings", "outdoor shade"],
     image: "/images/folding-arm-awnings/hero-banner.jpg",
-    readTime: 6,
+    readTime: 5,
     faqs: [
       {
         question: "How much do folding arm awnings cost in Melbourne?",
@@ -1222,7 +1236,7 @@ The best way to decide is to see and feel the fabrics for your own rooms. Tiptop
     category: "Buying Guides",
     tags: ["blinds vs curtains", "curtains vs blinds", "thermal insulation", "window furnishings", "melbourne"],
     image: imgBlindsVsCurtains,
-    readTime: 6,
+    readTime: 5,
     faqs: [
       {
         question: "Are blinds or curtains better for Melbourne winters?",
@@ -1329,7 +1343,7 @@ Want help choosing the right double roller blinds for your home? [Book a Free Me
     category: "Buying Guides",
     tags: ["double roller blinds", "dual roller blinds", "day and night blinds", "roller blinds", "melbourne"],
     image: imgDoubleRollerHero,
-    readTime: 6,
+    readTime: 5,
     faqs: [
       {
         question: "What are double roller blinds?",
@@ -2136,7 +2150,7 @@ Come check out our range at the Tiptop Blinds Clayton showroom or call us to boo
     category: "Outdoor Living",
     tags: ["awnings", "pergola blinds", "outdoor living", "melbourne"],
     image: imgFoldingArmAwning,
-    readTime: 6,
+    readTime: 5,
     faqs: [
       {
         question: "What is the difference between patio awnings and pergola blinds?",
@@ -2242,7 +2256,7 @@ Explore our collection at Tiptop Blinds to find the perfect match for your space
     category: "Product Insights",
     tags: ["translucent blinds", "light filtering", "privacy", "energy efficiency"],
     image: imgBlockoutRollerBerwick,
-    readTime: 6,
+    readTime: 5,
   },
   {
     slug: "combining-roller-blinds-with-sheer-curtains-for-a-stylish-home",
@@ -2494,7 +2508,7 @@ Visit our state-of-the-art showroom to explore our full range of external blinds
     category: "Outdoor Living",
     tags: ["outdoor awnings", "alfresco", "zip screens", "folding arm awnings", "external venetians"],
     image: imgAwningsHero,
-    readTime: 6,
+    readTime: 5,
   },
   {
     slug: "beyond-the-shade-awnings-that-redefine-outdoor-living",
@@ -2529,7 +2543,7 @@ Visit our Clayton showroom to find the perfect solution for your outdoor space.
     category: "Outdoor Living",
     tags: ["awnings", "folding arm awnings", "zip screens", "retractable roof", "outdoor living"],
     image: imgZipscreenAwning,
-    readTime: 6,
+    readTime: 5,
   },
   {
     slug: "sheer-blinds-for-enhancing-natural-light",
@@ -2613,7 +2627,7 @@ Visit our state-of-the-art showroom in Clayton to explore our blackout solutions
     category: "Buying Guides",
     tags: ["blackout blinds", "sleep", "privacy", "energy efficiency", "UV protection"],
     image: imgBlockoutRoller,
-    readTime: 6,
+    readTime: 5,
     faqs: [
       {
         question: "Do blackout blinds help you sleep better?",
@@ -2666,7 +2680,7 @@ Visit Tiptop Blinds for the ultimate window furnishing solutions and transform y
     category: "Energy Efficiency",
     tags: ["energy saving", "insulation", "thermal curtains", "heat retention", "window treatments"],
     image: imgDoubleCurtains,
-    readTime: 6,
+    readTime: 5,
     faqs: [
       {
         question: "How much energy can window treatments save?",
@@ -2732,7 +2746,7 @@ Book a free measure and quote today to explore our wide range of thermal insulat
     category: "Energy Efficiency",
     tags: ["thermal insulation", "energy efficiency", "blinds", "curtains", "motorisation"],
     image: imgBlockoutCurtains,
-    readTime: 6,
+    readTime: 5,
   },
   {
     slug: "window-treatment-trends-elevate-your-home-decor",
@@ -2847,7 +2861,7 @@ Book a consultation or visit our showroom to explore the range of motorised solu
     category: "Technology",
     tags: ["motorised blinds", "smart home", "automation", "Alexa", "Google Home"],
     image: imgMotorisedAutomated,
-    readTime: 6,
+    readTime: 5,
     faqs: [
       {
         question: "Can motorised blinds be controlled by voice?",
@@ -2903,7 +2917,7 @@ Contact us to explore how we can bring the Alfresco zip screen revolution to you
     category: "Outdoor Living",
     tags: ["zip screens", "alfresco", "outdoor living", "winter dining", "melbourne"],
     image: imgZipscreenHero,
-    readTime: 6,
+    readTime: 5,
     faqs: [
       {
         question: "What are alfresco zip screens?",
@@ -2956,7 +2970,7 @@ Our design experts provide personalised consultations to guide you towards the p
     category: "Design Inspiration",
     tags: ["light control", "interior design", "window treatments", "melbourne"],
     image: imgSheerErcildoune,
-    readTime: 6,
+    readTime: 5,
   },
   {
     slug: "what-are-the-popular-options-for-blinds",
