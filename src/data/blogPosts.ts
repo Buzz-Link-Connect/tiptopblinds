@@ -110,6 +110,12 @@ Rooms or decks that stay noticeably warmer into the evening, furniture or timber
 
 On a particularly exposed west-facing deck or entertaining area, some Melbourne homes get the best result by layering two forms of shade rather than relying on one — a sunscreen mesh Zipscreen for everyday glare and heat reduction, paired with a folding arm awning or shade sail over a specific hot spot like an outdoor kitchen or dining table. It's a bigger investment than a single system, but for a space that's genuinely unusable in summer without it, it's often worth the difference it makes to how much the area actually gets used.
 
+## Manual or motorised on a west-facing opening
+
+West-facing blinds tend to get used more than any others on a home, because they're dropped almost every warm afternoon and lifted again once the sun's off the space. That daily rhythm is exactly where motorisation earns its keep — a blind you can lower with a remote or a phone gets used, while a wide or high blind on a hand crank often doesn't. Motorised systems can also run on a schedule, dropping automatically in the late afternoon when the western sun hits, so the space stays comfortable whether or not anyone remembers to do it.
+
+For smaller, easily reached openings, manual operation remains the more cost-effective choice. It's common for a single job to mix the two — motorising the wide or hard-to-reach blinds and leaving the rest manual.
+
 ## Frequently asked questions
 
 ### Do outdoor blinds reduce heat?
@@ -199,6 +205,10 @@ Commercial jobs are measured and quoted the same way as residential ones — in 
 
 Commercial and hospitality spaces generally put more daily wear on an awning or outdoor blind than a residential job — more operating cycles, more foot traffic nearby, and less tolerance for downtime if something needs adjusting. That makes durable fabric and, on larger spans, motorisation worth prioritising even where a residential job might get by without them. It's also worth flagging any existing signage, lighting or heating that needs to work alongside a new awning, so it's accounted for at the quote stage rather than after installation.
 
+## Keeping a commercial awning looking its best
+
+Because a shopfront awning is part of how a business presents itself, upkeep matters more than it does on a backyard deck. The basics are simple: retract the awning in strong wind (or let a wind sensor do it automatically on a motorised unit), give the fabric an occasional wash with mild soap and water, and keep tracks and moving parts clear of debris. Fabric that's faded, stained or sagging reads badly from the street long before it stops working, so it's worth acting on early — in many cases an existing frame can be recovered with new fabric rather than replaced outright.
+
 ## Frequently asked questions
 
 ### Does Tiptop do commercial and shopfront awnings, or only residential?
@@ -279,6 +289,12 @@ Recovering is also a chance to update the look of an awning, not just restore it
 ## Extending the life of a new awning
 
 For anyone installing a new awning now, a bit of routine care goes a long way toward delaying the day it needs recovering: retracting it in strong wind, giving the fabric an occasional wash, and not leaving it extended and unused for long stretches where dirt and moisture can sit on the fabric. None of this is complicated, but it's the difference between an awning that needs attention after several years versus one that needs it much sooner.
+
+## What to check before you book an assessment
+
+A quick look before you call helps set expectations. Extend the awning fully and watch how it moves: arms that judder, a motor that strains, or fabric that no longer sits flat and square are all worth noting. Then check the fabric itself for fading, stiffness, small tears, or mould that cleaning hasn't shifted, and the frame for rust, bending or loose wall fixings.
+
+None of this replaces an on-site assessment, but it's a useful indicator. Fabric problems on a frame that still runs smoothly usually point toward recovering. Problems with the frame, arms or motor usually point toward replacement — and either way, knowing what you're seeing makes the conversation on the day a lot quicker.
 
 ## Frequently asked questions
 
