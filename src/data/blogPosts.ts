@@ -951,7 +951,7 @@ A folding arm awning is generally the best choice for shading a patio you use at
     metaTitle: "Folding Arm Awning Prices Melbourne: What Affects the Cost? | Tiptop Blinds",
     metaDescription: "What drives folding arm awning prices in Melbourne — size, fabric, motorisation, add-ons and installation. Factory-direct pricing guidance from Tiptop Blinds.",
     content: `
-![Folding arm awning extended over a Melbourne outdoor entertaining area](/images/folding-arm-awnings/hero-banner.jpg)
+
 
 For *What Factors Affect the Pricing of Folding Arm Awnings in Melbourne?*, folding arm awning prices in Melbourne shift based on several key factors: overall size, fabric grade, frame material, and whether the unit is manual or motorised. Larger spans demand more material and sturdier hardware. Installation complexity adds further cost. Motorised models carry a premium over manual alternatives, reflecting added mechanical components and wiring requirements.
 
@@ -1075,7 +1075,7 @@ Every home is different, and the right awning depends on your wall structure, su
     metaTitle: "Folding Arm Awnings vs Patio Awnings | Tiptop Blinds Melbourne",
     metaDescription: "Compare folding arm awnings and patio awnings for Melbourne homes — projection, wind ratings (EN 13561), motorisation and post-free coverage explained.",
     content: `
-![Folding arm awnings mount to a wall or soffit and use motorised or crank-driven arms](/images/folding-arm-awnings/hero-banner.jpg)
+
 
 Folding arm awnings, also known as retractable awnings, extend outward without vertical supports using articulated arms. Patio awnings are fixed structures requiring posts or wall attachment. Somfy motorisation systems power many folding arm models, offering automated sun tracking. Folding arm designs provide the most flexible coverage, retracting fully to protect the fabric during harsh weather.
 
@@ -1210,7 +1210,7 @@ At Tiptop Blinds, we specialise in designing window treatments that align with t
 
 For traditional homes, this often means pinch pleat curtains, pencil pleat curtains and decorative curtain rods with finials, rather than purely minimalist systems. The result is a layered, considered interior where window furnishings feel like part of the architecture, not an afterthought.
 
-![Traditional sheer curtains in a classic Melbourne period home](/blog/curtain-images/traditional-hero.jpg)
+
 
 ## A Traditional Malvern Home by Liberty Interiors
 
@@ -3424,7 +3424,7 @@ There isn't a single right answer — the best window furnishings depend on the 
 
 [Curtains](/products/curtains/sheer-curtains) give the softest, most insulating result, especially when hung ceiling-to-floor and extending past the window frame. They're the strongest option for warmth and for blocking light completely, which is why bedrooms and living rooms with large glazing tend to suit them best.
 
-![Blockout curtains in a Melbourne home](/images/blog/curtains-vs-blinds-vs-shutters-melbourne/blockout-curtains-melbourne.jpg)
+
 
 [Blinds](/products/blinds/roller-blinds) are a tighter, more architectural fit. Roller blinds work well where you want a clean line and flexible light control, from full blockout through to sunscreen fabrics that filter glare while keeping the view.
 
