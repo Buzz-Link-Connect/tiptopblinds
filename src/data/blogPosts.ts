@@ -116,6 +116,10 @@ West-facing blinds tend to get used more than any others on a home, because they
 
 For smaller, easily reached openings, manual operation remains the more cost-effective choice. It's common for a single job to mix the two — motorising the wide or hard-to-reach blinds and leaving the rest manual.
 
+## What a measure and quote covers
+
+A Tiptop measure and quote covers more than a single number. Our team assesses the exact opening — width, drop, any obstructions, slope, or wall and fixing type — recommends fabric based on the space's actual sun and wind exposure, talks through manual versus motorised for that specific opening, and leaves you with a clear, itemised price. There's no pressure to decide on the day, and no obligation to proceed. For a west-facing space in particular, seeing the area in the afternoon light it actually deals with makes the fabric recommendation far more useful than one made over the phone.
+
 ## Frequently asked questions
 
 ### Do outdoor blinds reduce heat?
@@ -209,6 +213,12 @@ Commercial and hospitality spaces generally put more daily wear on an awning or 
 
 Because a shopfront awning is part of how a business presents itself, upkeep matters more than it does on a backyard deck. The basics are simple: retract the awning in strong wind (or let a wind sensor do it automatically on a motorised unit), give the fabric an occasional wash with mild soap and water, and keep tracks and moving parts clear of debris. Fabric that's faded, stained or sagging reads badly from the street long before it stops working, so it's worth acting on early — in many cases an existing frame can be recovered with new fabric rather than replaced outright.
 
+## Staging a commercial fitout
+
+If the budget for a full frontage isn't available all at once, it's completely reasonable to start with the part of the space that loses the most trade to weather — the footpath dining area, or the side that catches the worst of the afternoon sun — and extend the fitout later. Because each awning or zip-track blind is fitted individually to its own opening, adding more units down the track is a straightforward job rather than a full re-fit, and the finish can be matched so the completed frontage still reads as one consistent design.
+
+It's worth flagging that intention at the quote stage, so the first stage is specified in a way that the later stages can match.
+
 ## Frequently asked questions
 
 ### Does Tiptop do commercial and shopfront awnings, or only residential?
@@ -295,6 +305,16 @@ For anyone installing a new awning now, a bit of routine care goes a long way to
 A quick look before you call helps set expectations. Extend the awning fully and watch how it moves: arms that judder, a motor that strains, or fabric that no longer sits flat and square are all worth noting. Then check the fabric itself for fading, stiffness, small tears, or mould that cleaning hasn't shifted, and the frame for rust, bending or loose wall fixings.
 
 None of this replaces an on-site assessment, but it's a useful indicator. Fabric problems on a frame that still runs smoothly usually point toward recovering. Problems with the frame, arms or motor usually point toward replacement — and either way, knowing what you're seeing makes the conversation on the day a lot quicker.
+
+## How long a recovered awning should last
+
+On a well-made awning, the fabric is usually the first part to show its age rather than the hardware — which is precisely why recovering exists as an option. A recovered awning, cared for sensibly, should give years of service in the same way a new one would, because the parts doing the mechanical work are unchanged and the part that was failing has been replaced.
+
+The same logic applies the next time round. Once a frame has been recovered successfully, the tracks, arms and mechanism are still in place, so any future fabric change is a simpler job than a full new installation.
+
+## Getting an awning assessed
+
+Assessments are done the same way as any other Tiptop job: in person, against the actual awning, at the property. That's the only reliable way to judge the condition of a frame, check whether parts are available, and give an honest recommendation on recovering versus replacing rather than a guess based on a photo.
 
 ## Frequently asked questions
 
