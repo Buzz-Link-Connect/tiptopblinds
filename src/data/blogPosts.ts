@@ -64,6 +64,237 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "outdoor-blinds-cost-melbourne",
+    title: "How Much Do Outdoor Blinds Cost in Melbourne? (2026 Price Guide)",
+    excerpt: "A clear price guide to Zipscreen outdoor blinds in Melbourne — what drives the cost, manual vs motorised, and how to get an accurate quote.",
+    metaTitle: "How Much Do Outdoor Blinds Cost in Melbourne? | Tiptop",
+    metaDescription: "A clear price guide to Zipscreen outdoor blinds in Melbourne — what drives the cost, manual vs motorised, and how to get an accurate quote.",
+    content: `
+![Zipscreen outdoor blinds fitted to a Melbourne alfresco area](/images/blog/outdoor-blinds-cost-melbourne/zipscreen-outdoor-blinds-melbourne.jpg)
+
+Outdoor blind pricing is one of the first things homeowners want to know — and one of the hardest to answer with a single number, because every opening is a different size and every job has different requirements.
+
+Rather than quote a figure that won't actually apply to your space, here's what genuinely drives the cost.
+
+## What drives the price
+
+**Width and drop.** A wide alfresco opening or a tall balcony blind uses more fabric and a heavier-duty track than a small window-sized opening, so size is usually the biggest single factor.
+
+**Fabric.** Sunscreen mesh, PVC and blockout fabrics sit at different price points, and within each there are standard and premium ranges.
+
+**Manual or motorised.** Adding a motor, remote and power connection increases the cost per blind. It tends to be worth it on wide or high openings where a hand crank becomes impractical.
+
+**Number of blinds.** Enclosing a full alfresco area with several blinds costs more than fitting a single blind to one opening — but pricing per blind often improves slightly across a multi-blind job.
+
+**Track and finishing.** The side channels, header box and any additional bracing for larger spans all factor into the total.
+
+![Channel-guided Zipscreen outdoor blind enclosing an alfresco space](/images/blog/outdoor-blinds-cost-melbourne/zipscreen-alfresco-melbourne.jpg)
+
+## Manual vs motorised cost difference
+
+Motorisation adds a noticeable amount to the price of each blind, largely due to the motor itself, the control system, and the electrical work involved.
+
+For a single, easily reached blind, manual operation is often the more cost-effective choice. For wide spans, tall balconies, or blinds you'll want to use daily, the convenience of motorisation tends to make the extra cost worthwhile — you're simply far more likely to actually use a blind you can operate with a remote or a phone.
+
+## Why made-to-measure beats an off-the-shelf estimate
+
+Outdoor openings are rarely a standard size, and a blind that doesn't fit the opening properly won't seal against wind the way it's meant to — which defeats a large part of the point of a zip-track system.
+
+A made-to-measure quote accounts for the exact width, drop, and any obstructions or slope in the opening, so the price you're given is the price you'll actually pay.
+
+## Getting an accurate price
+
+The only reliable way to price outdoor blinds is to have the space measured. Tiptop offers a free in-home measure and quote across Melbourne — we measure the opening, talk through fabric and motorisation options, and give you a clear, itemised price with no obligation.
+
+## Frequently asked questions
+
+### How much do outdoor blinds cost?
+
+Outdoor blind pricing depends mainly on the width and drop of the opening, the fabric chosen, and whether the blind is manual or motorised. Because every opening is different, the most accurate way to get a price is a free in-home measure and quote.
+
+### Are outdoor blinds waterproof?
+
+Fabric type makes the biggest difference here — PVC panels are designed to shed light rain and resist wind, while sunscreen mesh is built for shade and airflow rather than a full weather seal. No fabric outdoor blind is designed to withstand a genuine storm, so it's worth discussing what a specific space actually needs during your measure and quote.
+
+## Related reading
+
+- [Folding Arm Awnings Melbourne: How Retractable Awnings Work](/blog/folding-arm-awnings-melbourne)
+- [Outdoor Blind or Awning: Which Is Right for Your Space?](/blog/outdoor-blinds-vs-awnings)
+- [Zipscreen Outdoor Blinds](/products/outdoor/zipscreens)
+
+**Want a clear price for your outdoor space? [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne, with no obligation.**
+    `,
+    author: "Tiptop Blinds",
+    publishedAt: "2026-08-21",
+    updatedAt: "2026-08-21",
+    category: "Buying Guides",
+    tags: ["outdoor blinds", "zipscreen", "pricing", "melbourne", "alfresco"],
+    image: "/images/blog/outdoor-blinds-cost-melbourne/zipscreen-outdoor-blinds-melbourne.jpg",
+    readTime: 5,
+    faqs: [
+      {
+        question: "How much do outdoor blinds cost?",
+        answer: "Outdoor blind pricing depends mainly on the width and drop of the opening, the fabric chosen, and whether the blind is manual or motorised. Because every opening is different, the most accurate way to get a price is a free in-home measure and quote.",
+      },
+      {
+        question: "Are outdoor blinds waterproof?",
+        answer: "Fabric type makes the biggest difference here — PVC panels are designed to shed light rain and resist wind, while sunscreen mesh is built for shade and airflow rather than a full weather seal. No fabric outdoor blind is designed to withstand a genuine storm, so it's worth discussing what a specific space actually needs during your measure and quote.",
+      },
+    ],
+  },
+  {
+    slug: "folding-arm-awnings-melbourne",
+    title: "Folding Arm Awnings Melbourne: How Retractable Awnings Work",
+    excerpt: "Folding arm (retractable) awnings explained — cassette vs semi-cassette, motorised vs manual, and how they shade a Melbourne patio or window on demand.",
+    metaTitle: "Folding Arm Awnings Melbourne: How They Work | Tiptop",
+    metaDescription: "Folding arm (retractable) awnings explained — cassette vs semi-cassette, motorised vs manual, and how they shade a Melbourne patio or window on demand.",
+    content: `
+![Folding arm awning extended over a Melbourne outdoor area](/images/blog/folding-arm-awnings-melbourne/folding-arm-awning-melbourne.jpg)
+
+A [folding arm awning](/products/awnings/folding-arm-awnings) is one of the most flexible outdoor shading options available, precisely because it isn't always out. You extend it when you want shade, and retract it when you don't.
+
+## What is a folding arm awning?
+
+A folding arm awning is a wall-mounted awning with two folding support arms that extend the fabric out and away from the building, then fold back in when the awning is retracted.
+
+Unlike a fixed awning, it's designed to be adjusted throughout the day — extended for afternoon shade, retracted to let winter sun in, or pulled back entirely in strong wind.
+
+## Full cassette, semi-cassette and open arm
+
+**Full cassette** awnings roll the fabric and arms completely inside a protective housing when retracted, which keeps the fabric cleaner and better protected from weather over time.
+
+**Semi-cassette** awnings offer partial protection — a good middle ground between cost and fabric longevity.
+
+**Open arm** awnings have no housing at all, which keeps the cost down but leaves the fabric more exposed when rolled up.
+
+Which one makes sense usually comes down to budget and how much you want to protect the fabric long-term.
+
+![Folding arm awning fully extended over an alfresco entertaining area](/images/blog/folding-arm-awnings-melbourne/folding-arm-awning-extended-alfresco.jpg)
+
+## Motorised (auto) vs manual
+
+A manual folding arm awning is operated with a hand crank. It's a reliable, lower-cost option, particularly for smaller awnings that are easy to reach.
+
+A motorised — or "auto" — awning is operated with a remote, wall switch, or smart-home app. Many motorised systems also support a wind sensor, which retracts the awning automatically if it gets too gusty for the fabric and arms to handle safely — a genuinely useful feature given how quickly Melbourne weather can turn.
+
+## Wall-mounted placement and arm reach
+
+Folding arm awnings are mounted to an external wall and project outward, so they suit spaces where you want adjustable shade over a window, deck, or portion of a patio, rather than a fully enclosed area.
+
+Arm length determines how far the awning projects — longer arms give more shade but need a sturdier mounting point and more careful wind management.
+
+## Fabric and colour options
+
+Awning fabrics are typically acrylic, chosen for UV resistance and colourfastness in Australian sun. Lighter colours reflect more heat; darker colours and patterns tend to hide weathering for longer. The right choice is largely a style decision once the practical shading need is met.
+
+## Frequently asked questions
+
+### What is the best awning for a patio?
+
+A folding arm awning is a strong choice for a patio because it can be extended for shade when needed and retracted when it isn't — useful over a space you use at different times of day. The best specific option depends on the patio's size, sun direction and how much wind exposure it gets.
+
+### What is the difference between an awning and outdoor blind?
+
+An awning is mounted above an opening and projects outward on folding arms to shade the area below, while an [outdoor blind](/products/outdoor/zipscreens) like a Zipscreen drops down vertically to shade or enclose an opening. Awnings suit adjustable overhead shade; outdoor blinds suit enclosing a space against wind, sun or view.
+
+## Related reading
+
+- [Outdoor Blind or Awning: Which Is Right for Your Space?](/blog/outdoor-blinds-vs-awnings)
+- [How Much Do Outdoor Blinds Cost in Melbourne? (2026 Price Guide)](/blog/outdoor-blinds-cost-melbourne)
+
+**Thinking about a folding arm awning for your home? [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.**
+    `,
+    author: "Tiptop Blinds",
+    publishedAt: "2026-08-22",
+    updatedAt: "2026-08-22",
+    category: "Buying Guides",
+    tags: ["folding arm awnings", "awnings", "retractable awnings", "motorised", "melbourne"],
+    image: "/images/blog/folding-arm-awnings-melbourne/folding-arm-awning-melbourne.jpg",
+    readTime: 5,
+    faqs: [
+      {
+        question: "What is the best awning for a patio?",
+        answer: "A folding arm awning is a strong choice for a patio because it can be extended for shade when needed and retracted when it isn't — useful over a space you use at different times of day. The best specific option depends on the patio's size, sun direction and how much wind exposure it gets.",
+      },
+      {
+        question: "What is the difference between an awning and outdoor blind?",
+        answer: "An awning is mounted above an opening and projects outward on folding arms to shade the area below, while an outdoor blind like a Zipscreen drops down vertically to shade or enclose an opening. Awnings suit adjustable overhead shade; outdoor blinds suit enclosing a space against wind, sun or view.",
+      },
+    ],
+  },
+  {
+    slug: "outdoor-blinds-vs-awnings",
+    title: "Outdoor Blind or Awning: Which Is Right for Your Space?",
+    excerpt: "Zipscreen outdoor blinds or a folding arm awning — compare wind resistance, coverage and cost to choose the right shade solution for your Melbourne home.",
+    metaTitle: "Outdoor Blinds vs Awnings: Which Is Right? | Tiptop Blinds",
+    metaDescription: "Zipscreen outdoor blinds or a folding arm awning — compare wind resistance, coverage and cost to choose the right shade solution for your Melbourne home.",
+    content: `
+![Zipscreen outdoor blind enclosing a Melbourne alfresco area](/images/blog/outdoor-blinds-vs-awnings/zipscreen-outdoor-blind-alfresco.jpg)
+
+Outdoor blinds and awnings solve a similar problem — too much sun, wind or exposure outdoors — but they do it in genuinely different ways. Knowing the difference makes choosing between them a lot easier.
+
+## How each system works
+
+A [Zipscreen](/products/outdoor/zipscreens) outdoor blind drops down vertically from above an opening, with the fabric edges locked into a side track. It's built to enclose the opening — sealing a pergola, alfresco area or balcony against wind, glare and rain.
+
+A [folding arm awning](/products/awnings/folding-arm-awnings) projects outward from the wall on folding arms, shading the area beneath it without enclosing the sides. It's built to be extended and retracted as the sun moves, rather than sealing a space.
+
+![Folding arm awning shading a patio](/images/blog/outdoor-blinds-vs-awnings/folding-arm-awning-patio.jpg)
+
+## Wind and weather resistance
+
+This is where the two systems differ most. A Zipscreen's tracked edges give it genuine wind resistance because the fabric is locked in place along its full drop. A folding arm awning, being unsupported at its outer edge, generally needs to be retracted in strong wind — which is exactly what an automatic wind sensor is for on a motorised model.
+
+## Coverage: enclosing a space vs shading an opening
+
+If the goal is to fully enclose an alfresco or pergola so it's usable in wind and light rain, a Zipscreen (or several, around the perimeter) is the more complete solution.
+
+If the goal is adjustable shade over a deck, window or portion of a patio — shade you want some days and not others — a folding arm awning does that job well without closing the space in.
+
+## Cost comparison
+
+Pricing for both depends heavily on size and motorisation, so a direct dollar comparison isn't meaningful without measurements. As a general rule, enclosing a full space with multiple Zipscreen blinds costs more overall than shading one opening with a single awning, simply because more product and track are involved.
+
+## When Melbourne homes use both together
+
+It's common to see both systems on the one property — Zipscreen blinds enclosing the sides of an alfresco area, with a folding arm awning shading a nearby window or a section of open deck. Each is doing the job it's actually built for, rather than asking one product to do both.
+
+## Frequently asked questions
+
+### What is the difference between an awning and outdoor blind?
+
+An outdoor blind like a Zipscreen drops down vertically and locks into a side track to enclose an opening against wind and weather, while an awning projects outward on folding arms to shade the area beneath it without enclosing the sides. Blinds suit enclosing a space; awnings suit adjustable overhead shade.
+
+### What is the best awning for a patio?
+
+A folding arm awning is generally the best choice for shading a patio you use at varying times of day, since it can be extended or retracted as needed. If the patio also needs protection from wind and rain rather than just sun, a Zipscreen outdoor blind or a combination of both is worth considering.
+
+## Related reading
+
+- [How Much Do Outdoor Blinds Cost in Melbourne? (2026 Price Guide)](/blog/outdoor-blinds-cost-melbourne)
+- [Folding Arm Awnings Melbourne: How Retractable Awnings Work](/blog/folding-arm-awnings-melbourne)
+
+**Not sure whether a blind, an awning, or both suit your space? [Book a Free Measure & Quote](/contact) with Tiptop Blinds — we'll talk it through in person, anywhere across Melbourne.**
+    `,
+    author: "Tiptop Blinds",
+    publishedAt: "2026-08-23",
+    updatedAt: "2026-08-23",
+    category: "Buying Guides",
+    tags: ["outdoor blinds", "awnings", "zipscreen", "folding arm awnings", "melbourne"],
+    image: "/images/blog/outdoor-blinds-vs-awnings/zipscreen-outdoor-blind-alfresco.jpg",
+    readTime: 5,
+    faqs: [
+      {
+        question: "What is the difference between an awning and outdoor blind?",
+        answer: "An outdoor blind like a Zipscreen drops down vertically and locks into a side track to enclose an opening against wind and weather, while an awning projects outward on folding arms to shade the area beneath it without enclosing the sides. Blinds suit enclosing a space; awnings suit adjustable overhead shade.",
+      },
+      {
+        question: "What is the best awning for a patio?",
+        answer: "A folding arm awning is generally the best choice for shading a patio you use at varying times of day, since it can be extended or retracted as needed. If the patio also needs protection from wind and rain rather than just sun, a Zipscreen outdoor blind or a combination of both is worth considering.",
+      },
+    ],
+  },
+  {
     slug: "folding-arm-awnings-pricing-melbourne",
     title: "What Factors Affect the Pricing of Folding Arm Awnings in Melbourne",
     excerpt: "Folding arm awning prices in Melbourne shift based on size, fabric grade, frame material, motorisation and installation complexity. Here's what drives the final cost.",
