@@ -72,7 +72,7 @@ const GlenWaverleyProjectPage = () => {
     <Layout>
       {/* Hero */}
       <section className="relative w-full overflow-hidden h-[60vh] md:h-[85vh]">
-        <img
+        <img loading="eager" fetchPriority="high" decoding="async"
           src={HERO}
           alt="Glen Waverley Project — Boutique Homes build with six-metre motorised sheer curtains by Tiptop Blinds"
           className="absolute inset-0 w-full h-full object-cover"

@@ -191,7 +191,7 @@ const MegaMenuHeader = () => {
           <div className="flex items-center justify-between h-20 md:h-24">
             {/* Logo */}
             <Link to="/" className="flex items-center">
-              <img 
+              <img decoding="async" 
                 src={logo} 
                 alt="Tip Top Blinds" 
                 className="h-20 md:h-24 w-auto object-contain brightness-0"

@@ -193,7 +193,7 @@ const ProductSelectionStep = ({ state, updateState, onNext, onBack }: ProductSel
                 return product ? (
                   <div key={id} className="flex items-center gap-4 p-3 rounded-lg bg-muted">
                     {img && (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={img}
                         alt={product.label}
                         className="w-14 h-14 rounded-md object-cover flex-shrink-0"
@@ -243,7 +243,7 @@ const ProductSelectionStep = ({ state, updateState, onNext, onBack }: ProductSel
         {/* Image */}
         <div className="aspect-[4/3] overflow-hidden bg-muted">
           {img ? (
-            <img
+            <img loading="lazy" decoding="async"
               src={img}
               alt={product.label}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

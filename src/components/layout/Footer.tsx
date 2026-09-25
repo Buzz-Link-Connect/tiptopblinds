@@ -12,7 +12,7 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <Link to="/" className="inline-block mb-4">
-              <img 
+              <img decoding="async" 
                 src={logo} 
                 alt="Tip Top Blinds" 
                 className="h-10 w-auto object-contain"

@@ -65,7 +65,7 @@ const MalvernProjectPage = () => {
     <Layout>
       {/* HERO */}
       <section className="relative w-full overflow-hidden h-[60vh] md:h-[85vh]">
-        <img
+        <img loading="eager" fetchPriority="high" decoding="async"
           src={HERO}
           alt="The Malvern Project — Edwardian heritage home in Malvern VIC"
           className="absolute inset-0 w-full h-full object-cover"

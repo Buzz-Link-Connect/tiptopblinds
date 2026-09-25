@@ -128,7 +128,7 @@ const Lightbox = ({ images, currentIndex, onClose, onNavigate }: LightboxProps) 
                     .join(", ")}
                 />
               )}
-            <img
+            <img loading="lazy"
               src={currentImage.src}
               alt={currentImage.alt}
               className="max-w-full max-h-[75vh] object-contain rounded-sm"
@@ -164,7 +164,7 @@ const Lightbox = ({ images, currentIndex, onClose, onNavigate }: LightboxProps) 
                   : "opacity-50 hover:opacity-80"
               }`}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={image.src}
                 alt={image.alt}
                 className="w-full h-full object-cover"

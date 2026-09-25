@@ -312,7 +312,7 @@ export default function AdminBlogBulkUpload() {
                 <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
                   {images.map((f, i) => (
                     <div key={`${f.name}-${i}`} className="relative group border border-border rounded-sm overflow-hidden">
-                      <img src={URL.createObjectURL(f)} alt={f.name} className="w-full h-20 object-cover" />
+                      <img loading="lazy" decoding="async" src={URL.createObjectURL(f)} alt={f.name} className="w-full h-20 object-cover" />
                       <div className="absolute inset-x-0 bottom-0 bg-background/85 px-1 py-0.5 text-[10px] truncate">{f.name}</div>
                       <button
                         type="button"
@@ -385,7 +385,7 @@ export default function AdminBlogBulkUpload() {
                       {r.ok ? "OK" : "FAIL"}
                     </span>
                     <span className="flex-1">{r.title} <span className="text-muted-foreground">/ {r.slug}</span></span>
-                    {r.image && <img src={r.image} alt="" className="w-8 h-8 object-cover rounded-sm border border-border" />}
+                    {r.image && <img loading="lazy" decoding="async" src={r.image} alt="" className="w-8 h-8 object-cover rounded-sm border border-border" />}
                     {r.msg && <span className={`text-xs ${r.ok ? "text-muted-foreground" : "text-destructive"}`}>{r.msg}</span>}
                   </div>
                 ))}

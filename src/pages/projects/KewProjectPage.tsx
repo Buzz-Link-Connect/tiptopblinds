@@ -88,7 +88,7 @@ const KewProjectPage = () => {
   return (
     <Layout>
       <section className="relative w-full overflow-hidden h-[60vh] md:h-[85vh]">
-        <img
+        <img loading="eager" fetchPriority="high" decoding="async"
           src={HERO}
           alt="Kew House — RAIA short-listed residence by architect Bojan Simic"
           className="absolute inset-0 w-full h-full object-cover"

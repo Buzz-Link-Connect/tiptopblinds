@@ -86,7 +86,7 @@ const PhotoUploadStep = ({ state, updateState, onNext, onBack }: PhotoUploadStep
         <div className="grid grid-cols-3 md:grid-cols-4 gap-3 mt-6">
           {state.photoUrls.map((url, index) => (
             <div key={index} className="relative group aspect-square rounded-lg overflow-hidden border border-border">
-              <img src={url} alt={`Upload ${index + 1}`} className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={url} alt={`Upload ${index + 1}`} className="w-full h-full object-cover" />
               <button
                 onClick={(e) => {
                   e.stopPropagation();

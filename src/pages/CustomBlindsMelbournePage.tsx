@@ -181,8 +181,8 @@ const CustomBlindsMelbournePage = () => {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img src={heroDesktop} alt="Custom blinds in a modern Melbourne living room" className="hidden md:block w-full h-full object-cover object-center" fetchPriority="high" />
-          <img src={heroMobile} alt="Custom blinds in a modern Melbourne home" className="block md:hidden w-full h-full object-cover object-center" fetchPriority="high" />
+          <img loading="eager" decoding="async" src={heroDesktop} alt="Custom blinds in a modern Melbourne living room" className="hidden md:block w-full h-full object-cover object-center" fetchPriority="high" />
+          <img loading="eager" decoding="async" src={heroMobile} alt="Custom blinds in a modern Melbourne home" className="block md:hidden w-full h-full object-cover object-center" fetchPriority="high" />
           <div className="absolute inset-0 bg-black/30" />
         </motion.div>
 
