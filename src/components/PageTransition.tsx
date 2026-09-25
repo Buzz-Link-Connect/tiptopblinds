@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -26,10 +26,18 @@ const pageTransition = {
   duration: 0.4,
 };
 
+// The first page a visitor lands on is server-rendered and must be visible
+// immediately (fast first paint / LCP). Only animate on later in-app navigations.
+let hasMountedOnce = false;
+
 const PageTransition = ({ children }: PageTransitionProps) => {
+  const skipInitial = !hasMountedOnce;
+  useEffect(() => {
+    hasMountedOnce = true;
+  }, []);
   return (
     <motion.div
-      initial="initial"
+      initial={skipInitial ? false : "initial"}
       animate="animate"
       exit="exit"
       variants={pageVariants}
