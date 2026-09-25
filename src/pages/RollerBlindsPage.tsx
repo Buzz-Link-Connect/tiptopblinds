@@ -436,7 +436,8 @@ const RollerBlindsPage = () => {
             {Object.entries(heroBannerFallback.sources).map(([type, srcSet]) => (
               <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
             ))}
-            <img loading="eager" decoding="async"
+            {/* lazy + preload (see route head) so phones never fetch the desktop photo */}
+            <img loading="lazy" decoding="async"
               src={heroBannerFallback.img.src}
               width={heroBannerFallback.img.w}
               height={heroBannerFallback.img.h}
