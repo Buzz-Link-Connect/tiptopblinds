@@ -26,7 +26,7 @@ const popularProducts: Record<"bayside" | "innerEast" | "southEast", PopularProd
     { name: "Sheer curtains", href: "/products/curtains/sheer-curtains", note: "Bring softness to tall windows and layer with a blockout treatment." },
     { name: "Roman blinds", href: "/products/curtains/roman-blinds", note: "A tailored fabric option that works well with detailed interiors." },
     { name: "Plantation shutters", href: "/products/shutters", note: "Control light and privacy with a clean finish made for each opening." },
-    { name: "Blockout curtains", href: "/products/curtains/blockout-curtains", note: "Improve privacy and room darkening in bedrooms and living spaces." },
+    { name: "Double curtains (sheer + blockout)", href: "/products/curtains/double-curtains", note: "Improve privacy and room darkening in bedrooms and living spaces." },
   ],
   southEast: [
     { name: "Roller blinds", href: "/products/blinds/roller-blinds", note: "A practical made-to-measure choice for privacy and daily light control." },
