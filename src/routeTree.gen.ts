@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R13aTelfordHighettRouteImport } from './routes/13a-telford-highett'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as AlfrescoAwningsRouteImport } from './routes/alfresco-awnings'
 import { Route as AlfrescoAwningsMelbourneRouteImport } from './routes/alfresco-awnings-melbourne'
 import { Route as AlfrescoBlindsRouteImport } from './routes/alfresco-blinds'
@@ -68,6 +69,7 @@ import { Route as MotorisedSkylightBlindsRouteImport } from './routes/motorised-
 import { Route as MotorisedSkylightBlindsMelbourneRouteImport } from './routes/motorised-skylight-blinds-melbourne'
 import { Route as MountWaverleySheerCurtainsRouteImport } from './routes/mount-waverley-sheer-curtains'
 import { Route as NaturalLightHavenRouteImport } from './routes/natural-light-haven'
+import { Route as OurShowroomRouteImport } from './routes/our-showroom'
 import { Route as OutdoorAwningsMelbourneRouteImport } from './routes/outdoor-awnings-melbourne'
 import { Route as OutdoorBlindsRouteImport } from './routes/outdoor-blinds'
 import { Route as OutdoorBlindsMelbourneRouteImport } from './routes/outdoor-blinds-melbourne'
@@ -142,8 +144,11 @@ import { Route as CategoryResidentialProjectsRouteImport } from './routes/catego
 import { Route as GalleryBlindsRouteImport } from './routes/gallery_.blinds'
 import { Route as GalleryCurtainsRouteImport } from './routes/gallery_.curtains'
 import { Route as ProductsIndexRouteImport } from './routes/products/index'
+import { Route as ProductsCustomSolutionsRouteImport } from './routes/products/custom-solutions'
 import { Route as ProductsFoldingArmAwningsRouteImport } from './routes/products/folding-arm-awnings'
+import { Route as ProductsIndoorRouteImport } from './routes/products/indoor'
 import { Route as ProductsRollerBlindsRouteImport } from './routes/products/roller-blinds'
+import { Route as ProductsRoofSystemsRouteImport } from './routes/products/roof-systems'
 import { Route as ProductsShuttersRouteImport } from './routes/products/shutters'
 import { Route as ProductsSkylightBlindsRouteImport } from './routes/products/skylight-blinds'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
@@ -191,6 +196,7 @@ import { Route as ProductsBlindsVenetianBlindsMelbourneGuideRouteImport } from '
 import { Route as ProductsCurtainsDoubleCurtainsRouteImport } from './routes/products/curtains/double-curtains'
 import { Route as ProductsCurtainsRomanBlindsRouteImport } from './routes/products/curtains/roman-blinds'
 import { Route as ProductsCurtainsSheerCurtainsRouteImport } from './routes/products/curtains/sheer-curtains'
+import { Route as ProductsMotorisationIndexRouteImport } from './routes/products/motorisation/index'
 import { Route as ProductsMotorisationAccessoriesRouteImport } from './routes/products/motorisation/accessories'
 import { Route as ProductsMotorisationMotorisedCurtainsRouteImport } from './routes/products/motorisation/motorised-curtains'
 import { Route as ProductsMotorisationMotorisedOutdoorBlindsRouteImport } from './routes/products/motorisation/motorised-outdoor-blinds'
@@ -221,6 +227,11 @@ const R13aTelfordHighettRoute = R13aTelfordHighettRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutUsRoute = AboutUsRouteImport.update({
+  id: '/about-us',
+  path: '/about-us',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlfrescoAwningsRoute = AlfrescoAwningsRouteImport.update({
@@ -518,6 +529,11 @@ const MountWaverleySheerCurtainsRoute =
 const NaturalLightHavenRoute = NaturalLightHavenRouteImport.update({
   id: '/natural-light-haven',
   path: '/natural-light-haven',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurShowroomRoute = OurShowroomRouteImport.update({
+  id: '/our-showroom',
+  path: '/our-showroom',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OutdoorAwningsMelbourneRoute = OutdoorAwningsMelbourneRouteImport.update({
@@ -912,15 +928,30 @@ const ProductsIndexRoute = ProductsIndexRouteImport.update({
   path: '/products/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsCustomSolutionsRoute = ProductsCustomSolutionsRouteImport.update({
+  id: '/products/custom-solutions',
+  path: '/products/custom-solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsFoldingArmAwningsRoute =
   ProductsFoldingArmAwningsRouteImport.update({
     id: '/products/folding-arm-awnings',
     path: '/products/folding-arm-awnings',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProductsIndoorRoute = ProductsIndoorRouteImport.update({
+  id: '/products/indoor',
+  path: '/products/indoor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsRollerBlindsRoute = ProductsRollerBlindsRouteImport.update({
   id: '/products/roller-blinds',
   path: '/products/roller-blinds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoofSystemsRoute = ProductsRoofSystemsRouteImport.update({
+  id: '/products/roof-systems',
+  path: '/products/roof-systems',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsShuttersRoute = ProductsShuttersRouteImport.update({
@@ -1173,6 +1204,12 @@ const ProductsCurtainsSheerCurtainsRoute =
     path: '/products/curtains/sheer-curtains',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProductsMotorisationIndexRoute =
+  ProductsMotorisationIndexRouteImport.update({
+    id: '/products/motorisation/',
+    path: '/products/motorisation/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProductsMotorisationAccessoriesRoute =
   ProductsMotorisationAccessoriesRouteImport.update({
     id: '/products/motorisation/accessories',
@@ -1273,6 +1310,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/13a-telford-highett': typeof R13aTelfordHighettRoute
   '/about': typeof AboutRoute
+  '/about-us': typeof AboutUsRoute
   '/alfresco-awnings': typeof AlfrescoAwningsRoute
   '/alfresco-awnings-melbourne': typeof AlfrescoAwningsMelbourneRoute
   '/alfresco-blinds': typeof AlfrescoBlindsRoute
@@ -1329,6 +1367,7 @@ export interface FileRoutesByFullPath {
   '/motorised-skylight-blinds-melbourne': typeof MotorisedSkylightBlindsMelbourneRoute
   '/mount-waverley-sheer-curtains': typeof MountWaverleySheerCurtainsRoute
   '/natural-light-haven': typeof NaturalLightHavenRoute
+  '/our-showroom': typeof OurShowroomRoute
   '/outdoor-awnings-melbourne': typeof OutdoorAwningsMelbourneRoute
   '/outdoor-blinds': typeof OutdoorBlindsRoute
   '/outdoor-blinds-melbourne': typeof OutdoorBlindsMelbourneRoute
@@ -1400,8 +1439,11 @@ export interface FileRoutesByFullPath {
   '/category/residential-projects': typeof CategoryResidentialProjectsRoute
   '/gallery/blinds': typeof GalleryBlindsRoute
   '/gallery/curtains': typeof GalleryCurtainsRoute
+  '/products/custom-solutions': typeof ProductsCustomSolutionsRoute
   '/products/folding-arm-awnings': typeof ProductsFoldingArmAwningsRoute
+  '/products/indoor': typeof ProductsIndoorRoute
   '/products/roller-blinds': typeof ProductsRollerBlindsRoute
+  '/products/roof-systems': typeof ProductsRoofSystemsRoute
   '/products/shutters': typeof ProductsShuttersRoute
   '/products/skylight-blinds': typeof ProductsSkylightBlindsRoute
   '/projects/caulfield-north': typeof ProjectsCaulfieldNorthRoute
@@ -1464,6 +1506,7 @@ export interface FileRoutesByFullPath {
   '/admin/blog/': typeof AdminBlogIndexRoute
   '/products/$category/': typeof ProductsCategoryIndexRoute
   '/products/awnings/': typeof ProductsAwningsIndexRoute
+  '/products/motorisation/': typeof ProductsMotorisationIndexRoute
   '/products/outdoor-blinds/': typeof ProductsOutdoorBlindsIndexRoute
   '/projects/residential/': typeof ProjectsResidentialIndexRoute
   '/service-areas/$suburb/': typeof ServiceAreasSuburbIndexRoute
@@ -1473,6 +1516,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/13a-telford-highett': typeof R13aTelfordHighettRoute
   '/about': typeof AboutRoute
+  '/about-us': typeof AboutUsRoute
   '/alfresco-awnings': typeof AlfrescoAwningsRoute
   '/alfresco-awnings-melbourne': typeof AlfrescoAwningsMelbourneRoute
   '/alfresco-blinds': typeof AlfrescoBlindsRoute
@@ -1529,6 +1573,7 @@ export interface FileRoutesByTo {
   '/motorised-skylight-blinds-melbourne': typeof MotorisedSkylightBlindsMelbourneRoute
   '/mount-waverley-sheer-curtains': typeof MountWaverleySheerCurtainsRoute
   '/natural-light-haven': typeof NaturalLightHavenRoute
+  '/our-showroom': typeof OurShowroomRoute
   '/outdoor-awnings-melbourne': typeof OutdoorAwningsMelbourneRoute
   '/outdoor-blinds': typeof OutdoorBlindsRoute
   '/outdoor-blinds-melbourne': typeof OutdoorBlindsMelbourneRoute
@@ -1600,8 +1645,11 @@ export interface FileRoutesByTo {
   '/category/residential-projects': typeof CategoryResidentialProjectsRoute
   '/gallery/blinds': typeof GalleryBlindsRoute
   '/gallery/curtains': typeof GalleryCurtainsRoute
+  '/products/custom-solutions': typeof ProductsCustomSolutionsRoute
   '/products/folding-arm-awnings': typeof ProductsFoldingArmAwningsRoute
+  '/products/indoor': typeof ProductsIndoorRoute
   '/products/roller-blinds': typeof ProductsRollerBlindsRoute
+  '/products/roof-systems': typeof ProductsRoofSystemsRoute
   '/products/shutters': typeof ProductsShuttersRoute
   '/products/skylight-blinds': typeof ProductsSkylightBlindsRoute
   '/projects/caulfield-north': typeof ProjectsCaulfieldNorthRoute
@@ -1664,6 +1712,7 @@ export interface FileRoutesByTo {
   '/admin/blog': typeof AdminBlogIndexRoute
   '/products/$category': typeof ProductsCategoryIndexRoute
   '/products/awnings': typeof ProductsAwningsIndexRoute
+  '/products/motorisation': typeof ProductsMotorisationIndexRoute
   '/products/outdoor-blinds': typeof ProductsOutdoorBlindsIndexRoute
   '/projects/residential': typeof ProjectsResidentialIndexRoute
   '/service-areas/$suburb': typeof ServiceAreasSuburbIndexRoute
@@ -1674,6 +1723,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/13a-telford-highett': typeof R13aTelfordHighettRoute
   '/about': typeof AboutRoute
+  '/about-us': typeof AboutUsRoute
   '/alfresco-awnings': typeof AlfrescoAwningsRoute
   '/alfresco-awnings-melbourne': typeof AlfrescoAwningsMelbourneRoute
   '/alfresco-blinds': typeof AlfrescoBlindsRoute
@@ -1730,6 +1780,7 @@ export interface FileRoutesById {
   '/motorised-skylight-blinds-melbourne': typeof MotorisedSkylightBlindsMelbourneRoute
   '/mount-waverley-sheer-curtains': typeof MountWaverleySheerCurtainsRoute
   '/natural-light-haven': typeof NaturalLightHavenRoute
+  '/our-showroom': typeof OurShowroomRoute
   '/outdoor-awnings-melbourne': typeof OutdoorAwningsMelbourneRoute
   '/outdoor-blinds': typeof OutdoorBlindsRoute
   '/outdoor-blinds-melbourne': typeof OutdoorBlindsMelbourneRoute
@@ -1801,8 +1852,11 @@ export interface FileRoutesById {
   '/category/residential-projects': typeof CategoryResidentialProjectsRoute
   '/gallery_/blinds': typeof GalleryBlindsRoute
   '/gallery_/curtains': typeof GalleryCurtainsRoute
+  '/products/custom-solutions': typeof ProductsCustomSolutionsRoute
   '/products/folding-arm-awnings': typeof ProductsFoldingArmAwningsRoute
+  '/products/indoor': typeof ProductsIndoorRoute
   '/products/roller-blinds': typeof ProductsRollerBlindsRoute
+  '/products/roof-systems': typeof ProductsRoofSystemsRoute
   '/products/shutters': typeof ProductsShuttersRoute
   '/products/skylight-blinds': typeof ProductsSkylightBlindsRoute
   '/projects/caulfield-north': typeof ProjectsCaulfieldNorthRoute
@@ -1865,6 +1919,7 @@ export interface FileRoutesById {
   '/admin/blog/': typeof AdminBlogIndexRoute
   '/products/$category/': typeof ProductsCategoryIndexRoute
   '/products/awnings/': typeof ProductsAwningsIndexRoute
+  '/products/motorisation/': typeof ProductsMotorisationIndexRoute
   '/products/outdoor-blinds/': typeof ProductsOutdoorBlindsIndexRoute
   '/projects/residential/': typeof ProjectsResidentialIndexRoute
   '/service-areas/$suburb/': typeof ServiceAreasSuburbIndexRoute
@@ -1876,6 +1931,7 @@ export interface FileRouteTypes {
     | '/'
     | '/13a-telford-highett'
     | '/about'
+    | '/about-us'
     | '/alfresco-awnings'
     | '/alfresco-awnings-melbourne'
     | '/alfresco-blinds'
@@ -1932,6 +1988,7 @@ export interface FileRouteTypes {
     | '/motorised-skylight-blinds-melbourne'
     | '/mount-waverley-sheer-curtains'
     | '/natural-light-haven'
+    | '/our-showroom'
     | '/outdoor-awnings-melbourne'
     | '/outdoor-blinds'
     | '/outdoor-blinds-melbourne'
@@ -2003,8 +2060,11 @@ export interface FileRouteTypes {
     | '/category/residential-projects'
     | '/gallery/blinds'
     | '/gallery/curtains'
+    | '/products/custom-solutions'
     | '/products/folding-arm-awnings'
+    | '/products/indoor'
     | '/products/roller-blinds'
+    | '/products/roof-systems'
     | '/products/shutters'
     | '/products/skylight-blinds'
     | '/projects/caulfield-north'
@@ -2067,6 +2127,7 @@ export interface FileRouteTypes {
     | '/admin/blog/'
     | '/products/$category/'
     | '/products/awnings/'
+    | '/products/motorisation/'
     | '/products/outdoor-blinds/'
     | '/projects/residential/'
     | '/service-areas/$suburb/'
@@ -2076,6 +2137,7 @@ export interface FileRouteTypes {
     | '/'
     | '/13a-telford-highett'
     | '/about'
+    | '/about-us'
     | '/alfresco-awnings'
     | '/alfresco-awnings-melbourne'
     | '/alfresco-blinds'
@@ -2132,6 +2194,7 @@ export interface FileRouteTypes {
     | '/motorised-skylight-blinds-melbourne'
     | '/mount-waverley-sheer-curtains'
     | '/natural-light-haven'
+    | '/our-showroom'
     | '/outdoor-awnings-melbourne'
     | '/outdoor-blinds'
     | '/outdoor-blinds-melbourne'
@@ -2203,8 +2266,11 @@ export interface FileRouteTypes {
     | '/category/residential-projects'
     | '/gallery/blinds'
     | '/gallery/curtains'
+    | '/products/custom-solutions'
     | '/products/folding-arm-awnings'
+    | '/products/indoor'
     | '/products/roller-blinds'
+    | '/products/roof-systems'
     | '/products/shutters'
     | '/products/skylight-blinds'
     | '/projects/caulfield-north'
@@ -2267,6 +2333,7 @@ export interface FileRouteTypes {
     | '/admin/blog'
     | '/products/$category'
     | '/products/awnings'
+    | '/products/motorisation'
     | '/products/outdoor-blinds'
     | '/projects/residential'
     | '/service-areas/$suburb'
@@ -2276,6 +2343,7 @@ export interface FileRouteTypes {
     | '/'
     | '/13a-telford-highett'
     | '/about'
+    | '/about-us'
     | '/alfresco-awnings'
     | '/alfresco-awnings-melbourne'
     | '/alfresco-blinds'
@@ -2332,6 +2400,7 @@ export interface FileRouteTypes {
     | '/motorised-skylight-blinds-melbourne'
     | '/mount-waverley-sheer-curtains'
     | '/natural-light-haven'
+    | '/our-showroom'
     | '/outdoor-awnings-melbourne'
     | '/outdoor-blinds'
     | '/outdoor-blinds-melbourne'
@@ -2403,8 +2472,11 @@ export interface FileRouteTypes {
     | '/category/residential-projects'
     | '/gallery_/blinds'
     | '/gallery_/curtains'
+    | '/products/custom-solutions'
     | '/products/folding-arm-awnings'
+    | '/products/indoor'
     | '/products/roller-blinds'
+    | '/products/roof-systems'
     | '/products/shutters'
     | '/products/skylight-blinds'
     | '/projects/caulfield-north'
@@ -2467,6 +2539,7 @@ export interface FileRouteTypes {
     | '/admin/blog/'
     | '/products/$category/'
     | '/products/awnings/'
+    | '/products/motorisation/'
     | '/products/outdoor-blinds/'
     | '/projects/residential/'
     | '/service-areas/$suburb/'
@@ -2477,6 +2550,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R13aTelfordHighettRoute: typeof R13aTelfordHighettRoute
   AboutRoute: typeof AboutRoute
+  AboutUsRoute: typeof AboutUsRoute
   AlfrescoAwningsRoute: typeof AlfrescoAwningsRoute
   AlfrescoAwningsMelbourneRoute: typeof AlfrescoAwningsMelbourneRoute
   AlfrescoBlindsRoute: typeof AlfrescoBlindsRoute
@@ -2533,6 +2607,7 @@ export interface RootRouteChildren {
   MotorisedSkylightBlindsMelbourneRoute: typeof MotorisedSkylightBlindsMelbourneRoute
   MountWaverleySheerCurtainsRoute: typeof MountWaverleySheerCurtainsRoute
   NaturalLightHavenRoute: typeof NaturalLightHavenRoute
+  OurShowroomRoute: typeof OurShowroomRoute
   OutdoorAwningsMelbourneRoute: typeof OutdoorAwningsMelbourneRoute
   OutdoorBlindsRoute: typeof OutdoorBlindsRoute
   OutdoorBlindsMelbourneRoute: typeof OutdoorBlindsMelbourneRoute
@@ -2604,8 +2679,11 @@ export interface RootRouteChildren {
   CategoryResidentialProjectsRoute: typeof CategoryResidentialProjectsRoute
   GalleryBlindsRoute: typeof GalleryBlindsRoute
   GalleryCurtainsRoute: typeof GalleryCurtainsRoute
+  ProductsCustomSolutionsRoute: typeof ProductsCustomSolutionsRoute
   ProductsFoldingArmAwningsRoute: typeof ProductsFoldingArmAwningsRoute
+  ProductsIndoorRoute: typeof ProductsIndoorRoute
   ProductsRollerBlindsRoute: typeof ProductsRollerBlindsRoute
+  ProductsRoofSystemsRoute: typeof ProductsRoofSystemsRoute
   ProductsShuttersRoute: typeof ProductsShuttersRoute
   ProductsSkylightBlindsRoute: typeof ProductsSkylightBlindsRoute
   ProjectsCaulfieldNorthRoute: typeof ProjectsCaulfieldNorthRoute
@@ -2668,6 +2746,7 @@ export interface RootRouteChildren {
   AdminBlogIndexRoute: typeof AdminBlogIndexRoute
   ProductsCategoryIndexRoute: typeof ProductsCategoryIndexRoute
   ProductsAwningsIndexRoute: typeof ProductsAwningsIndexRoute
+  ProductsMotorisationIndexRoute: typeof ProductsMotorisationIndexRoute
   ProductsOutdoorBlindsIndexRoute: typeof ProductsOutdoorBlindsIndexRoute
   ProjectsResidentialIndexRoute: typeof ProjectsResidentialIndexRoute
   ServiceAreasSuburbIndexRoute: typeof ServiceAreasSuburbIndexRoute
@@ -2695,6 +2774,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about-us': {
+      id: '/about-us'
+      path: '/about-us'
+      fullPath: '/about-us'
+      preLoaderRoute: typeof AboutUsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/alfresco-awnings': {
@@ -3087,6 +3173,13 @@ declare module '@tanstack/react-router' {
       path: '/natural-light-haven'
       fullPath: '/natural-light-haven'
       preLoaderRoute: typeof NaturalLightHavenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-showroom': {
+      id: '/our-showroom'
+      path: '/our-showroom'
+      fullPath: '/our-showroom'
+      preLoaderRoute: typeof OurShowroomRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/outdoor-awnings-melbourne': {
@@ -3607,6 +3700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/custom-solutions': {
+      id: '/products/custom-solutions'
+      path: '/products/custom-solutions'
+      fullPath: '/products/custom-solutions'
+      preLoaderRoute: typeof ProductsCustomSolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/folding-arm-awnings': {
       id: '/products/folding-arm-awnings'
       path: '/products/folding-arm-awnings'
@@ -3614,11 +3714,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsFoldingArmAwningsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/indoor': {
+      id: '/products/indoor'
+      path: '/products/indoor'
+      fullPath: '/products/indoor'
+      preLoaderRoute: typeof ProductsIndoorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/roller-blinds': {
       id: '/products/roller-blinds'
       path: '/products/roller-blinds'
       fullPath: '/products/roller-blinds'
       preLoaderRoute: typeof ProductsRollerBlindsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/roof-systems': {
+      id: '/products/roof-systems'
+      path: '/products/roof-systems'
+      fullPath: '/products/roof-systems'
+      preLoaderRoute: typeof ProductsRoofSystemsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/shutters': {
@@ -3950,6 +4064,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsCurtainsSheerCurtainsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/motorisation/': {
+      id: '/products/motorisation/'
+      path: '/products/motorisation'
+      fullPath: '/products/motorisation/'
+      preLoaderRoute: typeof ProductsMotorisationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/motorisation/accessories': {
       id: '/products/motorisation/accessories'
       path: '/products/motorisation/accessories'
@@ -4069,6 +4190,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R13aTelfordHighettRoute: R13aTelfordHighettRoute,
   AboutRoute: AboutRoute,
+  AboutUsRoute: AboutUsRoute,
   AlfrescoAwningsRoute: AlfrescoAwningsRoute,
   AlfrescoAwningsMelbourneRoute: AlfrescoAwningsMelbourneRoute,
   AlfrescoBlindsRoute: AlfrescoBlindsRoute,
@@ -4131,6 +4253,7 @@ const rootRouteChildren: RootRouteChildren = {
   MotorisedSkylightBlindsMelbourneRoute: MotorisedSkylightBlindsMelbourneRoute,
   MountWaverleySheerCurtainsRoute: MountWaverleySheerCurtainsRoute,
   NaturalLightHavenRoute: NaturalLightHavenRoute,
+  OurShowroomRoute: OurShowroomRoute,
   OutdoorAwningsMelbourneRoute: OutdoorAwningsMelbourneRoute,
   OutdoorBlindsRoute: OutdoorBlindsRoute,
   OutdoorBlindsMelbourneRoute: OutdoorBlindsMelbourneRoute,
@@ -4214,8 +4337,11 @@ const rootRouteChildren: RootRouteChildren = {
   CategoryResidentialProjectsRoute: CategoryResidentialProjectsRoute,
   GalleryBlindsRoute: GalleryBlindsRoute,
   GalleryCurtainsRoute: GalleryCurtainsRoute,
+  ProductsCustomSolutionsRoute: ProductsCustomSolutionsRoute,
   ProductsFoldingArmAwningsRoute: ProductsFoldingArmAwningsRoute,
+  ProductsIndoorRoute: ProductsIndoorRoute,
   ProductsRollerBlindsRoute: ProductsRollerBlindsRoute,
+  ProductsRoofSystemsRoute: ProductsRoofSystemsRoute,
   ProductsShuttersRoute: ProductsShuttersRoute,
   ProductsSkylightBlindsRoute: ProductsSkylightBlindsRoute,
   ProjectsCaulfieldNorthRoute: ProjectsCaulfieldNorthRoute,
@@ -4287,6 +4413,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminBlogIndexRoute: AdminBlogIndexRoute,
   ProductsCategoryIndexRoute: ProductsCategoryIndexRoute,
   ProductsAwningsIndexRoute: ProductsAwningsIndexRoute,
+  ProductsMotorisationIndexRoute: ProductsMotorisationIndexRoute,
   ProductsOutdoorBlindsIndexRoute: ProductsOutdoorBlindsIndexRoute,
   ProjectsResidentialIndexRoute: ProjectsResidentialIndexRoute,
   ServiceAreasSuburbIndexRoute: ServiceAreasSuburbIndexRoute,
