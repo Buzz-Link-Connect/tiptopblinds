@@ -70,6 +70,22 @@ const SEARCHATLAS_SNIPPET =
 const THIRD_PARTY_LOADERS_SNIPPET =
   '(function(){function load(){var t=document.body;if(!t)return;var c=document.createElement("script");c.src="https://beta.leadconnectorhq.com/loader.js";c.setAttribute("data-resources-url","https://beta.leadconnectorhq.com/chat-widget/loader.js");c.setAttribute("data-widget-id","68fb2e0abb21f104767757db");c.async=true;c.crossOrigin="anonymous";t.appendChild(c);var f=document.createElement("script");f.src="https://link.tiptopblinds.co/js/form_embed.js";f.async=true;f.crossOrigin="anonymous";t.appendChild(f);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",load);}else{load();}})();';
 
+// Loads GTM (which also fires GA4, Google Ads and the Facebook pixel), gtag.js,
+// SearchAtlas and the LeadConnector chat widget on the first user interaction
+// or ~3.5s after page load (whichever comes first), so they don't compete with
+// the first paint on mobile. Everything still loads on every page.
+const DEFERRED_THIRD_PARTY =
+  "(function(){var done=false;function run(){if(done)return;done=true;" +
+  ["scroll", "pointerdown", "keydown", "touchstart", "mousemove"].map((e) => `removeEventListener('${e}',run,{passive:true});`).join("") +
+  GTM_SNIPPET +
+  "var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-6HM8PL1YK9';document.head.appendChild(g);" +
+  SEARCHATLAS_SNIPPET +
+  THIRD_PARTY_LOADERS_SNIPPET +
+  "}" +
+  ["scroll", "pointerdown", "keydown", "touchstart", "mousemove"].map((e) => `addEventListener('${e}',run,{passive:true});`).join("") +
+  "function later(){setTimeout(function(){(window.requestIdleCallback||function(f){f()})(run,{timeout:1500});},3500);}" +
+  "if(document.readyState==='complete'){later();}else{addEventListener('load',later);}})();";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -117,12 +133,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
-      { children: GTM_SNIPPET },
-      { src: "https://www.googletagmanager.com/gtag/js?id=G-6HM8PL1YK9", async: true },
+      // dataLayer + gtag queue are set up immediately so any early events are
+      // kept; the heavy third-party files load later (see DEFERRED_THIRD_PARTY).
       { children: GA_SNIPPET },
       { type: "application/ld+json", children: LOCAL_BUSINESS_JSONLD },
-      { children: SEARCHATLAS_SNIPPET },
-      { children: THIRD_PARTY_LOADERS_SNIPPET },
+      { children: DEFERRED_THIRD_PARTY },
     ],
   }),
   shellComponent: RootShell,
