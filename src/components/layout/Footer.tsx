@@ -59,11 +59,18 @@ const Footer = () => {
               Quick Links
             </h4>
             <ul className="space-y-3">
-              {["About Us", "Our Products", "Projects", "Blog", "Testimonials", "Contact"].map(
-                (link) => (
+              {[
+                { name: "About Us", path: "/about" },
+                { name: "Our Products", path: "/products" },
+                { name: "Projects", path: "/projects" },
+                { name: "Blog", path: "/blog" },
+                { name: "Testimonials", path: "/testimonials" },
+                { name: "Contact", path: "/contact" },
+              ].map(
+                ({ name: link, path }) => (
                   <li key={link}>
                     <Link
-                      to={`/${link.toLowerCase().replace(" ", "-").replace("our-", "")}`}
+                      to={path}
                       className="text-primary-foreground/70 text-sm hover:text-accent transition-colors"
                     >
                       {link}
