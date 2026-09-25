@@ -538,20 +538,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
     if (existing) existing.remove();
     document.head.appendChild(script);
 
-    document.title = `Sheer Curtains Shop ${suburb.name} ${suburb.postcode} | Curtains Store Near You | Tiptop Blinds`;
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', `Looking for a curtains shop near ${suburb.name}? Tiptop Blinds — Melbourne's local sheer curtains store with S-fold, linen & motorised options. Free measure. Call (03) 9544 4999.`);
-    }
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', `${siteUrl}/service-areas/${suburb.slug}/sheer-curtains`);
+    // Title, description and canonical are server-rendered by the route head().
 
     return () => {
       const s = document.getElementById('suburb-product-jsonld');
@@ -561,7 +548,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
 
   return (
     <Layout>
-      <title>{`Sheer Curtains Shop ${suburb.name} ${suburb.postcode} | Curtains Store Near You | Tiptop Blinds`}</title>
+
 
       {/* ── HERO — identical to main sheer curtains page ── */}
       <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
