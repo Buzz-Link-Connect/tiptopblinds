@@ -128,7 +128,7 @@ const SuburbPage = () => {
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://tiptopblinds.com.au/"
+              "item": "https://tiptopblinds.com.au"
             },
             {
               "@type": "ListItem",
