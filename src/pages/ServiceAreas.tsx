@@ -7,6 +7,17 @@ import { serviceRegions } from "@/data/serviceAreas";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 
 const ServiceAreas = () => {
+  const areaGroups = [
+    { name: "South-East Melbourne", regions: ["clayton-surrounds", "glen-waverley-surrounds", "chadstone-surrounds", "dandenong-surrounds"] },
+    { name: "Bayside", regions: ["moorabbin-surrounds", "cheltenham-surrounds"], extraSlugs: ["brighton", "hampton", "sandringham", "beaumaris"] },
+    { name: "Inner East", regions: ["inner-east"] },
+    { name: "Mornington Peninsula", regions: [], extraSlugs: ["mount-eliza"] },
+  ].map((group) => ({
+    ...group,
+    suburbs: serviceRegions.flatMap((region) => region.suburbs).filter((suburb) =>
+      group.regions.includes(serviceRegions.find((region) => region.suburbs.some((item) => item.slug === suburb.slug))?.slug ?? "") || group.extraSlugs?.includes(suburb.slug)
+    ).filter((suburb) => !(group.name !== "Bayside" && ["brighton", "hampton", "sandringham", "beaumaris"].includes(suburb.slug))),
+  }));
   useEffect(() => {
     document.title = "Blinds & Curtains Across Melbourne | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -134,11 +145,11 @@ const ServiceAreas = () => {
           </div>
           
           <div className="space-y-12">
-            {serviceRegions.map((region) => (
-              <div key={region.slug}>
+             {areaGroups.map((region) => (
+               <div key={region.name}>
                 <div className="flex items-center gap-3 mb-6">
                   <MapPin className="w-5 h-5 text-accent" />
-                  <h3 className="font-serif text-xl font-medium text-foreground">{region.name}</h3>
+                   <h3 className="font-serif text-xl font-medium text-foreground">{region.name}</h3>
                 </div>
                 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
