@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -12,7 +12,9 @@ import {
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { AuthProvider } from "@/hooks/useAuth";
+// Sign-in state is only needed on the admin and sign-in pages; loading it
+// lazily keeps the database client out of every public page's first download.
+const AuthProvider = lazy(() => import("@/hooks/useAuth").then((m) => ({ default: m.AuthProvider })));
 import PageTransition from "@/components/PageTransition";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
@@ -180,6 +182,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const needsAuth = pathname.startsWith("/admin") || pathname.startsWith("/auth");
 
   // ported from App.tsx — GTM click tracking for tel/mailto/outbound links
   useEffect(() => {
@@ -230,11 +233,19 @@ function RootComponent() {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <AuthProvider>
+        {needsAuth ? (
+          <Suspense fallback={null}>
+            <AuthProvider>
+              <PageTransition key={pathname}>
+                <Outlet />
+              </PageTransition>
+            </AuthProvider>
+          </Suspense>
+        ) : (
           <PageTransition key={pathname}>
             <Outlet />
           </PageTransition>
-        </AuthProvider>
+        )}
       </TooltipProvider>
     </QueryClientProvider>
   );
