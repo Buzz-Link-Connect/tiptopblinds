@@ -180,8 +180,7 @@ export const getFeaturedTestimonials = (productCategory?: string): Testimonial[]
   ];
 };
 
-// Get 3 random testimonials for suburb pages
+// Keep suburb testimonials deterministic so SSR and hydration match.
 export const getSuburbTestimonials = (): Testimonial[] => {
-  const shuffled = [...allTestimonials].sort(() => 0.5 - Math.random());
-  return shuffled.slice(0, 3);
+  return allTestimonials.slice(0, 3);
 };

@@ -8,7 +8,7 @@ import LazyImage from "@/components/LazyImage";
 import type { ResponsivePicture } from "@/components/ResponsiveImage";
 import { getProductBySlug } from "@/data/products";
 import { applySeoMeta } from "@/lib/seoMeta";
-import { CATEGORY_SEO } from "@/data/categorySeo";
+import { CATEGORY_EDITORIAL, CATEGORY_SEO } from "@/data/categorySeo";
 
 
 // Product gallery images
@@ -37,6 +37,8 @@ const ProductCategory = () => {
 
   const galleryImages = productGalleryImages[category || ""] || [];
   const isAwningsPage = category === "awnings";
+  void isAwningsPage;
+  const editorial = CATEGORY_EDITORIAL[product.slug];
 
   const canonicalUrl = `https://tiptopblinds.com.au/products/${category}`;
   const heroImageSrc = typeof product.image === "string" ? product.image : (product.image as any)?.img?.src ?? "";
@@ -85,6 +87,15 @@ const ProductCategory = () => {
         })),
       },
     };
+    const faqLd = editorial ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: editorial.faq.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    } : undefined;
     const breadcrumbLd = {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -98,6 +109,7 @@ const ProductCategory = () => {
     [
       { id: "product-category-collection-jsonld", data: collectionLd },
       { id: "product-category-breadcrumb-jsonld", data: breadcrumbLd },
+      ...(faqLd ? [{ id: "product-category-faq-jsonld", data: faqLd }] : []),
     ].forEach(({ id, data }) => {
       const s = document.createElement("script");
       s.type = "application/ld+json";
@@ -146,6 +158,11 @@ const ProductCategory = () => {
               <p className="text-body-lg mb-8">
                 {product.description}
               </p>
+              {editorial && (
+                <div className="space-y-5 text-body mb-12">
+                  {editorial.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              )}
               
               <h2 className="heading-subsection text-foreground mb-6">
                 Key Benefits
@@ -182,13 +199,20 @@ const ProductCategory = () => {
                     to={`/products/${product.slug}/${subProduct.slug}`}
                     className="group p-4 bg-secondary rounded-sm hover:bg-secondary/80 transition-colors"
                   >
-                    <span className="font-medium text-foreground group-hover:text-accent transition-colors flex items-center justify-between">
-                      {subProduct.name}
-                      <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </span>
+                    <span className="font-medium text-foreground group-hover:text-accent transition-colors flex items-center justify-between mb-2">{subProduct.name}<ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" /></span>
+                    <span className="text-sm text-muted-foreground">{subProduct.description}</span>
                   </Link>
                 ))}
               </div>
+
+              {editorial && (
+                <div className="mb-12">
+                  <h2 className="heading-subsection text-foreground mb-6">Common Questions About {product.name}</h2>
+                  <div className="space-y-6">
+                    {editorial.faq.map((faq) => <div key={faq.question}><h3 className="font-serif text-lg font-medium text-foreground mb-2">{faq.question}</h3><p className="text-body">{faq.answer}</p></div>)}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Sidebar */}

@@ -14,11 +14,13 @@ import SuburbFAQ from "@/components/SuburbFAQ";
 import { getSuburbTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getSuburbGeo, SHOWROOM_GEO } from "@/data/suburbCoordinates";
+import { getSuburbHubContent } from "@/data/suburbHubContent";
 
 const SuburbPage = () => {
   const { suburb: suburbSlug } = useParams();
   
   const suburb = suburbSlug ? getSuburbBySlug(suburbSlug) : undefined;
+  const hubContent = suburb ? getSuburbHubContent(suburb) : undefined;
   
   // Memoize testimonials so they don't change on re-renders
   const testimonials = useMemo(() => getSuburbTestimonials(), []);
@@ -30,7 +32,6 @@ const SuburbPage = () => {
     const siteUrl = "https://tiptopblinds.com.au";
     const pageUrl = `${siteUrl}/service-areas/${suburb.slug}`;
     const businessId = `${siteUrl}/#business`;
-    const localBranchId = `${pageUrl}#localbusiness`;
     const suburbGeo = getSuburbGeo(suburb.slug);
 
     const jsonLd = {
@@ -41,7 +42,7 @@ const SuburbPage = () => {
           "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
           "@id": businessId,
           "name": "Tip Top Blinds",
-          "description": `Family-owned blinds, curtains, shutters & awnings showroom in Clayton, servicing ${suburb.name} and across south-east Melbourne for over 65 years.`,
+           "description": `Blinds, curtains, shutters and awnings made in Clayton, with free measure and quote appointments in ${suburb.name} and across Melbourne.`,
           "url": `${siteUrl}/`,
           "telephone": "(03) 9544 4999",
           "email": "info@tiptopblinds.com.au",
@@ -53,39 +54,14 @@ const SuburbPage = () => {
           "priceRange": "$$",
           "currenciesAccepted": "AUD",
           "paymentAccepted": "Cash, Credit Card, EFT",
-          "openingHoursSpecification": [
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" },
-          ],
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": "200", "bestRating": "5" },
+           "openingHoursSpecification": [
+             { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00" },
+             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "13:00" },
+           ],
           "sameAs": [
             "https://www.facebook.com/tiptopblinds",
             "https://www.instagram.com/tiptopblinds",
             "https://www.google.com/maps?cid=14086312263263680400",
-          ],
-        },
-        // Suburb-specific service-area branch
-        {
-          "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
-          "@id": localBranchId,
-          "name": `Tip Top Blinds — Servicing ${suburb.name}`,
-          "description": `Window furnishings shop servicing ${suburb.name} ${suburb.postcode} and the wider ${suburb.region} area. Blinds, curtains, shutters and awnings supplied and installed from our Clayton showroom. Free in-home measure & quote.`,
-          "url": pageUrl,
-          "telephone": "(03) 9544 4999",
-          "image": `${siteUrl}/og-image.jpg`,
-          "parentOrganization": { "@id": businessId },
-          "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
-          "geo": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude },
-          "hasMap": `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${suburb.name} VIC ${suburb.postcode}`)}`,
-          "areaServed": [
-            { "@type": "City", "name": suburb.name, "containedInPlace": { "@type": "AdministrativeArea", "name": "Victoria" }, "address": { "@type": "PostalAddress", "addressLocality": suburb.name, "addressRegion": "VIC", "postalCode": suburb.postcode, "addressCountry": "AU" } },
-            { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude }, "geoRadius": suburbGeo.radiusMeters },
-          ],
-          "priceRange": "$$",
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": "200", "bestRating": "5" },
-          "openingHoursSpecification": [
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" },
           ],
         },
         // Service Schema
@@ -94,7 +70,7 @@ const SuburbPage = () => {
           "@id": `${pageUrl}#service`,
           "name": `Window Furnishings in ${suburb.name}`,
           "description": `Professional window furnishings supply and installation in ${suburb.name}, VIC ${suburb.postcode}. Free measure and quote available for blinds, curtains, shutters and awnings.`,
-          "provider": { "@id": localBranchId },
+          "provider": { "@id": businessId },
           "areaServed": [
             { "@type": "City", "name": suburb.name, "postalCode": suburb.postcode, "addressRegion": "VIC", "addressCountry": "AU" },
             { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude }, "geoRadius": suburbGeo.radiusMeters },
@@ -147,32 +123,7 @@ const SuburbPage = () => {
         // FAQPage Schema
         {
           "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": `Do you service ${suburb.name}?`,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": `Yes, we provide professional window furnishings services throughout ${suburb.name} and the wider ${suburb.region} area. We offer free in-home measure and quote services.`
-              }
-            },
-            {
-              "@type": "Question",
-              "name": `What products are available in ${suburb.name}?`,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": `We offer a full range of window furnishings in ${suburb.name} including blinds (roller, venetian, vertical, roman), curtains (sheer, blockout, S-fold), plantation shutters, and outdoor awnings.`
-              }
-            },
-            {
-              "@type": "Question",
-              "name": `How do I get a quote in ${suburb.name}?`,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": `Simply contact us to book a free in-home consultation. Our experts will visit your ${suburb.name} home, take measurements, and provide a no-obligation quote tailored to your needs.`
-              }
-            }
-          ]
+           "mainEntity": (hubContent?.faqs ?? []).map((faq) => ({ "@type": "Question", "name": faq.question, "acceptedAnswer": { "@type": "Answer", "text": faq.answer } }))
         }
       ]
     };
@@ -200,7 +151,7 @@ const SuburbPage = () => {
         scriptToRemove.remove();
       }
     };
-  }, [suburb]);
+   }, [suburb, hubContent]);
   
   if (!suburb) {
     return <Navigate to="/service-areas" replace />;
@@ -225,7 +176,7 @@ const SuburbPage = () => {
               Blinds, Curtains, Shutters & Awnings Shop in {suburb.name}
             </h1>
             <p className="text-body-lg mb-8">
-              {suburb.description}
+               {hubContent?.introduction ?? suburb.description}
             </p>
             <div className="flex flex-wrap gap-4">
               <Button asChild variant="premium" size="lg">
@@ -245,6 +196,43 @@ const SuburbPage = () => {
           </div>
         </div>
       </section>
+
+      {hubContent && (
+        <section className="section-padding bg-secondary">
+          <div className="container mx-auto px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <span className="label-uppercase block mb-4">Local Favourites</span>
+              <h2 className="heading-section text-foreground">Popular in {suburb.name}</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {hubContent.products.map((product) => (
+                <Link key={product.href} to={product.href} className="group bg-background border border-border rounded-sm p-6">
+                  <h3 className="font-serif text-xl font-medium text-foreground group-hover:text-accent transition-colors mb-3">{product.name}</h3>
+                  <p className="text-body mb-4">{product.note}</p>
+                  <span className="text-accent inline-flex items-center">View product<ArrowRight className="w-4 h-4 ml-2" /></span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {hubContent?.project && (
+        <section className="section-padding">
+          <div className="container mx-auto px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 bg-secondary rounded-sm overflow-hidden">
+              <img src={hubContent.project.image} alt={`${hubContent.project.title} window furnishings`} loading="lazy" decoding="async" className="w-full h-auto lg:h-full object-cover" />
+              <div className="p-8 md:p-12 flex flex-col justify-center">
+                <span className="label-uppercase text-accent mb-4">Recent Work Nearby</span>
+                <h2 className="heading-section text-foreground mb-4">{hubContent.project.title}</h2>
+                <p className="text-body mb-3">{hubContent.project.location}</p>
+                <p className="text-body mb-6">{hubContent.project.description}</p>
+                <Button asChild variant="brass" size="lg"><Link to={hubContent.project.href}>View Project<ArrowRight className="w-4 h-4 ml-2" /></Link></Button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Products Available */}
       <section className="section-padding">
@@ -326,7 +314,7 @@ const SuburbPage = () => {
               },
               {
                 title: "Premium Quality",
-                description: "Australian-made products with warranties you can trust for lasting quality.",
+                 description: "Made-to-measure products from our Clayton factory, backed by a five-year workmanship warranty.",
               },
             ].map((item) => (
               <div key={item.title} className="text-center p-6">
@@ -343,7 +331,7 @@ const SuburbPage = () => {
       </section>
 
       {/* Showroom Distance (Local SEO) */}
-      <SuburbFAQ suburbName={suburb.name} suburbSlug={suburb.slug} region={suburb.region} />
+      <SuburbFAQ suburbName={suburb.name} suburbSlug={suburb.slug} region={suburb.region} distanceFromShowroom={`about ${hubContent?.distanceKm ?? 0} km`} />
 
       <ShowroomDistanceBlock suburb={suburb} shopLabel="Window Furnishings Shop" productKeyword="blinds, curtains and shutters" />
 
@@ -361,7 +349,7 @@ const SuburbPage = () => {
                 <Star key={i} className="w-5 h-5 text-primary fill-primary" />
               ))}
             </div>
-            <p className="text-muted-foreground">Based on 500+ verified reviews</p>
+             <p className="text-muted-foreground">Real feedback from Tip Top Blinds customers</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -125,8 +125,19 @@ const ProjectsPage = () => {
           <span className="label-uppercase block mb-4">Our Portfolio</span>
           <h1 className="heading-display text-foreground mb-6">Our Projects</h1>
           <p className="text-body-lg max-w-2xl mx-auto text-muted-foreground">
-            A curated portfolio of premium window furnishing installations.
+            Explore real Melbourne homes fitted with made-to-measure curtains, blinds and shutters. These projects show how our Clayton team handles period rooms, new builds, tall voids, coastal light and whole-home installations.
           </p>
+        </div>
+      </section>
+
+      <section className="section-padding bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8 max-w-4xl">
+          <h2 className="heading-section text-foreground mb-6">Window Furnishings Planned Around the Home</h2>
+          <div className="space-y-5 text-body">
+            <p>Every home asks something different of its window furnishings. A bedroom may need reliable blockout, while a living room may need soft daylight and privacy. Large glass doors need a treatment that opens easily. High windows and voids may be safer and simpler with motorisation. Period homes can need careful fitting around existing frames, cornices and decorative details.</p>
+            <p>Our project work covers new homes, renovations, townhouses and established Melbourne residences. We can work through one important room or plan a consistent finish across the whole home. The examples below include sheer and blockout curtains, roller blinds, plantation shutters, curved tracks and motorised systems. Each project page explains the products used and the practical reason behind the choice.</p>
+            <p>The process starts with a free measure and quote. We look at the windows, how each room is used, the direction of the light and the finish you want. You can also visit our Clayton showroom to compare fabrics, colours, tracks and working displays before making a decision. Products are then made to measure in our Clayton factory and fitted by our installation team.</p>
+          </div>
         </div>
       </section>
 
@@ -186,7 +197,7 @@ const ProjectsPage = () => {
             Start Your Project
           </h2>
           <p className="text-lg text-primary-foreground/80 mb-8 max-w-xl mx-auto">
-            Book a complimentary in-home consultation with our design experts.
+            Book a free in-home measure and quote. We will discuss the rooms, measure each opening and help you compare practical options before you decide.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild variant="brass" size="xl">

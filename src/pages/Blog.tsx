@@ -37,6 +37,13 @@ const Blog = () => {
 
   const categories = getAllCategories();
   const featuredPost = blogPosts[0];
+  const topicGroups = [
+    { title: "Indoor Blinds", text: "Compare light control, privacy, insulation and everyday care for roller and double roller blinds.", links: [["How to choose window treatments", "how-to-choose-window-treatments"], ["Double roller blinds explained", "double-roller-blinds"], ["Roller blind materials", "top-materials-for-roller-blinds-that-last-through-daily-wear"]] },
+    { title: "Curtains", text: "Learn how sheer and blockout layers work together, and how fabric choices change the feel of a room.", links: [["Blinds or curtains for Melbourne homes", "blinds-vs-curtains-melbourne"], ["Pairing roller blinds with sheers", "combining-roller-blinds-with-sheer-curtains-for-a-stylish-home"], ["Window furnishings for period homes", "traditional-window-furnishings-period-homes"]] },
+    { title: "Shutters", text: "Find practical guidance for rooms where adjustable light, privacy and easy cleaning matter.", links: [["Curtains, blinds or shutters", "curtains-vs-blinds-vs-shutters-melbourne"], ["Plantation shutters for bathrooms", "transform-your-bathroom-shutters"]] },
+    { title: "Outdoor & Awnings", text: "Plan useful shade and weather protection for windows, patios, pergolas and alfresco areas.", links: [["Outdoor blinds or awnings", "outdoor-blinds-vs-awnings"], ["Folding arm awnings", "folding-arm-awnings-melbourne"], ["Outdoor blinds for wind and rain", "outdoor-blinds-wind-rain-melbourne"]] },
+    { title: "Motorisation", text: "Understand where powered window furnishings help with large, high or frequently used openings.", links: [["Motorised roller blind features", "discover-the-innovative-features-of-motorised-roller-blinds"], ["Motorised outdoor blinds and awnings", "motorised-outdoor-blinds-awnings-worth-it"], ["Smart motorised window treatments", "smart-living-transform-your-home-with-motorised-window-treatments"]] },
+  ] as const;
 
   const filteredPosts = useMemo(() => {
     const posts = blogPosts.slice(1);
@@ -62,9 +69,28 @@ const Blog = () => {
               Window Furnishing Tips & Inspiration
             </h1>
             <p className="text-body-lg">
-              Expert advice, buying guides, and design inspiration to help you 
-              create beautiful spaces with the perfect window treatments.
+              Clear, practical guides for Melbourne homeowners choosing, using and caring for blinds, curtains, shutters and outdoor shade. Start with the room or problem you need to solve, then compare the options before booking a free measure and quote.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding bg-secondary">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="max-w-3xl mb-10">
+            <h2 className="heading-section text-foreground mb-5">Browse Advice by Topic</h2>
+            <p className="text-body">Good window furnishings should make daily life easier. Our guides explain how different products manage daylight, privacy, winter warmth, summer heat and outdoor comfort. They also cover cleaning, materials, motorisation and the questions worth asking before you order. Every article is written to help you narrow the choices for a Melbourne home without pushing you towards a product that does not suit the space.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {topicGroups.map((group) => (
+              <article key={group.title} className="bg-background border border-border rounded-sm p-6">
+                <h3 className="font-serif text-xl font-medium text-foreground mb-3">{group.title}</h3>
+                <p className="text-body mb-5">{group.text}</p>
+                <ul className="space-y-3">
+                  {group.links.map(([label, slug]) => <li key={slug}><Link to={`/blog/${slug}`} className="text-accent inline-flex items-center">{label}<ArrowRight className="w-4 h-4 ml-2" /></Link></li>)}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>

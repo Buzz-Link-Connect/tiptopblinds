@@ -2,7 +2,8 @@ import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { MapPin, Clock, ArrowRight, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getSuburbProductContent } from "@/data/suburbSeoContent";
+import { getSuburbBySlug } from "@/data/serviceAreas";
+import { getSuburbHubContent } from "@/data/suburbHubContent";
 
 interface ShowroomDistanceBlockProps {
   suburb: { name: string; slug: string; postcode: string };
@@ -24,8 +25,8 @@ const ShowroomDistanceBlock = ({
   productKeyword = "window furnishings",
   className = "",
 }: ShowroomDistanceBlockProps) => {
-  const seoContent = getSuburbProductContent(suburb.slug, "roller-blinds");
-  const distance = seoContent?.distanceFromShowroom || "a short drive";
+  const suburbRecord = getSuburbBySlug(suburb.slug);
+  const distance = suburbRecord ? `about ${getSuburbHubContent(suburbRecord).distanceKm} km` : "a short drive";
 
   return (
     <section className={`section-padding bg-secondary/40 ${className}`}>
@@ -61,7 +62,7 @@ const ShowroomDistanceBlock = ({
               <div className="flex items-start gap-3">
                 <Clock className="w-4 h-4 text-accent mt-1 flex-shrink-0" />
                 <div className="text-primary-foreground/85">
-                  Mon–Fri 9am–5pm · Sat 9am–1pm · Sun By Appointment
+                  Mon–Fri 9am–5pm · Sun 9am–1pm
                 </div>
               </div>
             </div>
