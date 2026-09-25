@@ -32,7 +32,6 @@ const SuburbPage = () => {
     const siteUrl = "https://tiptopblinds.com.au";
     const pageUrl = `${siteUrl}/service-areas/${suburb.slug}`;
     const businessId = `${siteUrl}/#business`;
-    const localBranchId = `${pageUrl}#localbusiness`;
     const suburbGeo = getSuburbGeo(suburb.slug);
 
     const jsonLd = {
@@ -65,36 +64,13 @@ const SuburbPage = () => {
             "https://www.google.com/maps?cid=14086312263263680400",
           ],
         },
-        // Suburb-specific service-area branch
-        {
-          "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
-          "@id": localBranchId,
-          "name": `Tip Top Blinds — Servicing ${suburb.name}`,
-          "description": `Window furnishings shop servicing ${suburb.name} ${suburb.postcode} and the wider ${suburb.region} area. Blinds, curtains, shutters and awnings supplied and installed from our Clayton showroom. Free in-home measure & quote.`,
-          "url": pageUrl,
-          "telephone": "(03) 9544 4999",
-          "image": `${siteUrl}/og-image.jpg`,
-          "parentOrganization": { "@id": businessId },
-          "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
-          "geo": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude },
-          "hasMap": `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${suburb.name} VIC ${suburb.postcode}`)}`,
-          "areaServed": [
-            { "@type": "City", "name": suburb.name, "containedInPlace": { "@type": "AdministrativeArea", "name": "Victoria" }, "address": { "@type": "PostalAddress", "addressLocality": suburb.name, "addressRegion": "VIC", "postalCode": suburb.postcode, "addressCountry": "AU" } },
-            { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude }, "geoRadius": suburbGeo.radiusMeters },
-          ],
-           "priceRange": "$$",
-          "openingHoursSpecification": [
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00" },
-             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "13:00" },
-          ],
-        },
         // Service Schema
         {
           "@type": "Service",
           "@id": `${pageUrl}#service`,
           "name": `Window Furnishings in ${suburb.name}`,
           "description": `Professional window furnishings supply and installation in ${suburb.name}, VIC ${suburb.postcode}. Free measure and quote available for blinds, curtains, shutters and awnings.`,
-          "provider": { "@id": localBranchId },
+          "provider": { "@id": businessId },
           "areaServed": [
             { "@type": "City", "name": suburb.name, "postalCode": suburb.postcode, "addressRegion": "VIC", "addressCountry": "AU" },
             { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude }, "geoRadius": suburbGeo.radiusMeters },
@@ -338,7 +314,7 @@ const SuburbPage = () => {
               },
               {
                 title: "Premium Quality",
-                description: "Australian-made products with warranties you can trust for lasting quality.",
+                 description: "Made-to-measure products from our Clayton factory, backed by a five-year workmanship warranty.",
               },
             ].map((item) => (
               <div key={item.title} className="text-center p-6">
@@ -373,7 +349,7 @@ const SuburbPage = () => {
                 <Star key={i} className="w-5 h-5 text-primary fill-primary" />
               ))}
             </div>
-            <p className="text-muted-foreground">Based on 500+ verified reviews</p>
+             <p className="text-muted-foreground">Real feedback from Tip Top Blinds customers</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
