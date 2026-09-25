@@ -8,6 +8,7 @@ import LazyImage from "@/components/LazyImage";
 import type { ResponsivePicture } from "@/components/ResponsiveImage";
 import { getProductBySlug } from "@/data/products";
 import { applySeoMeta } from "@/lib/seoMeta";
+import { CATEGORY_SEO } from "@/data/categorySeo";
 
 
 // Product gallery images
@@ -44,12 +45,14 @@ const ProductCategory = () => {
     : heroImageSrc ? `https://tiptopblinds.com.au${heroImageSrc}` : undefined;
 
   useEffect(() => {
-    const desc = product.description.slice(0, 155);
+    const seo = CATEGORY_SEO[product.slug];
+    const seoTitle = seo?.title ?? `${product.name} | Tiptop Blinds`;
+    const desc = seo?.description ?? product.description.slice(0, 155);
     const cleanupSeo = applySeoMeta({
-      title: `${product.name} | Tiptop Blinds`,
+      title: seoTitle,
       description: desc,
       canonicalUrl,
-      ogTitle: `${product.name} — Tiptop Blinds`,
+      ogTitle: seoTitle,
       ogDescription: desc,
       ogUrl: canonicalUrl,
       ogType: "website",
