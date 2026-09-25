@@ -58,7 +58,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/motorised-roller-blinds": "/products/motorisation/motorised-roller-blinds",
   "/motorised-skylight-blinds": "/products/blinds/skylight-blinds",
   "/motorised-skylight-blinds-melbourne": "/products/blinds/skylight-blinds",
-  "/mount-waverley-sheer-curtains": "/service-areas/$suburb/$product",
+  "/mount-waverley-sheer-curtains": "/service-areas/mount-waverley/sheer-curtains",
   "/natural-light-haven": "/projects",
   "/outdoor-awnings-melbourne": "/products/awnings/folding-arm-awnings",
   "/outdoor-blinds": "/products/outdoor/zipscreens",
@@ -92,7 +92,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/roof-window-blinds": "/products/blinds/skylight-blinds",
   "/roof-window-blinds-melbourne": "/products/blinds/skylight-blinds",
   "/service-areas/mt-waverley": "/service-areas/mount-waverley",
-  "/service-areas/mt-waverley/sheer-curtains": "/service-areas/$suburb/$product",
+  "/service-areas/mt-waverley/sheer-curtains": "/service-areas/mount-waverley/sheer-curtains",
   "/services": "/products",
   "/services/architects-designers": "/products",
   "/services/builders": "/products",
@@ -103,8 +103,8 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/sheer-blinds": "/products/blinds/sheer-roller-blinds",
   "/sheer-blinds-for-enhancing-natural-light": "/blog/sheer-blinds-for-enhancing-natural-light",
   "/sheer-curtains": "/products/curtains/sheer-curtains",
-  "/sheer-curtains-mount-waverley": "/service-areas/$suburb/$product",
-  "/sheer-curtains-mt-waverley": "/service-areas/$suburb/$product",
+  "/sheer-curtains-mount-waverley": "/service-areas/mount-waverley/sheer-curtains",
+  "/sheer-curtains-mt-waverley": "/service-areas/mount-waverley/sheer-curtains",
   "/shop-range-test": "/products",
   "/shutters": "/products/shutters",
   "/skylight-blind": "/products/blinds/skylight-blinds",
@@ -142,3 +142,55 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/ziptrak-blinds": "/products/outdoor/zipscreens",
   "/ziptrak-blinds-melbourne": "/products/outdoor/zipscreens"
 };
+
+// ── /service-areas consolidation (batch 2) ──────────────────────────────
+// Suburb × product pages were retired in favour of one hub per suburb.
+// Every /service-areas/{suburb}/{product} URL 301s to the closest main
+// product page. Unknown products fall back to the suburb hub.
+export const KEPT_SUBURB_PRODUCT_PAGES = new Set<string>([
+  "/service-areas/mount-waverley/sheer-curtains",
+]);
+
+export const SUBURB_PRODUCT_REDIRECTS: Record<string, string> = {
+  "roller-blinds": "/products/blinds/roller-blinds",
+  "venetian-blinds": "/products/blinds/venetian-blinds-melbourne-guide",
+  "vertical-blinds": "/products/blinds",
+  "roman-blinds": "/products/curtains/roman-blinds",
+  "honeycomb-blinds": "/products/blinds",
+  "panel-glide-blinds": "/products/blinds",
+  "sheer-curtains": "/products/curtains/sheer-curtains",
+  "blockout-curtains": "/products/curtains",
+  "s-fold-curtains": "/products/curtains",
+  "pinch-pleat-curtains": "/products/curtains",
+  "eyelet-curtains": "/products/curtains",
+  "motorised-curtains": "/products/motorisation/motorised-curtains",
+  "shutters": "/products/shutters",
+  "basswood-shutters": "/products/shutters",
+  "pvc-shutters": "/products/shutters",
+  "aluminium-shutters": "/products/shutters",
+  "bifold-shutters": "/products/shutters",
+  "sliding-shutters": "/products/shutters",
+  "specialty-shape-shutters": "/products/shutters",
+  "awnings": "/products/awnings",
+  "folding-arm-awnings": "/products/awnings/folding-arm-awnings",
+  "straight-drop-awnings": "/products/awnings",
+  "pivot-arm-awnings": "/products/awnings",
+  "motorised-awnings": "/products/awnings",
+  "outdoor-blinds": "/products/outdoor/zipscreens",
+  "cafe-blinds": "/products/outdoor/zipscreens",
+  "motorised-outdoor-blinds": "/products/motorisation/motorised-outdoor-blinds",
+};
+
+/** Returns the 301 target for a retired /service-areas/{suburb}/{product} path, or undefined. */
+export function resolveSuburbProductRedirect(pathname: string): string | undefined {
+  const m = /^\/service-areas\/([^/]+)\/([^/]+)$/.exec(pathname);
+  if (!m) return undefined;
+  if (KEPT_SUBURB_PRODUCT_PAGES.has(pathname)) return undefined;
+  if (m[1] === "mt-waverley") return undefined; // handled by LEGACY_REDIRECTS
+  return SUBURB_PRODUCT_REDIRECTS[m[2]] ?? `/service-areas/${m[1]}`;
+}
+
+/** Single server-side lookup used by src/server.ts for real HTTP 301s. */
+export function resolveServerRedirect(pathname: string): string | undefined {
+  return LEGACY_REDIRECTS[pathname] ?? resolveSuburbProductRedirect(pathname);
+}
