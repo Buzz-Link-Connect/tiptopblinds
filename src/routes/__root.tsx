@@ -102,11 +102,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
-      { rel: "preconnect", href: "https://cdn.jsdelivr.net", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://cdn.jsdelivr.net/npm/@xz/fonts@1/serve/metropolis.min.css",
-      },
+      // Self-hosted fonts: preload only the two weights used above the fold.
+      { rel: "preload", href: "/fonts/Metropolis-Light.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: "/fonts/Metropolis-Regular.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: appCss },
       
       { rel: "alternate", hrefLang: "en-au", href: "https://tiptopblinds.com.au" },
