@@ -111,7 +111,7 @@ const ProductDetail = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au/" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au" },
         { "@type": "ListItem", position: 2, name: "Products", item: "https://tiptopblinds.com.au/products" },
         { "@type": "ListItem", position: 3, name: categoryData.name, item: `https://tiptopblinds.com.au/products/${category}` },
         { "@type": "ListItem", position: 4, name: subProduct.name, item: canonicalUrl },

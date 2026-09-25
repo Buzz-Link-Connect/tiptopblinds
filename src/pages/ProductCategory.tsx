@@ -68,12 +68,12 @@ const ProductCategory = () => {
       isPartOf: {
         "@type": "WebSite",
         name: "Tiptop Blinds",
-        url: "https://tiptopblinds.com.au/",
+        url: "https://tiptopblinds.com.au",
       },
       about: {
         "@type": "Organization",
         name: "Tiptop Blinds",
-        url: "https://tiptopblinds.com.au/",
+        url: "https://tiptopblinds.com.au",
       },
       mainEntity: {
         "@type": "ItemList",
@@ -89,7 +89,7 @@ const ProductCategory = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au/" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au" },
         { "@type": "ListItem", position: 2, name: "Products", item: "https://tiptopblinds.com.au/products" },
         { "@type": "ListItem", position: 3, name: product.name, item: canonicalUrl },
       ],
