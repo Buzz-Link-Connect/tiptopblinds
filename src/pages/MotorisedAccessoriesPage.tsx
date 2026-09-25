@@ -247,7 +247,7 @@ const MotorisedAccessoriesPage = () => {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img loading="lazy" decoding="async" src={showroomDemo} alt="Motorisation accessories and smart home controls for blinds and curtains" className="w-full h-full object-cover" />
+          <img loading="eager" fetchPriority="high" decoding="async" src={showroomDemo} alt="Motorisation accessories and smart home controls for blinds and curtains" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>

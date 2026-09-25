@@ -499,7 +499,7 @@ const ExternalRoofSystemsPage = () => {
       {/* CTA */}
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="absolute inset-0">
-          <img loading="eager" fetchPriority="high" decoding="async" src={showroomHeroBanner} alt="" className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={showroomHeroBanner} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-primary/80" />
         </div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8 text-center">

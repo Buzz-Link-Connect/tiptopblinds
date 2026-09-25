@@ -261,7 +261,7 @@ const AlfrescoZipScreensPage = () => {
       {/* ── HERO ── */}
       <section className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}>
-          <img loading="lazy" decoding="async" src={zipscreenAwning} alt="Alfresco zip screens Melbourne" className="w-full h-full object-cover" />
+          <img loading="eager" fetchPriority="high" decoding="async" src={zipscreenAwning} alt="Alfresco zip screens Melbourne" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center">
@@ -480,7 +480,7 @@ const AlfrescoZipScreensPage = () => {
       {/* CTA */}
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="absolute inset-0">
-          <img loading="eager" fetchPriority="high" decoding="async" src={showroomHeroBanner} alt="" className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={showroomHeroBanner} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-primary/80" />
         </div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8 text-center">
