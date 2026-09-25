@@ -101,7 +101,6 @@ const setMeta = (selector: string, attr: string, value: string) => {
 
 const TelfordHighettPage = () => {
   useEffect(() => {
-    document.title = PAGE_TITLE;
     setMeta('meta[name="description"]', 'content', PAGE_DESC);
     setMeta('meta[name="keywords"]', 'content', PAGE_KEYWORDS);
     setMeta('meta[name="robots"]', 'content', 'index, follow, max-image-preview:large, max-snippet:-1');
@@ -338,7 +337,7 @@ const TelfordHighettPage = () => {
             "@type": "BreadcrumbList",
             "@id": `${PAGE_URL}#breadcrumb`,
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au/" },
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
               { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tiptopblinds.com.au/projects" },
               { "@type": "ListItem", "position": 3, "name": "Residential", "item": "https://tiptopblinds.com.au/projects/residential" },
               { "@type": "ListItem", "position": 4, "name": "13a Telford Highett", "item": PAGE_URL }

@@ -43,8 +43,7 @@ export function applySeoMeta(input: SeoMetaInput): () => void {
     el.setAttribute("content", value);
   };
 
-  const prevTitle = document.title;
-  if (input.title) document.title = input.title;
+  // Title is owned by the route head() (server-rendered) — never set it client-side.
 
   setMeta({ selector: 'meta[name="description"]', attr: "name", key: "description" }, input.description);
   setMeta({ selector: 'meta[property="og:title"]', attr: "property", key: "og:title" }, input.ogTitle ?? input.title);
@@ -64,7 +63,6 @@ export function applySeoMeta(input: SeoMetaInput): () => void {
   }
 
   return () => {
-    document.title = prevTitle;
     Object.entries(prev).forEach(([key, value]) => {
       const el = document.head.querySelector<HTMLMetaElement>(
         `meta[property="${key}"], meta[name="${key}"]`

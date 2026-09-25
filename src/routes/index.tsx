@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Index from "@/pages/Index";
 
-const TITLE = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+const TITLE = "Blinds, Curtains & Shutters Melbourne | Tip Top Blinds";
 const DESCRIPTION =
   "Melbourne's trusted window furnishings specialist. Custom blinds, curtains, shutters & awnings. Free measure & quote. Showroom in Clayton.";
 

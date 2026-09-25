@@ -97,7 +97,6 @@ const About = () => {
     return () => { document.getElementById("about-jsonld")?.remove(); };
   }, []);
   useEffect(() => {
-    document.title = "About Tip Top Blinds | Melbourne Window Furnishing Experts";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Learn about Tip Top Blinds - Melbourne's trusted window furnishing specialists. Family business with showroom in Clayton. Quality guaranteed.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -109,7 +108,6 @@ const About = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/about");
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
       if (ogUrl) ogUrl.setAttribute('content', "https://tiptopblinds.com.au");
     };
   }, []);

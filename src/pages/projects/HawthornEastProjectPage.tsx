@@ -68,7 +68,6 @@ const ImageGrid = ({ images }: { images: { src: string; alt: string }[] }) => (
 
 const HawthornEastProjectPage = () => {
   useEffect(() => {
-    document.title = "Hawthorn East Project | Studio Mira Renovation with Layered Window Furnishings | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "A full-scale Studio Mira renovation in Hawthorn East featuring decorative rods with S-fold sheers, bonded pelmets, puddling linen drapery, and layered window furnishings throughout by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');

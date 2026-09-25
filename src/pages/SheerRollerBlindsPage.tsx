@@ -278,17 +278,15 @@ const SheerRollerBlindsPage = () => {
   const testimonials = getFeaturedTestimonials("blinds");
 
   useEffect(() => {
-    document.title = "Sheer Roller Blinds Melbourne | Sunscreen Blinds | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Sheer sunscreen roller blinds in Melbourne. UV protection while maintaining views. Custom made & installed. Free measure & quote. Call (03) 9544 4999.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Sheer Roller Blinds Melbourne | Sunscreen Blinds | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Sheer Roller Blinds Melbourne | Sunscreen | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Sheer sunscreen roller blinds in Melbourne. UV protection while maintaining views. Custom made & installed. Free measure & quote. Call (03) 9544 4999.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/sheer-roller-blinds");
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
     };
   }, []);
 
@@ -307,8 +305,6 @@ const SheerRollerBlindsPage = () => {
 
   return (
     <Layout>
-      {/* SEO */}
-      <title>Sheer Roller Blinds Melbourne | Sunscreen & E-Screen Blinds | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">

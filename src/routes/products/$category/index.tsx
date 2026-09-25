@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import ProductCategory from "@/pages/ProductCategory";
 import { getProductBySlug } from "@/data/products";
+import { CATEGORY_SEO } from "@/data/categorySeo";
 
 export const Route = createFileRoute("/products/$category/")({
   head: ({ params }) => {
@@ -13,13 +14,14 @@ export const Route = createFileRoute("/products/$category/")({
         ],
       };
     }
-    const title = `${product.name} | Tiptop Blinds`;
-    const description = product.description.slice(0, 155);
+    const seo = CATEGORY_SEO[params.category];
+    const title = seo?.title ?? `${product.name} | Tiptop Blinds`;
+    const description = seo?.description ?? product.description.slice(0, 155);
     return {
       meta: [
         { title },
         { name: "description", content: description },
-        { property: "og:title", content: `${product.name} — Tiptop Blinds` },
+        { property: "og:title", content: title },
         { property: "og:description", content: description },
       ],
     };

@@ -16,7 +16,6 @@ const Blog = () => {
   const getAllCategories = () => [...new Set(blogPosts.map((p) => p.category))];
 
   useEffect(() => {
-    document.title = "Blog | Window Furnishing Tips & Guides | Tip Top Blinds";
     
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {

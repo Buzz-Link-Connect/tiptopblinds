@@ -230,24 +230,20 @@ const MotorisedRollerBlindsPage = () => {
 
 
   useEffect(() => {
-    document.title = "Motorised Roller Blinds Melbourne | Smart Home Blinds | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Motorised roller blinds with smart home integration. Somfy & Automate motors. Custom made in Melbourne. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Motorised Roller Blinds Melbourne | Smart Home Blinds | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Motorised Roller Blinds Melbourne | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Motorised roller blinds with smart home integration. Somfy & Automate motors. Custom made in Melbourne. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/motorisation/motorised-roller-blinds");
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
     };
   }, []);
 
   return (
     <Layout>
-      {/* SEO */}
-      <title>Motorised Roller Blinds Melbourne | Smart Blinds | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">

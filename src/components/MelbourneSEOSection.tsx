@@ -193,7 +193,7 @@ const MelbourneSEOSection = ({
             <Star className="w-4 h-4 fill-primary text-primary" />
             <span>
               4.3 Google rating · 65+ years in business · Factory-direct prices ·{" "}
-              <Link to="/our-showroom" className="underline hover:text-primary">
+              <Link to="/showroom" className="underline hover:text-primary">
                 Visit our Clayton showroom
               </Link>
             </span>

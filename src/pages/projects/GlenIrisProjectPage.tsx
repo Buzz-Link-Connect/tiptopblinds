@@ -60,7 +60,6 @@ const NaturalImage = ({ src, alt }: { src: string; alt: string }) => (
 
 const GlenIrisProjectPage = () => {
   useEffect(() => {
-    document.title = "Glen Iris Project | Custom Thomas Archer Home with Motorised Sheers & Roller Blinds | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "A breathtaking Thomas Archer custom home in Glen Iris featuring motorised void sheers, wall-to-wall living curtains, PVC bathroom shutters, and wrapped base rails on every roller blind by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');

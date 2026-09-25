@@ -242,17 +242,15 @@ const DoubleCurtainsPage = () => {
   const testimonials = getFeaturedTestimonials("curtains");
 
   useEffect(() => {
-    document.title = "Double Curtains Melbourne | Sheer & Blockout Layers | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Double curtains combining sheer & blockout layers for Melbourne homes. Complete light control & privacy. Custom made. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Double Curtains Melbourne | Sheer & Blockout Layers | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Double Curtains Melbourne | Sheer & Blockout | Tip Top");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Double curtains combining sheer & blockout layers for Melbourne homes. Complete light control & privacy. Custom made. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/curtains/double-curtains");
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
     };
   }, []);
 
@@ -271,8 +269,6 @@ const DoubleCurtainsPage = () => {
 
   return (
     <Layout>
-      {/* SEO */}
-      <title>Double Curtains Melbourne | Sheer & Blockout Layering | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">

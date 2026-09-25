@@ -8,6 +8,7 @@ import LazyImage from "@/components/LazyImage";
 import type { ResponsivePicture } from "@/components/ResponsiveImage";
 import { getProductBySlug } from "@/data/products";
 import { applySeoMeta } from "@/lib/seoMeta";
+import { CATEGORY_SEO } from "@/data/categorySeo";
 
 
 // Product gallery images
@@ -44,12 +45,14 @@ const ProductCategory = () => {
     : heroImageSrc ? `https://tiptopblinds.com.au${heroImageSrc}` : undefined;
 
   useEffect(() => {
-    const desc = product.description.slice(0, 155);
+    const seo = CATEGORY_SEO[product.slug];
+    const seoTitle = seo?.title ?? `${product.name} | Tiptop Blinds`;
+    const desc = seo?.description ?? product.description.slice(0, 155);
     const cleanupSeo = applySeoMeta({
-      title: `${product.name} | Tiptop Blinds`,
+      title: seoTitle,
       description: desc,
       canonicalUrl,
-      ogTitle: `${product.name} — Tiptop Blinds`,
+      ogTitle: seoTitle,
       ogDescription: desc,
       ogUrl: canonicalUrl,
       ogType: "website",
@@ -65,12 +68,12 @@ const ProductCategory = () => {
       isPartOf: {
         "@type": "WebSite",
         name: "Tiptop Blinds",
-        url: "https://tiptopblinds.com.au/",
+        url: "https://tiptopblinds.com.au",
       },
       about: {
         "@type": "Organization",
         name: "Tiptop Blinds",
-        url: "https://tiptopblinds.com.au/",
+        url: "https://tiptopblinds.com.au",
       },
       mainEntity: {
         "@type": "ItemList",
@@ -86,7 +89,7 @@ const ProductCategory = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au/" },
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au" },
         { "@type": "ListItem", position: 2, name: "Products", item: "https://tiptopblinds.com.au/products" },
         { "@type": "ListItem", position: 3, name: product.name, item: canonicalUrl },
       ],

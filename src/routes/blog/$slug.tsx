@@ -3,6 +3,14 @@ import BlogPost from "@/pages/BlogPost";
 import { getBlogPostBySlug } from "@/data/blogPosts";
 import { supabase } from "@/integrations/supabase/client";
 
+// Keep fallback titles within 60 characters: keyword first, brand last.
+function fitTitle(title: string): string {
+  for (const brand of [" | Tip Top Blinds", " | Tip Top"]) {
+    if (title.length + brand.length <= 60) return `${title}${brand}`;
+  }
+  return title;
+}
+
 interface PostMeta {
   title: string;
   description?: string;
@@ -38,7 +46,7 @@ export const Route = createFileRoute("/blog/$slug")({
 
     if (dbPost) {
       return {
-        title: dbPost.meta_title || `${dbPost.title} | Tip Top Blinds Blog`,
+        title: dbPost.meta_title || fitTitle(dbPost.title ?? "Blog"),
         description: dbPost.meta_description || dbPost.excerpt || undefined,
         image: dbPost.featured_image || undefined,
         publishedAt: dbPost.publish_at ?? undefined,
@@ -48,7 +56,7 @@ export const Route = createFileRoute("/blog/$slug")({
 
     if (staticPost) {
       return {
-        title: staticPost.metaTitle || `${staticPost.title} | Tip Top Blinds Blog`,
+        title: staticPost.metaTitle || fitTitle(staticPost.title),
         description: staticPost.metaDescription || staticPost.excerpt || undefined,
         image: staticPost.image || undefined,
         publishedAt: staticPost.publishedAt,

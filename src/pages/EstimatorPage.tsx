@@ -207,7 +207,6 @@ const EstimatorPage = () => {
   };
 
   useEffect(() => {
-    document.title = 'Instant Window Furnishing Estimate | Tip Top Blinds Melbourne';
   }, []);
 
   return (
