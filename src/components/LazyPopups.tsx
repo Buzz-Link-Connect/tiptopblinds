@@ -13,6 +13,6 @@ export const AwningsOfferPopup = (props: ComponentProps<typeof AwningsOfferPopup
 export const MotorisedBlindsOfferPopup = (props: ComponentProps<typeof MotorisedBlindsOfferPopupImpl>) => (
   <Suspense fallback={null}><MotorisedBlindsOfferPopupImpl {...props} /></Suspense>
 );
-export const ExitIntentPopup = (props: ComponentProps<typeof ExitIntentPopupImpl>) => (
-  <Suspense fallback={null}><ExitIntentPopupImpl {...props} /></Suspense>
+export const ExitIntentPopup = () => (
+  <Suspense fallback={null}><ExitIntentPopupImpl /></Suspense>
 );
