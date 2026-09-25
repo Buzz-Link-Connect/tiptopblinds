@@ -1,6 +1,6 @@
 import "./lib/error-capture";
 
-import { LEGACY_REDIRECTS } from "./lib/legacyRedirects";
+import { resolveServerRedirect } from "./lib/legacyRedirects";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -67,7 +67,16 @@ function canonicalRedirect(request: Request): Response | undefined {
   }
   if (pathname !== url.pathname) {
     // Collapse "legacy path with trailing slash" into ONE 301 to the final target.
-    const target = LEGACY_REDIRECTS[pathname] ?? pathname;
+    const target = resolveServerRedirect(pathname) ?? pathname;
+    return new Response(null, {
+      status: 301,
+      headers: { location: `${target}${url.search}` },
+    });
+  }
+  // Legacy URLs and retired /service-areas/{suburb}/{product} pages:
+  // real HTTP 301 before the app renders anything.
+  const target = resolveServerRedirect(pathname);
+  if (target && target !== pathname) {
     return new Response(null, {
       status: 301,
       headers: { location: `${target}${url.search}` },
