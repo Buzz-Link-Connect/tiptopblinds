@@ -259,7 +259,6 @@ const AwningsPage = () => {
   useEffect(() => {
     const pageTitle = "Awnings Melbourne | Window & Outdoor | Tip Top Blinds";
     const pageUrl = "https://tiptopblinds.com.au/products/awnings";
-    document.title = pageTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Quality awnings for Melbourne homes. Window awnings, folding arm & outdoor options. UV protection & shade. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -286,7 +285,6 @@ const AwningsPage = () => {
     document.head.appendChild(faqLd);
 
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
       document.getElementById("awnings-faq-jsonld")?.remove();
       if (ogUrl) ogUrl.setAttribute('content', "https://tiptopblinds.com.au");
     };
@@ -295,8 +293,6 @@ const AwningsPage = () => {
 
   return (
     <Layout>
-      {/* SEO */}
-      <title>Awnings Melbourne | Folding Arm, Zipscreen & Shopfront Awnings | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">

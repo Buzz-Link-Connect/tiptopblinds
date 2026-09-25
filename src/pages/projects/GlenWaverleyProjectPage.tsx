@@ -60,7 +60,6 @@ const NaturalImage = ({ src, alt }: { src: string; alt: string }) => (
 
 const GlenWaverleyProjectPage = () => {
   useEffect(() => {
-    document.title = "Glen Waverley Project | Six-Metre Void Motorised Sheers & Roller Blinds | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Glen Waverley Boutique Homes build featuring six-metre motorised sheer curtains, automated roller blinds, and precision Molex motorisation cabling planned from drawings by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');

@@ -53,7 +53,6 @@ const BlogPost = () => {
   useEffect(() => {
     if (!post) return;
 
-    document.title = post.metaTitle || `${post.title} | Tip Top Blinds Blog`;
     
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {

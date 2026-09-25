@@ -101,7 +101,6 @@ const setMeta = (selector: string, attr: string, value: string) => {
 
 const TelfordHighettPage = () => {
   useEffect(() => {
-    document.title = PAGE_TITLE;
     setMeta('meta[name="description"]', 'content', PAGE_DESC);
     setMeta('meta[name="keywords"]', 'content', PAGE_KEYWORDS);
     setMeta('meta[name="robots"]', 'content', 'index, follow, max-image-preview:large, max-snippet:-1');

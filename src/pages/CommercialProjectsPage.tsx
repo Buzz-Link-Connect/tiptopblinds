@@ -56,7 +56,6 @@ const commercialProjects: Project[] = [
 
 const CommercialProjectsPage = () => {
   useEffect(() => {
-    document.title = "Commercial Projects | Window Furnishings for Businesses Melbourne | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Explore Tiptop Blinds' commercial window furnishing projects including cafes, schools, hospitals, universities and apartment complexes across Melbourne.");
     const ogTitle = document.querySelector('meta[property="og:title"]');

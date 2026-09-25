@@ -101,7 +101,6 @@ const projects: ProjectCard[] = [
 
 const ProjectsPage = () => {
   useEffect(() => {
-    document.title = "Our Projects | Premium Window Furnishing Portfolio Melbourne | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc)
       metaDesc.setAttribute(

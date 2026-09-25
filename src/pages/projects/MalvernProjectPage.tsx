@@ -53,7 +53,6 @@ const Body = ({ children }: { children: React.ReactNode }) => (
 
 const MalvernProjectPage = () => {
   useEffect(() => {
-    document.title = "The Malvern Project | Edwardian Heritage Window Furnishings | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "The Malvern Project — a grand double-fronted Edwardian home in Malvern VIC featuring timber plantation shutters, S-fold sheers and tailored pinch-pleat curtains by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');

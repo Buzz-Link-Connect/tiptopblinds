@@ -9,7 +9,6 @@ import TestimonialCard from "@/components/TestimonialCard";
 
 const Testimonials = () => {
   useEffect(() => {
-    document.title = "Customer Reviews | 5-Star Rated | Tip Top Blinds Melbourne";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Read verified customer reviews of Tip Top Blinds Melbourne. 5-star rated on Google. See why Melbourne homeowners trust us.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -21,7 +20,7 @@ const Testimonials = () => {
     const s = document.createElement("script"); s.type = "application/ld+json"; s.id = "testimonials-jsonld";
     s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Testimonials","item":"https://tiptopblinds.com.au/testimonials"}]},{"@type":"WebPage","name":"Customer Reviews | Tip Top Blinds Melbourne","description":"Read verified customer reviews. 5-star rated on Google.","url":"https://tiptopblinds.com.au/testimonials","about":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business"}}]});
     document.head.appendChild(s);
-    return () => { document.getElementById("testimonials-jsonld")?.remove(); document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne"; };
+    return () => { document.getElementById("testimonials-jsonld")?.remove(); };
   }, []);
 
   return (

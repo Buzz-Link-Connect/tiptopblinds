@@ -144,7 +144,6 @@ const CustomBlindsMelbournePage = () => {
     const pageTitle = "Custom Blinds Melbourne | Cost & Buying Guide | Tiptop";
     const pageDesc = "Custom blinds Melbourne cost & buying guide — pricing, custom vs off-the-shelf & lead times. 65+ years, ★4.3, factory-direct. Free measure & quote.";
     const pageUrl = "https://tiptopblinds.com.au/custom-blinds-melbourne";
-    document.title = pageTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", pageDesc);
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -156,7 +155,6 @@ const CustomBlindsMelbournePage = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute("href", pageUrl);
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
       if (ogUrl) ogUrl.setAttribute("content", "https://tiptopblinds.com.au");
     };
   }, []);

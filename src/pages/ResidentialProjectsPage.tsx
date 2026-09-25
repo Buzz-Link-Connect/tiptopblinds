@@ -48,7 +48,6 @@ const residentialProjects: Project[] = [
 
 const ResidentialProjectsPage = () => {
   useEffect(() => {
-    document.title = "Residential Projects | Luxury Home Window Furnishings Melbourne | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Discover Tiptop Blinds' residential window furnishing projects across Melbourne. From contemporary homes to Edwardian restorations, see our expert installations.");
     const ogTitle = document.querySelector('meta[property="og:title"]');

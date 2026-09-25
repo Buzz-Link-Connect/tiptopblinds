@@ -413,7 +413,6 @@ const ZipScreensPage = () => {
   const featuredTestimonials = getFeaturedTestimonials("awnings");
 
   useEffect(() => {
-    document.title = "Zipscreen Blinds Melbourne | Outdoor Blinds Installed | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed across Melbourne. Free measure. ★4.9 from 150+ reviews.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -423,7 +422,6 @@ const ZipScreensPage = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/outdoor/zipscreens");
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
     };
   }, []);
 

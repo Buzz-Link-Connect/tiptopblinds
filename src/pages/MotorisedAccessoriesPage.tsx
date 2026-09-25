@@ -229,7 +229,6 @@ const MotorisedAccessoriesPage = () => {
 
 
   useEffect(() => {
-    document.title = "Motorisation Accessories Melbourne | Smart Home Controls | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Smart home motorisation accessories for blinds & curtains. Remotes, hubs, sensors & voice control. Expert setup in Melbourne.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -239,14 +238,11 @@ const MotorisedAccessoriesPage = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/motorisation/accessories");
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
     };
   }, []);
 
   return (
     <Layout>
-      {/* SEO */}
-      <title>Motorisation Accessories Melbourne | Smart Blinds Control | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">

@@ -230,7 +230,6 @@ const MotorisedCurtainsPage = () => {
 
 
   useEffect(() => {
-    document.title = "Motorised Curtains Melbourne | Electric Curtain Tracks | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Electric motorised curtains for Melbourne homes. Smart home compatible. Whisper-quiet operation. Free measure & quote. Professional installation.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -240,14 +239,11 @@ const MotorisedCurtainsPage = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/motorisation/motorised-curtains");
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
     };
   }, []);
 
   return (
     <Layout>
-      {/* SEO */}
-      <title>Motorised Curtains Melbourne | Smart Curtain Automation | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">

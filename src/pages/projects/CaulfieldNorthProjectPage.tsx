@@ -103,7 +103,6 @@ const Callout = ({ children }: { children: React.ReactNode }) => (
 
 const CaulfieldNorthProjectPage = () => {
   useEffect(() => {
-    document.title = "Caulfield North Residence | Tom Coroneos Architectural Home | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Caulfield North Residence — a striking contemporary home by Tom Coroneos featuring soaring voids wrapped in sheers, double curtain bedrooms, curved walk-in robe tracks, and statement staircase plantation shutters by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');

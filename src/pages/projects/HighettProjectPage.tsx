@@ -59,7 +59,6 @@ const Body = ({ children }: { children: React.ReactNode }) => (
 
 const HighettProjectPage = () => {
   useEffect(() => {
-    document.title = "Highett Project VIC 3190 | Boutique Townhouse Development | Tiptop Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Highett Project (Highett VIC 3190) — a boutique two-townhouse development showcasing premium S-fold sheer curtains, double curtain systems and refined window furnishings by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');

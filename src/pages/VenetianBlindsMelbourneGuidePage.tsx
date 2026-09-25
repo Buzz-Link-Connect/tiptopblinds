@@ -199,7 +199,6 @@ const VenetianBlindsMelbourneGuidePage = () => {
     const title = "Venetian Blinds Melbourne | Timber vs Aluminium vs PVC";
     const desc = "Compare timber, aluminium & PVC venetian blinds for the Melbourne climate. Durability vs cost, best rooms & free measure and quote from Tip Top Blinds.";
     const url = "https://tiptopblinds.com.au/products/blinds/venetian-blinds-melbourne-guide";
-    document.title = title;
     const set = (sel: string, attr: string, val: string) => {
       const el = document.querySelector(sel);
       if (el) el.setAttribute(attr, val);
@@ -217,7 +216,6 @@ const VenetianBlindsMelbourneGuidePage = () => {
     document.head.appendChild(s);
 
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
       const ogUrl = document.querySelector('meta[property="og:url"]');
       if (ogUrl) ogUrl.setAttribute("content", "https://tiptopblinds.com.au");
       document.getElementById("venetian-guide-jsonld")?.remove();

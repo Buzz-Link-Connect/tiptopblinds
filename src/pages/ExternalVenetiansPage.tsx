@@ -175,7 +175,6 @@ const ExternalVenetiansPage = () => {
   const featuredTestimonials = getFeaturedTestimonials("blinds");
 
   useEffect(() => {
-    document.title = "External Venetian Blinds Melbourne | Outdoor Venetians | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "External venetian blinds for Melbourne homes. Superior light & heat control. Motorised options. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -185,7 +184,6 @@ const ExternalVenetiansPage = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/outdoor/external-venetians");
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
     };
   }, []);
 

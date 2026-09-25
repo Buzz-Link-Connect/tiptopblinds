@@ -255,7 +255,6 @@ const ShuttersPage = () => {
 
 
   useEffect(() => {
-    document.title = "Plantation Shutters Melbourne | Custom Shutters | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Premium plantation shutters for Melbourne homes. Waterproof bathroom options. Custom made & professionally installed. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -265,14 +264,11 @@ const ShuttersPage = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/shutters");
     return () => {
-      document.title = "Tip Top Blinds | Premium Window Furnishings Melbourne";
     };
   }, []);
 
   return (
     <Layout>
-      {/* SEO */}
-      <title>Plantation Shutters Melbourne | Custom Shutters | Tiptop Blinds</title>
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
