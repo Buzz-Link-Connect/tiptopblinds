@@ -4,10 +4,10 @@ import Gallery from "@/pages/Gallery";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Tip Top Blinds | Premium Window Furnishings Melbourne" },
-      { name: "description", content: "Browse our gallery of premium blinds, curtains, shutters and awnings installations across Melbourne homes." },
-      { property: "og:title", content: "Tip Top Blinds | Premium Window Furnishings Melbourne" },
-      { property: "og:description", content: "Browse our gallery of premium blinds, curtains, shutters and awnings installations across Melbourne homes." },
+      { title: "Gallery | Blinds, Curtains & Shutters Melbourne | Tip Top" },
+      { name: "description", content: "See real blinds, curtains, shutters and awnings we have made and installed in Melbourne homes. Get ideas, then book a free measure & quote." },
+      { property: "og:title", content: "Gallery | Blinds, Curtains & Shutters Melbourne | Tip Top" },
+      { property: "og:description", content: "See real blinds, curtains, shutters and awnings we have made and installed in Melbourne homes. Get ideas, then book a free measure & quote." },
     ],
   }),
   component: Gallery,
