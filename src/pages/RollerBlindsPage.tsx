@@ -11,7 +11,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import SuburbLinksSection from "@/components/SuburbLinksSection";
-import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
+import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
 import MelbourneSEOSection from "@/components/MelbourneSEOSection";
 
 // Images successfully downloaded

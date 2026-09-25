@@ -11,7 +11,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
-import AwningsOfferPopup from "@/components/AwningsOfferPopup";
+import { AwningsOfferPopup } from "@/components/LazyPopups";
 
 // Top video gallery — matches Roller Blinds page tile layout
 const zipscreenTopVideos = [

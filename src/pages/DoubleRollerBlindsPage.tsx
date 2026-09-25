@@ -10,7 +10,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
-import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
+import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
 
 // Roller blind images (generic)
 import motorisedRollerBlinds from "@/assets/roller-blinds/motorised-roller-blinds.jpg";

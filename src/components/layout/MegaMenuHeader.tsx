@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "@/lib/router-compat";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import AwningsOfferPopup from "@/components/AwningsOfferPopup";
-import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
+import { AwningsOfferPopup } from "@/components/LazyPopups";
+import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
 import logo from "@/assets/logo.png";
 
 type Announcement =
