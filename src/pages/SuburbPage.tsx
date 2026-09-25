@@ -8,6 +8,7 @@ import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
+import { SUBURB_PRODUCT_REDIRECTS } from "@/lib/legacyRedirects";
 import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
 import SuburbFAQ from "@/components/SuburbFAQ";
 import { getSuburbTestimonials } from "@/data/testimonials";
@@ -190,32 +191,7 @@ const SuburbPage = () => {
 
     document.head.appendChild(script);
 
-    // Update meta tags
-    document.title = `Blinds, Curtains & Awnings Shop ${suburb.name} ${suburb.postcode} | Tip Top Blinds`;
-    
-    // Update meta description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 
-        `Looking for a blinds, curtains, shutters or awnings shop near ${suburb.name}? Tip Top Blinds — Melbourne's local window furnishings store. Free measure & quote. Call (03) 9544 4999.`
-      );
-    }
-
-    // Update OG tags
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', `Window Furnishings in ${suburb.name} | Tip Top Blinds`);
-    }
-
-    let ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute('content', `Premium blinds, curtains, shutters & awnings in ${suburb.name}. Free measure & quote, professional installation.`);
-    }
-
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.setAttribute('content', `https://tiptopblinds.com.au/service-areas/${suburb.slug}`);
-    }
+    // Title, description, OG and canonical are server-rendered by the route head().
 
     // Cleanup on unmount
     return () => {
@@ -303,10 +279,10 @@ const SuburbPage = () => {
                       <li key={sp.slug} className="flex items-center text-sm">
                         <Check className="w-4 h-4 text-accent mr-2 flex-shrink-0" />
                         <Link 
-                          to={`/service-areas/${suburb.slug}/${sp.slug}`}
+                          to={SUBURB_PRODUCT_REDIRECTS[sp.slug] ?? `/products/${category.slug}`}
                           className="text-foreground hover:text-accent transition-colors"
                         >
-                          {sp.name} in {suburb.name}
+                          {sp.name}
                         </Link>
                       </li>
                     ))}
