@@ -80,7 +80,7 @@ const KewProjectPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Kew House — a RAIA short-listed residence by architect Bojan Simic, featuring whole-home motorised S-fold linen sheer curtains, 6-metre void installations and outdoor Zipscreen blinds by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Kew House Project | Tiptop Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Kew House Project | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "A bold RAIA short-listed Kew residence with motorised S-fold sheers, 6m void curtains and seamless indoor-outdoor connection.");
   }, []);

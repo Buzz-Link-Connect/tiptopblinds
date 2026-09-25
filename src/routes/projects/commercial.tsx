@@ -4,9 +4,9 @@ import CommercialProjectsPage from "@/pages/CommercialProjectsPage";
 export const Route = createFileRoute("/projects/commercial")({
   head: () => ({
     meta: [
-      { title: "Commercial Projects | Window Furnishings for Businesses Melbourne | Tiptop Blinds" },
+      { title: "Commercial Projects Melbourne | Tip Top Blinds" },
       { name: "description", content: "The modern Australian café featured natural light throughout the breakfast and lunch venue, and flexible window covering options were required to manage the flow of sunlight throughout different times of day." },
-      { property: "og:title", content: "Commercial Projects | Window Furnishings for Businesses Melbourne | Tiptop Blinds" },
+      { property: "og:title", content: "Commercial Projects Melbourne | Tip Top Blinds" },
       { property: "og:description", content: "The modern Australian café featured natural light throughout the breakfast and lunch venue, and flexible window covering options were required to manage the flow of sunlight throughout different times of day." },
     ],
   }),

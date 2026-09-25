@@ -106,7 +106,7 @@ const CaulfieldNorthProjectPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Caulfield North Residence — a striking contemporary home by Tom Coroneos featuring soaring voids wrapped in sheers, double curtain bedrooms, curved walk-in robe tracks, and statement staircase plantation shutters by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Caulfield North Residence | Tiptop Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Caulfield North Residence | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "A contemporary Tom Coroneos-designed home in Caulfield North with tailored window furnishings by Tiptop Blinds.");
   }, []);

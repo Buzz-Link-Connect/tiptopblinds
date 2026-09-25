@@ -63,7 +63,7 @@ const GlenWaverleyProjectPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Glen Waverley Boutique Homes build featuring six-metre motorised sheer curtains, automated roller blinds, and precision Molex motorisation cabling planned from drawings by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Glen Waverley Project | Tiptop Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Glen Waverley Project | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "A Boutique Homes build in Glen Waverley with fully motorised sheers and roller blinds, anchored by a six-metre void.");
   }, []);
