@@ -164,7 +164,7 @@ const Showroom = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Visit our Clayton showroom to see and feel our full range of blinds, curtains, shutters & awnings. Open 6 days. Free parking.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Showroom Clayton | Blinds & Curtains Display | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Showroom Clayton | Blinds & Curtains | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Visit our Clayton showroom to see and feel our full range of blinds, curtains, shutters & awnings. Open 6 days. Free parking.");
     const canonical = document.querySelector('link[rel="canonical"]');
