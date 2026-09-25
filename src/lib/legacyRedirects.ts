@@ -2,6 +2,8 @@
 // trailing-slash legacy URLs into a SINGLE 301 hop to the final destination.
 // Each path also has a matching route file that 301s client- and server-side.
 export const LEGACY_REDIRECTS: Record<string, string> = {
+  "/about-us": "/about",
+  "/our-showroom": "/showroom",
   "/alfresco-awnings": "/products/awnings/folding-arm-awnings",
   "/alfresco-awnings-melbourne": "/products/awnings/folding-arm-awnings",
   "/alfresco-blinds": "/products/outdoor/zipscreens",
