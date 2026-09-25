@@ -6,7 +6,7 @@ import { getAllSuburbs, getSuburbBySlug } from "@/data/serviceAreas";
 const DESCRIPTION_TEMPLATES: Array<(name: string) => string> = [
   (n) => `Custom blinds, curtains & shutters for ${n} homes. Free measure & quote, or visit our Clayton showroom. Made factory-direct in Melbourne.`,
   (n) => `Made-to-measure blinds and curtains in ${n}. Book a free measure & quote at home or see every fabric at our Clayton showroom.`,
-  (n) => `${n} blinds, curtains, shutters & awnings, made in our Clayton factory. Free measure & quote. Visit the Clayton showroom 7 days.`,
+  (n) => `${n} blinds, curtains, shutters & awnings, made in our Clayton factory. Free measure & quote. See it all at our Clayton showroom.`,
   (n) => `Looking for blinds or curtains in ${n}? Get a free measure & quote at home, or compare styles in person at our Clayton showroom.`,
   (n) => `Factory-direct blinds and curtains for ${n}. Free measure & quote, expert install, and a Clayton showroom to see it all first.`,
 ];
