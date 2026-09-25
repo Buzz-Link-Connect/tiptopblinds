@@ -108,7 +108,7 @@ const ProjectsPage = () => {
         "A curated portfolio of premium window furnishing installations across Melbourne — featuring sheer curtains, motorised blinds, and outdoor shade systems by Tiptop Blinds."
       );
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", "Our Projects | Tiptop Blinds Melbourne");
+    if (ogTitle) ogTitle.setAttribute("content", "Window Furnishing Projects Melbourne | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc)
       ogDesc.setAttribute(

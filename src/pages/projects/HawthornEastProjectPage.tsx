@@ -71,7 +71,7 @@ const HawthornEastProjectPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "A full-scale Studio Mira renovation in Hawthorn East featuring decorative rods with S-fold sheers, bonded pelmets, puddling linen drapery, and layered window furnishings throughout by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Hawthorn East Project | Tiptop Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Hawthorn East Project | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "A Studio Mira renovation in Hawthorn East with S-fold sheers on decorative rods, bonded pelmets, and puddling linen drapery throughout.");
   }, []);

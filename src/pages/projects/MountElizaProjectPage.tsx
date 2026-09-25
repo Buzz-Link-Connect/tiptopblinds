@@ -107,7 +107,7 @@ const MountElizaProjectPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Mount Eliza Project — a light-filled coastal home by Sky Architect Studio, featuring layered S-fold sheers, motorised blockout blinds, and precision detailing across every window by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Mount Eliza Project | Tiptop Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Mount Eliza Project | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "A coastal Mount Eliza residence by Sky Architect Studio with layered S-fold sheers and motorised blockout blinds.");
   }, []);

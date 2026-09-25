@@ -75,7 +75,7 @@ const Body = ({ children }: { children: React.ReactNode }) => (
 );
 
 const PAGE_URL = "https://tiptopblinds.com.au/projects/residential/13a-telford-highett";
-const PAGE_TITLE = "13a Telford Highett Townhouse Project | Sheer Curtains Highett | Tiptop Blinds";
+const PAGE_TITLE = "13a Telford Highett Sheer Curtains | Tip Top Blinds";
 const PAGE_DESC = "Explore 13a Telford Highett — a boutique two-townhouse project in Highett, Melbourne, featuring S-fold sheer curtains, double curtain systems and tailored blockout solutions by Tiptop Blinds.";
 const PAGE_KEYWORDS = "Highett townhouse project, sheer curtains Highett, S-fold curtains Melbourne, double curtain system, blockout curtains, window furnishings Bayside, Tiptop Blinds projects, residential window treatments Melbourne";
 const HERO_FULL = `https://tiptopblinds.com.au${HERO}`;
