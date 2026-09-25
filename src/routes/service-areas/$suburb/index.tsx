@@ -1,6 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SuburbPage from "@/pages/SuburbPage";
-import { getSuburbBySlug } from "@/data/serviceAreas";
+import { getAllSuburbs, getSuburbBySlug } from "@/data/serviceAreas";
+
+// Rotating phrasing so each hub's description reads differently (all <=155 chars).
+const DESCRIPTION_TEMPLATES: Array<(name: string) => string> = [
+  (n) => `Custom blinds, curtains & shutters for ${n} homes. Free measure & quote, or visit our Clayton showroom. Made factory-direct in Melbourne.`,
+  (n) => `Made-to-measure blinds and curtains in ${n}. Book a free measure & quote at home or see every fabric at our Clayton showroom.`,
+  (n) => `${n} blinds, curtains, shutters & awnings, made in our Clayton factory. Free measure & quote. See it all at our Clayton showroom.`,
+  (n) => `Looking for blinds or curtains in ${n}? Get a free measure & quote at home, or compare styles in person at our Clayton showroom.`,
+  (n) => `Factory-direct blinds and curtains for ${n}. Free measure & quote, expert install, and a Clayton showroom to see it all first.`,
+];
 
 export const Route = createFileRoute("/service-areas/$suburb/")({
   head: ({ params }) => {
@@ -13,14 +22,17 @@ export const Route = createFileRoute("/service-areas/$suburb/")({
         ],
       };
     }
-    const title = `Blinds, Curtains & Awnings Shop ${suburb.name} ${suburb.postcode} | Tip Top Blinds`;
-    const description = `Custom blinds, curtains, shutters and awnings for ${suburb.name} ${suburb.postcode} homes. Free measure and quote from Melbourne's window furnishing specialists.`;
+    const index = getAllSuburbs().findIndex((s) => s.slug === suburb.slug);
+    const title = `Blinds & Curtains ${suburb.name} | Tip Top Blinds`;
+    const description = DESCRIPTION_TEMPLATES[index % DESCRIPTION_TEMPLATES.length](suburb.name);
     return {
       meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },

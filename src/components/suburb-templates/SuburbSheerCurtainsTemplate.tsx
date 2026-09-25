@@ -17,6 +17,7 @@ import { productCategories } from "@/data/products";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 import ShowroomDistanceBlock from "@/components/ShowroomDistanceBlock";
 import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
+import { SUBURB_PRODUCT_REDIRECTS } from "@/lib/legacyRedirects";
 import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
 import SuburbFAQ from "@/components/SuburbFAQ";
 
@@ -538,20 +539,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
     if (existing) existing.remove();
     document.head.appendChild(script);
 
-    document.title = `Sheer Curtains Shop ${suburb.name} ${suburb.postcode} | Curtains Store Near You | Tiptop Blinds`;
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', `Looking for a curtains shop near ${suburb.name}? Tiptop Blinds — Melbourne's local sheer curtains store with S-fold, linen & motorised options. Free measure. Call (03) 9544 4999.`);
-    }
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', `${siteUrl}/service-areas/${suburb.slug}/sheer-curtains`);
+    // Title, description and canonical are server-rendered by the route head().
 
     return () => {
       const s = document.getElementById('suburb-product-jsonld');
@@ -561,7 +549,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
 
   return (
     <Layout>
-      <title>{`Sheer Curtains Shop ${suburb.name} ${suburb.postcode} | Curtains Store Near You | Tiptop Blinds`}</title>
+
 
       {/* ── HERO — identical to main sheer curtains page ── */}
       <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
@@ -912,7 +900,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           Roller blinds are also highly economical and can be motorised for as little as $250 per blind — offering added comfort in {suburb.name} bedrooms and living areas.
         </p>
         <Button asChild variant="premiumOutline">
-          <Link to={`/service-areas/${suburb.slug}/roller-blinds`}>
+          <Link to="/products/blinds/roller-blinds">
             View Roller Blinds in {suburb.name}
             <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
@@ -1088,7 +1076,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
       <ShowroomDistanceBlock suburb={suburb} shopLabel="Sheer Curtains Shop" productKeyword="sheer curtains" />
 
       {/* ── NEARBY SUBURBS (INTERNAL LINKING SEO) ── */}
-      <NearbySuburbsBlock suburb={suburb} productSlug="sheer-curtains" productLabel="Sheer Curtains" />
+      <NearbySuburbsBlock suburb={suburb} productLabel="Sheer Curtains" />
 
       {/* ── FAQ SECTION ── */}
       <section className="section-padding bg-background">
@@ -1137,7 +1125,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
               {relatedProducts.map((product) => (
                 <Link
                   key={product.slug}
-                  to={`/service-areas/${suburb.slug}/${product.slug}`}
+                  to={SUBURB_PRODUCT_REDIRECTS[product.slug] ?? "/products/curtains"}
                   className="group bg-background rounded-sm overflow-hidden shadow-xs hover:shadow-md transition-shadow"
                 >
                   <div className="p-6">
@@ -1164,7 +1152,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
             {nearbySuburbs.map((s) => (
               <Link
                 key={s.slug}
-                to={`/service-areas/${s.slug}/sheer-curtains`}
+                to={`/service-areas/${s.slug}`}
                 className="p-4 bg-secondary rounded-sm hover:bg-accent/10 transition-colors text-center group"
               >
                 <p className="font-medium text-foreground group-hover:text-accent transition-colors">{s.name}</p>
@@ -1177,7 +1165,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
               {otherRegionSuburbs.map((s) => (
                 <Link
                   key={s.slug}
-                  to={`/service-areas/${s.slug}/sheer-curtains`}
+                  to={`/service-areas/${s.slug}`}
                   className="p-4 bg-secondary rounded-sm hover:bg-accent/10 transition-colors text-center group"
                 >
                   <p className="font-medium text-foreground group-hover:text-accent transition-colors">{s.name}</p>

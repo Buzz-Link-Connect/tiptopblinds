@@ -38,8 +38,9 @@ const NearbySuburbsBlock = ({
 
   const nearby = [...sameRegion, ...otherRegions].slice(0, limit);
 
-  const buildHref = (slug: string) =>
-    productSlug ? `/service-areas/${slug}/${productSlug}` : `/service-areas/${slug}`;
+  // Suburb × product pages were retired — always link to the suburb hub.
+  void productSlug;
+  const buildHref = (slug: string) => `/service-areas/${slug}`;
 
   return (
     <section className={`py-16 md:py-20 bg-secondary/30 ${className}`}>

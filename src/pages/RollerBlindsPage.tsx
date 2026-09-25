@@ -1030,7 +1030,7 @@ const RollerBlindsPage = () => {
             {MELBOURNE_SUBURBS.map((s) => (
               <Link
                 key={s}
-                to={`/service-areas/${s.toLowerCase().replace(/\s+/g, "-")}/roller-blinds`}
+                to={`/service-areas/${s.toLowerCase().replace(/\s+/g, "-")}`}
                 className="text-sm text-muted-foreground hover:text-primary border border-border/60 hover:border-primary/40 rounded-sm px-3 py-1.5 transition-colors"
               >
                 {s}

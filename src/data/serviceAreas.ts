@@ -83,6 +83,30 @@ export const serviceRegions: ServiceRegion[] = [
       { slug: "mordialloc", name: "Mordialloc", region: "Cheltenham & Surrounds", postcode: "3195", description: "Quality window coverings for Mordialloc's coastal homes. UV and salt-resistant options." },
     ],
   },
+  {
+    name: "Inner East",
+    slug: "inner-east",
+    suburbs: [
+      { slug: "balwyn", name: "Balwyn", region: "Inner East", postcode: "3103", description: "Custom blinds, curtains and shutters for Balwyn's family homes and period houses. Made in our Clayton factory and fitted by our own team." },
+      { slug: "camberwell", name: "Camberwell", region: "Inner East", postcode: "3124", description: "Tailored window furnishings for Camberwell's Edwardian and interwar homes. Sheers, blockout blinds and shutters made to fit tall, classic windows." },
+      { slug: "hawthorn", name: "Hawthorn", region: "Inner East", postcode: "3122", description: "Blinds, curtains and shutters for Hawthorn's Victorian terraces, villas and new apartments. Free measure and quote at your home." },
+      { slug: "kew", name: "Kew", region: "Inner East", postcode: "3101", description: "Premium window furnishings for Kew's grand homes and modern builds. Motorised sheers, roller blinds and shutters, made to measure in Clayton." },
+      { slug: "malvern", name: "Malvern", region: "Inner East", postcode: "3144", description: "Made-to-measure curtains, blinds and shutters for Malvern's heritage homes. Designed to suit high ceilings and bay windows." },
+      { slug: "toorak", name: "Toorak", region: "Inner East", postcode: "3142", description: "Architectural window furnishings for Toorak residences. Ceiling-mounted sheers, motorised blinds and custom shutters with a clean finish." },
+      { slug: "caulfield", name: "Caulfield", region: "Inner East", postcode: "3162", description: "Custom blinds and curtains for Caulfield homes, from Californian bungalows to new townhouses. Visit our nearby Clayton showroom." },
+    ],
+  },
+  {
+    name: "Bayside & Peninsula",
+    slug: "bayside-peninsula",
+    suburbs: [
+      { slug: "brighton", name: "Brighton", region: "Bayside & Peninsula", postcode: "3186", description: "Window furnishings for Brighton's bayside homes. Sheer curtains, blockout blinds and outdoor awnings that handle sea breezes and strong sun." },
+      { slug: "hampton", name: "Hampton", region: "Bayside & Peninsula", postcode: "3188", description: "Blinds, curtains and shutters for Hampton's coastal homes. Light, airy sheers and UV-blocking roller blinds, made to measure." },
+      { slug: "sandringham", name: "Sandringham", region: "Bayside & Peninsula", postcode: "3191", description: "Custom window furnishings for Sandringham homes near the bay. Durable fabrics and outdoor blinds made for coastal living." },
+      { slug: "beaumaris", name: "Beaumaris", region: "Bayside & Peninsula", postcode: "3193", description: "Blinds, curtains and awnings for Beaumaris' mid-century and modern homes. Big-window solutions from our Clayton factory." },
+      { slug: "mount-eliza", name: "Mount Eliza", region: "Bayside & Peninsula", postcode: "3930", description: "Premium blinds, curtains, shutters and awnings for Mount Eliza homes. Free measure and quote on the Mornington Peninsula." },
+    ],
+  },
 ];
 
 export const getAllSuburbs = (): Suburb[] => {
