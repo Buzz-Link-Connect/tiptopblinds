@@ -8,11 +8,11 @@ import BrochureLeadCapture from "@/components/BrochureLeadCapture";
 
 const ServiceAreas = () => {
   useEffect(() => {
-    document.title = "Service Areas Melbourne | Window Furnishing Installation | Tip Top Blinds";
+    document.title = "Blinds & Curtains Across Melbourne | Tip Top Blinds";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Tip Top Blinds serves all Melbourne suburbs. Free measure & quote across south-east Melbourne. Professional installation guaranteed.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Service Areas Melbourne | Window Furnishing Installation | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Blinds & Curtains Across Melbourne | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Tip Top Blinds serves all Melbourne suburbs. Free measure & quote across south-east Melbourne. Professional installation guaranteed.");
     const canonical = document.querySelector('link[rel="canonical"]');
@@ -51,6 +51,17 @@ const ServiceAreas = () => {
               </a>
             </Button>
             <BrochureLeadCapture sourcePage="service-areas" />
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding bg-background">
+        <div className="container mx-auto px-6 lg:px-8 max-w-4xl">
+          <h2 className="heading-section text-foreground mb-6">Local Help from Our Clayton Team</h2>
+          <div className="space-y-5 text-body">
+            <p>Choosing window furnishings is easier when advice is based on the room, the window and the way you use the space. Our consultants visit homes across Melbourne with samples, measure each opening and explain the practical differences between blinds, curtains, shutters, awnings and motorised options.</p>
+            <p>The 45 suburb guides below cover our strongest local service areas. South-east Melbourne includes Clayton, Oakleigh, Glen Waverley, Chadstone, Dandenong and surrounding suburbs. Bayside covers Moorabbin, Highett, Cheltenham, Mentone, Parkdale and Mordialloc. Our inner-east area includes Balwyn, Camberwell, Hawthorn, Kew, Malvern, Toorak and Caulfield. We also travel down the Mornington Peninsula to Mount Eliza.</p>
+            <p>These lists do not limit the service. Tip Top Blinds works across metropolitan Melbourne, so contact us if your suburb is not shown. We can confirm whether a home appointment is available and help you choose the most useful next step.</p>
           </div>
         </div>
       </section>
@@ -97,6 +108,17 @@ const ServiceAreas = () => {
                 title="Tip Top Blinds Clayton Showroom Location"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container mx-auto px-6 lg:px-8 max-w-4xl">
+          <h2 className="heading-section text-foreground mb-6">How the Free Measure Works</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div><h3 className="font-serif text-xl font-medium mb-3">Book a Visit</h3><p className="text-body">Tell us your suburb, the rooms you are working on and the result you want. We arrange a suitable time for a consultant to visit.</p></div>
+            <div><h3 className="font-serif text-xl font-medium mb-3">Compare and Measure</h3><p className="text-body">We bring samples, check the light and privacy needs, and measure every window included in the quote. You can ask questions before choosing.</p></div>
+            <div><h3 className="font-serif text-xl font-medium mb-3">Receive Your Quote</h3><p className="text-body">You receive a written, itemised quote with no obligation. Orders are made to measure in our Clayton factory and professionally installed.</p></div>
           </div>
         </div>
       </section>
