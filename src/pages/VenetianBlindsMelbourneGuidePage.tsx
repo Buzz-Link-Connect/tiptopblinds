@@ -227,7 +227,7 @@ const VenetianBlindsMelbourneGuidePage = () => {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img src={heroImg} alt="Venetian blinds in a modern Melbourne home" className="w-full h-full object-cover" width={1200} height={800} />
+          <img loading="eager" fetchPriority="high" decoding="async" src={heroImg} alt="Venetian blinds in a modern Melbourne home" className="w-full h-full object-cover" width={1200} height={800} />
           <div className="absolute inset-0 bg-black/30" />
         </motion.div>
         <motion.div className="relative z-10 text-center px-6" style={{ opacity: heroOpacity }}>

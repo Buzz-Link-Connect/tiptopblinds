@@ -128,7 +128,7 @@ const SuburbPage = () => {
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://tiptopblinds.com.au/"
+              "item": "https://tiptopblinds.com.au"
             },
             {
               "@type": "ListItem",
@@ -262,7 +262,7 @@ const SuburbPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {productCategories.map((category) => (
               <div key={category.slug} className="bg-secondary rounded-sm overflow-hidden">
-                <img 
+                <img loading="lazy" decoding="async" 
                   src={category.image} 
                   alt={category.name}
                   className="w-full aspect-video object-cover"

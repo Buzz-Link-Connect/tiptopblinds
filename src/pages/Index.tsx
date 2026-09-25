@@ -11,7 +11,7 @@ import RecentBlogPosts from "@/components/home/RecentBlogPosts";
 import CTASection from "@/components/home/CTASection";
 import MelbourneSEOSection from "@/components/MelbourneSEOSection";
 
-import ExitIntentPopup from "@/components/ExitIntentPopup";
+import { ExitIntentPopup } from "@/components/LazyPopups";
 
 const homepageJsonLd = {
   "@context": "https://schema.org",

@@ -88,7 +88,7 @@ const AnimatedSection = ({
           className="absolute inset-0"
           style={{ scale }}
         >
-          <img 
+          <img loading="lazy" decoding="async" 
             src={imageUrl} 
             alt="" 
             className="w-full h-full object-cover"
@@ -243,7 +243,7 @@ const DualImageSection = ({
         <>
           <motion.div className="bg-foreground/20 rounded-md shadow-md p-2 md:p-3 aspect-[3/4]" style={{ y: y1 }}>
             <div className="relative overflow-hidden rounded-sm w-full h-full">
-              <img src={image1} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
               {caption1 && (
                 <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                   <p className="text-xs text-muted-foreground">{caption1}</p>
@@ -253,7 +253,7 @@ const DualImageSection = ({
           </motion.div>
           <motion.div className="bg-foreground/20 rounded-md shadow-md p-2 md:p-3 aspect-[3/4]" style={{ y: y2 }}>
             <div className="relative overflow-hidden rounded-sm w-full h-full">
-              <img src={image2} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
               {(caption2 || caption) && (
                 <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                   <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
@@ -265,7 +265,7 @@ const DualImageSection = ({
       ) : (
         <>
           <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-            <img src={image1} alt="" className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
             {caption1 && (
               <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">{caption1}</p>
@@ -273,7 +273,7 @@ const DualImageSection = ({
             )}
           </motion.div>
           <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y2 }}>
-            <img src={image2} alt="" className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
             {(caption2 || caption) && (
               <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
@@ -340,12 +340,12 @@ const LinenCrossfadeSection = ({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div>{children}</div>
           <div className="relative w-full aspect-[16/10] rounded-sm overflow-hidden">
-            <img
+            <img loading="lazy" decoding="async"
               src={image1}
               alt="Linen sheer curtains installation"
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${showFirst ? 'opacity-100' : 'opacity-0'}`}
             />
-            <img
+            <img loading="lazy" decoding="async"
               src={image2}
               alt="Linen sheer curtains detail"
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${showFirst ? 'opacity-0' : 'opacity-100'}`}
@@ -506,7 +506,7 @@ const SheerCurtainsPage = () => {
             {Object.entries(heroBanner.sources).map(([type, srcSet]) => (
               <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
             ))}
-            <img
+            <img loading="eager" decoding="async"
               src={heroBanner.img.src}
               width={heroBanner.img.w}
               height={heroBanner.img.h}
@@ -665,7 +665,7 @@ const SheerCurtainsPage = () => {
               </Button>
             </div>
             <div className="relative w-full aspect-[4/3] md:aspect-[3/4] rounded-sm overflow-hidden">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/images/linen-sheer-albert-park.jpg"
                 alt="Linen sheer curtains installation in Albert Park Melbourne home"
                 className="w-full h-full object-cover"
@@ -689,7 +689,7 @@ const SheerCurtainsPage = () => {
         <div className="container mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="order-2 lg:order-1 relative w-full aspect-[4/3] md:aspect-[3/4] rounded-sm overflow-hidden">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/images/linen-blend-liberty.jpg"
                 alt="Linen blend sheer curtains in Melbourne interior"
                 className="w-full h-full object-cover"
@@ -895,7 +895,7 @@ const SheerCurtainsPage = () => {
       >
         {/* Background image */}
         <div className="absolute inset-0">
-          <img
+          <img loading="lazy" decoding="async"
             src="/images/fabric-showroom-bg.jpg"
             alt=""
             className="w-full h-full object-cover"
@@ -1157,7 +1157,7 @@ const SheerCurtainsPage = () => {
               </Button>
             </div>
             <div className="relative overflow-hidden rounded-sm">
-              <img src="/images/recessed-pelmets.jpg" alt="Recessed pelmet and ceiling mount track installation" className="w-full h-auto object-cover rounded-sm" />
+              <img loading="lazy" decoding="async" src="/images/recessed-pelmets.jpg" alt="Recessed pelmet and ceiling mount track installation" className="w-full h-auto object-cover rounded-sm" />
             </div>
           </div>
         </div>

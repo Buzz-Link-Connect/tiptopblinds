@@ -11,7 +11,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
-import AwningsOfferPopup from "@/components/AwningsOfferPopup";
+import { AwningsOfferPopup } from "@/components/LazyPopups";
 
 // Top video gallery — matches Roller Blinds page tile layout
 const zipscreenTopVideos = [
@@ -266,8 +266,8 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          {mobileImageUrl && <img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" />}
-          <img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} />
+          {mobileImageUrl && <img loading="lazy" decoding="async" src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" />}
+          <img loading="lazy" decoding="async" src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8">
@@ -367,12 +367,12 @@ const DualImageSection = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-5">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y: y1 }}>
-              <img src={image1} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image1} alt="" className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-4">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[4/5]" style={{ y: y2 }}>
-              <img src={image2} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image2} alt="" className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-3 flex flex-col justify-center pb-8">
@@ -504,7 +504,7 @@ const ZipScreensPage = () => {
             {Object.entries(heroBannerImg.sources).map(([type, srcSet]) => (
               <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
             ))}
-            <img
+            <img loading="eager" decoding="async"
               src={heroBannerImg.img.src}
               width={heroBannerImg.img.w}
               height={heroBannerImg.img.h}
@@ -1152,7 +1152,7 @@ const ZipScreensPage = () => {
       {/* ── CTA ── */}
       <section className="relative overflow-hidden py-24 md:py-32">
         <div className="absolute inset-0">
-          <img src={showroomHeroBanner} alt="" className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={showroomHeroBanner} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-primary/80" />
         </div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8 text-center">

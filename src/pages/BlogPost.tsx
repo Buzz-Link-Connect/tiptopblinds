@@ -311,7 +311,7 @@ const BlogPost = () => {
                           .join(', ')}
                       />
                     )}
-                    <img
+                    <img loading="eager"
                       src={post.image}
                       alt={post.title}
                       fetchPriority="high"
@@ -652,7 +652,7 @@ const BlogPost = () => {
                     className="group bg-background rounded-sm overflow-hidden flex flex-col"
                   >
                     <Link to={`/blog/${relatedPost.slug}`} className="block aspect-video bg-muted overflow-hidden">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={relatedPost.image}
                         alt={relatedPost.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

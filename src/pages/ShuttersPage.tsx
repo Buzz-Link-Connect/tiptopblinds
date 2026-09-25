@@ -54,7 +54,7 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          <img src={imageUrl} alt="" className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={imageUrl} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8">
@@ -138,10 +138,10 @@ const DualImageSection = ({
   const imageBlock = (
     <div className="grid grid-cols-2 gap-4 overflow-hidden">
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-        <img src={image1} alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
       </motion.div>
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
-        <img src={image2} alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
         {caption && (
           <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm">
             <p className="text-xs text-muted-foreground">{caption}</p>
@@ -277,7 +277,7 @@ const ShuttersPage = () => {
             {Object.entries(heroBanner.sources).map(([type, srcSet]) => (
               <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
             ))}
-            <img src={heroBanner.img.src} width={heroBanner.img.w} height={heroBanner.img.h} alt="Premium plantation shutters in a modern Melbourne bathroom" className="w-full h-full object-cover" fetchPriority="high" />
+            <img loading="eager" decoding="async" src={heroBanner.img.src} width={heroBanner.img.w} height={heroBanner.img.h} alt="Premium plantation shutters in a modern Melbourne bathroom" className="w-full h-full object-cover" fetchPriority="high" />
           </picture>
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>

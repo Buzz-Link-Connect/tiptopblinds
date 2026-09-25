@@ -11,7 +11,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import SuburbLinksSection from "@/components/SuburbLinksSection";
-import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
+import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
 import MelbourneSEOSection from "@/components/MelbourneSEOSection";
 
 // Images successfully downloaded
@@ -71,7 +71,7 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          <img src={imageUrl} alt="" className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={imageUrl} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8">
@@ -205,10 +205,10 @@ const DualImageSection = ({
   const imageBlock = (
     <div className="grid grid-cols-2 gap-4 overflow-hidden">
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-        <img src={image1} alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
       </motion.div>
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
-        <img src={image2} alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
         {caption && (
           <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm">
             <p className="text-xs text-muted-foreground">{caption}</p>
@@ -436,7 +436,8 @@ const RollerBlindsPage = () => {
             {Object.entries(heroBannerFallback.sources).map(([type, srcSet]) => (
               <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
             ))}
-            <img
+            {/* lazy + preload (see route head) so phones never fetch the desktop photo */}
+            <img loading="lazy" decoding="async"
               src={heroBannerFallback.img.src}
               width={heroBannerFallback.img.w}
               height={heroBannerFallback.img.h}
@@ -450,7 +451,7 @@ const RollerBlindsPage = () => {
             {Object.entries(heroMobile.sources).map(([type, srcSet]) => (
               <source key={type} type={`image/${type}`} sizes="100vw" srcSet={srcSet} />
             ))}
-            <img
+            <img loading="eager" decoding="async"
               src={heroMobile.img.src}
               width={heroMobile.img.w}
               height={heroMobile.img.h}

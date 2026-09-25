@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -12,7 +12,9 @@ import {
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { AuthProvider } from "@/hooks/useAuth";
+// Sign-in state is only needed on the admin and sign-in pages; loading it
+// lazily keeps the database client out of every public page's first download.
+const AuthProvider = lazy(() => import("@/hooks/useAuth").then((m) => ({ default: m.AuthProvider })));
 import PageTransition from "@/components/PageTransition";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
@@ -70,6 +72,22 @@ const SEARCHATLAS_SNIPPET =
 const THIRD_PARTY_LOADERS_SNIPPET =
   '(function(){function load(){var t=document.body;if(!t)return;var c=document.createElement("script");c.src="https://beta.leadconnectorhq.com/loader.js";c.setAttribute("data-resources-url","https://beta.leadconnectorhq.com/chat-widget/loader.js");c.setAttribute("data-widget-id","68fb2e0abb21f104767757db");c.async=true;c.crossOrigin="anonymous";t.appendChild(c);var f=document.createElement("script");f.src="https://link.tiptopblinds.co/js/form_embed.js";f.async=true;f.crossOrigin="anonymous";t.appendChild(f);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",load);}else{load();}})();';
 
+// Loads GTM (which also fires GA4, Google Ads and the Facebook pixel), gtag.js,
+// SearchAtlas and the LeadConnector chat widget on the first user interaction
+// or ~3.5s after page load (whichever comes first), so they don't compete with
+// the first paint on mobile. Everything still loads on every page.
+const DEFERRED_THIRD_PARTY =
+  "(function(){var done=false;function run(){if(done)return;done=true;" +
+  ["scroll", "pointerdown", "keydown", "touchstart", "mousemove"].map((e) => `removeEventListener('${e}',run,{passive:true});`).join("") +
+  GTM_SNIPPET +
+  "var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-6HM8PL1YK9';document.head.appendChild(g);" +
+  SEARCHATLAS_SNIPPET +
+  THIRD_PARTY_LOADERS_SNIPPET +
+  "}" +
+  ["scroll", "pointerdown", "keydown", "touchstart", "mousemove"].map((e) => `addEventListener('${e}',run,{passive:true});`).join("") +
+  "function later(){setTimeout(function(){(window.requestIdleCallback||function(f){f()})(run,{timeout:1500});},3500);}" +
+  "if(document.readyState==='complete'){later();}else{addEventListener('load',later);}})();";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -102,11 +120,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
-      { rel: "preconnect", href: "https://cdn.jsdelivr.net", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://cdn.jsdelivr.net/npm/@xz/fonts@1/serve/metropolis.min.css",
-      },
+      // Self-hosted fonts: preload only the two weights used above the fold.
+      { rel: "preload", href: "/fonts/Metropolis-Light.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: "/fonts/Metropolis-Regular.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: appCss },
       
       { rel: "alternate", hrefLang: "en-au", href: "https://tiptopblinds.com.au" },
@@ -119,12 +135,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
-      { children: GTM_SNIPPET },
-      { src: "https://www.googletagmanager.com/gtag/js?id=G-6HM8PL1YK9", async: true },
+      // dataLayer + gtag queue are set up immediately so any early events are
+      // kept; the heavy third-party files load later (see DEFERRED_THIRD_PARTY).
       { children: GA_SNIPPET },
       { type: "application/ld+json", children: LOCAL_BUSINESS_JSONLD },
-      { children: SEARCHATLAS_SNIPPET },
-      { children: THIRD_PARTY_LOADERS_SNIPPET },
+      { children: DEFERRED_THIRD_PARTY },
     ],
   }),
   shellComponent: RootShell,
@@ -167,6 +182,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const needsAuth = pathname.startsWith("/admin") || pathname.startsWith("/auth");
 
   // ported from App.tsx — GTM click tracking for tel/mailto/outbound links
   useEffect(() => {
@@ -217,11 +233,19 @@ function RootComponent() {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <AuthProvider>
+        {needsAuth ? (
+          <Suspense fallback={null}>
+            <AuthProvider>
+              <PageTransition key={pathname}>
+                <Outlet />
+              </PageTransition>
+            </AuthProvider>
+          </Suspense>
+        ) : (
           <PageTransition key={pathname}>
             <Outlet />
           </PageTransition>
-        </AuthProvider>
+        )}
       </TooltipProvider>
     </QueryClientProvider>
   );

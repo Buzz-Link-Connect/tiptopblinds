@@ -82,7 +82,7 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          <img src={imageUrl} alt="" className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={imageUrl} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8">
@@ -228,7 +228,7 @@ const DualImageSection = ({
         <>
           <motion.div className="bg-foreground/20 rounded-md shadow-md p-2 md:p-3 aspect-[3/4]" style={{ y: y1 }}>
             <div className="relative overflow-hidden rounded-sm w-full h-full">
-              <img src={image1} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
               {caption1 && (
                 <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                   <p className="text-xs text-muted-foreground">{caption1}</p>
@@ -238,7 +238,7 @@ const DualImageSection = ({
           </motion.div>
           <motion.div className="bg-foreground/20 rounded-md shadow-md p-2 md:p-3 aspect-[3/4]" style={{ y: y2 }}>
             <div className="relative overflow-hidden rounded-sm w-full h-full">
-              <img src={image2} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
               {(caption2 || caption) && (
                 <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                   <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
@@ -250,7 +250,7 @@ const DualImageSection = ({
       ) : (
         <>
           <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-            <img src={image1} alt="" className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
             {caption1 && (
               <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">{caption1}</p>
@@ -258,7 +258,7 @@ const DualImageSection = ({
             )}
           </motion.div>
           <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y2 }}>
-            <img src={image2} alt="" className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
             {(caption2 || caption) && (
               <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
@@ -560,7 +560,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }}
           style={{ scale: heroScale }}
         >
-          <img
+          <img loading="eager" fetchPriority="high" decoding="async"
             src={heroBanner}
             alt={`Elegant sheer curtains in a ${suburb.name} home`}
             className="w-full h-full object-cover"

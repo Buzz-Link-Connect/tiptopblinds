@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import heroMobilePicture from "@/assets/hero-mobile.jpg?responsive";
 import ResponsiveImage from "@/components/ResponsiveImage";
@@ -9,6 +9,8 @@ import ResponsiveImage from "@/components/ResponsiveImage";
 const HeroSection = () => {
   const heroRef = useRef(null);
   const isMobile = useIsMobile();
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => { setIsDesktop(window.matchMedia("(min-width: 768px)").matches); }, [isMobile]);
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -23,28 +25,29 @@ const HeroSection = () => {
         className="absolute inset-0"
         style={{ scale: heroScale }}
       >
-        {isMobile ? (
-          <ResponsiveImage
-            picture={heroMobilePicture}
-            alt="Tip Top Blinds Melbourne"
-            sizes="100vw"
-            loading="eager"
-            fetchPriority="high"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        ) : (
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster="/videos/hero-poster.jpg"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto object-cover"
-            ref={(el) => { if (el) el.playbackRate = 0.75; }}
-          >
-            <source src="/videos/hero-banner.mp4" type="video/mp4" />
-          </video>
-        )}
+        {/* Mobile hero image is in the server HTML (CSS decides which one shows),
+            so it can paint before any JavaScript runs. */}
+        <ResponsiveImage
+          picture={heroMobilePicture}
+          alt="Tip Top Blinds Melbourne"
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          wrapperClassName="md:hidden"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        {/* Desktop video: the file is only attached on desktop, so phones never download it. */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster={isDesktop ? "/videos/hero-poster.jpg" : undefined}
+          className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto object-cover"
+          ref={(el) => { if (el) el.playbackRate = 0.75; }}
+          src={isDesktop ? "/videos/hero-banner.mp4" : undefined}
+        />
         <div className="absolute inset-0 bg-black/20" />
       </motion.div>
 

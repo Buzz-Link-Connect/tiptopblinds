@@ -57,7 +57,7 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          <img src={imageUrl} alt="" className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={imageUrl} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8">
@@ -141,10 +141,10 @@ const DualImageSection = ({
   const imageBlock = (
     <div className="grid grid-cols-2 gap-4 overflow-hidden">
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-        <img src={image1} alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
       </motion.div>
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
-        <img src={image2} alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
         {caption && (
           <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm">
             <p className="text-xs text-muted-foreground">{caption}</p>
@@ -307,7 +307,7 @@ const BlockoutBlindsPage = () => {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img src={blockoutRollerBlinds} alt="Premium blockout blinds in a modern Melbourne bedroom" className="w-full h-full object-cover" />
+          <img loading="eager" fetchPriority="high" decoding="async" src={blockoutRollerBlinds} alt="Premium blockout blinds in a modern Melbourne bedroom" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
         <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>

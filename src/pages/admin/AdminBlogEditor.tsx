@@ -277,7 +277,7 @@ export default function AdminBlogEditor() {
                 </Button>
                 <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && handleUpload(e.target.files[0])} />
               </div>
-              {featuredImage && <img src={featuredImage} alt="preview" className="mt-3 rounded-sm border border-border max-h-48" />}
+              {featuredImage && <img loading="lazy" decoding="async" src={featuredImage} alt="preview" className="mt-3 rounded-sm border border-border max-h-48" />}
             </div>
 
             <div>

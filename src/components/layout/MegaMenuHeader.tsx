@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "@/lib/router-compat";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import AwningsOfferPopup from "@/components/AwningsOfferPopup";
-import MotorisedBlindsOfferPopup from "@/components/MotorisedBlindsOfferPopup";
+import { AwningsOfferPopup } from "@/components/LazyPopups";
+import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
 import logo from "@/assets/logo.png";
 
 type Announcement =
@@ -191,7 +191,7 @@ const MegaMenuHeader = () => {
           <div className="flex items-center justify-between h-20 md:h-24">
             {/* Logo */}
             <Link to="/" className="flex items-center">
-              <img 
+              <img decoding="async" 
                 src={logo} 
                 alt="Tip Top Blinds" 
                 className="h-20 md:h-24 w-auto object-contain brightness-0"

@@ -59,7 +59,7 @@ const Header = () => {
         <nav className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img 
+            <img decoding="async" 
               src={logo} 
               alt="Tip Top Blinds" 
               className="h-10 md:h-12 w-auto object-contain brightness-0"

@@ -185,7 +185,7 @@ const Showroom = () => {
           animate={{ scale: 1 }}
           transition={{ duration: 1.8, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <img
+          <img loading="eager" decoding="async"
             src={showroomHero}
             alt="Tip Top Blinds designer showroom in Clayton, Melbourne"
             className="w-full h-full object-cover object-center"

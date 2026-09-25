@@ -70,9 +70,24 @@ const YouTubeEmbed = ({ videoId, title, className = "", aspectRatioPadding = fal
     });
   }, [videoId]);
 
+  // Only load YouTube when the video is close to the screen, so pages don't
+  // download ~1.5 MB of player code and video up front.
   useEffect(() => {
-    loadYTApi().then(initPlayer);
+    const el = containerRef.current;
+    let cancelled = false;
+    const start = () => { if (!cancelled) loadYTApi().then(initPlayer); };
+    let io: IntersectionObserver | undefined;
+    if (el && "IntersectionObserver" in window) {
+      io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io?.disconnect(); start(); }
+      }, { rootMargin: "300px 0px" });
+      io.observe(el);
+    } else {
+      start();
+    }
     return () => {
+      cancelled = true;
+      io?.disconnect();
       if (playerRef.current?.destroy) {
         try { playerRef.current.destroy(); } catch {}
       }

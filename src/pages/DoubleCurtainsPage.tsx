@@ -82,7 +82,7 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          <img src={imageUrl} alt="" className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={imageUrl} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8">
@@ -173,7 +173,7 @@ const DualImageSection = ({
   const imageBlock = (
     <div className="grid grid-cols-2 gap-4 items-start">
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-        <img
+        <img loading="lazy" decoding="async"
           src={image1}
           alt=""
           className="w-full h-full object-cover"
@@ -181,7 +181,7 @@ const DualImageSection = ({
         />
       </motion.div>
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-        <img
+        <img loading="lazy" decoding="async"
           src={image2}
           alt=""
           className="w-full h-full object-cover"
@@ -275,7 +275,7 @@ const DoubleCurtainsPage = () => {
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
           <picture className="block w-full h-full">
             <source media="(min-width: 768px)" srcSet={heroBannerDesktop} />
-            <img src={heroBannerMobile} alt="Premium double curtains in a modern Melbourne home" className="w-full h-full object-cover" />
+            <img loading="eager" fetchPriority="high" decoding="async" src={heroBannerMobile} alt="Premium double curtains in a modern Melbourne home" className="w-full h-full object-cover" />
           </picture>
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>
@@ -345,13 +345,13 @@ const DoubleCurtainsPage = () => {
           >
             <div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]">
               {/* Mobile image */}
-              <img
+              <img loading="lazy" decoding="async"
                 src={block1bMobile}
                 alt="Sheer curtains layered in front of blockout linings"
                 className="w-full h-full object-cover md:hidden"
               />
               {/* Desktop image (kept horizontal — object-cover within container) */}
-              <img
+              <img loading="lazy" decoding="async"
                 src={block1bDesktop}
                 alt="Sheer curtains layered in front of blockout linings"
                 className="hidden md:block w-full h-full object-cover"
@@ -419,10 +419,10 @@ const DoubleCurtainsPage = () => {
         </div>
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
           <div className="relative overflow-hidden rounded-sm aspect-[3/4]">
-            <img src={block3New1} alt="Blockout curtain layered in front of a sheer — St Kilda East" className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={block3New1} alt="Blockout curtain layered in front of a sheer — St Kilda East" className="w-full h-full object-cover" />
           </div>
           <div className="relative overflow-hidden rounded-sm aspect-[3/4]">
-            <img src={block3New2} alt="Blockout curtain in front, sheer behind — St Kilda East" className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={block3New2} alt="Blockout curtain in front, sheer behind — St Kilda East" className="w-full h-full object-cover" />
           </div>
         </div>
       </AnimatedSection>
@@ -528,7 +528,7 @@ const DoubleCurtainsPage = () => {
             </p>
           </div>
           <div className="w-full overflow-hidden rounded-sm">
-            <img
+            <img loading="lazy" decoding="async"
               src={fussySleeperNew}
               alt="Wall-to-wall double curtains in a Melbourne bedroom"
               className="w-full h-auto object-contain"
@@ -635,7 +635,7 @@ const DoubleCurtainsPage = () => {
             </p>
           </div>
           <div className="w-full overflow-hidden rounded-sm">
-            <img
+            <img loading="lazy" decoding="async"
               src={block10b}
               alt="Lined sheer curtains delivering a seamless finish — Telford project"
               className="w-full h-auto object-contain"
