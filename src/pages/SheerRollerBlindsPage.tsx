@@ -281,7 +281,7 @@ const SheerRollerBlindsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Sheer sunscreen roller blinds in Melbourne. UV protection while maintaining views. Custom made & installed. Free measure & quote. Call (03) 9544 4999.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Sheer Roller Blinds Melbourne | Sunscreen Blinds | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Sheer Roller Blinds Melbourne | Sunscreen | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Sheer sunscreen roller blinds in Melbourne. UV protection while maintaining views. Custom made & installed. Free measure & quote. Call (03) 9544 4999.");
     const canonical = document.querySelector('link[rel="canonical"]');

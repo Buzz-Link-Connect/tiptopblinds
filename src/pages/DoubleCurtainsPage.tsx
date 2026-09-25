@@ -245,7 +245,7 @@ const DoubleCurtainsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Double curtains combining sheer & blockout layers for Melbourne homes. Complete light control & privacy. Custom made. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Double Curtains Melbourne | Sheer & Blockout Layers | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Double Curtains Melbourne | Sheer & Blockout | Tip Top");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Double curtains combining sheer & blockout layers for Melbourne homes. Complete light control & privacy. Custom made. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

@@ -219,7 +219,7 @@ const DoubleRollerBlindsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Double roller blinds combining sheer & blockout in one system. Custom made in Melbourne. Free measure & quote. Professional installation.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Double Roller Blinds Melbourne | Dual Day & Night | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Double Roller Blinds Melbourne | Day & Night | Tip Top");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Double roller blinds combining sheer & blockout in one system. Custom made in Melbourne. Free measure & quote. Professional installation.");
     const canonical = document.querySelector('link[rel="canonical"]');

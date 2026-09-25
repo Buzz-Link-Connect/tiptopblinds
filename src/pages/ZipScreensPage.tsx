@@ -416,7 +416,7 @@ const ZipScreensPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed across Melbourne. Free measure. ★4.9 from 150+ reviews.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Zipscreen Blinds Melbourne | Outdoor Blinds Installed | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Zipscreen Blinds Melbourne | Outdoor Blinds | Tip Top");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed. Free measure. ★4.9 from 150+ reviews.");
     const canonical = document.querySelector('link[rel="canonical"]');

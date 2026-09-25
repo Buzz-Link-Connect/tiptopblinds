@@ -233,7 +233,7 @@ const MotorisedCurtainsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Electric motorised curtains for Melbourne homes. Smart home compatible. Whisper-quiet operation. Free measure & quote. Professional installation.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Motorised Curtains Melbourne | Electric Curtain Tracks | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Motorised Curtains Melbourne | Electric Tracks | Tip Top");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Electric motorised curtains for Melbourne homes. Smart home compatible. Whisper-quiet operation. Free measure & quote. Professional installation.");
     const canonical = document.querySelector('link[rel="canonical"]');

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import ShuttersPage from "@/pages/ShuttersPage";
 import { productJsonLd } from "@/lib/productSchema";
 
-const TITLE = "Plantation Shutters Melbourne | Custom Shutters | Tip Top Blinds";
+const TITLE = "Plantation Shutters Melbourne | Custom Made | Tip Top";
 const DESCRIPTION =
   "Premium PVC and basswood plantation shutters. Waterproof options for bathrooms, custom made and professionally installed across Melbourne";
 

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import SheerCurtainsPage from "@/pages/SheerCurtainsPage";
 import { productJsonLd } from "@/lib/productSchema";
 
-const TITLE = "Sheer Curtains Melbourne | S-Fold & Pencil Pleat | Tip Top Blinds";
+const TITLE = "Sheer Curtains Melbourne | S-Fold & Pencil Pleat | Tip Top";
 const DESCRIPTION =
   "Luxury sheer curtains in S-Fold and pencil pleat styles. Premium linen and voile fabrics, custom made and professionally installed across Melbourne.";
 

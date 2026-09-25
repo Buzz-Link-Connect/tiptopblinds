@@ -178,7 +178,7 @@ const ExternalVenetiansPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "External venetian blinds for Melbourne homes. Superior light & heat control. Motorised options. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "External Venetian Blinds Melbourne | Outdoor Venetians | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "External Venetian Blinds Melbourne | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "External venetian blinds for Melbourne homes. Superior light & heat control. Motorised options. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

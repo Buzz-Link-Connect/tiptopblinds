@@ -279,7 +279,7 @@ const BlockoutBlindsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Premium blockout blinds for Melbourne homes. Total darkness for bedrooms & media rooms. Custom made, professionally installed. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Blockout Blinds Melbourne | Complete Light Control | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Blockout Blinds Melbourne | Light Control | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Premium blockout blinds for Melbourne homes. Total darkness for bedrooms & media rooms. Custom made, professionally installed. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

@@ -233,7 +233,7 @@ const MotorisedRollerBlindsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Motorised roller blinds with smart home integration. Somfy & Automate motors. Custom made in Melbourne. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Motorised Roller Blinds Melbourne | Smart Home Blinds | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Motorised Roller Blinds Melbourne | Tip Top Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Motorised roller blinds with smart home integration. Somfy & Automate motors. Custom made in Melbourne. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');
