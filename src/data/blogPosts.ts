@@ -64,6 +64,62 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "roller-blinds-vs-blockout-curtains-light-blocking",
+    title: "Roller Blinds or Blockout Curtains: Which Blocks More Light?",
+    excerpt: "Roller blinds or blockout curtains — which blocks more light? Here's how the two compare for total darkness and side-gap coverage.",
+    metaTitle: "Roller Blinds vs Blockout Curtains: Light | Tiptop Blinds",
+    metaDescription: "Roller blinds or blockout curtains — which blocks more light? Here's how the two compare for total darkness and side-gap coverage.",
+    content: `
+Both are built to block light, but they don't perform the same way.
+
+[Blockout roller blinds](/products/blinds/blockout-blinds) sit close to the glass, inside or just outside the window frame. They're very effective across the main pane, but because the blind is sized to the window itself, some light can still creep in around the edges.
+
+![Blockout curtains hung ceiling to floor past the window frame in a Melbourne home](/images/blog/roller-blinds-vs-blockout-curtains-light-blocking/blockout-curtains-floor-to-ceiling-melbourne.jpg)
+
+[Blockout curtains](/products/curtains/double-curtains), especially when hung ceiling-to-floor and extending past the window frame on both sides, cover a much larger area than the glass alone. That extra coverage is what makes a well-fitted blockout curtain the stronger option for a fully dark room.
+
+The two aren't mutually exclusive. Layering a blockout roller blind behind a blockout curtain is a common way to close remaining gaps and get closer to total darkness — useful for shift workers or a nursery.
+
+## FAQs
+
+### Do roller blinds or blackout curtains block more light?
+
+A well-fitted blockout curtain, hung ceiling-to-floor and extending past the window frame, generally blocks more light overall than a blockout roller blind, because it covers a larger area with fewer edge gaps.
+
+### Why does light still come in around my blockout blind?
+
+Blinds are sized to the window opening, so small gaps at the sides are a normal part of how they're built and operated — not a fault.
+
+### Can I combine a roller blind and curtains for total darkness?
+
+Yes — layering a blockout roller blind behind blockout curtains is a common way to close the remaining edge gaps and get much closer to full darkness.
+
+### Is blockout the same as blackout?
+
+In window furnishings, the two terms generally describe the same type of light-blocking fabric — Tiptop uses "blockout" as the standard term.
+
+## Related reading
+
+- [Are Plantation Shutters Better Than Curtains?](/blog/plantation-shutters-vs-curtains)
+- [Why Blackout Blinds Are Your Best Bet for Rest](/blog/why-blackout-blinds-are-your-best-bet-for-rest)
+
+**Want a darker bedroom? [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.**
+    `,
+    author: "Tiptop Blinds",
+    publishedAt: "2026-10-09",
+    updatedAt: "2026-10-09",
+    category: "Buying Guides",
+    tags: ["blockout roller blinds", "blockout curtains", "light blocking", "bedroom", "comparison", "melbourne"],
+    image: "/images/blog/roller-blinds-vs-blockout-curtains-light-blocking/blockout-roller-blinds-melbourne.jpg",
+    readTime: 3,
+    faqs: [
+      { question: "Do roller blinds or blackout curtains block more light?", answer: "A well-fitted blockout curtain, hung ceiling-to-floor and extending past the window frame, generally blocks more light overall than a blockout roller blind, because it covers a larger area with fewer edge gaps." },
+      { question: "Why does light still come in around my blockout blind?", answer: "Blinds are sized to the window opening, so small gaps at the sides are a normal part of how they're built and operated — not a fault." },
+      { question: "Can I combine a roller blind and curtains for total darkness?", answer: "Yes — layering a blockout roller blind behind blockout curtains is a common way to close the remaining edge gaps and get much closer to full darkness." },
+      { question: "Is blockout the same as blackout?", answer: "In window furnishings, the two terms generally describe the same type of light-blocking fabric — Tiptop uses \"blockout\" as the standard term." },
+    ],
+  },
+  {
     slug: "plantation-shutters-vs-curtains",
     title: "Are Plantation Shutters Better Than Curtains?",
     excerpt: "Weighing up plantation shutters against curtains for your Melbourne home? Compare privacy, insulation, upkeep and style before you decide.",
