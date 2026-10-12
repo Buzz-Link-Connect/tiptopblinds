@@ -218,7 +218,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                       Save $1,000 on Zipscreen Blinds
                     </DialogTitle>
                     <p className="text-muted-foreground text-xs md:text-sm">
-                      Install 2 or more Zipscreen Blinds before winter. Free motors & electrical connection included.
+                      Install 2 or more Zipscreen Blinds before summer. Free motors & electrical connection included.
                     </p>
                   </DialogHeader>
 
