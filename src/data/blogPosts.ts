@@ -64,6 +64,62 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "sheer-vs-blockout-curtains-bedroom",
+    title: "Sheer or Blockout Curtains: Which Is Right for a Bedroom?",
+    excerpt: "Choosing between sheer and blockout curtains for a bedroom? Here's how each performs for light, privacy and warmth — and when to use both.",
+    metaTitle: "Sheer or Blockout Curtains for a Bedroom? | Tiptop Blinds",
+    metaDescription: "Choosing between sheer and blockout curtains for a bedroom? Here's how each performs for light, privacy and warmth — and when to use both.",
+    content: `
+For a bedroom, the two aren't really competing for the same job.
+
+[Sheer curtains](/products/curtains/sheer-curtains) are soft, breathable, and let filtered daylight in while giving daytime privacy. On their own, they're not insulating and won't block light at night — so a bedroom dressed only in sheers will still be bright in the morning and won't hold much warmth in winter.
+
+[Blockout curtains](/products/curtains/double-curtains) do the opposite job well. They reduce light strongly, add privacy at night, and help insulate the room — particularly when hung ceiling-to-floor and extending past the window frame.
+
+![Blockout curtains hung ceiling to floor in a Melbourne bedroom](/images/blog/sheer-vs-blockout-curtains-bedroom/blockout-curtains-bedroom-melbourne.jpg)
+
+Most Melbourne bedrooms are best served by using both — sheers on the inner track for daytime softness and privacy, blockout behind on the outer track for night-time darkness and warmth. This is what Tiptop calls a [double curtain](/products/curtains/double-curtains) setup, and it's the strongest option for a bedroom that needs to work well both day and night.
+
+## FAQs
+
+### Should I choose sheer or blockout curtains for a bedroom?
+
+For a bedroom, blockout curtains do more of the heavy lifting — reducing light, adding privacy and helping insulate the room. Sheers alone won't block light or add warmth, so they work best paired with a blockout layer rather than used on their own.
+
+### Can I use sheer and blockout curtains together?
+
+Yes — this is a common setup called double curtains, with sheers on one track for daytime softness and blockout on the other for night-time darkness and insulation.
+
+### Do sheer curtains help with privacy?
+
+Sheer curtains give daytime privacy by softening the view in while still letting light through. They don't provide night-time privacy on their own once lights are on inside.
+
+### Will blockout curtains make a bedroom too dark during the day?
+
+Blockout curtains can be opened during the day like any curtain — they only block light when closed, so daytime brightness isn't affected unless you choose to close them.
+
+## Related reading
+
+- [Roller Blinds or Blockout Curtains: Which Blocks More Light?](/blog/roller-blinds-vs-blockout-curtains-light-blocking)
+- [How To Keep Your Melbourne Home Warm In Winter](/blog/how-to-keep-your-melbourne-home-warm-in-winter)
+
+**Planning new bedroom curtains? [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.**
+    `,
+    author: "Tiptop Blinds",
+    publishedAt: "2026-10-13",
+    updatedAt: "2026-10-13",
+    category: "Buying Guides",
+    tags: ["sheer curtains", "blockout curtains", "double curtains", "bedroom", "comparison", "melbourne"],
+    image: "/images/blog/sheer-vs-blockout-curtains-bedroom/sheer-linen-curtains-albert-park.jpg",
+    readTime: 3,
+    faqs: [
+      { question: "Should I choose sheer or blockout curtains for a bedroom?", answer: "For a bedroom, blockout curtains do more of the heavy lifting — reducing light, adding privacy and helping insulate the room. Sheers alone won't block light or add warmth, so they work best paired with a blockout layer rather than used on their own." },
+      { question: "Can I use sheer and blockout curtains together?", answer: "Yes — this is a common setup called double curtains, with sheers on one track for daytime softness and blockout on the other for night-time darkness and insulation." },
+      { question: "Do sheer curtains help with privacy?", answer: "Sheer curtains give daytime privacy by softening the view in while still letting light through. They don't provide night-time privacy on their own once lights are on inside." },
+      { question: "Will blockout curtains make a bedroom too dark during the day?", answer: "Blockout curtains can be opened during the day like any curtain — they only block light when closed, so daytime brightness isn't affected unless you choose to close them." },
+    ],
+  },
+  {
     slug: "blockout-vs-blackout-difference",
     title: "Blockout vs Blackout: What's the Difference?",
     excerpt: "\"Blockout\" and \"blackout\" get used interchangeably — here's what the terms actually mean and what to look for when choosing fabric.",
