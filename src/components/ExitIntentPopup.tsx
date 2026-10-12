@@ -264,7 +264,7 @@ const ExitIntentPopup = () => {
                   </Form>
 
                   <p className="text-[8px] md:text-[9px] text-muted-foreground text-center mt-3">
-                    *Terms & conditions apply. Minimum 2 Zipscreen Blinds required. Offer ends 31 May 2026.
+                    *Terms & conditions apply. Minimum 2 Zipscreen Blinds required.
                   </p>
                 </div>
               </div>

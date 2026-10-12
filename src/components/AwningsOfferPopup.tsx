@@ -222,42 +222,6 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                     </p>
                   </DialogHeader>
 
-                  {/* Countdown Timer */}
-                  <div className="bg-primary/10 rounded-lg p-2.5 md:p-3 mb-3 md:mb-4">
-                    <div className="flex items-center justify-center gap-2 mb-1.5 md:mb-2">
-                      <Clock className="w-3 h-3 md:w-3.5 md:h-3.5 text-primary" />
-                      <span className="text-[9px] md:text-[10px] font-medium uppercase tracking-wider text-primary">
-                        Offer Ends 31 May
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-4 gap-1 md:gap-1.5 text-center">
-                      <div className="bg-primary rounded-md py-1 md:py-1.5 px-1">
-                        <span className="block text-sm md:text-lg font-bold text-primary-foreground">
-                          {timeLeft.days}
-                        </span>
-                        <span className="text-[8px] md:text-[9px] uppercase text-primary-foreground/80">Days</span>
-                      </div>
-                      <div className="bg-primary rounded-md py-1 md:py-1.5 px-1">
-                        <span className="block text-sm md:text-lg font-bold text-primary-foreground">
-                          {timeLeft.hours.toString().padStart(2, '0')}
-                        </span>
-                        <span className="text-[8px] md:text-[9px] uppercase text-primary-foreground/80">Hours</span>
-                      </div>
-                      <div className="bg-primary rounded-md py-1 md:py-1.5 px-1">
-                        <span className="block text-sm md:text-lg font-bold text-primary-foreground">
-                          {timeLeft.minutes.toString().padStart(2, '0')}
-                        </span>
-                        <span className="text-[8px] md:text-[9px] uppercase text-primary-foreground/80">Mins</span>
-                      </div>
-                      <div className="bg-primary rounded-md py-1 md:py-1.5 px-1">
-                        <span className="block text-sm md:text-lg font-bold text-primary-foreground">
-                          {timeLeft.seconds.toString().padStart(2, '0')}
-                        </span>
-                        <span className="text-[8px] md:text-[9px] uppercase text-primary-foreground/80">Secs</span>
-                      </div>
-                    </div>
-                  </div>
-
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2">
                       <FormField
@@ -323,7 +287,7 @@ const AwningsOfferPopup = ({ triggerDelay = 5000, showOnLoad = true, externalOpe
                   </Form>
 
                   <p className="text-[8px] md:text-[9px] text-muted-foreground text-center mt-3">
-                    *Terms & conditions apply. Minimum 2 Zipscreen Blinds required. Offer ends 31 May 2026.
+                    *Terms & conditions apply. Minimum 2 Zipscreen Blinds required.
                   </p>
                 </div>
               </div>
