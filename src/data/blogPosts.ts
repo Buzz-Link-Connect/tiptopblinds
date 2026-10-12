@@ -64,6 +64,60 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "blockout-vs-blackout-difference",
+    title: "Blockout vs Blackout: What's the Difference?",
+    excerpt: "\"Blockout\" and \"blackout\" get used interchangeably — here's what the terms actually mean and what to look for when choosing fabric.",
+    metaTitle: "Blockout vs Blackout: What's the Difference? | Tiptop Blinds",
+    metaDescription: "\"Blockout\" and \"blackout\" get used interchangeably — here's what the terms actually mean and what to look for when choosing fabric.",
+    content: `
+Short answer — in window furnishings, blockout and blackout generally describe the same thing: fabric constructed to block out light almost entirely, rather than just filter it.
+
+At Tiptop Blinds we use "blockout" as our standard term, whether we're talking about [curtains](/products/curtains/double-curtains) or [roller blinds](/products/blinds/blockout-blinds). The fabric works the same way in both cases — a dense, layered construction that stops light passing through, as opposed to sheer or sunscreen fabrics, which are designed to filter light rather than block it.
+
+![Blockout roller blinds fitted in a Berwick home](/images/blog/blockout-vs-blackout-difference/blockout-roller-blinds-berwick.jpg)
+
+Where the terms can cause confusion is coverage, not fabric. Two blockout products can use identical fabric but perform differently depending on how they're installed — a blockout curtain hung ceiling-to-floor and extending past the frame will block more total light than a blockout roller blind sized to the window opening, simply because it covers more area.
+
+## FAQs
+
+### What's the difference between blockout and blackout?
+
+In window furnishings, the two terms generally refer to the same type of fabric — one built to block light almost completely rather than filter it. Tiptop uses "blockout" as the standard term for both curtains and roller blinds.
+
+### Is blockout fabric completely light-proof?
+
+No fabric is entirely light-proof once installed — small gaps around the edges of any curtain or blind can let some light through. Coverage and installation affect the result as much as the fabric itself.
+
+### Do blockout curtains and blockout roller blinds use the same fabric?
+
+Not necessarily the same fabric, but the same principle — a dense, layered construction designed to stop light passing through, distinct from sheer or sunscreen fabrics.
+
+### Should I choose blockout or sunscreen fabric?
+
+Blockout suits rooms where privacy, darkness and insulation matter most, like bedrooms. Sunscreen fabric suits rooms where you want glare reduction during the day while keeping the view.
+
+## Related reading
+
+- [Roller Blinds or Blockout Curtains: Which Blocks More Light?](/blog/roller-blinds-vs-blockout-curtains-light-blocking)
+- [Are Plantation Shutters Better Than Curtains?](/blog/plantation-shutters-vs-curtains)
+
+**Not sure which fabric suits your rooms? [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.**
+    `,
+    author: "Tiptop Blinds",
+    publishedAt: "2026-10-12",
+    updatedAt: "2026-10-12",
+    category: "Buying Guides",
+    tags: ["blockout", "blackout", "blockout curtains", "blockout roller blinds", "fabric guide", "melbourne"],
+    image: "/images/blog/blockout-vs-blackout-difference/blockout-curtains-melbourne-living-room.jpg",
+    readTime: 3,
+    faqs: [
+      { question: "What's the difference between blockout and blackout?", answer: "In window furnishings, the two terms generally refer to the same type of fabric — one built to block light almost completely rather than filter it. Tiptop uses \"blockout\" as the standard term for both curtains and roller blinds." },
+      { question: "Is blockout fabric completely light-proof?", answer: "No fabric is entirely light-proof once installed — small gaps around the edges of any curtain or blind can let some light through. Coverage and installation affect the result as much as the fabric itself." },
+      { question: "Do blockout curtains and blockout roller blinds use the same fabric?", answer: "Not necessarily the same fabric, but the same principle — a dense, layered construction designed to stop light passing through, distinct from sheer or sunscreen fabrics." },
+      { question: "Should I choose blockout or sunscreen fabric?", answer: "Blockout suits rooms where privacy, darkness and insulation matter most, like bedrooms. Sunscreen fabric suits rooms where you want glare reduction during the day while keeping the view." },
+    ],
+  },
+  {
     slug: "roller-blinds-vs-blockout-curtains-light-blocking",
     title: "Roller Blinds or Blockout Curtains: Which Blocks More Light?",
     excerpt: "Roller blinds or blockout curtains — which blocks more light? Here's how the two compare for total darkness and side-gap coverage.",
