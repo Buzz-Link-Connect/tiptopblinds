@@ -7,7 +7,7 @@ export interface HubSeo {
   content: CategoryHubContent;
 }
 
-export const HUBS: Record<"indoor" | "motorisation" | "roof-systems" | "custom-solutions", HubSeo> = {
+export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems" | "custom-solutions", HubSeo> = {
   indoor: {
     path: "/products/indoor",
     title: "Indoor Blinds & Curtains Melbourne | Tip Top Blinds",
@@ -97,6 +97,30 @@ export const HUBS: Record<"indoor" | "motorisation" | "roof-systems" | "custom-s
         { to: "/products/blinds/skylight-blinds", name: "Skylight Blinds", blurb: "Manual and motorised blinds for roof windows." },
         { to: "/products/motorisation/motorised-curtains", name: "Motorised Void Curtains", blurb: "Electric tracks for tall voids and hard-to-reach glass." },
         { to: "/projects", name: "Our Projects", blurb: "See how we have solved complex windows in real homes." },
+      ],
+    },
+  },
+  outdoor: {
+    path: "/products/outdoor",
+    title: "Outdoor Blinds & Awnings Melbourne | Tip Top Blinds",
+    description:
+      "Outdoor blinds, Zipscreens, awnings, external venetians and roof systems for Melbourne homes. Made in Clayton. Free measure & quote.",
+    content: {
+      label: "Outdoor",
+      heading: "Outdoor Blinds & Awnings Melbourne",
+      intro: [
+        "Melbourne weather can change in minutes. The right outdoor blinds and awnings let you use your deck, patio or alfresco area in sun, wind and light rain, so the space works for more of the year.",
+        "Our outdoor range covers Zipscreen side-channel blinds, folding arm awnings, external venetians and retractable roof systems. Many can be motorised, so shade drops at the touch of a button or on a timer.",
+        "Everything is measured by our own team and made to suit your space in our Clayton factory. You get factory-direct prices and a local crew that has been installing outdoor shade across Melbourne for more than 65 years.",
+        "Book a free measure and quote anywhere in Melbourne. A consultant will look at your outdoor area, explain the options that suit it and give you a clear price. You can also see working outdoor systems at our Clayton showroom.",
+      ],
+      links: [
+        { to: "/products/outdoor/zipscreens", name: "Zipscreen Outdoor Blinds", blurb: "Side-channel outdoor blinds that block wind, sun and insects." },
+        { to: "/products/awnings/folding-arm-awnings", name: "Folding Arm Awnings", blurb: "Retractable shade for decks, patios and windows." },
+        { to: "/products/awnings", name: "Awnings", blurb: "Compare every awning style for your home." },
+        { to: "/products/outdoor/external-venetians", name: "External Venetians", blurb: "Adjustable outdoor slats for heat and light control." },
+        { to: "/products/outdoor/external-roof-systems", name: "External Roof Systems", blurb: "Retractable and louvred roofs for alfresco living." },
+        { to: "/products/motorisation/motorised-outdoor-blinds", name: "Motorised Outdoor Blinds", blurb: "Automated outdoor blinds and awnings with remote or app control." },
       ],
     },
   },

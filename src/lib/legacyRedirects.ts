@@ -3,6 +3,11 @@
 // Each path also has a matching route file that 301s client- and server-side.
 export const LEGACY_REDIRECTS: Record<string, string> = {
   "/about-us": "/about",
+  "/products/outdoor/motorised-outdoor-blinds": "/products/motorisation/motorised-outdoor-blinds",
+  "/discover-stunning-roller-blinds-styles-for-melbourne-homes": "/products/blinds/roller-blinds",
+  "/should-window-coverings-match": "/blog",
+  "/thank-you": "/",
+  "/blog/choosing-roller-": "/blog/choosing-roller-blinds-for-a-melbourne-bedroom",
   "/about-us/video-image-gallery": "/gallery",
   "/home": "/",
   "/all-products": "/products",
@@ -203,6 +208,9 @@ export function resolveServerRedirect(pathname: string): string | undefined {
     resolveSuburbProductRedirect(pathname) ??
     // Old WordPress catch-alls: any /tag/* → /blog, any /product/* → /products.
     (/^\/tag\/.+/.test(pathname) ? "/blog" : undefined) ??
-    (/^\/product\/.+/.test(pathname) ? "/products" : undefined)
+    (/^\/product\/.+/.test(pathname) ? "/products" : undefined) ??
+    (/^\/gallery\/.+/.test(pathname) ? "/gallery" : undefined) ??
+    (/^\/category\/.+/.test(pathname) ? "/blog" : undefined) ??
+    (/^\/author\/.+/.test(pathname) ? "/blog" : undefined)
   );
 }
