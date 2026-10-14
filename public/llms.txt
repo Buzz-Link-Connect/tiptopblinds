@@ -111,7 +111,5 @@ Hours: Monday–Sunday (see /showroom for current hours)
 
 ## Optional
 
-- [Privacy Policy](/privacy): Privacy practices.
-- [Terms](/terms): Terms of use.
 - [Sitemap](/sitemap.xml): Full machine-readable sitemap.
 - [RSS Feed](/blog/rss.xml): Blog RSS feed.
