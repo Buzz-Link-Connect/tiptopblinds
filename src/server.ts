@@ -67,6 +67,10 @@ function canonicalRedirect(request: Request): Response | undefined {
     const target = resolveServerRedirect(pathname) ?? pathname;
     return Response.redirect(`https://tiptopblinds.com.au${target}${url.search}`, 301);
   }
+  // Old WordPress query URLs (/?page_id=471, /?p=12) → clean homepage, one hop.
+  if (pathname === "/" && (url.searchParams.has("page_id") || url.searchParams.has("p"))) {
+    return new Response(null, { status: 301, headers: { location: "https://tiptopblinds.com.au/" } });
+  }
   if (pathname !== url.pathname) {
     // Collapse "legacy path with trailing slash" into ONE 301 to the final target.
     const target = resolveServerRedirect(pathname) ?? pathname;

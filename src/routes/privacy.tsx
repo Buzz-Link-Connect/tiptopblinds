@@ -9,6 +9,7 @@ export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
       { title: TITLE },
+      { name: "robots", content: "noindex, follow" },
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
