@@ -62,10 +62,6 @@ const GTM_SNIPPET =
 const GA_SNIPPET =
   "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-6HM8PL1YK9');";
 
-// SearchAtlas Dynamic Optimization loader (decoded from the base64 loader in index.html)
-const SEARCHATLAS_SNIPPET =
-  'var script = document.createElement("script");script.setAttribute("nowprocket", "");script.setAttribute("nitro-exclude", "");script.src = "https://aiseo.buzzlink.com.au/scripts/dynamic_optimization.js";script.dataset.uuid = "1251c9e4-0f4b-43f9-9d07-ca0d9a152ef2";script.id = "sa-dynamic-optimization-loader";document.head.appendChild(script);';
-
 // Third-party integrations loaded async (LeadConnector chat widget + Buzzlink form embed),
 // appended via JS so custom data-* attributes survive the head manager unchanged.
 // This runs as a <head> script, so document.body may not exist yet — defer until
@@ -74,7 +70,7 @@ const THIRD_PARTY_LOADERS_SNIPPET =
   '(function(){function load(){var t=document.body;if(!t)return;var c=document.createElement("script");c.src="https://beta.leadconnectorhq.com/loader.js";c.setAttribute("data-resources-url","https://beta.leadconnectorhq.com/chat-widget/loader.js");c.setAttribute("data-widget-id","68fb2e0abb21f104767757db");c.async=true;c.crossOrigin="anonymous";t.appendChild(c);var f=document.createElement("script");f.src="https://link.tiptopblinds.co/js/form_embed.js";f.async=true;f.crossOrigin="anonymous";t.appendChild(f);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",load);}else{load();}})();';
 
 // Loads GTM (which also fires GA4, Google Ads and the Facebook pixel), gtag.js,
-// SearchAtlas and the LeadConnector chat widget on the first user interaction
+// and the LeadConnector chat widget on the first user interaction
 // or ~3.5s after page load (whichever comes first), so they don't compete with
 // the first paint on mobile. Everything still loads on every page.
 const DEFERRED_THIRD_PARTY =
@@ -82,7 +78,6 @@ const DEFERRED_THIRD_PARTY =
   ["scroll", "pointerdown", "keydown", "touchstart", "mousemove"].map((e) => `removeEventListener('${e}',run,{passive:true});`).join("") +
   GTM_SNIPPET +
   "var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-6HM8PL1YK9';document.head.appendChild(g);" +
-  SEARCHATLAS_SNIPPET +
   THIRD_PARTY_LOADERS_SNIPPET +
   "}" +
   ["scroll", "pointerdown", "keydown", "touchstart", "mousemove"].map((e) => `addEventListener('${e}',run,{passive:true});`).join("") +

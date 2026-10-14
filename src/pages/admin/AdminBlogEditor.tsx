@@ -282,7 +282,7 @@ export default function AdminBlogEditor() {
 
             <div>
               <div className="flex items-center justify-between">
-                <Label>Body (paste HTML from SearchAtlas)</Label>
+                <Label>Body (paste HTML)</Label>
                 <Button type="button" variant="ghost" size="sm" onClick={() => setShowPreview((v) => !v)}>
                   <Eye className="w-4 h-4 mr-1" />{showPreview ? "Edit" : "Preview"}
                 </Button>
