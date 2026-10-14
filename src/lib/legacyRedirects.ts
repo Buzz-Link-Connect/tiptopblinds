@@ -3,6 +3,12 @@
 // Each path also has a matching route file that 301s client- and server-side.
 export const LEGACY_REDIRECTS: Record<string, string> = {
   "/about-us": "/about",
+  "/about-us/video-image-gallery": "/gallery",
+  "/home": "/",
+  "/all-products": "/products",
+  "/product/double-roller-blinds": "/products/blinds/double-roller-blinds",
+  "/episode-3-behindtheblinds": "/testimonials",
+  "/tip-top-blinds-to-manufacture-veri-shades": "/products/blinds",
   "/our-showroom": "/showroom",
   "/alfresco-awnings": "/products/awnings/folding-arm-awnings",
   "/alfresco-awnings-melbourne": "/products/awnings/folding-arm-awnings",
@@ -192,5 +198,11 @@ export function resolveSuburbProductRedirect(pathname: string): string | undefin
 
 /** Single server-side lookup used by src/server.ts for real HTTP 301s. */
 export function resolveServerRedirect(pathname: string): string | undefined {
-  return LEGACY_REDIRECTS[pathname] ?? resolveSuburbProductRedirect(pathname);
+  return (
+    LEGACY_REDIRECTS[pathname] ??
+    resolveSuburbProductRedirect(pathname) ??
+    // Old WordPress catch-alls: any /tag/* → /blog, any /product/* → /products.
+    (/^\/tag\/.+/.test(pathname) ? "/blog" : undefined) ??
+    (/^\/product\/.+/.test(pathname) ? "/products" : undefined)
+  );
 }

@@ -175,7 +175,7 @@ export default function AdminBlogEditor() {
     if (error) { toast.error(error.message); return null; }
     if (!opts?.silent) toast.success(isNew ? "Post created" : "Post saved");
     if (opts?.previewAfter) {
-      const url = previewAsPublic ? `/blog/${payload.slug}?as=public` : `/blog/${payload.slug}`;
+      const url = previewAsPublic ? `/blog/${payload.slug}?preview=1&as=public` : `/blog/${payload.slug}?preview=1`;
       window.open(url, "_blank", "noopener,noreferrer");
       if (isNew && data?.id) nav(`/admin/blog/${data.id}`, { replace: true });
       return data;
@@ -222,7 +222,7 @@ export default function AdminBlogEditor() {
     setSaving(false);
     if (error) { toast.error(error.message); return; }
     toast.success("Post published");
-    const url = previewAsPublic ? `/blog/${payload.slug}?as=public` : `/blog/${payload.slug}`;
+    const url = previewAsPublic ? `/blog/${payload.slug}?preview=1&as=public` : `/blog/${payload.slug}?preview=1`;
     window.open(url, "_blank", "noopener,noreferrer");
     if (isNew && data?.id) nav(`/admin/blog/${data.id}`, { replace: true });
   };

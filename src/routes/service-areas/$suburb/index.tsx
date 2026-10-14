@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import SuburbPage from "@/pages/SuburbPage";
 import { getAllSuburbs, getSuburbBySlug } from "@/data/serviceAreas";
 
@@ -12,6 +12,10 @@ const DESCRIPTION_TEMPLATES: Array<(name: string) => string> = [
 ];
 
 export const Route = createFileRoute("/service-areas/$suburb/")({
+  // Unknown suburbs must return a real HTTP 404.
+  beforeLoad: ({ params }) => {
+    if (!getSuburbBySlug(params.suburb)) throw notFound();
+  },
   head: ({ params }) => {
     const suburb = getSuburbBySlug(params.suburb);
     if (!suburb) {
