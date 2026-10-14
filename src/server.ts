@@ -63,7 +63,9 @@ function canonicalRedirect(request: Request): Response | undefined {
   }
 
   if (isProdDomain && (proto !== "https" || host.startsWith("www."))) {
-    return Response.redirect(`https://tiptopblinds.com.au${pathname}${url.search}`, 301);
+    // Resolve legacy targets in the same hop so www/http + legacy = ONE 301.
+    const target = resolveServerRedirect(pathname) ?? pathname;
+    return Response.redirect(`https://tiptopblinds.com.au${target}${url.search}`, 301);
   }
   if (pathname !== url.pathname) {
     // Collapse "legacy path with trailing slash" into ONE 301 to the final target.

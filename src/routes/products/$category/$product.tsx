@@ -1,8 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import ProductDetail from "@/pages/ProductDetail";
 import { getProductBySlug, getSubProductBySlug } from "@/data/products";
 
 export const Route = createFileRoute("/products/$category/$product")({
+  // Unknown slugs must return a real HTTP 404 (not a 200 "not found" page).
+  beforeLoad: ({ params }) => {
+    if (!getProductBySlug(params.category) || !getSubProductBySlug(params.category, params.product)) {
+      throw notFound();
+    }
+  },
   head: ({ params }) => {
     const category = getProductBySlug(params.category);
     const subProduct = getSubProductBySlug(params.category, params.product);

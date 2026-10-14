@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import BlogPost from "@/pages/BlogPost";
 import { getBlogPostBySlug } from "@/data/blogPosts";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,7 +22,9 @@ interface PostMeta {
 export const Route = createFileRoute("/blog/$slug")({
   // Runs on the server during SSR so crawlers get real per-post metadata,
   // including posts published from the database rather than static data.
-  loader: async ({ params }): Promise<PostMeta> => {
+  // ?preview=1 is used by the admin editor to open unpublished drafts.
+  loaderDeps: ({ search }) => ({ preview: Boolean((search as Record<string, unknown>).preview) }),
+  loader: async ({ params, deps }): Promise<PostMeta> => {
     const staticPost = getBlogPostBySlug(params.slug);
 
     let dbPost: {
@@ -64,6 +66,8 @@ export const Route = createFileRoute("/blog/$slug")({
       };
     }
 
+    // Unknown slugs must return a real HTTP 404 (admin draft previews excepted).
+    if (!deps.preview) throw notFound();
     return { title: "Blog | Tip Top Blinds", found: false };
   },
   head: ({ loaderData }) => {

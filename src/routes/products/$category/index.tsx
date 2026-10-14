@@ -1,9 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import ProductCategory from "@/pages/ProductCategory";
 import { getProductBySlug } from "@/data/products";
 import { CATEGORY_SEO } from "@/data/categorySeo";
 
 export const Route = createFileRoute("/products/$category/")({
+  // Unknown categories must return a real HTTP 404.
+  beforeLoad: ({ params }) => {
+    if (!getProductBySlug(params.category)) throw notFound();
+  },
   head: ({ params }) => {
     const product = getProductBySlug(params.category);
     if (!product) {
