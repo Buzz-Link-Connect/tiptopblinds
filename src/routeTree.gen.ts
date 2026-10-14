@@ -203,9 +203,11 @@ import { Route as ProductsMotorisationMotorisedOutdoorBlindsRouteImport } from '
 import { Route as ProductsMotorisationMotorisedRollerBlindsRouteImport } from './routes/products/motorisation/motorised-roller-blinds'
 import { Route as ProductsOutdoorBlindsIndexRouteImport } from './routes/products/outdoor-blinds/index'
 import { Route as ProductsOutdoorBlindsZipscreensRouteImport } from './routes/products/outdoor-blinds/zipscreens'
+import { Route as ProductsOutdoorIndexRouteImport } from './routes/products/outdoor/index'
 import { Route as ProductsOutdoorAlfrescoZipScreensRouteImport } from './routes/products/outdoor/alfresco-zip-screens'
 import { Route as ProductsOutdoorExternalRoofSystemsRouteImport } from './routes/products/outdoor/external-roof-systems'
 import { Route as ProductsOutdoorExternalVenetiansRouteImport } from './routes/products/outdoor/external-venetians'
+import { Route as ProductsOutdoorMotorisedOutdoorBlindsRouteImport } from './routes/products/outdoor/motorised-outdoor-blinds'
 import { Route as ProductsOutdoorZipscreensRouteImport } from './routes/products/outdoor/zipscreens'
 import { Route as ProjectsResidentialIndexRouteImport } from './routes/projects/residential/index'
 import { Route as ProjectsResidential13aTelfordHighettRouteImport } from './routes/projects/residential/13a-telford-highett'
@@ -1246,6 +1248,11 @@ const ProductsOutdoorBlindsZipscreensRoute =
     path: '/products/outdoor-blinds/zipscreens',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProductsOutdoorIndexRoute = ProductsOutdoorIndexRouteImport.update({
+  id: '/products/outdoor/',
+  path: '/products/outdoor/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsOutdoorAlfrescoZipScreensRoute =
   ProductsOutdoorAlfrescoZipScreensRouteImport.update({
     id: '/products/outdoor/alfresco-zip-screens',
@@ -1262,6 +1269,12 @@ const ProductsOutdoorExternalVenetiansRoute =
   ProductsOutdoorExternalVenetiansRouteImport.update({
     id: '/products/outdoor/external-venetians',
     path: '/products/outdoor/external-venetians',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ProductsOutdoorMotorisedOutdoorBlindsRoute =
+  ProductsOutdoorMotorisedOutdoorBlindsRouteImport.update({
+    id: '/products/outdoor/motorised-outdoor-blinds',
+    path: '/products/outdoor/motorised-outdoor-blinds',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ProductsOutdoorZipscreensRoute =
@@ -1499,6 +1512,7 @@ export interface FileRoutesByFullPath {
   '/products/outdoor/alfresco-zip-screens': typeof ProductsOutdoorAlfrescoZipScreensRoute
   '/products/outdoor/external-roof-systems': typeof ProductsOutdoorExternalRoofSystemsRoute
   '/products/outdoor/external-venetians': typeof ProductsOutdoorExternalVenetiansRoute
+  '/products/outdoor/motorised-outdoor-blinds': typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   '/products/outdoor/zipscreens': typeof ProductsOutdoorZipscreensRoute
   '/projects/residential/13a-telford-highett': typeof ProjectsResidential13aTelfordHighettRoute
   '/service-areas/$suburb/$product': typeof ServiceAreasSuburbProductRoute
@@ -1508,6 +1522,7 @@ export interface FileRoutesByFullPath {
   '/products/awnings/': typeof ProductsAwningsIndexRoute
   '/products/motorisation/': typeof ProductsMotorisationIndexRoute
   '/products/outdoor-blinds/': typeof ProductsOutdoorBlindsIndexRoute
+  '/products/outdoor/': typeof ProductsOutdoorIndexRoute
   '/projects/residential/': typeof ProjectsResidentialIndexRoute
   '/service-areas/$suburb/': typeof ServiceAreasSuburbIndexRoute
   '/service-areas/mt-waverley/': typeof ServiceAreasMtWaverleyIndexRoute
@@ -1705,6 +1720,7 @@ export interface FileRoutesByTo {
   '/products/outdoor/alfresco-zip-screens': typeof ProductsOutdoorAlfrescoZipScreensRoute
   '/products/outdoor/external-roof-systems': typeof ProductsOutdoorExternalRoofSystemsRoute
   '/products/outdoor/external-venetians': typeof ProductsOutdoorExternalVenetiansRoute
+  '/products/outdoor/motorised-outdoor-blinds': typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   '/products/outdoor/zipscreens': typeof ProductsOutdoorZipscreensRoute
   '/projects/residential/13a-telford-highett': typeof ProjectsResidential13aTelfordHighettRoute
   '/service-areas/$suburb/$product': typeof ServiceAreasSuburbProductRoute
@@ -1714,6 +1730,7 @@ export interface FileRoutesByTo {
   '/products/awnings': typeof ProductsAwningsIndexRoute
   '/products/motorisation': typeof ProductsMotorisationIndexRoute
   '/products/outdoor-blinds': typeof ProductsOutdoorBlindsIndexRoute
+  '/products/outdoor': typeof ProductsOutdoorIndexRoute
   '/projects/residential': typeof ProjectsResidentialIndexRoute
   '/service-areas/$suburb': typeof ServiceAreasSuburbIndexRoute
   '/service-areas/mt-waverley': typeof ServiceAreasMtWaverleyIndexRoute
@@ -1912,6 +1929,7 @@ export interface FileRoutesById {
   '/products/outdoor/alfresco-zip-screens': typeof ProductsOutdoorAlfrescoZipScreensRoute
   '/products/outdoor/external-roof-systems': typeof ProductsOutdoorExternalRoofSystemsRoute
   '/products/outdoor/external-venetians': typeof ProductsOutdoorExternalVenetiansRoute
+  '/products/outdoor/motorised-outdoor-blinds': typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   '/products/outdoor/zipscreens': typeof ProductsOutdoorZipscreensRoute
   '/projects/residential/13a-telford-highett': typeof ProjectsResidential13aTelfordHighettRoute
   '/service-areas/$suburb/$product': typeof ServiceAreasSuburbProductRoute
@@ -1921,6 +1939,7 @@ export interface FileRoutesById {
   '/products/awnings/': typeof ProductsAwningsIndexRoute
   '/products/motorisation/': typeof ProductsMotorisationIndexRoute
   '/products/outdoor-blinds/': typeof ProductsOutdoorBlindsIndexRoute
+  '/products/outdoor/': typeof ProductsOutdoorIndexRoute
   '/projects/residential/': typeof ProjectsResidentialIndexRoute
   '/service-areas/$suburb/': typeof ServiceAreasSuburbIndexRoute
   '/service-areas/mt-waverley/': typeof ServiceAreasMtWaverleyIndexRoute
@@ -2120,6 +2139,7 @@ export interface FileRouteTypes {
     | '/products/outdoor/alfresco-zip-screens'
     | '/products/outdoor/external-roof-systems'
     | '/products/outdoor/external-venetians'
+    | '/products/outdoor/motorised-outdoor-blinds'
     | '/products/outdoor/zipscreens'
     | '/projects/residential/13a-telford-highett'
     | '/service-areas/$suburb/$product'
@@ -2129,6 +2149,7 @@ export interface FileRouteTypes {
     | '/products/awnings/'
     | '/products/motorisation/'
     | '/products/outdoor-blinds/'
+    | '/products/outdoor/'
     | '/projects/residential/'
     | '/service-areas/$suburb/'
     | '/service-areas/mt-waverley/'
@@ -2326,6 +2347,7 @@ export interface FileRouteTypes {
     | '/products/outdoor/alfresco-zip-screens'
     | '/products/outdoor/external-roof-systems'
     | '/products/outdoor/external-venetians'
+    | '/products/outdoor/motorised-outdoor-blinds'
     | '/products/outdoor/zipscreens'
     | '/projects/residential/13a-telford-highett'
     | '/service-areas/$suburb/$product'
@@ -2335,6 +2357,7 @@ export interface FileRouteTypes {
     | '/products/awnings'
     | '/products/motorisation'
     | '/products/outdoor-blinds'
+    | '/products/outdoor'
     | '/projects/residential'
     | '/service-areas/$suburb'
     | '/service-areas/mt-waverley'
@@ -2532,6 +2555,7 @@ export interface FileRouteTypes {
     | '/products/outdoor/alfresco-zip-screens'
     | '/products/outdoor/external-roof-systems'
     | '/products/outdoor/external-venetians'
+    | '/products/outdoor/motorised-outdoor-blinds'
     | '/products/outdoor/zipscreens'
     | '/projects/residential/13a-telford-highett'
     | '/service-areas/$suburb/$product'
@@ -2541,6 +2565,7 @@ export interface FileRouteTypes {
     | '/products/awnings/'
     | '/products/motorisation/'
     | '/products/outdoor-blinds/'
+    | '/products/outdoor/'
     | '/projects/residential/'
     | '/service-areas/$suburb/'
     | '/service-areas/mt-waverley/'
@@ -2739,6 +2764,7 @@ export interface RootRouteChildren {
   ProductsOutdoorAlfrescoZipScreensRoute: typeof ProductsOutdoorAlfrescoZipScreensRoute
   ProductsOutdoorExternalRoofSystemsRoute: typeof ProductsOutdoorExternalRoofSystemsRoute
   ProductsOutdoorExternalVenetiansRoute: typeof ProductsOutdoorExternalVenetiansRoute
+  ProductsOutdoorMotorisedOutdoorBlindsRoute: typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   ProductsOutdoorZipscreensRoute: typeof ProductsOutdoorZipscreensRoute
   ProjectsResidential13aTelfordHighettRoute: typeof ProjectsResidential13aTelfordHighettRoute
   ServiceAreasSuburbProductRoute: typeof ServiceAreasSuburbProductRoute
@@ -2748,6 +2774,7 @@ export interface RootRouteChildren {
   ProductsAwningsIndexRoute: typeof ProductsAwningsIndexRoute
   ProductsMotorisationIndexRoute: typeof ProductsMotorisationIndexRoute
   ProductsOutdoorBlindsIndexRoute: typeof ProductsOutdoorBlindsIndexRoute
+  ProductsOutdoorIndexRoute: typeof ProductsOutdoorIndexRoute
   ProjectsResidentialIndexRoute: typeof ProjectsResidentialIndexRoute
   ServiceAreasSuburbIndexRoute: typeof ServiceAreasSuburbIndexRoute
   ServiceAreasMtWaverleyIndexRoute: typeof ServiceAreasMtWaverleyIndexRoute
@@ -4113,6 +4140,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsOutdoorBlindsZipscreensRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/outdoor/': {
+      id: '/products/outdoor/'
+      path: '/products/outdoor'
+      fullPath: '/products/outdoor/'
+      preLoaderRoute: typeof ProductsOutdoorIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/outdoor/alfresco-zip-screens': {
       id: '/products/outdoor/alfresco-zip-screens'
       path: '/products/outdoor/alfresco-zip-screens'
@@ -4132,6 +4166,13 @@ declare module '@tanstack/react-router' {
       path: '/products/outdoor/external-venetians'
       fullPath: '/products/outdoor/external-venetians'
       preLoaderRoute: typeof ProductsOutdoorExternalVenetiansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/outdoor/motorised-outdoor-blinds': {
+      id: '/products/outdoor/motorised-outdoor-blinds'
+      path: '/products/outdoor/motorised-outdoor-blinds'
+      fullPath: '/products/outdoor/motorised-outdoor-blinds'
+      preLoaderRoute: typeof ProductsOutdoorMotorisedOutdoorBlindsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/outdoor/zipscreens': {
@@ -4404,6 +4445,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsOutdoorExternalRoofSystemsRoute:
     ProductsOutdoorExternalRoofSystemsRoute,
   ProductsOutdoorExternalVenetiansRoute: ProductsOutdoorExternalVenetiansRoute,
+  ProductsOutdoorMotorisedOutdoorBlindsRoute:
+    ProductsOutdoorMotorisedOutdoorBlindsRoute,
   ProductsOutdoorZipscreensRoute: ProductsOutdoorZipscreensRoute,
   ProjectsResidential13aTelfordHighettRoute:
     ProjectsResidential13aTelfordHighettRoute,
@@ -4415,6 +4458,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsAwningsIndexRoute: ProductsAwningsIndexRoute,
   ProductsMotorisationIndexRoute: ProductsMotorisationIndexRoute,
   ProductsOutdoorBlindsIndexRoute: ProductsOutdoorBlindsIndexRoute,
+  ProductsOutdoorIndexRoute: ProductsOutdoorIndexRoute,
   ProjectsResidentialIndexRoute: ProjectsResidentialIndexRoute,
   ServiceAreasSuburbIndexRoute: ServiceAreasSuburbIndexRoute,
   ServiceAreasMtWaverleyIndexRoute: ServiceAreasMtWaverleyIndexRoute,
