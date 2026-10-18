@@ -27,6 +27,17 @@ export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params, deps }): Promise<PostMeta> => {
     const staticPost = getBlogPostBySlug(params.slug);
 
+    // A static post flagged as an editorial replacement takes precedence over the DB post with the same slug.
+    if (staticPost?.editorialReplacement) {
+      return {
+        title: staticPost.metaTitle || fitTitle(staticPost.title),
+        description: staticPost.metaDescription || staticPost.excerpt || undefined,
+        image: staticPost.image || undefined,
+        publishedAt: staticPost.publishedAt,
+        found: true,
+      };
+    }
+
     let dbPost: {
       title?: string | null;
       meta_title?: string | null;
