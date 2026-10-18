@@ -122,18 +122,45 @@ export const Route = createFileRoute("/blog/$slug")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
-            headline: title,
+            headline: pageTitle || title,
             ...(description ? { description } : {}),
             ...(absImage ? { image: [absImage] } : {}),
-            ...(publishedAt ? { datePublished: publishedAt, dateModified: publishedAt } : {}),
+            ...(publishedAt ? { datePublished: publishedAt, dateModified: updatedAt || publishedAt } : {}),
             author: { "@type": "Organization", name: "Tiptop Blinds Team" },
             publisher: {
               "@type": "Organization",
               name: "Tip Top Blinds",
               url: "https://tiptopblinds.com.au",
             },
+            areaServed: { "@type": "City", name: "Melbourne" },
           }),
         },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au" },
+              { "@type": "ListItem", position: 2, name: "Blog", item: "https://tiptopblinds.com.au/blog" },
+              { "@type": "ListItem", position: 3, name: pageTitle || title, item: `https://tiptopblinds.com.au/blog/${slug}` },
+            ],
+          }),
+        },
+        ...(faqs && faqs.length > 0
+          ? [{
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: faqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question,
+                  acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                })),
+              }),
+            }]
+          : []),
       ],
     };
   },
