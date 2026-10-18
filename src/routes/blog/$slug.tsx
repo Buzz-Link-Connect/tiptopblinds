@@ -87,7 +87,7 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!deps.preview) throw notFound();
     return { title: "Blog | Tip Top Blinds", found: false };
   },
-  head: ({ loaderData }) => {
+  head: ({ params, loaderData }) => {
     if (!loaderData) {
       return { meta: [{ title: "Blog | Tip Top Blinds" }] };
     }
@@ -100,7 +100,7 @@ export const Route = createFileRoute("/blog/$slug")({
       };
     }
     const { title, description, image, publishedAt, updatedAt, pageTitle, faqs } = loaderData;
-    const slug = loaderData ? undefined : undefined;
+    const slug = params.slug;
     const absImage = image
       ? image.startsWith("http")
         ? image
