@@ -16,6 +16,9 @@ interface PostMeta {
   description?: string;
   image?: string;
   publishedAt?: string;
+  updatedAt?: string;
+  pageTitle?: string;
+  faqs?: { question: string; answer: string }[];
   found: boolean;
 }
 
