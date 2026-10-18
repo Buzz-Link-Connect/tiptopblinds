@@ -38,7 +38,9 @@ const BlogPost = () => {
   const asPublic = searchParams.get("as") === "public";
   const { posts: dbPosts, loading: dbLoading } = useDbBlogPosts();
   const allPosts = useMemo(() => mergePosts(staticPosts, dbPosts as any), [dbPosts]);
-  const dbMatch = slug ? (dbPosts.find((p) => p.slug === slug)) : undefined;
+  // A static post flagged as an editorial replacement takes precedence over the DB post with the same slug.
+  const staticReplacement = slug ? staticPosts.find((p) => p.slug === slug && p.editorialReplacement) : undefined;
+  const dbMatch = slug && !staticReplacement ? (dbPosts.find((p) => p.slug === slug)) : undefined;
   // Simulate what an anonymous visitor would see: hide drafts/archived/future-scheduled DB posts
   const publiclyVisible = !dbMatch || (dbMatch.status === "scheduled" && new Date(dbMatch.publishAtRaw) <= new Date());
   const blockedFromPublic = asPublic && dbMatch && !publiclyVisible;

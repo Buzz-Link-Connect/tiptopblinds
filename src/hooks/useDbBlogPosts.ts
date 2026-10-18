@@ -58,10 +58,14 @@ export function mergePosts<T extends { slug: string; publishedAt: string }>(
   staticPosts: T[],
   dbPosts: T[],
 ): T[] {
-  // DB posts take precedence over static posts with the same slug
+  // DB posts take precedence over static posts with the same slug,
+  // except static posts flagged as an editorial replacement, which win.
   const map = new Map<string, T>();
   for (const p of staticPosts) map.set(p.slug, p);
-  for (const p of dbPosts) map.set(p.slug, p);
+  for (const p of dbPosts) {
+    const existing = map.get(p.slug) as (T & { editorialReplacement?: boolean }) | undefined;
+    if (!existing?.editorialReplacement) map.set(p.slug, p);
+  }
   return Array.from(map.values()).sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );

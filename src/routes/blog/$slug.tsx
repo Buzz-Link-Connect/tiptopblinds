@@ -16,6 +16,9 @@ interface PostMeta {
   description?: string;
   image?: string;
   publishedAt?: string;
+  updatedAt?: string;
+  pageTitle?: string;
+  faqs?: { question: string; answer: string }[];
   found: boolean;
 }
 
@@ -26,6 +29,20 @@ export const Route = createFileRoute("/blog/$slug")({
   loaderDeps: ({ search }) => ({ preview: Boolean((search as Record<string, unknown>).preview) }),
   loader: async ({ params, deps }): Promise<PostMeta> => {
     const staticPost = getBlogPostBySlug(params.slug);
+
+    // A static post flagged as an editorial replacement takes precedence over the DB post with the same slug.
+    if (staticPost?.editorialReplacement) {
+      return {
+        title: staticPost.metaTitle || fitTitle(staticPost.title),
+        description: staticPost.metaDescription || staticPost.excerpt || undefined,
+        image: staticPost.image || undefined,
+        publishedAt: staticPost.publishedAt,
+        updatedAt: staticPost.updatedAt,
+        pageTitle: staticPost.title,
+        faqs: staticPost.faqs,
+        found: true,
+      };
+    }
 
     let dbPost: {
       title?: string | null;
@@ -70,7 +87,7 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!deps.preview) throw notFound();
     return { title: "Blog | Tip Top Blinds", found: false };
   },
-  head: ({ loaderData }) => {
+  head: ({ params, loaderData }) => {
     if (!loaderData) {
       return { meta: [{ title: "Blog | Tip Top Blinds" }] };
     }
@@ -82,7 +99,8 @@ export const Route = createFileRoute("/blog/$slug")({
         ],
       };
     }
-    const { title, description, image, publishedAt } = loaderData;
+    const { title, description, image, publishedAt, updatedAt, pageTitle, faqs } = loaderData;
+    const slug = params.slug;
     const absImage = image
       ? image.startsWith("http")
         ? image
@@ -104,18 +122,45 @@ export const Route = createFileRoute("/blog/$slug")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
-            headline: title,
+            headline: pageTitle || title,
             ...(description ? { description } : {}),
             ...(absImage ? { image: [absImage] } : {}),
-            ...(publishedAt ? { datePublished: publishedAt, dateModified: publishedAt } : {}),
+            ...(publishedAt ? { datePublished: publishedAt, dateModified: updatedAt || publishedAt } : {}),
             author: { "@type": "Organization", name: "Tiptop Blinds Team" },
             publisher: {
               "@type": "Organization",
               name: "Tip Top Blinds",
               url: "https://tiptopblinds.com.au",
             },
+            areaServed: { "@type": "City", name: "Melbourne" },
           }),
         },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://tiptopblinds.com.au" },
+              { "@type": "ListItem", position: 2, name: "Blog", item: "https://tiptopblinds.com.au/blog" },
+              { "@type": "ListItem", position: 3, name: pageTitle || title, item: `https://tiptopblinds.com.au/blog/${slug}` },
+            ],
+          }),
+        },
+        ...(faqs && faqs.length > 0
+          ? [{
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: faqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question,
+                  acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                })),
+              }),
+            }]
+          : []),
       ],
     };
   },
