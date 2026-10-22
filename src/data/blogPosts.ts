@@ -66,6 +66,60 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "curtains-and-blinds-together",
+    title: "Do Curtains and Blinds Work Well Together?",
+    excerpt: "Layering curtains with blinds isn't overkill — here's when pairing them makes sense, and when one alone is enough.",
+    metaTitle: "Do Curtains and Blinds Work Together? | Tiptop Blinds",
+    metaDescription: "Layering curtains with blinds isn't overkill — here's when pairing them makes sense, and when one alone is enough.",
+    content: `
+Yes — and in a lot of Melbourne homes, pairing them solves problems neither does alone.
+
+A common combination is a [sunscreen roller blind](/products/blinds/roller-blinds) close to the glass, with [curtains](/products/curtains/double-curtains) layered in front. The blind handles daytime glare while keeping the view, and the curtains add privacy, warmth and full light block when closed at night. It's a practical answer to a room that needs to work differently morning, day and evening.
+
+![Sunscreen roller blinds fitted in a Melbourne home](/images/blog/curtains-and-blinds-together/sunscreen-roller-blinds-melbourne.jpg)
+
+It's not always necessary. A single well-chosen furnishing — a blockout curtain hung ceiling-to-floor, for instance — can do most of the job on its own in a straightforward bedroom or living room. Layering earns its cost in rooms with large glazing, sliding doors, or where daytime and night-time needs genuinely differ.
+
+## FAQs
+
+### Do curtains and blinds work well together?
+
+Yes — pairing a roller blind close to the glass with curtains in front is a common way to get daytime glare control and night-time privacy and warmth from the same window.
+
+### Is it worth paying for both curtains and blinds on one window?
+
+It depends on the room. For large glazing, sliding doors, or rooms with very different day and night needs, layering earns its cost. For a straightforward window, one well-chosen furnishing is often enough.
+
+### What's the best blind to pair with curtains?
+
+A sunscreen roller blind is a common pairing — it manages daytime glare and keeps the view, while the curtains handle privacy and warmth when closed.
+
+### Does layering curtains and blinds reduce natural light too much?
+
+Not if set up well — the blind and curtains can each be opened independently, so you keep full control over how much light comes in at any time of day.
+
+## Related reading
+
+- [Sheer or Blockout Curtains: Which Is Right for a Bedroom?](/blog/sheer-vs-blockout-curtains-bedroom)
+- [Roller Blinds or Blockout Curtains: Which Blocks More Light?](/blog/roller-blinds-vs-blockout-curtains-light-blocking)
+
+**Thinking about layering curtains and blinds? [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.**
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-10-22",
+    updatedAt: "2026-10-22",
+    category: "Buying Guides",
+    tags: ["curtains", "blinds", "layering", "sunscreen", "double curtains", "melbourne"],
+    image: "/images/blog/curtains-and-blinds-together/double-curtains-melbourne-living.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "Do curtains and blinds work well together?", answer: "Yes — pairing a roller blind close to the glass with curtains in front is a common way to get daytime glare control and night-time privacy and warmth from the same window." },
+      { question: "Is it worth paying for both curtains and blinds on one window?", answer: "It depends on the room. For large glazing, sliding doors, or rooms with very different day and night needs, layering earns its cost. For a straightforward window, one well-chosen furnishing is often enough." },
+      { question: "What's the best blind to pair with curtains?", answer: "A sunscreen roller blind is a common pairing — it manages daytime glare and keeps the view, while the curtains handle privacy and warmth when closed." },
+      { question: "Does layering curtains and blinds reduce natural light too much?", answer: "Not if set up well — the blind and curtains can each be opened independently, so you keep full control over how much light comes in at any time of day." },
+    ],
+  },
+  {
     slug: "roman-blinds-vs-roller-blinds",
     title: "Roman Blinds vs Roller Blinds: What's the Difference?",
     excerpt: "Roman blinds or roller blinds — how do they differ in look, function and where they suit best? A quick guide before you choose.",
