@@ -79,6 +79,9 @@ export const Route = createFileRoute("/blog/$slug")({
         description: staticPost.metaDescription || staticPost.excerpt || undefined,
         image: staticPost.image || undefined,
         publishedAt: staticPost.publishedAt,
+        updatedAt: staticPost.updatedAt,
+        pageTitle: staticPost.title,
+        faqs: staticPost.faqs,
         found: true,
       };
     }
