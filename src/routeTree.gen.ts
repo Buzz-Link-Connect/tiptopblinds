@@ -178,6 +178,7 @@ import { Route as ThankYouCallbackRouteImport } from './routes/thank-you/callbac
 import { Route as ThankYouConsultationRouteImport } from './routes/thank-you/consultation'
 import { Route as ThankYouMotorisedBlindsOfferRouteImport } from './routes/thank-you/motorised-blinds-offer'
 import { Route as ThankYouZipscreenOfferRouteImport } from './routes/thank-you/zipscreen-offer'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AdminBlogIndexRouteImport } from './routes/admin/blog/index'
 import { Route as AdminBlogIdRouteImport } from './routes/admin/blog/$id'
 import { Route as AdminBlogBulkRouteImport } from './routes/admin/blog/bulk'
@@ -1108,6 +1109,11 @@ const ThankYouZipscreenOfferRoute = ThankYouZipscreenOfferRouteImport.update({
   path: '/thank-you/zipscreen-offer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminBlogIndexRoute = AdminBlogIndexRouteImport.update({
   id: '/admin/blog/',
   path: '/admin/blog/',
@@ -1502,6 +1508,7 @@ export interface FileRoutesByFullPath {
   '/projects/': typeof ProjectsIndexRoute
   '/service-areas/': typeof ServiceAreasIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/blog/$id': typeof AdminBlogIdRoute
   '/admin/blog/bulk': typeof AdminBlogBulkRoute
   '/admin/blog/new': typeof AdminBlogNewRoute
@@ -1712,6 +1719,7 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsIndexRoute
   '/service-areas': typeof ServiceAreasIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/blog/$id': typeof AdminBlogIdRoute
   '/admin/blog/bulk': typeof AdminBlogBulkRoute
   '/admin/blog/new': typeof AdminBlogNewRoute
@@ -1923,6 +1931,7 @@ export interface FileRoutesById {
   '/projects/': typeof ProjectsIndexRoute
   '/service-areas/': typeof ServiceAreasIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/admin/blog/$id': typeof AdminBlogIdRoute
   '/admin/blog/bulk': typeof AdminBlogBulkRoute
   '/admin/blog/new': typeof AdminBlogNewRoute
@@ -2135,6 +2144,7 @@ export interface FileRouteTypes {
     | '/projects/'
     | '/service-areas/'
     | '/services/'
+    | '/.lovable/oauth/consent'
     | '/admin/blog/$id'
     | '/admin/blog/bulk'
     | '/admin/blog/new'
@@ -2345,6 +2355,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/service-areas'
     | '/services'
+    | '/.lovable/oauth/consent'
     | '/admin/blog/$id'
     | '/admin/blog/bulk'
     | '/admin/blog/new'
@@ -2555,6 +2566,7 @@ export interface FileRouteTypes {
     | '/projects/'
     | '/service-areas/'
     | '/services/'
+    | '/.lovable/oauth/consent'
     | '/admin/blog/$id'
     | '/admin/blog/bulk'
     | '/admin/blog/new'
@@ -2766,6 +2778,7 @@ export interface RootRouteChildren {
   ProjectsIndexRoute: typeof ProjectsIndexRoute
   ServiceAreasIndexRoute: typeof ServiceAreasIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   AdminBlogIdRoute: typeof AdminBlogIdRoute
   AdminBlogBulkRoute: typeof AdminBlogBulkRoute
   AdminBlogNewRoute: typeof AdminBlogNewRoute
@@ -3992,6 +4005,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ThankYouZipscreenOfferRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/blog/': {
       id: '/admin/blog/'
       path: '/admin/blog'
@@ -4458,6 +4478,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsIndexRoute: ProjectsIndexRoute,
   ServiceAreasIndexRoute: ServiceAreasIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   AdminBlogIdRoute: AdminBlogIdRoute,
   AdminBlogBulkRoute: AdminBlogBulkRoute,
   AdminBlogNewRoute: AdminBlogNewRoute,
