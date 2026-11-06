@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Current
-- Add OAuth-protected product discovery MCP, consent return handling, and browser-local product tools; verify without publishing.
+- None.
 
 ## Blocked / waiting on user
-- None.
+- Republish to expose the new MCP revision; then verify a complete external OAuth connection. Local protection, consent errors and controlled approve/deny UI checks pass; a real external authorization remains unverified until publication.
