@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 export interface HubLink {
   to: string;
@@ -16,7 +18,14 @@ export interface CategoryHubContent {
   links: HubLink[];
 }
 
-const CategoryHubPage = ({ content }: { content: CategoryHubContent }) => (
+const CategoryHubPage = ({ content }: { content: CategoryHubContent }) => {
+  useWebMCP({
+    name: "list_visible_products",
+    description: "Read product names, descriptions and links shown on the current product range page.",
+    annotations: { readOnlyHint: true },
+    execute: () => runWebMCPTool("list_visible_products", () => content.links.map(link => `${link.name}: ${link.blurb} ${link.to}`).join("\n")),
+  });
+  return (
   <Layout>
     <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
       <div className="container mx-auto px-6 lg:px-8 max-w-3xl">
@@ -67,6 +76,7 @@ const CategoryHubPage = ({ content }: { content: CategoryHubContent }) => (
       </div>
     </section>
   </Layout>
-);
+  );
+};
 
 export default CategoryHubPage;

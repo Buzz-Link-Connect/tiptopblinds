@@ -7,6 +7,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import type { Plugin } from "vite";
 import { execSync } from "node:child_process";
 import { imagetools } from "vite-imagetools";
+import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 
 /**
  * Build-time check: enforce that the Skylight Blinds FAQ Accordion and the
@@ -35,6 +36,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [
+      mcpPlugin(),
       skylightFaqParityCheck(),
       imagetools({
         defaultDirectives: (url) => {
