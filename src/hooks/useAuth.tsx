@@ -8,7 +8,7 @@ interface AuthCtx {
   isAdmin: boolean;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
-  signUp: (email: string, password: string) => Promise<{ error: string | null }>;
+  signUp: (email: string, password: string, returnPath?: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
 }
 
@@ -62,8 +62,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     return { error: error?.message ?? null };
   };
-  const signUp = async (email: string, password: string) => {
-    const redirectUrl = `${window.location.origin}/admin/blog`;
+  const signUp = async (email: string, password: string, returnPath = "/admin/blog") => {
+    const redirectUrl = new URL(returnPath, window.location.origin).href;
     const { error } = await supabase.auth.signUp({
       email,
       password,

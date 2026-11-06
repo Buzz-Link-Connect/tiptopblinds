@@ -7,23 +7,25 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import Layout from "@/components/layout/Layout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useSearch } from "@tanstack/react-router";
 
 export default function Auth() {
   const { user, signIn, signUp } = useAuth();
   const nav = useNavigate();
+  const { next } = useSearch({ from: "/auth" });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     document.title = "Admin Sign In | Tip Top Blinds";
-    if (user) nav("/admin/blog", { replace: true });
-  }, [user, nav]);
+    if (user) nav(next, { replace: true });
+  }, [user, nav, next]);
 
   const handle = async (mode: "in" | "up") => {
     if (!email || !password) return;
     setBusy(true);
-    const { error } = mode === "in" ? await signIn(email, password) : await signUp(email, password);
+    const { error } = mode === "in" ? await signIn(email, password) : await signUp(email, password, next);
     setBusy(false);
     if (error) {
       toast.error(error);
@@ -31,7 +33,7 @@ export default function Auth() {
       toast.success("Account created. Check your email to confirm, then sign in.");
     } else {
       toast.success("Signed in");
-      nav("/admin/blog");
+      nav(next);
     }
   };
 
