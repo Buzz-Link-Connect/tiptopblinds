@@ -59,6 +59,7 @@ import { Route as LaTrobeUniversityNursingSchoolRouteImport } from './routes/la-
 import { Route as LightFilteringBlindsRouteImport } from './routes/light-filtering-blinds'
 import { Route as MadeToMeasureBlindsMelbourneRouteImport } from './routes/made-to-measure-blinds-melbourne'
 import { Route as MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRouteImport } from './routes/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MolesworthMelbourneProjectRouteImport } from './routes/molesworth-melbourne-project'
 import { Route as MonashMedicalCentreRouteImport } from './routes/monash-medical-centre'
 import { Route as MotorisarionAccessoriesRouteImport } from './routes/motorisarion-accessories'
@@ -135,6 +136,7 @@ import { Route as ZipscreenBlindsMelbourneRouteImport } from './routes/zipscreen
 import { Route as ZipscreensRouteImport } from './routes/zipscreens'
 import { Route as ZiptrakBlindsRouteImport } from './routes/ziptrak-blinds'
 import { Route as ZiptrakBlindsMelbourneRouteImport } from './routes/ziptrak-blinds-melbourne'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as BlindsIndexRouteImport } from './routes/blinds/index'
 import { Route as BlindsRollerBlindsRouteImport } from './routes/blinds/roller-blinds'
 import { Route as BlindsSkylightBlindsRouteImport } from './routes/blinds/skylight-blinds'
@@ -480,6 +482,11 @@ const MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute =
     path: '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution',
     getParentRoute: () => rootRouteImport,
   } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MolesworthMelbourneProjectRoute =
   MolesworthMelbourneProjectRouteImport.update({
     id: '/molesworth-melbourne-project',
@@ -884,6 +891,12 @@ const ZiptrakBlindsMelbourneRoute = ZiptrakBlindsMelbourneRouteImport.update({
   path: '/ziptrak-blinds-melbourne',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlindsIndexRoute = BlindsIndexRouteImport.update({
   id: '/blinds/',
   path: '/blinds/',
@@ -1370,6 +1383,7 @@ export interface FileRoutesByFullPath {
   '/light-filtering-blinds': typeof LightFilteringBlindsRoute
   '/made-to-measure-blinds-melbourne': typeof MadeToMeasureBlindsMelbourneRoute
   '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution': typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
+  '/mcp': typeof McpRoute
   '/molesworth-melbourne-project': typeof MolesworthMelbourneProjectRoute
   '/monash-medical-centre': typeof MonashMedicalCentreRoute
   '/motorisarion-accessories': typeof MotorisarionAccessoriesRoute
@@ -1446,6 +1460,7 @@ export interface FileRoutesByFullPath {
   '/zipscreens': typeof ZipscreensRoute
   '/ziptrak-blinds': typeof ZiptrakBlindsRoute
   '/ziptrak-blinds-melbourne': typeof ZiptrakBlindsMelbourneRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blinds/roller-blinds': typeof BlindsRollerBlindsRoute
   '/blinds/skylight-blinds': typeof BlindsSkylightBlindsRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1578,6 +1593,7 @@ export interface FileRoutesByTo {
   '/light-filtering-blinds': typeof LightFilteringBlindsRoute
   '/made-to-measure-blinds-melbourne': typeof MadeToMeasureBlindsMelbourneRoute
   '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution': typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
+  '/mcp': typeof McpRoute
   '/molesworth-melbourne-project': typeof MolesworthMelbourneProjectRoute
   '/monash-medical-centre': typeof MonashMedicalCentreRoute
   '/motorisarion-accessories': typeof MotorisarionAccessoriesRoute
@@ -1654,6 +1670,7 @@ export interface FileRoutesByTo {
   '/zipscreens': typeof ZipscreensRoute
   '/ziptrak-blinds': typeof ZiptrakBlindsRoute
   '/ziptrak-blinds-melbourne': typeof ZiptrakBlindsMelbourneRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blinds/roller-blinds': typeof BlindsRollerBlindsRoute
   '/blinds/skylight-blinds': typeof BlindsSkylightBlindsRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1787,6 +1804,7 @@ export interface FileRoutesById {
   '/light-filtering-blinds': typeof LightFilteringBlindsRoute
   '/made-to-measure-blinds-melbourne': typeof MadeToMeasureBlindsMelbourneRoute
   '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution': typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
+  '/mcp': typeof McpRoute
   '/molesworth-melbourne-project': typeof MolesworthMelbourneProjectRoute
   '/monash-medical-centre': typeof MonashMedicalCentreRoute
   '/motorisarion-accessories': typeof MotorisarionAccessoriesRoute
@@ -1863,6 +1881,7 @@ export interface FileRoutesById {
   '/zipscreens': typeof ZipscreensRoute
   '/ziptrak-blinds': typeof ZiptrakBlindsRoute
   '/ziptrak-blinds-melbourne': typeof ZiptrakBlindsMelbourneRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blinds/roller-blinds': typeof BlindsRollerBlindsRoute
   '/blinds/skylight-blinds': typeof BlindsSkylightBlindsRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1997,6 +2016,7 @@ export interface FileRouteTypes {
     | '/light-filtering-blinds'
     | '/made-to-measure-blinds-melbourne'
     | '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
+    | '/mcp'
     | '/molesworth-melbourne-project'
     | '/monash-medical-centre'
     | '/motorisarion-accessories'
@@ -2073,6 +2093,7 @@ export interface FileRouteTypes {
     | '/zipscreens'
     | '/ziptrak-blinds'
     | '/ziptrak-blinds-melbourne'
+    | '/.well-known/oauth-protected-resource'
     | '/blinds/roller-blinds'
     | '/blinds/skylight-blinds'
     | '/blog/$slug'
@@ -2205,6 +2226,7 @@ export interface FileRouteTypes {
     | '/light-filtering-blinds'
     | '/made-to-measure-blinds-melbourne'
     | '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
+    | '/mcp'
     | '/molesworth-melbourne-project'
     | '/monash-medical-centre'
     | '/motorisarion-accessories'
@@ -2281,6 +2303,7 @@ export interface FileRouteTypes {
     | '/zipscreens'
     | '/ziptrak-blinds'
     | '/ziptrak-blinds-melbourne'
+    | '/.well-known/oauth-protected-resource'
     | '/blinds/roller-blinds'
     | '/blinds/skylight-blinds'
     | '/blog/$slug'
@@ -2413,6 +2436,7 @@ export interface FileRouteTypes {
     | '/light-filtering-blinds'
     | '/made-to-measure-blinds-melbourne'
     | '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
+    | '/mcp'
     | '/molesworth-melbourne-project'
     | '/monash-medical-centre'
     | '/motorisarion-accessories'
@@ -2489,6 +2513,7 @@ export interface FileRouteTypes {
     | '/zipscreens'
     | '/ziptrak-blinds'
     | '/ziptrak-blinds-melbourne'
+    | '/.well-known/oauth-protected-resource'
     | '/blinds/roller-blinds'
     | '/blinds/skylight-blinds'
     | '/blog/$slug'
@@ -2622,6 +2647,7 @@ export interface RootRouteChildren {
   LightFilteringBlindsRoute: typeof LightFilteringBlindsRoute
   MadeToMeasureBlindsMelbourneRoute: typeof MadeToMeasureBlindsMelbourneRoute
   MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute: typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
+  McpRoute: typeof McpRoute
   MolesworthMelbourneProjectRoute: typeof MolesworthMelbourneProjectRoute
   MonashMedicalCentreRoute: typeof MonashMedicalCentreRoute
   MotorisarionAccessoriesRoute: typeof MotorisarionAccessoriesRoute
@@ -2698,6 +2724,7 @@ export interface RootRouteChildren {
   ZipscreensRoute: typeof ZipscreensRoute
   ZiptrakBlindsRoute: typeof ZiptrakBlindsRoute
   ZiptrakBlindsMelbourneRoute: typeof ZiptrakBlindsMelbourneRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BlindsRollerBlindsRoute: typeof BlindsRollerBlindsRoute
   BlindsSkylightBlindsRoute: typeof BlindsSkylightBlindsRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -3130,6 +3157,13 @@ declare module '@tanstack/react-router' {
       path: '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
       fullPath: '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
       preLoaderRoute: typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/molesworth-melbourne-project': {
@@ -3662,6 +3696,13 @@ declare module '@tanstack/react-router' {
       path: '/ziptrak-blinds-melbourne'
       fullPath: '/ziptrak-blinds-melbourne'
       preLoaderRoute: typeof ZiptrakBlindsMelbourneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blinds/': {
@@ -4284,6 +4325,7 @@ const rootRouteChildren: RootRouteChildren = {
   MadeToMeasureBlindsMelbourneRoute: MadeToMeasureBlindsMelbourneRoute,
   MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute:
     MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute,
+  McpRoute: McpRoute,
   MolesworthMelbourneProjectRoute: MolesworthMelbourneProjectRoute,
   MonashMedicalCentreRoute: MonashMedicalCentreRoute,
   MotorisarionAccessoriesRoute: MotorisarionAccessoriesRoute,
@@ -4372,6 +4414,8 @@ const rootRouteChildren: RootRouteChildren = {
   ZipscreensRoute: ZipscreensRoute,
   ZiptrakBlindsRoute: ZiptrakBlindsRoute,
   ZiptrakBlindsMelbourneRoute: ZiptrakBlindsMelbourneRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   BlindsRollerBlindsRoute: BlindsRollerBlindsRoute,
   BlindsSkylightBlindsRoute: BlindsSkylightBlindsRoute,
   BlogSlugRoute: BlogSlugRoute,
