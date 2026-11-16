@@ -703,7 +703,7 @@ const BlogPost = () => {
           <p className="text-lg text-primary-foreground/80 mb-8 max-w-xl mx-auto">
             Book a free consultation with our experts and bring your window furnishing ideas to life.
           </p>
-          <Button asChild variant="brass" size="xl">
+          <Button asChild variant="brass" size="xl" className="max-w-full px-4 sm:px-10">
             <Link to="/contact">
               Book Free Consultation
               <ArrowRight className="w-5 h-5 ml-2" />
