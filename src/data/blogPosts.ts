@@ -66,6 +66,57 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "best-window-covering-cold-bedroom",
+    title: "What's the Best Window Covering for a Cold Bedroom?",
+    excerpt: "Waking up to a freezing bedroom? Here's the window furnishing that makes the biggest difference to warmth in a Melbourne winter.",
+    metaTitle: "Best Window Covering for a Cold Bedroom | Tiptop Blinds",
+    metaDescription: "Waking up to a freezing bedroom? Here's the window furnishing that makes the biggest difference to warmth in a Melbourne winter.",
+    content: `
+For a genuinely cold bedroom, [blockout curtains](/products/curtains/double-curtains) — or better again, a [double curtain setup](/products/curtains/double-curtains) — make the biggest difference.
+
+Warmth generated inside the home escapes through the glass, and a bedroom with a large window or single glazing loses that warmth quickly overnight. A blockout curtain hung ceiling-to-floor and extending past the window frame creates a soft barrier between the room and the glass, holding warmth in rather than letting it escape straight out the window.
+
+A double curtain setup — sheer on one track, blockout on the other — goes a step further, adding a second layer of coverage for the coldest rooms or largest windows. Plantation shutters can help too, but because the blades are operable, small gaps remain, so they're generally not as insulating as a well-fitted blockout curtain.
+
+## FAQs
+
+### What's the best window covering for a cold bedroom?
+
+Blockout curtains, hung ceiling-to-floor and extending past the window frame, generally make the biggest difference to warmth in a cold bedroom. A double curtain setup adds further insulation for larger windows or particularly cold rooms.
+
+### Why is my bedroom so cold in winter even with curtains?
+
+If curtains are sized to the glass rather than extending past the frame and down to the floor, gaps around the edges let warmth escape. Coverage matters as much as the fabric itself.
+
+### Do plantation shutters keep a bedroom as warm as curtains?
+
+Not usually — the operable blades on shutters leave small gaps, so they're generally less insulating than a properly fitted blockout curtain.
+
+### Is it worth adding a second curtain layer just for one cold room?
+
+For a bedroom that's noticeably colder than the rest of the house, a double curtain setup is often worth it — it's one of the more effective ways to reduce heat loss through a single problem window.
+
+## Related reading
+
+[Sheer or Blockout Curtains: Which Is Right for a Bedroom?](/blog/sheer-vs-blockout-curtains-bedroom)
+
+[Blockout Roller Blinds vs Double Curtains: Which Insulates Better?](/blog/blockout-roller-blinds-vs-double-curtains-insulation)
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-11-16",
+    updatedAt: "2026-11-16",
+    category: "Buying Guides",
+    tags: ["double curtains", "blockout curtains", "cold bedroom", "insulation", "winter warmth", "melbourne"],
+    image: "/images/blog/best-window-covering-cold-bedroom/ceiling-to-floor-double-curtains-bedroom.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "What's the best window covering for a cold bedroom?", answer: "Blockout curtains, hung ceiling-to-floor and extending past the window frame, generally make the biggest difference to warmth in a cold bedroom. A double curtain setup adds further insulation for larger windows or particularly cold rooms." },
+      { question: "Why is my bedroom so cold in winter even with curtains?", answer: "If curtains are sized to the glass rather than extending past the frame and down to the floor, gaps around the edges let warmth escape. Coverage matters as much as the fabric itself." },
+      { question: "Do plantation shutters keep a bedroom as warm as curtains?", answer: "Not usually — the operable blades on shutters leave small gaps, so they're generally less insulating than a properly fitted blockout curtain." },
+      { question: "Is it worth adding a second curtain layer just for one cold room?", answer: "For a bedroom that's noticeably colder than the rest of the house, a double curtain setup is often worth it — it's one of the more effective ways to reduce heat loss through a single problem window." },
+    ],
+  },
+  {
     slug: "blockout-roller-blinds-vs-double-curtains-insulation",
     title: "Blockout Roller Blinds vs Double Curtains: Which Insulates Better?",
     excerpt: "Blockout roller blinds or double curtains — which keeps a Melbourne room warmer in winter? Here's how the insulation compares.",
