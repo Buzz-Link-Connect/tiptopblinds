@@ -66,6 +66,55 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "best-blinds-curtains-for-sliding-doors",
+    title: "Best Blinds or Curtains for Sliding Doors",
+    excerpt: "Sliding and stacker doors lose the most heat in a home — here's the window furnishing that performs best in Melbourne homes.",
+    metaTitle: "Best Blinds or Curtains for Sliding Doors | Tiptop Blinds",
+    metaDescription: "Sliding and stacker doors lose the most heat in a home — here's the window furnishing that performs best in Melbourne homes.",
+    content: `
+Sliding and stacker doors are usually the biggest single source of heat loss in a home, simply because of how much glass is involved — so the window furnishing covering them matters more than almost anywhere else in the house.
+
+[Full-wall curtains](/products/curtains/double-curtains), extending well past the door frame on both sides and down to the floor, tend to outperform other options here. Because the door itself opens and closes along its track, curtains that cover the whole wall — not just the door opening — give the fewest gaps and the strongest coverage.
+
+Blockout roller blinds can work on a sliding door too, but because they're sized closer to the door opening itself, they typically leave more edge gaps than a full-wall curtain, and can be less convenient if the door is opened and closed often.
+
+## FAQs
+
+### What's the best window furnishing for a sliding door?
+
+Full-wall curtains that extend past the door frame and down to the floor generally perform best on sliding and stacker doors, giving the widest coverage and fewest gaps.
+
+### Are blinds a good option for sliding doors?
+
+Blockout roller blinds can work, but because they're sized closer to the door opening, they typically leave more edge gaps than a full-wall curtain and can be less practical if the door is used frequently.
+
+### Why do sliding doors lose so much heat?
+
+The large area of glass in a sliding or stacker door gives warmth a much bigger surface to escape through compared with a standard window, which is why the furnishing covering it has an outsized effect on comfort.
+
+### Can I use double curtains on a sliding door?
+
+Yes — a double curtain setup works well on sliding doors, giving daytime softness from the sheer layer and strong warmth and darkness from the blockout layer at night.
+
+## Related reading
+
+[Blockout Roller Blinds vs Double Curtains: Which Insulates Better?](/blog/blockout-roller-blinds-vs-double-curtains-insulation)
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-11-17",
+    updatedAt: "2026-11-17",
+    category: "Buying Guides",
+    tags: ["sliding doors", "stacker doors", "double curtains", "insulation", "melbourne"],
+    image: "/images/blog/best-blinds-curtains-for-sliding-doors/full-wall-curtains-wide-glazing.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "What's the best window furnishing for a sliding door?", answer: "Full-wall curtains that extend past the door frame and down to the floor generally perform best on sliding and stacker doors, giving the widest coverage and fewest gaps." },
+      { question: "Are blinds a good option for sliding doors?", answer: "Blockout roller blinds can work, but because they're sized closer to the door opening, they typically leave more edge gaps than a full-wall curtain and can be less practical if the door is used frequently." },
+      { question: "Why do sliding doors lose so much heat?", answer: "The large area of glass in a sliding or stacker door gives warmth a much bigger surface to escape through compared with a standard window, which is why the furnishing covering it has an outsized effect on comfort." },
+      { question: "Can I use double curtains on a sliding door?", answer: "Yes — a double curtain setup works well on sliding doors, giving daytime softness from the sheer layer and strong warmth and darkness from the blockout layer at night." },
+    ],
+  },
+  {
     slug: "best-window-covering-cold-bedroom",
     title: "What's the Best Window Covering for a Cold Bedroom?",
     excerpt: "Waking up to a freezing bedroom? Here's the window furnishing that makes the biggest difference to warmth in a Melbourne winter.",
