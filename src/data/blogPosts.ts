@@ -66,6 +66,57 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "best-window-furnishing-for-bathroom",
+    title: "What's the Best Window Furnishing for a Bathroom?",
+    excerpt: "Bathrooms need privacy and moisture resistance more than warmth — here's why plantation shutters are usually the best fit.",
+    metaTitle: "Best Window Furnishing for a Bathroom | Tiptop Blinds",
+    metaDescription: "Bathrooms need privacy and moisture resistance more than warmth — here's why plantation shutters are usually the best fit.",
+    content: `
+Bathrooms have different priorities to the rest of the house — moisture, privacy and easy cleaning matter more than insulation, and that generally points to [plantation shutters](/products/shutters).
+
+Shutters are a hard, wipe-clean surface that holds up well in a humid environment, unlike fabric, which can hold moisture and take longer to dry out. The operable blades give fine control over privacy and light without needing to fully open or close the whole window, which suits a room that's used briefly but often throughout the day.
+
+Fabric curtains and blinds aren't ruled out for bathrooms, but they need more thought around moisture-resistant fabric and ventilation to avoid mould or fading over time. For most Melbourne bathrooms, plantation shutters are the lower-maintenance, more practical choice.
+
+## FAQs
+
+### What's the best window furnishing for a bathroom?
+
+Plantation shutters are generally the best fit for bathrooms — they're moisture-resistant, easy to wipe clean, and give fine control over privacy and light through the operable blades.
+
+### Can I use curtains in a bathroom?
+
+You can, but moisture is a real consideration — fabric curtains in a humid bathroom need careful fabric choice and ventilation to avoid mould or fading over time.
+
+### Are plantation shutters waterproof?
+
+Plantation shutters are moisture-resistant and well-suited to humid rooms, though the exact material and finish affects performance — this is worth confirming for your specific bathroom during a free measure and quote.
+
+### Do bathroom shutters need any special maintenance?
+
+Very little — a wipe with a damp cloth is generally enough to keep plantation shutters clean, which is part of why they suit bathrooms so well.
+
+## Related reading
+
+[Are Plantation Shutters Better Than Curtains?](/blog/plantation-shutters-vs-curtains)
+
+**Choosing shutters for your bathroom?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-11-19",
+    updatedAt: "2026-11-19",
+    category: "Buying Guides",
+    tags: ["plantation shutters", "bathrooms", "moisture resistance", "privacy", "easy cleaning", "melbourne"],
+    image: "/images/blog/best-window-furnishing-for-bathroom/bathroom-plantation-shutters.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "What's the best window furnishing for a bathroom?", answer: "Plantation shutters are generally the best fit for bathrooms — they're moisture-resistant, easy to wipe clean, and give fine control over privacy and light through the operable blades." },
+      { question: "Can I use curtains in a bathroom?", answer: "You can, but moisture is a real consideration — fabric curtains in a humid bathroom need careful fabric choice and ventilation to avoid mould or fading over time." },
+      { question: "Are plantation shutters waterproof?", answer: "Plantation shutters are moisture-resistant and well-suited to humid rooms, though the exact material and finish affects performance — this is worth confirming for your specific bathroom during a free measure and quote." },
+      { question: "Do bathroom shutters need any special maintenance?", answer: "Very little — a wipe with a damp cloth is generally enough to keep plantation shutters clean, which is part of why they suit bathrooms so well." },
+    ],
+  },
+  {
     slug: "best-blinds-curtains-for-sliding-doors",
     title: "Best Blinds or Curtains for Sliding Doors",
     excerpt: "Sliding and stacker doors lose the most heat in a home — here's the window furnishing that performs best in Melbourne homes.",
