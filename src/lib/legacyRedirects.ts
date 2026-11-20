@@ -1,7 +1,10 @@
 // Legacy URL -> current URL map. Used by the server entry to collapse
 // trailing-slash legacy URLs into a SINGLE 301 hop to the final destination.
 // Each path also has a matching route file that 301s client- and server-side.
+import { CONSOLIDATED_URLS } from "./consolidatedUrls";
+
 export const LEGACY_REDIRECTS: Record<string, string> = {
+  ...CONSOLIDATED_URLS,
   "/about-us": "/about",
   "/products/outdoor/motorised-outdoor-blinds": "/products/motorisation/motorised-outdoor-blinds",
   "/discover-stunning-roller-blinds-styles-for-melbourne-homes": "/products/blinds/roller-blinds",

@@ -1,4 +1,5 @@
 # Architecture
+- Keep duplicate-page destinations in one browser-safe map shared by server redirects and generated links, and recover original HTML posts into the static catalogue with editorial precedence; this avoids redirect hops and client-only articles without rewriting stored content.
 - Keep product SEO overrides separate from catalogue copy, and showroom metadata in an explicit shared module; this prevents heading or caption changes from silently changing search descriptions.
 - Stage review-only blog articles in the static blog catalogue and local discovery files, not shared database records, so the live site stays unchanged until publishing.
 - Keep remote agent tools in `src/lib/mcp/` with OAuth token verification and generated TanStack transport routes; this preserves a separate authenticated boundary without exposing private enquiries.

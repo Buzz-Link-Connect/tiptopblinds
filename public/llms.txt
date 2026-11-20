@@ -30,7 +30,7 @@ Hours: Monday–Sunday (see /showroom for current hours)
 - [Sheer Roller Blinds](/products/blinds/sheer-roller-blinds): Day-time light control with privacy — soft diffused light, clear outward view.
 - [Double Roller Blinds](/products/blinds/double-roller-blinds): Two blinds on one bracket — sunscreen by day, blockout by night.
 - [Roman Blinds](/products/curtains/roman-blinds): Tailored fabric blinds with blockout lining option, soft fold and classic fold.
-- [Venetian Blinds](/products/blinds/venetian-blinds): Timber, faux-timber and aluminium slat blinds for precise light tilt.
+- [Venetian Blinds](/products/blinds/venetian-blinds-melbourne-guide): Timber, faux-timber and aluminium slat blinds for precise light tilt.
 - [Skylight Blinds](/products/blinds/skylight-blinds): Made-to-measure skylight blinds for Velux and standard openings.
 
 ## Curtains
@@ -38,7 +38,7 @@ Hours: Monday–Sunday (see /showroom for current hours)
 - [Sheer Curtains](/products/curtains/sheer-curtains): S-fold and pinch-pleat sheer curtains in linen, polyester and blends.
 - [Double Curtains](/products/curtains/double-curtains): Layered sheer + blockout curtains on a single track for full day-night control and winter warmth.
 - [Blockout Curtains](/products/curtains/blockout-curtains): Lined blockout drapery for total darkness and thermal insulation.
-- [Motorised Curtains](/products/curtains/motorised-curtains): Smart-home compatible curtain tracks (Somfy, Alexa, Google Home).
+- [Motorised Curtains](/products/motorisation/motorised-curtains): Smart-home compatible curtain tracks (Somfy, Alexa, Google Home).
 - [Roman Blinds](/products/curtains/roman-blinds): Fabric blinds that mount inside or outside the recess.
 
 ## Shutters

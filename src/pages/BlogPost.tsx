@@ -46,7 +46,7 @@ const BlogPost = () => {
   const publiclyVisible = !dbMatch || (dbMatch.status === "scheduled" && new Date(dbMatch.publishAtRaw) <= new Date());
   const blockedFromPublic = asPublic && dbMatch && !publiclyVisible;
   const post = blockedFromPublic ? undefined : (dbMatch || (slug ? getBlogPostBySlug(slug) : undefined));
-  const isHtmlPost = !!dbMatch && !blockedFromPublic;
+  const isHtmlPost = (!!dbMatch || !!post?.contentHtml) && !blockedFromPublic;
   const relatedPosts = useMemo(() => {
     const candidates = allPosts.filter((p) => p.slug !== slug);
     if (candidates.length === 0) return [];
@@ -261,6 +261,11 @@ const BlogPost = () => {
       <section className="py-12 md:py-16 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
+            {post.contentHtml && post.editorialReplacement && (
+              <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-4">
+                <Link to="/" className="hover:underline">Home</Link> › <Link to="/blog" className="hover:underline">Blog</Link> › <span aria-current="page">{post.title}</span>
+              </nav>
+            )}
             <span className="label-uppercase text-accent mb-4 block">{post.category}</span>
             <h1 className="heading-display text-foreground mb-6">
               {post.title}

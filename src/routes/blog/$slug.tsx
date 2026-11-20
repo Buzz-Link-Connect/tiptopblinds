@@ -1,8 +1,9 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import BlogPost from "@/pages/BlogPost";
 import { getBlogPostBySlug } from "@/data/blogPosts";
 import { supabase } from "@/integrations/supabase/client";
 import { seoTitle } from "@/lib/seoTitle";
+import { CONSOLIDATED_URLS } from "@/lib/consolidatedUrls";
 
 // Keep fallback titles within 60 characters: keyword first, brand last.
 function fitTitle(title: string): string {
@@ -21,6 +22,10 @@ interface PostMeta {
 }
 
 export const Route = createFileRoute("/blog/$slug")({
+  beforeLoad: ({ params }) => {
+    const target = CONSOLIDATED_URLS[`/blog/${params.slug}`];
+    if (target) throw redirect({ href: target, statusCode: 301 });
+  },
   // Runs on the server during SSR so crawlers get real per-post metadata,
   // including posts published from the database rather than static data.
   // ?preview=1 is used by the admin editor to open unpublished drafts.

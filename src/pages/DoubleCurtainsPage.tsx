@@ -871,6 +871,7 @@ const DoubleCurtainsPage = () => {
       </section>
 
       {/* JSON-LD FAQ Schema */}
+      <div className="container mx-auto px-6 lg:px-8 pb-8"><p className="text-body"><Link to="/blog/layer-sheer-blockout-curtains" className="underline">How to Layer Sheer and Blockout Curtains</Link></p></div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

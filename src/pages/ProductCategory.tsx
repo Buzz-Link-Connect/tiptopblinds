@@ -9,6 +9,7 @@ import type { ResponsivePicture } from "@/components/ResponsiveImage";
 import { getProductBySlug } from "@/data/products";
 import { applySeoMeta } from "@/lib/seoMeta";
 import { CATEGORY_EDITORIAL, CATEGORY_SEO } from "@/data/categorySeo";
+import { consolidatedUrl } from "@/lib/consolidatedUrls";
 
 
 // Product gallery images
@@ -83,7 +84,7 @@ const ProductCategory = () => {
           "@type": "ListItem",
           position: i + 1,
           name: sp.name,
-          url: `https://tiptopblinds.com.au/products/${product.slug}/${sp.slug}`,
+          url: consolidatedUrl(`https://tiptopblinds.com.au/products/${product.slug}/${sp.slug}`),
         })),
       },
     };
@@ -199,7 +200,7 @@ const ProductCategory = () => {
                 {product.subProducts.map((subProduct) => (
                   <Link
                     key={subProduct.slug}
-                    to={`/products/${product.slug}/${subProduct.slug}`}
+                    to={consolidatedUrl(`/products/${product.slug}/${subProduct.slug}`)}
                     className="group p-4 bg-secondary rounded-sm hover:bg-secondary/80 transition-colors"
                   >
                     <span className="font-medium text-foreground group-hover:text-accent transition-colors flex items-center justify-between mb-2">{subProduct.name}<ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" /></span>

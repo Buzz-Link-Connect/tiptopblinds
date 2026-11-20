@@ -59,12 +59,17 @@ export interface BlogPost {
   readTime: number;
   metaTitle?: string;
   metaDescription?: string;
+  // Recovered original HTML articles render through the same blog template during SSR.
+  contentHtml?: string;
   faqs?: FaqItem[];
   // When true, this static post takes precedence over a database post with the same slug.
   editorialReplacement?: boolean;
 }
 
+import { recoveredBlogPosts } from "./recoveredBlogPosts";
+
 export const blogPosts: BlogPost[] = [
+  ...recoveredBlogPosts,
   {
     slug: "best-window-furnishing-for-bathroom",
     title: "What's the Best Window Furnishing for a Bathroom?",
@@ -363,6 +368,8 @@ Roller blinds are generally easier to keep clean and more practical in areas pro
 Sunscreen fabric is typically offered on roller blinds, not Roman blinds. If daytime glare reduction while keeping the view is the priority, a sunscreen roller blind is the better fit.
 
 ## Related reading
+
+- [Custom Blinds Cost Comparison: Roller vs Roman](/blog/custom-blinds-cost-comparison-roller-vs-roman)
 
 - [How to Clean Roller Blinds: A Simple Step-by-Step Guide](/blog/how-to-clean-roller-blinds)
 - [Blockout vs Blackout: What's the Difference?](/blog/blockout-vs-blackout-difference)
@@ -1295,9 +1302,9 @@ Fabric type makes the biggest difference here — PVC panels are designed to she
   },
   {
     slug: "folding-arm-awnings-melbourne",
-    title: "Folding Arm Awnings Melbourne: How Retractable Awnings Work",
+    title: "How Do Folding Arm Awnings Work?",
     excerpt: "Folding arm (retractable) awnings explained — cassette vs semi-cassette, motorised vs manual, and how they shade a Melbourne patio or window on demand.",
-    metaTitle: "Folding Arm Awnings Melbourne: How They Work | Tiptop",
+    metaTitle: "How Do Folding Arm Awnings Work? | Tiptop Blinds",
     metaDescription: "Folding arm (retractable) awnings explained — cassette vs semi-cassette, motorised vs manual, and how they shade a Melbourne patio or window on demand.",
     content: `
 A [folding arm awning](/products/awnings/folding-arm-awnings) is one of the most flexible outdoor shading options available, precisely because it isn't always out. You extend it when you want shade, and retract it when you don't.

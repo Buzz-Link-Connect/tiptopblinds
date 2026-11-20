@@ -190,7 +190,7 @@ const SpecBox = ({ title, items }: { title: string; items: string[] }) => (
   </div>
 );
 
-const romanBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Roman Blinds", "item": "https://tiptopblinds.com.au/products/blinds/roman-blinds" }] }, { "@type": "Product", "name": "Roman Blinds Melbourne", "description": "Elegant Roman blinds in premium fabrics. Soft fold and flat fold styles, custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "250", "highPrice": "1000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const romanBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Roman Blinds", "item": "https://tiptopblinds.com.au/products/curtains/roman-blinds" }] }, { "@type": "Product", "name": "Roman Blinds Melbourne", "description": "Elegant Roman blinds in premium fabrics. Soft fold and flat fold styles, custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "250", "highPrice": "1000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
 
 const RomanBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -602,6 +602,7 @@ const RomanBlindsPage = () => {
             <p className="text-lg text-primary-foreground/80 mb-8 max-w-xl mx-auto">
               Our experts will visit your home, measure every window, and guide you through hundreds of fabric options — at no cost.
             </p>
+            <p className="text-body text-primary-foreground mb-6"><Link to="/blog/custom-blinds-cost-comparison-roller-vs-roman" className="underline">Custom Blinds Cost Comparison: Roller vs Roman</Link></p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild variant="brass" size="xl">
                 <Link to="/contact">

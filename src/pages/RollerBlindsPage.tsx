@@ -1045,6 +1045,7 @@ const RollerBlindsPage = () => {
       </section>
 
       {/* ── FINAL CTA ── */}
+      <div className="container mx-auto px-6 lg:px-8 pb-8"><p className="text-body"><Link to="/blog/best-blinds-for-kitchen-splashback-windows-melbourne" className="underline">Best Blinds for Kitchen Splashback Windows in Melbourne</Link></p></div>
       <section className="section-padding bg-primary">
         <div className="container mx-auto px-6 lg:px-8 text-center">
           <motion.div

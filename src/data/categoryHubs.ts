@@ -57,7 +57,7 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
     },
   },
   "roof-systems": {
-    path: "/products/roof-systems",
+    path: "/products/outdoor/external-roof-systems",
     title: "Outdoor Roof Systems Melbourne | Pergolas | Tiptop Blinds",
     description:
       "Outdoor roof systems, pergola blinds and awnings for Melbourne homes. Made in Clayton at factory-direct prices. Free measure & quote.",
@@ -102,12 +102,12 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
   },
   outdoor: {
     path: "/products/outdoor",
-    title: "Outdoor Blinds & Awnings Melbourne | Tiptop Blinds",
+    title: "Outdoor Blinds Melbourne | Zipscreens & Awnings | Tiptop Blinds",
     description:
       "Outdoor blinds, Zipscreens, awnings, external venetians and roof systems for Melbourne homes. Made in Clayton. Free measure & quote.",
     content: {
       label: "Outdoor",
-      heading: "Outdoor Blinds & Awnings Melbourne",
+      heading: "Outdoor Blinds Melbourne",
       intro: [
         "Melbourne weather can change in minutes. The right outdoor blinds and awnings let you use your deck, patio or alfresco area in sun, wind and light rain, so the space works for more of the year.",
         "Our outdoor range covers Zipscreen side-channel blinds, folding arm awnings, external venetians and retractable roof systems. Many can be motorised, so shade drops at the touch of a button or on a timer.",

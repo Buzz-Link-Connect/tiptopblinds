@@ -1,11 +1,14 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import ProductDetail from "@/pages/ProductDetail";
 import { getProductBySlug, getSubProductBySlug } from "@/data/products";
 import { PRODUCT_SEO } from "@/data/productSeo";
+import { CONSOLIDATED_URLS } from "@/lib/consolidatedUrls";
 
 export const Route = createFileRoute("/products/$category/$product")({
   // Unknown slugs must return a real HTTP 404 (not a 200 "not found" page).
   beforeLoad: ({ params }) => {
+    const target = CONSOLIDATED_URLS[`/products/${params.category}/${params.product}`];
+    if (target) throw redirect({ href: target, statusCode: 301 });
     if (!getProductBySlug(params.category) || !getSubProductBySlug(params.category, params.product)) {
       throw notFound();
     }
