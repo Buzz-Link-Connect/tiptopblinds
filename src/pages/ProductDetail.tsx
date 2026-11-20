@@ -19,6 +19,7 @@ import plantationShuttersImg from "@/assets/products/plantation-shutters.jpg?res
 import foldingArmAwningImg from "@/assets/products/folding-arm-awning.jpg?responsive";
 import LazyImage from "@/components/LazyImage";
 import type { ResponsivePicture } from "@/components/ResponsiveImage";
+import ResponsiveImage from "@/components/ResponsiveImage";
 
 // Map sub-products to their specific images
 const subProductImages: Record<string, ResponsivePicture> = {
@@ -139,8 +140,10 @@ const ProductDetail = () => {
       {/* Hero */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="absolute inset-0">
-          <img loading="eager" fetchPriority="high" decoding="async"
-            src={productImageSrc}
+          <ResponsiveImage loading="eager" fetchPriority="high" decoding="async"
+            picture={typeof productImage === "string" ? undefined : productImage}
+            src={typeof productImage === "string" ? productImage : undefined}
+            wrapperClassName="block w-full h-full"
             alt={subProduct.name}
             className="w-full h-full object-cover"
           />

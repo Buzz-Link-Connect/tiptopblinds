@@ -3,7 +3,7 @@ import { ArrowRight, Check, MapPin, Clock, Award, Shield, Truck, Layers, Moon, T
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { useCalendly } from "@/components/CalendlyPopup";
+import { useCalendly } from "@/hooks/useCalendly";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
@@ -11,8 +11,8 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 
 // Images
-import heroBannerDesktop from "@/assets/double-curtains/hero-banner-new-desktop.jpg";
-import heroBannerMobile from "@/assets/double-curtains/hero-banner-new-mobile.jpg";
+import heroBannerDesktop from "@/assets/double-curtains/hero-banner-new-desktop.jpg?responsive";
+import heroBannerMobile from "@/assets/double-curtains/hero-banner-new-mobile.jpg?responsive";
 import blockoutLiningTips from "@/assets/double-curtains/blockout-lining-tips.jpg";
 import blockoutLiningStkilda from "@/assets/double-curtains/blockout-lining-stkilda.jpg";
 import contemporaryHero from "@/assets/double-curtains/contemporary-hero.webp";
@@ -274,8 +274,9 @@ const DoubleCurtainsPage = () => {
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
           <picture className="block w-full h-full">
-            <source media="(min-width: 768px)" srcSet={heroBannerDesktop} />
-            <img loading="eager" fetchPriority="high" decoding="async" src={heroBannerMobile} alt="Premium double curtains in a modern Melbourne home" className="w-full h-full object-cover" />
+            <source media="(min-width: 768px)" type="image/webp" sizes="100vw" srcSet={heroBannerDesktop.sources.webp} />
+            <source type="image/webp" sizes="100vw" srcSet={heroBannerMobile.sources.webp} />
+            <img loading="eager" fetchPriority="high" decoding="async" src={heroBannerMobile.img.src} width={heroBannerMobile.img.w} height={heroBannerMobile.img.h} alt="Premium double curtains in a modern Melbourne home" className="w-full h-full object-cover" />
           </picture>
           <div className="absolute inset-0 bg-black/20" />
         </motion.div>

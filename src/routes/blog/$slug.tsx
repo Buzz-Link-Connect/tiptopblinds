@@ -1,7 +1,5 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import BlogPost from "@/pages/BlogPost";
-import { getBlogPostBySlug } from "@/data/blogPosts";
-import { supabase } from "@/integrations/supabase/client";
 import { seoTitle } from "@/lib/seoTitle";
 import { CONSOLIDATED_URLS } from "@/lib/consolidatedUrls";
 
@@ -31,6 +29,7 @@ export const Route = createFileRoute("/blog/$slug")({
   // ?preview=1 is used by the admin editor to open unpublished drafts.
   loaderDeps: ({ search }) => ({ preview: Boolean((search as Record<string, unknown>).preview) }),
   loader: async ({ params, deps }): Promise<PostMeta> => {
+    const { getBlogPostBySlug } = await import("@/data/blogPosts");
     const staticPost = getBlogPostBySlug(params.slug);
 
     // A static post flagged as an editorial replacement takes precedence over the DB post with the same slug.
@@ -56,6 +55,7 @@ export const Route = createFileRoute("/blog/$slug")({
       publish_at?: string | null;
     } | null = null;
     try {
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data } = await supabase
         .from("blog_posts")
         .select("title, meta_title, excerpt, meta_description, featured_image, publish_at")

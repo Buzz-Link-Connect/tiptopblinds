@@ -3,7 +3,7 @@ import { ArrowRight, Check, Shield, Sun, Ruler, Award, CloudRain, Wind, HelpCirc
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { useCalendly } from "@/components/CalendlyPopup";
+import { useCalendly } from "@/hooks/useCalendly";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";

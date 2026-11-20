@@ -2,15 +2,36 @@ import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
-import heroMobilePicture from "@/assets/hero-mobile.jpg?responsive";
+import heroMobilePicture from "@/assets/hero-mobile.jpg?w=480;800&format=webp&quality=78&as=picture";
 import ResponsiveImage from "@/components/ResponsiveImage";
 
 const HeroSection = () => {
   const heroRef = useRef(null);
-  const isMobile = useIsMobile();
   const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => { setIsDesktop(window.matchMedia("(min-width: 768px)").matches); }, [isMobile]);
+  const [videoReady, setVideoReady] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktop(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let idle: number | undefined;
+    const start = () => {
+      // Wait for load and idle time before attaching video.
+      timer = setTimeout(() => {
+        if (window.requestIdleCallback) idle = window.requestIdleCallback(() => setVideoReady(true), { timeout: 2000 });
+        else setVideoReady(true);
+      }, 250);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      media.removeEventListener("change", sync);
+      window.removeEventListener("load", start);
+      if (timer) clearTimeout(timer);
+      if (idle && window.cancelIdleCallback) window.cancelIdleCallback(idle);
+    };
+  }, []);
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
@@ -46,7 +67,7 @@ const HeroSection = () => {
           poster={isDesktop ? "/videos/hero-poster.jpg" : undefined}
           className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none min-w-full min-h-full w-auto h-auto object-cover"
           ref={(el) => { if (el) el.playbackRate = 0.75; }}
-          src={isDesktop ? "/videos/hero-banner.mp4" : undefined}
+          src={isDesktop && videoReady ? "/videos/hero-banner.mp4" : undefined}
         />
         <div className="absolute inset-0 bg-black/20" />
       </motion.div>

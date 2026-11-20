@@ -19,6 +19,8 @@ interface LazyImageProps {
    * have pre-generated `-Nw.webp` siblings. Defaults to [640, 1024, 1600].
    */
   widths?: number[];
+  width?: number;
+  height?: number;
 }
 
 const DEFAULT_WIDTHS = [640, 1024, 1600];
@@ -58,6 +60,8 @@ const LazyImage = ({
   onClick,
   sizes = "100vw",
   widths = DEFAULT_WIDTHS,
+  width,
+  height,
 }: LazyImageProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isInView, setIsInView] = useState(false);
@@ -117,6 +121,8 @@ const LazyImage = ({
           )}
           <img
             src={fallbackSrc}
+            width={isPicture ? src.img.w : width}
+            height={isPicture ? src.img.h : height}
             alt={alt}
             className={cn(
               "block transition-opacity duration-700 ease-out",

@@ -374,13 +374,4 @@ export default SubmitPlansModal;
 /**
  * Hook to manage Submit Plans modal state.
  */
-export function useSubmitPlans() {
-  const [plansOpen, setPlansOpen] = useState(false);
-  const openPlans = () => setPlansOpen(true);
-
-  const SubmitPlansDialog = () => (
-    <SubmitPlansModal open={plansOpen} onOpenChange={setPlansOpen} />
-  );
-
-  return { plansOpen, openPlans, SubmitPlansDialog };
-}
+export { useSubmitPlans } from "@/hooks/useSubmitPlans";

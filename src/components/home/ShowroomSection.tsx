@@ -2,8 +2,8 @@ import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { MapPin, Home, FileText } from "lucide-react";
 import showroomImage from "@/assets/showroom-hero.jpg?responsive";
-import { useCalendly } from "@/components/CalendlyPopup";
-import { useSubmitPlans } from "@/components/SubmitPlansModal";
+import { useCalendly } from "@/hooks/useCalendly";
+import { useSubmitPlans } from "@/hooks/useSubmitPlans";
 
 const consultOptions = [
   {

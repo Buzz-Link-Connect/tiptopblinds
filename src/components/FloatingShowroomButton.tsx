@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { CalendarDays } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useCalendly } from "@/components/CalendlyPopup";
+import { useCalendly } from "@/hooks/useCalendly";
 
 const FloatingShowroomButton = () => {
   const [isVisible, setIsVisible] = useState(false);

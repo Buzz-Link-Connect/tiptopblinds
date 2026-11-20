@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 
-import heroImg from "@/assets/venetian-blinds/venetian-blinds-quality-blinds.jpg";
+import heroImg from "@/assets/venetian-blinds/venetian-blinds-quality-blinds.jpg?responsive";
+import ResponsiveImage from "@/components/ResponsiveImage";
 import timberImg from "@/assets/venetian-blinds/timber-venetian-comparison.jpg";
 import aluminiumImg from "@/assets/venetian-blinds/aluminium-venetian-comparison.jpg";
 import pvcImg from "@/assets/venetian-blinds/pvc-venetian-comparison.jpg";
@@ -227,7 +228,7 @@ const VenetianBlindsMelbourneGuidePage = () => {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
-          <img loading="eager" fetchPriority="high" decoding="async" src={heroImg} alt="Venetian blinds in a modern Melbourne home" className="w-full h-full object-cover" width={1200} height={800} />
+          <ResponsiveImage loading="eager" fetchPriority="high" decoding="async" picture={heroImg} alt="Venetian blinds in a modern Melbourne home" wrapperClassName="block w-full h-full" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/30" />
         </motion.div>
         <motion.div className="relative z-10 text-center px-6" style={{ opacity: heroOpacity }}>

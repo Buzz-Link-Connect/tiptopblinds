@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
 import {
@@ -40,6 +39,9 @@ const CalendlyPopup = ({ open, onOpenChange }: CalendlyPopupProps) => {
                   alt="Tip Top Blinds designer showroom in Clayton"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   loading="lazy"
+                  decoding="async"
+                  width={144}
+                  height={96}
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent to-foreground/40" />
               </div>
@@ -76,13 +78,4 @@ export default CalendlyPopup;
  *   <Button onClick={openCalendly}>Book</Button>
  *   <CalendlyDialog />
  */
-export function useCalendly() {
-  const [calendlyOpen, setCalendlyOpen] = useState(false);
-  const openCalendly = () => setCalendlyOpen(true);
-
-  const CalendlyDialog = () => (
-    <CalendlyPopup open={calendlyOpen} onOpenChange={setCalendlyOpen} />
-  );
-
-  return { calendlyOpen, openCalendly, CalendlyDialog };
-}
+export { useCalendly } from "@/hooks/useCalendly";

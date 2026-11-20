@@ -1,12 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Index from "@/pages/Index";
-import heroMobilePicture from "@/assets/hero-mobile.jpg?responsive";
+import heroMobilePicture from "@/assets/hero-mobile.jpg?w=480;800&format=webp&quality=78&as=picture";
 
 const TITLE = "Blinds, Curtains & Shutters Melbourne | Tiptop Blinds";
 const DESCRIPTION =
   "Melbourne's trusted window furnishings specialist. Custom blinds, curtains, shutters & awnings. Free measure & quote. Showroom in Clayton.";
 
 export const Route = createFileRoute("/")({
+  loader: async () => {
+    const { blogPosts } = await import("@/data/blogPosts");
+    return {
+      recentPosts: blogPosts.slice(0, 3).map(({ slug, title, image, category, publishedAt, readTime }) =>
+        ({ slug, title, image, category, publishedAt, readTime })),
+    };
+  },
   head: () => ({
     meta: [
       { title: TITLE },

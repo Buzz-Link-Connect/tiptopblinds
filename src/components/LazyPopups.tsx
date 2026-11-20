@@ -7,12 +7,14 @@ const AwningsOfferPopupImpl = lazy(() => import("@/components/AwningsOfferPopup"
 const MotorisedBlindsOfferPopupImpl = lazy(() => import("@/components/MotorisedBlindsOfferPopup"));
 const ExitIntentPopupImpl = lazy(() => import("@/components/ExitIntentPopup"));
 
-export const AwningsOfferPopup = (props: ComponentProps<typeof AwningsOfferPopupImpl>) => (
-  <Suspense fallback={null}><AwningsOfferPopupImpl {...props} /></Suspense>
-);
-export const MotorisedBlindsOfferPopup = (props: ComponentProps<typeof MotorisedBlindsOfferPopupImpl>) => (
-  <Suspense fallback={null}><MotorisedBlindsOfferPopupImpl {...props} /></Suspense>
-);
+export const AwningsOfferPopup = (props: ComponentProps<typeof AwningsOfferPopupImpl>) =>
+  props.showOnLoad === false && !props.externalOpen ? null : (
+    <Suspense fallback={null}><AwningsOfferPopupImpl {...props} /></Suspense>
+  );
+export const MotorisedBlindsOfferPopup = (props: ComponentProps<typeof MotorisedBlindsOfferPopupImpl>) =>
+  props.showOnLoad === false && !props.externalOpen ? null : (
+    <Suspense fallback={null}><MotorisedBlindsOfferPopupImpl {...props} /></Suspense>
+  );
 export const ExitIntentPopup = () => (
   <Suspense fallback={null}><ExitIntentPopupImpl /></Suspense>
 );

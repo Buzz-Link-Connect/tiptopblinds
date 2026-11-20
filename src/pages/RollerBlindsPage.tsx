@@ -3,7 +3,7 @@ import { ArrowRight, Check, MapPin, Clock, Award, Shield, Star, Truck, ChevronLe
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { useCalendly } from "@/components/CalendlyPopup";
+import { useCalendly } from "@/hooks/useCalendly";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";

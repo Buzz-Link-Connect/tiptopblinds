@@ -34,6 +34,7 @@ export const Route = createFileRoute("/products/$category/$product")({
         { property: "og:title", content: seo?.title ?? `${subProduct.name} — Tiptop Blinds` },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },

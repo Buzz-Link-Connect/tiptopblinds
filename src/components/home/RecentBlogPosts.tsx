@@ -1,11 +1,11 @@
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
-import { blogPosts } from "@/data/blogPosts";
+import { getRouteApi } from "@tanstack/react-router";
 import LazyImage from "@/components/LazyImage";
 import { Button } from "@/components/ui/button";
 
 const RecentBlogPosts = () => {
-  const recentPosts = blogPosts.slice(0, 3);
+  const { recentPosts } = getRouteApi("/").useLoaderData();
 
   return (
     <section className="section-padding bg-secondary">
@@ -30,6 +30,8 @@ const RecentBlogPosts = () => {
               <div className="aspect-[16/10] overflow-hidden">
                 <LazyImage
                   src={post.image}
+                  width={1600}
+                  height={1000}
                   alt={post.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   placeholderClassName="w-full h-full"
