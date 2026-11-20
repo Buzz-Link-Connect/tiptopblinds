@@ -2,6 +2,7 @@
 // trailing-slash legacy URLs into a SINGLE 301 hop to the final destination.
 // Each path also has a matching route file that 301s client- and server-side.
 import { CONSOLIDATED_URLS } from "./consolidatedUrls";
+import { restoredSuburbProductPaths } from "@/data/restoredSuburbProducts";
 
 export const LEGACY_REDIRECTS: Record<string, string> = {
   ...CONSOLIDATED_URLS,
@@ -163,6 +164,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
 // product page. Unknown products fall back to the suburb hub.
 export const KEPT_SUBURB_PRODUCT_PAGES = new Set<string>([
   "/service-areas/mount-waverley/sheer-curtains",
+  ...restoredSuburbProductPaths,
 ]);
 
 export const SUBURB_PRODUCT_REDIRECTS: Record<string, string> = {

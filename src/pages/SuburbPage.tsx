@@ -15,6 +15,7 @@ import { getSuburbTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getSuburbGeo, SHOWROOM_GEO } from "@/data/suburbCoordinates";
 import { getSuburbHubContent } from "@/data/suburbHubContent";
+import { restoredSuburbProducts } from "@/data/restoredSuburbProducts";
 
 const SuburbPage = () => {
   const { suburb: suburbSlug } = useParams();
@@ -206,6 +207,9 @@ const SuburbPage = () => {
             <div className="text-center mb-12">
               <span className="label-uppercase block mb-4">Local Favourites</span>
               <h2 className="heading-section text-foreground">Popular in {suburb.name}</h2>
+              <div className="flex flex-wrap justify-center gap-4 mt-6">
+                {restoredSuburbProducts.filter((page) => page.suburb === suburb.slug).map((page) => <Link key={page.product} to={`/service-areas/${suburb.slug}/${page.product}`} className="underline text-foreground">{page.name} in {suburb.name}</Link>)}
+              </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {hubContent.products.map((product) => (

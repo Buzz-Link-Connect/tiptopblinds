@@ -1,6 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { MapPin } from "lucide-react";
 import { motion } from "framer-motion";
+import { getRestoredSuburbProduct } from "@/data/restoredSuburbProducts";
 
 interface SuburbLink {
   name: string;
@@ -74,7 +75,7 @@ const SuburbLinksSection = ({ productSlug, productName }: SuburbLinksSectionProp
           {suburbs.map((suburb) => (
             <Link
               key={suburb.slug}
-              to={`/service-areas/${suburb.slug}`}
+              to={getRestoredSuburbProduct(suburb.slug, productSlug) ? `/service-areas/${suburb.slug}/${productSlug}` : `/service-areas/${suburb.slug}`}
               className="px-4 py-2 text-sm bg-background border border-border rounded-sm text-muted-foreground hover:text-accent hover:border-accent transition-colors duration-300"
             >
               {suburb.name}
