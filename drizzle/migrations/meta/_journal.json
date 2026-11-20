@@ -8,6 +8,13 @@
       "when": 1790301876400,
       "tag": "0000_blog_links_final_urls",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795145391484,
+      "tag": "0001_restrict_estimator_config_reads",
+      "breakpoints": true
     }
   ]
 }
