@@ -194,7 +194,7 @@ const shuttersJsonLd = {
       "@type": "Product",
       "name": "Plantation Shutters Melbourne",
       "description": "Premium PVC and basswood plantation shutters. Waterproof options for bathrooms, custom made and professionally installed across Melbourne's south-east.",
-      "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "brand": { "@type": "Brand", "name": "Tiptop Blinds" },
       "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "300", "highPrice": "1500", "offerCount": "4" },
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
     }
@@ -258,7 +258,7 @@ const ShuttersPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Premium plantation shutters for Melbourne homes. Waterproof bathroom options. Custom made & professionally installed. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Plantation Shutters Melbourne | Custom Made | Tip Top");
+    if (ogTitle) ogTitle.setAttribute('content', "Plantation Shutters Melbourne | Custom Made | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Premium plantation shutters for Melbourne homes. Waterproof bathroom options. Custom made & professionally installed. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

@@ -74,7 +74,7 @@ export default function AdminBlogBulkUpload() {
   }, [images]);
 
   useEffect(() => {
-    document.title = "Bulk Upload Blog Posts | Tip Top Blinds";
+    document.title = "Bulk Upload Blog Posts | Tiptop Blinds";
     if (!loading && !user) nav("/auth", { replace: true });
   }, [user, loading, nav]);
 

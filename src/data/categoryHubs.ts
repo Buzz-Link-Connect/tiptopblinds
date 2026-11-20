@@ -10,7 +10,7 @@ export interface HubSeo {
 export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems" | "custom-solutions", HubSeo> = {
   indoor: {
     path: "/products/indoor",
-    title: "Indoor Blinds & Curtains Melbourne | Tip Top Blinds",
+    title: "Indoor Blinds & Curtains Melbourne | Tiptop Blinds",
     description:
       "Indoor blinds, curtains and shutters made in Clayton for Melbourne homes. Roller, roman, sheer and more at factory-direct prices. Free measure & quote.",
     content: {
@@ -36,7 +36,7 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
   },
   motorisation: {
     path: "/products/motorisation",
-    title: "Motorised Blinds & Curtains Melbourne | Tip Top Blinds",
+    title: "Motorised Blinds & Curtains Melbourne | Tiptop Blinds",
     description:
       "Motorised blinds, curtains and outdoor blinds for Melbourne homes. Remote, app and smart home control, made in Clayton. Free measure & quote.",
     content: {
@@ -58,7 +58,7 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
   },
   "roof-systems": {
     path: "/products/roof-systems",
-    title: "Outdoor Roof Systems Melbourne | Pergolas | Tip Top Blinds",
+    title: "Outdoor Roof Systems Melbourne | Pergolas | Tiptop Blinds",
     description:
       "Outdoor roof systems, pergola blinds and awnings for Melbourne homes. Made in Clayton at factory-direct prices. Free measure & quote.",
     content: {
@@ -80,7 +80,7 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
   },
   "custom-solutions": {
     path: "/products/custom-solutions",
-    title: "Custom Window Solutions Melbourne | Tip Top Blinds",
+    title: "Custom Window Solutions Melbourne | Tiptop Blinds",
     description:
       "Custom window solutions for tricky Melbourne windows: skylights, voids, bay windows and more. Made in Clayton. Free measure & quote.",
     content: {
@@ -102,7 +102,7 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
   },
   outdoor: {
     path: "/products/outdoor",
-    title: "Outdoor Blinds & Awnings Melbourne | Tip Top Blinds",
+    title: "Outdoor Blinds & Awnings Melbourne | Tiptop Blinds",
     description:
       "Outdoor blinds, Zipscreens, awnings, external venetians and roof systems for Melbourne homes. Made in Clayton. Free measure & quote.",
     content: {

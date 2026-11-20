@@ -168,7 +168,7 @@ const DualImageSection = ({
   );
 };
 
-const externalVenetiansJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Outdoor", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "External Venetians", "item": "https://tiptopblinds.com.au/products/outdoor/external-venetians" }] }, { "@type": "Product", "name": "External Venetian Blinds Melbourne", "description": "External venetian blinds for superior sun control and energy efficiency. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1500", "highPrice": "5000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const externalVenetiansJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Outdoor", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "External Venetians", "item": "https://tiptopblinds.com.au/products/outdoor/external-venetians" }] }, { "@type": "Product", "name": "External Venetian Blinds Melbourne", "description": "External venetian blinds for superior sun control and energy efficiency. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1500", "highPrice": "5000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
 
 const ExternalVenetiansPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -178,7 +178,7 @@ const ExternalVenetiansPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "External venetian blinds for Melbourne homes. Superior light & heat control. Motorised options. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "External Venetian Blinds Melbourne | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "External Venetian Blinds Melbourne | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "External venetian blinds for Melbourne homes. Superior light & heat control. Motorised options. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

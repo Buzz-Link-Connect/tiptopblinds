@@ -399,7 +399,7 @@ const zipScreensJsonLd = {
       "@type": "Product",
       "name": "Zipscreen Blinds Melbourne",
       "description": "Premium Zipscreen outdoor blinds with wind-rated channel-guided zip track system. UV protection, motorisation options, custom made and installed across Melbourne — Hawthorn, Kew, Brighton, Glen Waverley, Toorak, Caulfield, Mt Eliza and surrounding suburbs.",
-      "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "brand": { "@type": "Brand", "name": "Tiptop Blinds" },
       "category": "Outdoor Blinds",
       "areaServed": { "@type": "City", "name": "Melbourne" },
       "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1000", "highPrice": "4000", "offerCount": "5" },
@@ -416,7 +416,7 @@ const ZipScreensPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed across Melbourne. Free measure. ★4.9 from 150+ reviews.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Zipscreen Blinds Melbourne | Outdoor Blinds | Tip Top");
+    if (ogTitle) ogTitle.setAttribute('content', "Zipscreen Blinds Melbourne | Outdoor Blinds | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed. Free measure. ★4.9 from 150+ reviews.");
     const canonical = document.querySelector('link[rel="canonical"]');

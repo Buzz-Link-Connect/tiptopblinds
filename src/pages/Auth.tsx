@@ -18,7 +18,7 @@ export default function Auth() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    document.title = "Admin Sign In | Tip Top Blinds";
+    document.title = "Admin Sign In | Tiptop Blinds";
     if (user) nav(next, { replace: true });
   }, [user, nav, next]);
 

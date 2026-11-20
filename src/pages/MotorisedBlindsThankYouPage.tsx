@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 const MotorisedBlindsThankYouPage = () => {
   useEffect(() => {
-    document.title = "Thank You — 40% Off Motorised Blinds Claim Received | Tip Top Blinds";
+    document.title = "Motorised Blinds Claim Received | Tiptop Blinds";
 
     const metaDesc = document.querySelector('meta[name="description"]');
     const description =

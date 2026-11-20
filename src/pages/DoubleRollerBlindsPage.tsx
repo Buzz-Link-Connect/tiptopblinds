@@ -209,7 +209,7 @@ const VideoSection = ({ videoId, title, className = "" }: { videoId: string; tit
   <YouTubeEmbed videoId={videoId} title={title} className={className} />
 );
 
-const doubleRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Double Roller Blinds", "item": "https://tiptopblinds.com.au/products/blinds/double-roller-blinds" }] }, { "@type": "Product", "name": "Double Roller Blinds Melbourne", "description": "Premium double roller blinds combining blockout and sunscreen fabrics on one bracket. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "300", "highPrice": "1200" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const doubleRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Double Roller Blinds", "item": "https://tiptopblinds.com.au/products/blinds/double-roller-blinds" }] }, { "@type": "Product", "name": "Double Roller Blinds Melbourne", "description": "Premium double roller blinds combining blockout and sunscreen fabrics on one bracket. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "300", "highPrice": "1200" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
 
 const DoubleRollerBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -219,7 +219,7 @@ const DoubleRollerBlindsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Double roller blinds combining sheer & blockout in one system. Custom made in Melbourne. Free measure & quote. Professional installation.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Double Roller Blinds Melbourne | Day & Night | Tip Top");
+    if (ogTitle) ogTitle.setAttribute('content', "Double Roller Blinds Melbourne | Day & Night | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Double roller blinds combining sheer & blockout in one system. Custom made in Melbourne. Free measure & quote. Professional installation.");
     const canonical = document.querySelector('link[rel="canonical"]');

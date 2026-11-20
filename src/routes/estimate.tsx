@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import EstimatorPage from "@/pages/EstimatorPage";
 
-const TITLE = "Instant Window Furnishing Estimate | Tip Top Blinds Melbourne";
+const TITLE = "Instant Window Furnishing Estimate | Tiptop Blinds Melbourne";
 const DESCRIPTION =
   "Get an indicative price for blinds, curtains, shutters and awnings in minutes. Free, no obligation, tailored to your Melbourne home.";
 

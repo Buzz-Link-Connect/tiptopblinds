@@ -41,7 +41,7 @@ const SuburbPage = () => {
         {
           "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
           "@id": businessId,
-          "name": "Tip Top Blinds",
+          "name": "Tiptop Blinds",
            "description": `Blinds, curtains, shutters and awnings made in Clayton, with free measure and quote appointments in ${suburb.name} and across Melbourne.`,
           "url": `${siteUrl}/`,
           "telephone": "(03) 9544 4999",
@@ -178,6 +178,9 @@ const SuburbPage = () => {
             <p className="text-body-lg mb-8">
                {hubContent?.introduction ?? suburb.description}
             </p>
+            {suburb.slug === "clayton" && (
+              <p className="text-body-lg mb-8"><Link to="/showroom" className="underline font-medium">Visit our Clayton showroom at 46–50 Buckland Street</Link></p>
+            )}
             <div className="flex flex-wrap gap-4">
               <Button asChild variant="premium" size="lg">
                 <Link to="/contact">

@@ -271,7 +271,7 @@ const VideoCarousel = () => {
   );
 };
 
-const sheerRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Sheer Roller Blinds", "item": "https://tiptopblinds.com.au/products/blinds/sheer-roller-blinds" }] }, { "@type": "Product", "name": "Sheer Roller Blinds Melbourne", "description": "Light filtering sheer roller blinds for soft diffused light. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "200", "highPrice": "800" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const sheerRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Sheer Roller Blinds", "item": "https://tiptopblinds.com.au/products/blinds/sheer-roller-blinds" }] }, { "@type": "Product", "name": "Sheer Roller Blinds Melbourne", "description": "Light filtering sheer roller blinds for soft diffused light. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "200", "highPrice": "800" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
 
 const SheerRollerBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -281,7 +281,7 @@ const SheerRollerBlindsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Sheer sunscreen roller blinds in Melbourne. UV protection while maintaining views. Custom made & installed. Free measure & quote. Call (03) 9544 4999.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Sheer Roller Blinds Melbourne | Sunscreen | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Sheer Roller Blinds Melbourne | Sunscreen | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Sheer sunscreen roller blinds in Melbourne. UV protection while maintaining views. Custom made & installed. Free measure & quote. Call (03) 9544 4999.");
     const canonical = document.querySelector('link[rel="canonical"]');

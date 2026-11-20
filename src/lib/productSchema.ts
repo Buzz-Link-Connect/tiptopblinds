@@ -16,7 +16,7 @@ export function productJsonLd(opts: {
     ...(opts.image
       ? { image: [opts.image.startsWith("http") ? opts.image : `${SITE_ORIGIN}${opts.image}`] }
       : {}),
-    brand: { "@type": "Brand", name: "Tip Top Blinds" },
+    brand: { "@type": "Brand", name: "Tiptop Blinds" },
     category: "Window Furnishings",
     areaServed: "Melbourne, Victoria, Australia",
     offers: {
@@ -24,7 +24,7 @@ export function productJsonLd(opts: {
       priceCurrency: "AUD",
       availability: "https://schema.org/InStock",
       url: `${SITE_ORIGIN}${opts.path}`,
-      seller: { "@type": "Organization", name: "Tip Top Blinds" },
+      seller: { "@type": "Organization", name: "Tiptop Blinds" },
     },
   });
 }

@@ -8,6 +8,7 @@ import { getProductBySlug, getSubProductBySlug } from "@/data/products";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 import { applySeoMeta } from "@/lib/seoMeta";
+import { PRODUCT_SEO } from "@/data/productSeo";
 
 // Product images for detail pages
 import rollerBlindsImg from "@/assets/products/roller-blinds.jpg?responsive";
@@ -65,6 +66,7 @@ const ProductDetail = () => {
   const productImageSrc =
     typeof productImage === "string" ? productImage : productImage.img.src;
   const testimonials = getFeaturedTestimonials(category);
+  const seo = PRODUCT_SEO[`${category}/${productSlug}`];
 
   const canonicalUrl = `https://tiptopblinds.com.au/products/${category}/${productSlug}`;
   const absoluteImage = productImageSrc.startsWith("http")
@@ -72,12 +74,12 @@ const ProductDetail = () => {
     : `https://tiptopblinds.com.au${productImageSrc}`;
 
   useEffect(() => {
-    const ogDescription = `${subProduct.description.slice(0, 155)}`;
+    const ogDescription = seo?.description ?? subProduct.description.slice(0, 155);
     const cleanupSeo = applySeoMeta({
-      title: `${subProduct.name} | ${categoryData.name} | Tiptop Blinds`,
+      title: seo?.title ?? `${subProduct.name} | ${categoryData.name} | Tiptop Blinds`,
       description: ogDescription,
       canonicalUrl,
-      ogTitle: `${subProduct.name} — Tiptop Blinds`,
+      ogTitle: seo?.title ?? `${subProduct.name} — Tiptop Blinds`,
       ogDescription,
       ogUrl: canonicalUrl,
       ogType: "product",
@@ -155,7 +157,7 @@ const ProductDetail = () => {
               Back to {categoryData.name}
             </Link>
             <h1 className="heading-display text-primary-foreground mb-6">
-              {subProduct.name}
+              {seo?.heading ?? subProduct.name}
             </h1>
             <p className="text-xl text-primary-foreground/80">
               Premium {subProduct.name.toLowerCase()} crafted for Australian homes

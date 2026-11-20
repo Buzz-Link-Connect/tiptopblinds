@@ -157,8 +157,10 @@ const Footer = () => {
                 <MapPin className="w-4 h-4 mt-1 text-accent" />
                 <div>
                   <p className="text-sm text-primary-foreground/70">Showroom</p>
-                  <p className="text-sm font-medium">46-50 Buckland Street</p>
-                  <p className="text-sm font-medium">Clayton, VIC 3168</p>
+                  <Link to="/showroom" className="hover:text-accent transition-colors">
+                    <p className="text-sm font-medium">46-50 Buckland Street</p>
+                    <p className="text-sm font-medium">Clayton, VIC 3168</p>
+                  </Link>
                 </div>
               </li>
             </ul>

@@ -223,7 +223,7 @@ const foldingArmJsonLd = {
       "@type": "Product",
       name: "Folding Arm Awnings Melbourne",
       description: "Premium folding arm awnings — retractable, motorised options with wind & rain sensors. Custom made in Clayton and installed across Melbourne. Cassette and open-arm models from Italian designer Mario Mazzer.",
-      brand: { "@type": "Brand", name: "Tip Top Blinds" },
+      brand: { "@type": "Brand", name: "Tiptop Blinds" },
       category: "Retractable Folding Arm Awnings",
       areaServed: { "@type": "City", name: "Melbourne" },
       offers: {
@@ -233,14 +233,14 @@ const foldingArmJsonLd = {
         highPrice: "8000",
         offerCount: "8",
         availability: "https://schema.org/InStock",
-        seller: { "@type": "LocalBusiness", name: "Tip Top Blinds" },
+        seller: { "@type": "LocalBusiness", name: "Tiptop Blinds" },
       },
       aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "150", bestRating: "5" },
     },
     {
       "@type": "LocalBusiness",
       "@id": "https://tiptopblinds.com.au/#localbusiness",
-      name: "Tip Top Blinds",
+      name: "Tiptop Blinds",
       image: "https://tiptopblinds.com.au/og-image.jpg",
       telephone: "+61395444999",
       priceRange: "$$",
@@ -296,7 +296,7 @@ const FoldingArmAwningsPage = () => {
 
 
   useEffect(() => {
-    const TITLE = "Folding Arm Awnings Melbourne | Retractable & Motorised | Tip Top Blinds";
+    const TITLE = "Folding Arm Awnings Melbourne | Retractable & Motorised | Tiptop Blinds";
     const DESC = "Folding arm awnings Melbourne — retractable motorised awnings with wind & rain sensors. Custom-made in Clayton. Free measure. ★4.9 (150+ reviews).";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', DESC);

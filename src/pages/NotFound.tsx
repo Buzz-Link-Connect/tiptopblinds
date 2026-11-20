@@ -9,7 +9,7 @@ const NotFound = () => {
 
     // Tell crawlers this is not indexable content (prevents soft-404 penalties)
     const prevTitle = document.title;
-    document.title = "Page not found | Tip Top Blinds";
+    document.title = "Page not found | Tiptop Blinds";
 
     let robots = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
     const hadRobots = !!robots;

@@ -232,7 +232,7 @@ const MotorisedAccessoriesPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Smart home motorisation accessories for blinds & curtains. Remotes, hubs, sensors & voice control. Expert setup in Melbourne.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Motorisation Accessories Melbourne | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Motorisation Accessories Melbourne | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Smart home motorisation accessories for blinds & curtains. Remotes, hubs, sensors & voice control. Expert setup in Melbourne.");
     const canonical = document.querySelector('link[rel="canonical"]');

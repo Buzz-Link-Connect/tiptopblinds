@@ -51,7 +51,7 @@ const ResidentialProjectsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Discover Tiptop Blinds' residential window furnishing projects across Melbourne. From contemporary homes to Edwardian restorations, see our expert installations.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Residential Projects Melbourne | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Residential Projects Melbourne | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Discover Tiptop Blinds' residential window furnishing projects across Melbourne.");
   }, []);

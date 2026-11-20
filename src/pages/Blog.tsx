@@ -26,7 +26,7 @@ const Blog = () => {
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) {
-      ogTitle.setAttribute('content', 'Blog | Window Furnishing Tips & Guides | Tip Top Blinds');
+      ogTitle.setAttribute('content', 'Blog | Window Furnishing Tips & Guides | Tiptop Blinds');
     }
 
     const ogDescription = document.querySelector('meta[property="og:description"]');

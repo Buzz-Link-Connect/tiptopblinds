@@ -178,7 +178,7 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
   </div>
 );
 
-const motorisedRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Motorisation", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Motorised Roller Blinds", "item": "https://tiptopblinds.com.au/products/motorisation/motorised-roller-blinds" }] }, { "@type": "Product", "name": "Motorised Roller Blinds Melbourne", "description": "Smart motorised roller blinds with Somfy motors and home automation integration. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "400", "highPrice": "1500" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const motorisedRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Motorisation", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Motorised Roller Blinds", "item": "https://tiptopblinds.com.au/products/motorisation/motorised-roller-blinds" }] }, { "@type": "Product", "name": "Motorised Roller Blinds Melbourne", "description": "Smart motorised roller blinds with Somfy motors and home automation integration. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "400", "highPrice": "1500" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
 
 const MotorisedRollerBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -233,7 +233,7 @@ const MotorisedRollerBlindsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Motorised roller blinds with smart home integration. Somfy & Automate motors. Custom made in Melbourne. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Motorised Roller Blinds Melbourne | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Motorised Roller Blinds Melbourne | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Motorised roller blinds with smart home integration. Somfy & Automate motors. Custom made in Melbourne. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

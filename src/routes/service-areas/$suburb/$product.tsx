@@ -14,7 +14,7 @@ export const Route = createFileRoute("/service-areas/$suburb/$product")({
     throw redirect({ href: target, statusCode: 301 });
   },
   head: () => {
-    const title = "Sheer Curtains Mount Waverley 3149 | Tip Top Blinds";
+    const title = "Sheer Curtains Mount Waverley 3149 | Tiptop Blinds";
     const description =
       "Sheer curtains for Mount Waverley homes: S-fold, linen & motorised options. Free measure & quote, or see them at our Clayton showroom.";
     return {

@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import ProductDetail from "@/pages/ProductDetail";
 import { getProductBySlug, getSubProductBySlug } from "@/data/products";
+import { PRODUCT_SEO } from "@/data/productSeo";
 
 export const Route = createFileRoute("/products/$category/$product")({
   // Unknown slugs must return a real HTTP 404 (not a 200 "not found" page).
@@ -20,13 +21,14 @@ export const Route = createFileRoute("/products/$category/$product")({
         ],
       };
     }
-    const title = `${subProduct.name} | ${category.name} | Tiptop Blinds`;
-    const description = subProduct.description.slice(0, 155);
+    const seo = PRODUCT_SEO[`${params.category}/${params.product}`];
+    const title = seo?.title ?? `${subProduct.name} | ${category.name} | Tiptop Blinds`;
+    const description = seo?.description ?? subProduct.description.slice(0, 155);
     return {
       meta: [
         { title },
         { name: "description", content: description },
-        { property: "og:title", content: `${subProduct.name} — Tiptop Blinds` },
+        { property: "og:title", content: seo?.title ?? `${subProduct.name} — Tiptop Blinds` },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
       ],

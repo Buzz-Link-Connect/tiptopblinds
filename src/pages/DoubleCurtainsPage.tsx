@@ -235,7 +235,7 @@ const VerticalShort = ({ videoId, title }: { videoId: string; title: string }) =
   </div>
 );
 
-const doubleCurtainsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Curtains", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Double Curtains", "item": "https://tiptopblinds.com.au/products/curtains/double-curtains" }] }, { "@type": "Product", "name": "Double Curtains Melbourne", "description": "Premium double curtains combining sheer and blockout layers. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "400", "highPrice": "1800" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const doubleCurtainsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Curtains", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Double Curtains", "item": "https://tiptopblinds.com.au/products/curtains/double-curtains" }] }, { "@type": "Product", "name": "Double Curtains Melbourne", "description": "Premium double curtains combining sheer and blockout layers. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "400", "highPrice": "1800" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
 
 const DoubleCurtainsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -245,7 +245,7 @@ const DoubleCurtainsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Double curtains combining sheer & blockout layers for Melbourne homes. Complete light control & privacy. Custom made. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Double Curtains Melbourne | Sheer & Blockout | Tip Top");
+    if (ogTitle) ogTitle.setAttribute('content', "Double Curtains Melbourne | Sheer & Blockout | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Double curtains combining sheer & blockout layers for Melbourne homes. Complete light control & privacy. Custom made. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

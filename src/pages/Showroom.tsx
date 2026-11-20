@@ -161,18 +161,7 @@ const Showroom = () => {
   ];
 
   useEffect(() => {
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Visit our Clayton showroom to see and feel our full range of blinds, curtains, shutters & awnings. Open 6 days. Free parking.");
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Showroom Clayton | Blinds & Curtains | Tip Top Blinds");
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Visit our Clayton showroom to see and feel our full range of blinds, curtains, shutters & awnings. Open 6 days. Free parking.");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/showroom");
-    const s = document.createElement("script"); s.type = "application/ld+json"; s.id = "showroom-jsonld";
-    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Showroom","item":"https://tiptopblinds.com.au/showroom"}]},{"@type":"FurnitureStore","name":"Tip Top Blinds Showroom","description":"Visit our Clayton showroom to see and feel our full range of window furnishings.","url":"https://tiptopblinds.com.au/showroom","address":{"@type":"PostalAddress","streetAddress":"46-50 Buckland Street","addressLocality":"Clayton","addressRegion":"VIC","postalCode":"3168","addressCountry":"AU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"13:00"}],"telephone":"(03) 9544 4999"}]});
-    document.head.appendChild(s);
-    return () => { document.getElementById("showroom-jsonld")?.remove(); };
+    // Search metadata and structured data are owned by the showroom route head().
   }, []);
 
   return (
@@ -207,7 +196,7 @@ const Showroom = () => {
               <div>
                 <span className="label-uppercase text-accent mb-3 block">Clayton, Melbourne</span>
                 <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-background mb-0">
-                  Visit Our Designer Showroom
+                  Blinds & Curtains Showroom in Clayton
                 </h1>
               </div>
               <Button size="lg" className="hidden md:inline-flex bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6" onClick={openCalendly}>
@@ -592,7 +581,7 @@ const Showroom = () => {
                   <Phone className="w-5 h-5 text-accent mt-0.5" />
                   <div>
                     <p className="font-medium text-foreground">
-                      <a href="tel:95444999" className="hover:text-accent transition-colors">9544 4999</a>
+                      <a href="tel:0395444999" className="hover:text-accent transition-colors">(03) 9544 4999</a>
                     </p>
                   </div>
                 </div>

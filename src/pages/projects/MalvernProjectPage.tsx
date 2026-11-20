@@ -56,7 +56,7 @@ const MalvernProjectPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "The Malvern Project — a grand double-fronted Edwardian home in Malvern VIC featuring timber plantation shutters, S-fold sheers and tailored pinch-pleat curtains by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "The Malvern Project | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "The Malvern Project | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Heritage charm meets considered renovation — explore our Edwardian Malvern project featuring plantation shutters, S-fold sheers and pinch-pleat curtains.");
   }, []);

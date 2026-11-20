@@ -36,7 +36,7 @@ const aboutJsonLd = {
     {
       "@type": "Organization",
       "@id": "https://tiptopblinds.com.au/#organization",
-      "name": "Tip Top Blinds",
+      "name": "Tiptop Blinds",
       "url": "https://tiptopblinds.com.au",
       "logo": "https://tiptopblinds.com.au/logo.png",
       "description": "Premium blinds, curtains, shutters and awnings supplier and installer in Melbourne's south-east. Over 15 years of experience in quality window furnishings.",
@@ -76,7 +76,7 @@ const aboutJsonLd = {
       "@type": "AboutPage",
       "@id": "https://tiptopblinds.com.au/about/#webpage",
       "url": "https://tiptopblinds.com.au/about",
-      "name": "About Tip Top Blinds — Premium Window Furnishings Melbourne",
+      "name": "About Tiptop Blinds — Premium Window Furnishings Melbourne",
       "description": "Learn about Tip Top Blinds — Melbourne's trusted supplier of premium blinds, curtains, shutters and awnings since 1956. Quality craftsmanship and customer-focused service.",
       "isPartOf": { "@id": "https://tiptopblinds.com.au/#website" },
       "about": { "@id": "https://tiptopblinds.com.au/#organization" },
@@ -100,9 +100,9 @@ const About = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Learn about Tip Top Blinds - Melbourne's trusted window furnishing specialists. Family business with showroom in Clayton. Quality guaranteed.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "About Tip Top Blinds | Melbourne Window Furnishing Experts");
+    if (ogTitle) ogTitle.setAttribute('content', "About Tiptop Blinds | Melbourne Window Furnishing Experts");
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Learn about Tip Top Blinds - Melbourne's trusted window furnishing specialists. Family business with showroom in Clayton. Quality guaranteed.");
+    if (ogDesc) ogDesc.setAttribute('content', "Learn about Tiptop Blinds - Melbourne's trusted window furnishing specialists. Family business with showroom in Clayton. Quality guaranteed.");
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', "https://tiptopblinds.com.au/about");
     const canonical = document.querySelector('link[rel="canonical"]');

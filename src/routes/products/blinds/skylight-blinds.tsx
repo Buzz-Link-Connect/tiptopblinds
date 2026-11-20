@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import SkylightBlindsPage from "@/pages/SkylightBlindsPage";
 import { productJsonLd } from "@/lib/productSchema";
 
-const TITLE = "Skylight Blinds Melbourne | Motorised | Tip Top Blinds";
+const TITLE = "Skylight Blinds Melbourne | Motorised | Tiptop Blinds";
 const DESCRIPTION =
   "Custom motorised skylight blinds for roof windows and skylights. Blockout & translucent fabrics, Somfy motors, installed across Melbourne. Free measure & quote.";
 

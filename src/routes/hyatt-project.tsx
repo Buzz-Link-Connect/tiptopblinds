@@ -4,9 +4,9 @@ import HighettProjectPage from "@/pages/projects/HighettProjectPage";
 export const Route = createFileRoute("/hyatt-project")({
   head: () => ({
     meta: [
-      { title: "Highett Townhouse Project | Tip Top Blinds" },
+      { title: "Highett Townhouse Project | Tiptop Blinds" },
       { name: "description", content: "A boutique two-townhouse development in Highett VIC 3190 featuring premium S-fold sheer curtains, double curtain systems and refined window furnishings throughout." },
-      { property: "og:title", content: "Highett Townhouse Project | Tip Top Blinds" },
+      { property: "og:title", content: "Highett Townhouse Project | Tiptop Blinds" },
       { property: "og:description", content: "A boutique two-townhouse development in Highett VIC 3190 featuring premium S-fold sheer curtains, double curtain systems and refined window furnishings throughout." },
     ],
   }),

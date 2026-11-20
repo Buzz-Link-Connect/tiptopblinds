@@ -427,7 +427,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
         {
           "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
           "@id": businessId,
-          "name": "Tip Top Blinds",
+          "name": "Tiptop Blinds",
           "description": `Family-owned curtains, blinds, shutters & awnings showroom in Clayton, servicing ${suburb.name} and across south-east Melbourne for over 65 years.`,
           "url": `${siteUrl}/`,
           "telephone": "(03) 9544 4999",
@@ -455,7 +455,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
         {
           "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
           "@id": localBranchId,
-          "name": `Tip Top Blinds — Sheer Curtains ${suburb.name}`,
+          "name": `Tiptop Blinds — Sheer Curtains ${suburb.name}`,
           "description": `Sheer curtains supplied and installed in ${suburb.name} ${suburb.postcode}. S-fold, linen, motorised & double sheer curtains. Free in-home measure & quote across ${suburb.region}.`,
           "url": pageUrl,
           "telephone": "(03) 9544 4999",

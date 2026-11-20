@@ -12,13 +12,13 @@ const Testimonials = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Read verified customer reviews of Tip Top Blinds Melbourne. 5-star rated on Google. See why Melbourne homeowners trust us.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Customer Reviews | 5-Star Rated | Tip Top Blinds Melbourne");
+    if (ogTitle) ogTitle.setAttribute('content', "Customer Reviews | 5-Star Rated | Tiptop Blinds Melbourne");
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Read verified customer reviews of Tip Top Blinds Melbourne. 5-star rated on Google. See why Melbourne homeowners trust us.");
+    if (ogDesc) ogDesc.setAttribute('content', "Read verified customer reviews of Tiptop Blinds Melbourne. 5-star rated on Google. See why Melbourne homeowners trust us.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/testimonials");
     const s = document.createElement("script"); s.type = "application/ld+json"; s.id = "testimonials-jsonld";
-    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Testimonials","item":"https://tiptopblinds.com.au/testimonials"}]},{"@type":"WebPage","name":"Customer Reviews | Tip Top Blinds Melbourne","description":"Read verified customer reviews. 5-star rated on Google.","url":"https://tiptopblinds.com.au/testimonials","about":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business"}}]});
+    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Testimonials","item":"https://tiptopblinds.com.au/testimonials"}]},{"@type":"WebPage","name":"Customer Reviews | Tiptop Blinds Melbourne","description":"Read verified customer reviews. 5-star rated on Google.","url":"https://tiptopblinds.com.au/testimonials","about":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business"}}]});
     document.head.appendChild(s);
     return () => { document.getElementById("testimonials-jsonld")?.remove(); };
   }, []);

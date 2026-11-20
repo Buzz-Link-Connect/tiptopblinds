@@ -449,7 +449,7 @@ const sheerCurtainsJsonLd = {
       "@type": "Product",
       "name": "Sheer Curtains Melbourne",
       "description": "Luxury sheer curtains in S-Fold and pencil pleat styles. Premium linen and voile fabrics, custom made and professionally installed across Melbourne.",
-      "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "brand": { "@type": "Brand", "name": "Tiptop Blinds" },
       "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "200", "highPrice": "1200", "offerCount": "5" },
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
     }
@@ -465,7 +465,7 @@ const SheerCurtainsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Elegant sheer curtains for Melbourne homes. S-fold, pencil pleat & linen options. Custom made & professionally installed. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Sheer Curtains Melbourne | S-Fold & Pencil Pleat | Tip Top");
+    if (ogTitle) ogTitle.setAttribute('content', "Sheer Curtains Melbourne | S-Fold & Pencil Pleat | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Elegant sheer curtains for Melbourne homes. S-fold, pencil pleat & linen options. Custom made & professionally installed. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

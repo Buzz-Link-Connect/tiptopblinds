@@ -5,6 +5,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts, getRelatedPosts } from "@/data/blogPosts";
 import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
+import { seoTitle } from "@/lib/seoTitle";
 
 // Map blog tags/categories to the most relevant product category page
 const PRODUCT_LINK_MAP: { match: RegExp; path: string; label: string }[] = [
@@ -64,12 +65,12 @@ const BlogPost = () => {
     // Update OG tags
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) {
-      ogTitle.setAttribute('content', post.title);
+      ogTitle.setAttribute('content', seoTitle(post.metaTitle || post.title));
     }
 
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (ogDescription) {
-      ogDescription.setAttribute('content', post.excerpt);
+      ogDescription.setAttribute('content', post.excerpt.replace(/Tip Top Blinds/g, "Tiptop Blinds"));
     }
 
     const canonicalUrl = `https://tiptopblinds.com.au/blog/${post.slug}`;
@@ -126,7 +127,7 @@ const BlogPost = () => {
       "dateModified": post.updatedAt,
       "publisher": {
         "@type": "Organization",
-        "name": "Tip Top Blinds",
+        "name": "Tiptop Blinds",
         "url": "https://tiptopblinds.com.au",
         "logo": {
           "@type": "ImageObject",

@@ -34,7 +34,7 @@ const customBlindsJsonLd = {
       alternateName: ["Custom Made Blinds Melbourne", "Made to Measure Blinds Melbourne", "Custom Window Blinds"],
       description:
         "Custom-made blinds in Melbourne — roller, blockout, sheer, roman, venetian and shutters. Measured, manufactured in our Clayton factory and professionally installed across metropolitan Melbourne at factory-direct prices.",
-      brand: { "@type": "Brand", name: "Tip Top Blinds" },
+      brand: { "@type": "Brand", name: "Tiptop Blinds" },
       category: "Window Furnishings",
       image: "https://tiptopblinds.com.au/og-image.jpg",
       offers: {
@@ -50,7 +50,7 @@ const customBlindsJsonLd = {
     },
     {
       "@type": "LocalBusiness",
-      name: "Tip Top Blinds — Custom Blinds Melbourne",
+      name: "Tiptop Blinds — Custom Blinds Melbourne",
       image: "https://tiptopblinds.com.au/og-image.jpg",
       url: "https://tiptopblinds.com.au/custom-blinds-melbourne",
       telephone: "+61395444999",

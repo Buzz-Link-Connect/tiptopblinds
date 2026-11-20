@@ -178,7 +178,7 @@ const TrustBadge = ({ icon: Icon, text }: { icon: React.ComponentType<{ classNam
   </div>
 );
 
-const motorisedCurtainsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Motorisation", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Motorised Curtains", "item": "https://tiptopblinds.com.au/products/motorisation/motorised-curtains" }] }, { "@type": "Product", "name": "Motorised Curtains Melbourne", "description": "Smart motorised curtain tracks with home automation integration. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "500", "highPrice": "2000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const motorisedCurtainsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Motorisation", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Motorised Curtains", "item": "https://tiptopblinds.com.au/products/motorisation/motorised-curtains" }] }, { "@type": "Product", "name": "Motorised Curtains Melbourne", "description": "Smart motorised curtain tracks with home automation integration. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "500", "highPrice": "2000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
 
 const MotorisedCurtainsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -233,7 +233,7 @@ const MotorisedCurtainsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Electric motorised curtains for Melbourne homes. Smart home compatible. Whisper-quiet operation. Free measure & quote. Professional installation.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Motorised Curtains Melbourne | Electric Tracks | Tip Top");
+    if (ogTitle) ogTitle.setAttribute('content', "Motorised Curtains Melbourne | Electric Tracks | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Electric motorised curtains for Melbourne homes. Smart home compatible. Whisper-quiet operation. Free measure & quote. Professional installation.");
     const canonical = document.querySelector('link[rel="canonical"]');

@@ -63,7 +63,7 @@ const GlenIrisProjectPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "A breathtaking Thomas Archer custom home in Glen Iris featuring motorised void sheers, wall-to-wall living curtains, PVC bathroom shutters, and wrapped base rails on every roller blind by Tiptop Blinds.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Glen Iris Project | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Glen Iris Project | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "A custom Thomas Archer home in Glen Iris with motorised sheers, blockout roller blinds, and PVC plantation shutters throughout.");
   }, []);

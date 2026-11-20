@@ -21,13 +21,13 @@ export const Route = createFileRoute("/service-areas/$suburb/")({
     if (!suburb) {
       return {
         meta: [
-          { title: "Service area not found | Tip Top Blinds" },
+          { title: "Service area not found | Tiptop Blinds" },
           { name: "robots", content: "noindex" },
         ],
       };
     }
     const index = getAllSuburbs().findIndex((s) => s.slug === suburb.slug);
-    const title = `Blinds & Curtains ${suburb.name} | Tip Top Blinds`;
+    const title = `Blinds & Curtains ${suburb.name} | Tiptop Blinds`;
     const description = DESCRIPTION_TEMPLATES[index % DESCRIPTION_TEMPLATES.length](suburb.name);
     return {
       meta: [

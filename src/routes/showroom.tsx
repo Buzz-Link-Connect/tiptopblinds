@@ -1,14 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Showroom from "@/pages/Showroom";
+import { SHOWROOM_TITLE, SHOWROOM_DESCRIPTION, SHOWROOM_SCHEMA } from "@/data/showroomSeo";
 
 export const Route = createFileRoute("/showroom")({
   head: () => ({
     meta: [
-      { title: "Showroom Clayton | Blinds & Curtains | Tip Top Blinds" },
-      { name: "description", content: "Behind the front desk at the Tiptop Blinds showroom, an angled S-fold sheer curtain in Zepel" },
-      { property: "og:title", content: "Showroom Clayton | Blinds & Curtains | Tip Top Blinds" },
-      { property: "og:description", content: "Behind the front desk at the Tiptop Blinds showroom, an angled S-fold sheer curtain in Zepel" },
+      { title: SHOWROOM_TITLE },
+      { name: "description", content: SHOWROOM_DESCRIPTION },
+      { property: "og:title", content: SHOWROOM_TITLE },
+      { property: "og:description", content: SHOWROOM_DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:title", content: SHOWROOM_TITLE },
+      { name: "twitter:description", content: SHOWROOM_DESCRIPTION },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(SHOWROOM_SCHEMA) }],
   }),
   component: Showroom,
 });

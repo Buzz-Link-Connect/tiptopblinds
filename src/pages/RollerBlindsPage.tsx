@@ -350,7 +350,7 @@ const rollerBlindsJsonLd = {
       "name": "Roller Blinds Melbourne",
       "alternateName": ["Holland Blinds Melbourne", "Custom Roller Blinds", "Blockout Roller Blinds"],
       "description": "Premium custom-made roller blinds in Melbourne. Blockout, sunscreen, light-filtering and motorised options. Manufactured in our Clayton factory and professionally installed across metropolitan Melbourne.",
-      "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "brand": { "@type": "Brand", "name": "Tiptop Blinds" },
       "category": "Window Furnishings",
       "image": "https://tiptopblinds.com.au/og-image.jpg",
       "offers": {
@@ -366,7 +366,7 @@ const rollerBlindsJsonLd = {
     },
     {
       "@type": "LocalBusiness",
-      "name": "Tip Top Blinds — Roller Blinds Melbourne",
+      "name": "Tiptop Blinds — Roller Blinds Melbourne",
       "image": "https://tiptopblinds.com.au/og-image.jpg",
       "url": "https://tiptopblinds.com.au/products/blinds/roller-blinds",
       "telephone": "+61395444999",
@@ -393,7 +393,7 @@ const RollerBlindsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Roller Blinds Melbourne — custom-made blockout, sunscreen, light-filtering & motorised roller blinds. 70+ years family-owned, ★4.9 (150+ reviews). Free measure & quote. Call (03) 9544 4999.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Roller Blinds Melbourne | Custom Blockout & Sunscreen | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Roller Blinds Melbourne | Custom Blockout & Sunscreen | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Roller Blinds Melbourne — custom-made blockout, sunscreen & motorised roller blinds. ★4.9 from 150+ reviews. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

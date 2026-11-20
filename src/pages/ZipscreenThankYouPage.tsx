@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 const ZipscreenThankYouPage = () => {
   useEffect(() => {
-    document.title = "Thank You — $1,000 Off Zipscreen Blinds Claim Received | Tip Top Blinds";
+    document.title = "Zipscreen Blinds Claim Received | Tiptop Blinds";
 
     const metaDesc = document.querySelector('meta[name="description"]');
     const description =

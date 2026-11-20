@@ -174,8 +174,8 @@ const guideJsonLd = {
       "@type": "Article",
       headline: "Venetian Blinds Melbourne: Timber vs Aluminium vs PVC Guide",
       description: "A side-by-side comparison of timber, aluminium and PVC venetian blinds for the Melbourne climate — durability, cost and which suits each room.",
-      author: { "@type": "Organization", name: "Tip Top Blinds" },
-      publisher: { "@type": "Organization", name: "Tip Top Blinds" },
+      author: { "@type": "Organization", name: "Tiptop Blinds" },
+      publisher: { "@type": "Organization", name: "Tiptop Blinds" },
       mainEntityOfPage: "https://tiptopblinds.com.au/products/blinds/venetian-blinds-melbourne-guide",
     },
     {

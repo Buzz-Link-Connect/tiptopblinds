@@ -59,7 +59,7 @@ const CommercialProjectsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Explore Tiptop Blinds' commercial window furnishing projects including cafes, schools, hospitals, universities and apartment complexes across Melbourne.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Commercial Projects Melbourne | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Commercial Projects Melbourne | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Explore Tiptop Blinds' commercial window furnishing projects across Melbourne.");
   }, []);

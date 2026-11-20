@@ -19,7 +19,7 @@ const homepageJsonLd = {
     {
       "@type": "LocalBusiness",
       "@id": "https://tiptopblinds.com.au/#business",
-      "name": "Tip Top Blinds",
+      "name": "Tiptop Blinds",
       "description": "Premium blinds, curtains, shutters and awnings supplier and installer in Melbourne's south-east. Over 15 years of experience in quality window furnishings with free measure and quote.",
       "url": "https://tiptopblinds.com.au",
       "telephone": "(03) 9544 4999",
@@ -89,7 +89,7 @@ const homepageJsonLd = {
       "@type": "WebSite",
       "@id": "https://tiptopblinds.com.au/#website",
       "url": "https://tiptopblinds.com.au",
-      "name": "Tip Top Blinds",
+      "name": "Tiptop Blinds",
       "description": "Premium blinds, curtains, shutters and awnings in Melbourne",
       "publisher": { "@id": "https://tiptopblinds.com.au/#business" }
     },
@@ -97,7 +97,7 @@ const homepageJsonLd = {
       "@type": "WebPage",
       "@id": "https://tiptopblinds.com.au/#webpage",
       "url": "https://tiptopblinds.com.au",
-      "name": "Tip Top Blinds — Premium Blinds, Curtains & Awnings Melbourne",
+      "name": "Tiptop Blinds — Premium Blinds, Curtains & Awnings Melbourne",
       "description": "Melbourne's trusted supplier of premium blinds, curtains, shutters and awnings. Free measure and quote. Showroom in Clayton. Serving all south-east suburbs.",
       "isPartOf": { "@id": "https://tiptopblinds.com.au/#website" },
       "about": { "@id": "https://tiptopblinds.com.au/#business" }

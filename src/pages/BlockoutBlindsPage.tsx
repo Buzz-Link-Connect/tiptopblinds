@@ -269,7 +269,7 @@ const VideoCarousel = () => {
   );
 };
 
-const blockoutBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Blockout Blinds", "item": "https://tiptopblinds.com.au/products/blinds/blockout-blinds" }] }, { "@type": "Product", "name": "Blockout Blinds Melbourne", "description": "Premium blockout roller blinds for complete light control and privacy. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "200", "highPrice": "900" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const blockoutBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Blockout Blinds", "item": "https://tiptopblinds.com.au/products/blinds/blockout-blinds" }] }, { "@type": "Product", "name": "Blockout Blinds Melbourne", "description": "Premium blockout roller blinds for complete light control and privacy. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "200", "highPrice": "900" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
 
 const BlockoutBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -279,7 +279,7 @@ const BlockoutBlindsPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Premium blockout blinds for Melbourne homes. Total darkness for bedrooms & media rooms. Custom made, professionally installed. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Blockout Blinds Melbourne | Light Control | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Blockout Blinds Melbourne | Light Control | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Premium blockout blinds for Melbourne homes. Total darkness for bedrooms & media rooms. Custom made, professionally installed. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

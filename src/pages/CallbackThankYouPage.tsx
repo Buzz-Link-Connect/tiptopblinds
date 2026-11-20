@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 const CallbackThankYouPage = () => {
   useEffect(() => {
-    document.title = "Thank You — We'll Call You Shortly | Tip Top Blinds";
+    document.title = "Thank You — We'll Call You Shortly | Tiptop Blinds";
 
     const metaDesc = document.querySelector('meta[name="description"]');
     const description =

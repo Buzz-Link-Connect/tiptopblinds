@@ -4,7 +4,7 @@ import { productJsonLd } from "@/lib/productSchema";
 import heroDesktop from "@/assets/roller-blinds/hero-banner-new.jpg?responsive";
 import heroMobile from "@/assets/roller-blinds/hero-mobile.jpg?responsive";
 
-const TITLE = "Roller Blinds Melbourne | Blockout & Sunscreen | Tip Top";
+const TITLE = "Roller Blinds Melbourne | Blockout & Sunscreen | Tiptop Blinds";
 const DESCRIPTION =
   "Premium custom-made roller blinds in Melbourne. Blockout, sunscreen, light-filtering and motorised options. Manufactured in our Clayton factory and professionally installed across metropolitan Melbourne.";
 

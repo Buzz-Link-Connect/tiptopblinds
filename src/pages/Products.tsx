@@ -15,7 +15,7 @@ const Products = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Browse our complete range of premium window furnishings. Blinds, curtains, shutters & awnings. Custom made in Melbourne. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Window Furnishings Melbourne | Blinds & Shutters | Tip Top");
+    if (ogTitle) ogTitle.setAttribute('content', "Window Furnishings Melbourne | Blinds & Shutters | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Browse our complete range of premium window furnishings. Blinds, curtains, shutters & awnings. Custom made in Melbourne. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

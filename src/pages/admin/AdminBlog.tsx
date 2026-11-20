@@ -24,7 +24,7 @@ export default function AdminBlog() {
   const [loadingRows, setLoadingRows] = useState(true);
 
   useEffect(() => {
-    document.title = "Manage Blog | Tip Top Blinds";
+    document.title = "Manage Blog | Tiptop Blinds";
     if (!loading && !user) nav("/auth", { replace: true });
   }, [user, loading, nav]);
 

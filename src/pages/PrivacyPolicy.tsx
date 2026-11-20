@@ -5,7 +5,7 @@ import { applySeoMeta } from "@/lib/seoMeta";
 const PrivacyPolicy = () => {
   useEffect(() => {
     const cleanup = applySeoMeta({
-      title: "Privacy Policy | Tip Top Blinds",
+      title: "Privacy Policy | Tiptop Blinds",
       description:
         "Read the Tip Top Blinds privacy policy to learn how we collect, use and protect your personal information when you browse, enquire or book.",
       canonicalUrl: "https://tiptopblinds.com.au/privacy",

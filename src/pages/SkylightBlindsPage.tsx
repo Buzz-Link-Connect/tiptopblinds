@@ -324,7 +324,7 @@ const skylightBlindsJsonLd = {
       "name": "Skylight Blinds Melbourne",
       "alternateName": ["Skylight Roller Blinds", "Roof Window Blinds", "Motorised Skylight Blinds"],
       "description": "Custom motorised skylight blinds for roof windows and skylights. Blockout & translucent fabrics, Somfy motors, installed across Melbourne. Free measure & quote.",
-      "brand": { "@type": "Brand", "name": "Tip Top Blinds" },
+      "brand": { "@type": "Brand", "name": "Tiptop Blinds" },
       "image": "https://tiptopblinds.com.au/og-image.jpg",
       "offers": {
         "@type": "AggregateOffer",
@@ -340,7 +340,7 @@ const skylightBlindsJsonLd = {
     {
       "@type": "LocalBusiness",
       "@id": "https://tiptopblinds.com.au/#localbusiness",
-      "name": "Tip Top Blinds",
+      "name": "Tiptop Blinds",
       "image": "https://tiptopblinds.com.au/og-image.jpg",
       "telephone": "+61395444999",
       "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
@@ -356,7 +356,7 @@ const SkylightBlindsPage = () => {
   const testimonials = getFeaturedTestimonials("blinds");
 
   useEffect(() => {
-    const TITLE = "Skylight Blinds Melbourne | Motorised Roof Window Blinds | Tip Top Blinds";
+    const TITLE = "Skylight Blinds Melbourne | Motorised Roof Window Blinds | Tiptop Blinds";
     const DESC = "Skylight blinds Melbourne — motorised blockout & translucent skylight blinds for roof windows. Somfy motors, factory-direct, installed across Melbourne. ★4.9 (150+ reviews).";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', DESC);

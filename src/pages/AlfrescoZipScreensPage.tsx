@@ -171,7 +171,7 @@ const DualImageSection = ({
   );
 };
 
-const alfrescoJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Outdoor", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Alfresco Zip Screens", "item": "https://tiptopblinds.com.au/products/outdoor/alfresco-zip-screens" }] }, { "@type": "Product", "name": "Alfresco Zip Screens Melbourne", "description": "Premium alfresco zip screen blinds for outdoor entertaining areas. Wind-rated and custom installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tip Top Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1200", "highPrice": "5000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const alfrescoJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Outdoor", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Alfresco Zip Screens", "item": "https://tiptopblinds.com.au/products/outdoor/alfresco-zip-screens" }] }, { "@type": "Product", "name": "Alfresco Zip Screens Melbourne", "description": "Premium alfresco zip screen blinds for outdoor entertaining areas. Wind-rated and custom installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1200", "highPrice": "5000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
 
 const AlfrescoZipScreensPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -181,7 +181,7 @@ const AlfrescoZipScreensPage = () => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', "Alfresco zip screens for Melbourne patios & outdoor areas. Wind-rated, UV protection. Custom made. Free measure & quote.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Alfresco Zip Screens Melbourne | Outdoor Blinds | Tip Top Blinds");
+    if (ogTitle) ogTitle.setAttribute('content', "Alfresco Zip Screens Melbourne | Outdoor Blinds | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', "Alfresco zip screens for Melbourne patios & outdoor areas. Wind-rated, UV protection. Custom made. Free measure & quote.");
     const canonical = document.querySelector('link[rel="canonical"]');

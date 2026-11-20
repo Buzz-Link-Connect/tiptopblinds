@@ -7,10 +7,10 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
   ssr: false,
   validateSearch: (s: Record<string, unknown>) => ({ authorization_id: typeof s.authorization_id === "string" ? s.authorization_id : "" }),
   head: () => ({ meta: [
-    { title: "Connect Your Account | Tip Top Blinds" },
+    { title: "Connect Your Account | Tiptop Blinds" },
     { name: "description", content: "Review and approve an agent connection to Tip Top Blinds." },
-    { property: "og:title", content: "Connect Your Account | Tip Top Blinds" },
-    { property: "og:description", content: "Review and approve an agent connection to Tip Top Blinds." },
+    { property: "og:title", content: "Connect Your Account | Tiptop Blinds" },
+    { property: "og:description", content: "Review and approve an agent connection to Tiptop Blinds." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex, follow" },
   ] }),

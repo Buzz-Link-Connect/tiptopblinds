@@ -56,7 +56,7 @@ export default function AdminBlogEditor() {
   const [pendingSaveOpts, setPendingSaveOpts] = useState<{ previewAfter?: boolean; silent?: boolean } | null>(null);
 
   useEffect(() => {
-    document.title = isNew ? "New Post | Tip Top Blinds" : "Edit Post | Tip Top Blinds";
+    document.title = isNew ? "New Post | Tiptop Blinds" : "Edit Post | Tiptop Blinds";
     if (!authLoading && !user) nav("/auth", { replace: true });
   }, [user, authLoading, isNew, nav]);
 

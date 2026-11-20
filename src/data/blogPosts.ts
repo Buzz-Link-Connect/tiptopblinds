@@ -2617,7 +2617,7 @@ Tiptop Blinds is a Melbourne family business with 65+ years of experience and a 
     slug: "top-materials-for-roller-blinds-that-last-through-daily-wear",
     title: "Top Materials for Roller Blinds That Last Through Daily Wear",
     excerpt: "Discover the most durable roller blind fabrics engineered to resist abrasion, UV degradation, and moisture damage for longer service life in busy spaces.",
-    metaTitle: "Best Roller Blind Materials Melbourne | Tip Top Blinds",
+    metaTitle: "Best Roller Blind Materials Melbourne | Tiptop Blinds",
     metaDescription: "Discover durable roller blind materials like PVC-coated polyester, woven vinyl, and fiberglass-reinforced fabrics that resist daily wear in Melbourne homes.",
     content: `
 Durable roller blind materials are fabrics and coated textiles engineered to resist abrasion, UV degradation, moisture damage, and routine cleaning, delivering longer service life in busy spaces. Choosing the right material matters because high-traffic and daily wear accelerate surface wear, color fading, and mechanical strain on roller mechanisms.
@@ -2699,7 +2699,7 @@ Visit our Clayton showroom to explore our full range of durable roller blind fab
     slug: "discover-the-benefits-of-blockout-roller-blinds-melbourne",
     title: "Discover the Benefits of Blockout Roller Blinds Melbourne",
     excerpt: "Learn how blockout roller blinds deliver superior light control, privacy, energy savings, and UV protection for Melbourne homes.",
-    metaTitle: "Blockout Roller Blinds Melbourne: Benefits | Tip Top Blinds",
+    metaTitle: "Blockout Roller Blinds Melbourne: Benefits | Tiptop Blinds",
     metaDescription: "Discover blockout roller blinds Melbourne benefits including superior light control, energy savings, UV protection & professional installation options.",
     content: `
 Blockout roller blinds are purpose-built window coverings that block light, improve privacy and reduce heat transfer. In this guide you will learn how blockout roller blinds work, the main benefits they deliver for bedrooms, living areas and home theatres, and the key installation and maintenance choices that influence performance.
@@ -2778,7 +2778,7 @@ Book a free consultation to receive a tailored quote for your Melbourne home.
     slug: "discover-the-innovative-features-of-motorised-roller-blinds",
     title: "Discover the Innovative Features of Motorised Roller Blinds",
     excerpt: "Everything you need to know about motorised roller blinds: benefits, smart home integration, energy efficiency, and installation options.",
-    metaTitle: "Motorised Roller Blinds Melbourne: Features | Tip Top",
+    metaTitle: "Motorised Roller Blinds Melbourne: Features | Tiptop Blinds",
     metaDescription: "Discover motorised roller blinds features including smart home integration, energy efficiency, battery vs wired options & professional installation in Melbourne.",
     content: `
 Motorised roller blinds are automated window coverings that raise and lower using an integrated tubular motor, control system, and chosen fabric to transform comfort, privacy, and energy performance.
@@ -2859,7 +2859,7 @@ Installation follows a sequence of site survey, measurement, ordering, mounting,
     slug: "ultimate-light-control-top-sheer-roller-blinds-options",
     title: "Ultimate Light Control: Top Sheer Roller Blinds Options",
     excerpt: "Explore sheer roller blinds for ultimate light control – types, benefits, custom solutions and room-by-room recommendations for Melbourne homes.",
-    metaTitle: "Sheer Roller Blinds Melbourne: Light Control | Tip Top",
+    metaTitle: "Sheer Roller Blinds Melbourne: Light Control | Tiptop Blinds",
     metaDescription: "Discover sheer roller blinds options for ultimate light control including dual systems, zebra shades, motorised options & UV protection for Melbourne homes.",
     content: `
 Sheer roller blinds are lightweight, translucent window coverings that filter and diffuse sunlight to create a soft, even glow while preserving daytime views and reducing glare.
@@ -2932,7 +2932,7 @@ Visit our Clayton showroom to explore our full range of sheer roller blinds.
     slug: "patio-awnings-vs-pergola-blinds",
     title: "Patio Awnings vs Pergola Blinds: Which is the Best Choice for Your Outdoor Space?",
     excerpt: "Compare patio awnings and pergola blinds to find the best outdoor shading solution for your Melbourne home.",
-    metaTitle: "Patio Awnings vs Pergola Blinds Melbourne | Tip Top Blinds",
+    metaTitle: "Patio Awnings vs Pergola Blinds Melbourne | Tiptop Blinds",
     metaDescription: "Compare patio awnings vs pergola blinds for your Melbourne outdoor space. Discover benefits, weather suitability & which option suits your home best.",
     content: `
 Creating a patio awning and pergola blind setup is among the several decisions one makes when setting up an outdoor area. They offer excellent solutions that enhance your outdoor living space.
@@ -3007,7 +3007,7 @@ Come check out our range at the Tiptop Blinds Clayton showroom or call us to boo
     slug: "top-benefits-of-outdoor-window-awnings-for-melbourne-homes",
     title: "Top Benefits of Outdoor Window Awnings for Melbourne Homes",
     excerpt: "Discover the top benefits of installing outdoor window awnings for your Melbourne home – from energy efficiency to UV protection.",
-    metaTitle: "Outdoor Window Awnings Melbourne: Benefits | Tip Top Blinds",
+    metaTitle: "Outdoor Window Awnings Melbourne: Benefits | Tiptop Blinds",
     metaDescription: "Discover the top benefits of outdoor window awnings for Melbourne homes including energy efficiency, UV protection, weather shelter & increased living space.",
     content: `
 Melbourne's weather can be unpredictable, so it's smart to have flexible solutions for your home. Window awnings are a fantastic addition for any Melbourne homeowner.
@@ -3050,7 +3050,7 @@ Explore Tip Top Blinds' range of premium outdoor window awnings Melbourne reside
     slug: "translucent-blinds-the-fine-balance-between-light-and-privacy",
     title: "Translucent Blinds: The Fine Balance Between Light and Privacy",
     excerpt: "Discover why translucent blinds are the smart choice for modern homes – balancing natural light, privacy, energy efficiency and style.",
-    metaTitle: "Translucent Blinds Melbourne: Light & Privacy | Tip Top",
+    metaTitle: "Translucent Blinds Melbourne: Light & Privacy | Tiptop Blinds",
     metaDescription: "Discover how translucent blinds balance natural light and privacy for Melbourne homes. Learn about benefits, styling tips & energy efficiency advantages.",
     content: `
 When designing a comfortable home, how you dress your windows matters a lot. Translucent blinds are a smart choice that allows you to enjoy daylight without exposing yourself to eyes outside.
@@ -3099,7 +3099,7 @@ Explore our collection at Tiptop Blinds to find the perfect match for your space
     slug: "combining-roller-blinds-with-sheer-curtains-for-a-stylish-home",
     title: "The Perfect Pair: Combining Roller Blinds with Sheer Curtains for a Stylish Home (2026 Guide)",
     excerpt: "Discover how to combine roller blinds with sheer curtains for the ultimate layered window treatment — light control, daytime privacy, energy efficiency and 2026 design trends from Melbourne's award-winning specialists.",
-    metaTitle: "Roller Blinds with Sheer Curtains Melbourne | Tip Top",
+    metaTitle: "Roller Blinds with Sheer Curtains Melbourne | Tiptop Blinds",
     metaDescription: "Combining roller blinds with sheer curtains — Melbourne's most popular layered window treatment. Expert fabric, colour, motorisation & price guide for 2026. ★4.9 (150+ reviews).",
     content: `
 Your window treatments play a major role in defining the look and feel of your interiors, especially when it comes to creating a modern, stylish home. Roller blinds paired with sheer curtains are one of the most popular combinations. Let's see how to achieve the perfect balance for your space by pairing blinds with sheer curtains.
@@ -3312,7 +3312,7 @@ Yes, no matter the thickness and opacity of the sheer curtain fabric, they provi
     slug: "spring-into-alfresco-living-with-outdoor-awnings-more",
     title: "Spring into Alfresco Living with Outdoor Awnings & More",
     excerpt: "Enhance your outdoor spaces with external shading solutions including awnings, zip screens, and folding arm awnings for spring and summer living.",
-    metaTitle: "Outdoor Awnings & Alfresco Melbourne | Tip Top Blinds",
+    metaTitle: "Outdoor Awnings & Alfresco Melbourne | Tiptop Blinds",
     metaDescription: "Transform your outdoor spaces with external venetians, pergola blinds, alfresco zip screens, folding arm awnings & more from Tip Top Blinds Melbourne.",
     content: `
 As spring begins to bloom and summer approaches, it's the ideal time to enhance your outdoor spaces. At Tiptop Blinds, we offer a variety of external shading solutions to transform your outdoor areas into stylish and comfortable retreats.
@@ -3351,7 +3351,7 @@ Visit our state-of-the-art showroom to explore our full range of external blinds
     slug: "beyond-the-shade-awnings-that-redefine-outdoor-living",
     title: "Beyond the Shade: Awnings That Redefine Outdoor Living",
     excerpt: "Discover how awnings, folding arm awnings, zip screens and retractable roof systems can transform your outdoor space into a year-round retreat.",
-    metaTitle: "Outdoor Living Awnings Melbourne | Tip Top Blinds",
+    metaTitle: "Outdoor Living Awnings Melbourne | Tiptop Blinds",
     metaDescription: "Transform your outdoor space with awnings, folding arm awnings, alfresco zip screens & retractable roof systems from Tip Top Blinds Melbourne.",
     content: `
 Creating the perfect outdoor space is all about blending style with functionality. From folding arm awnings to vertical pergola blinds, our shading solutions enhance the aesthetic of your home while providing optimal protection from the elements.
@@ -3386,7 +3386,7 @@ Visit our Clayton showroom to find the perfect solution for your outdoor space.
     slug: "sheer-blinds-for-enhancing-natural-light",
     title: "Sheer Blinds for Enhancing Natural Light",
     excerpt: "Learn how sheer and light-filtering blinds can maximise natural light in your home while maintaining privacy and style.",
-    metaTitle: "Sheer Blinds for Natural Light Melbourne | Tip Top Blinds",
+    metaTitle: "Sheer Blinds for Natural Light Melbourne | Tiptop Blinds",
     metaDescription: "Discover how sheer blinds enhance natural light in your Melbourne home. Expert tips on layering, fabric selection & maximising brightness while maintaining privacy.",
     content: `
 Creating a bright, airy space filled with natural light is a goal for many homeowners. One of the most effective ways to maximise natural light while maintaining privacy and style is through sheer and light-filtering blinds.
@@ -3427,7 +3427,7 @@ Visit our Clayton showroom to explore our extensive range of sheer and light-fil
     slug: "why-blackout-blinds-are-your-best-bet-for-rest",
     title: "Why Blackout Blinds Are Your Best Bet for Rest",
     excerpt: "Discover how blackout blinds can transform your sleeping environment with superior light blocking, privacy, noise reduction and energy efficiency.",
-    metaTitle: "Blackout Blinds for Better Sleep Melbourne | Tip Top",
+    metaTitle: "Blackout Blinds for Better Sleep Melbourne | Tiptop Blinds",
     metaDescription: "Discover how blackout blinds improve sleep quality, privacy, energy efficiency & UV protection. Perfect for shift workers & light sleepers in Melbourne.",
     content: `
 For shift workers and light sleepers, a good night's rest isn't always easy to come by. Blackout blinds are an effective solution that can transform your sleeping environment and significantly improve your quality of life.
@@ -3484,7 +3484,7 @@ Visit our state-of-the-art showroom in Clayton to explore our blackout solutions
     slug: "energy-saving-window-treatments-for-maximum-heat-retention",
     title: "Energy Saving Window Treatments for Maximum Heat Retention",
     excerpt: "Practical tips on using window treatments to save energy and keep your Melbourne home warm, from insulated blinds to thermal curtains.",
-    metaTitle: "Energy Saving Window Treatments Melbourne | Tip Top Blinds",
+    metaTitle: "Energy Saving Window Treatments Melbourne | Tiptop Blinds",
     metaDescription: "Discover energy saving window treatments for maximum heat retention in Melbourne homes. Tips on insulated blinds, thermal curtains, double roller blinds & more.",
     content: `
 Creating a comfortable and energy-saving home is a priority for many homeowners, especially during the colder months. At Tiptop Blinds, we offer a variety of window coverings designed to enhance energy conservation while adding style.
@@ -3537,7 +3537,7 @@ Visit Tiptop Blinds for the ultimate window furnishing solutions and transform y
     slug: "thermal-insulation-how-blinds-and-curtains-enhance-efficiency",
     title: "Thermal Insulation: How Blinds and Curtains Enhance Efficiency",
     excerpt: "Discover how blinds and curtains provide thermal insulation, reduce energy costs, and create a comfortable living environment year-round.",
-    metaTitle: "Thermal Blinds & Curtains Melbourne | Tip Top Blinds",
+    metaTitle: "Thermal Blinds & Curtains Melbourne | Tiptop Blinds",
     metaDescription: "Learn how blinds and curtains enhance thermal insulation for Melbourne homes. Discover blockout blinds, double roller blinds, layered curtains & motorisation options.",
     content: `
 Creating your dream home involves more than just selecting stylish furnishings. Comfort, energy efficiency, and cost savings are vital components. One effective way to enhance all these aspects is by using blinds or curtains for thermal insulation.
@@ -3589,7 +3589,7 @@ Book a free measure and quote today to explore our wide range of thermal insulat
     slug: "window-treatment-trends-elevate-your-home-decor",
     title: "2025 Window Treatment Trends: Elevate Your Home Décor",
     excerpt: "A complete guide to 2025's popular window furnishing options – from curtains and sheers to blinds and plantation shutters for Melbourne homes.",
-    metaTitle: "2025 Window Treatment Trends Melbourne | Tip Top Blinds",
+    metaTitle: "2025 Window Treatment Trends Melbourne | Tiptop Blinds",
     metaDescription: "Discover 2025 window treatment trends for Melbourne homes including sheer curtains, S-fold headings, roller blinds, plantation shutters & expert layering tips.",
     content: `
 If you are building or renovating a home in Melbourne, the right window treatments enhance privacy, transform interiors, improve energy efficiency, and add the finishing touch that defines your home's style. Here is a complete guide to popular window furnishing options for 2025.
@@ -3650,7 +3650,7 @@ Visit our Tiptop Blinds Clayton showroom for inspiration and expert guidance.
     slug: "smart-living-transform-your-home-with-motorised-window-treatments",
     title: "Smart Living: Transform Your Home with Motorised Blinds",
     excerpt: "Dive into the world of smart curtains and blinds and discover how motorised window treatments can redefine your living experience.",
-    metaTitle: "Motorised Smart Blinds Melbourne | Tip Top Blinds",
+    metaTitle: "Motorised Smart Blinds Melbourne | Tiptop Blinds",
     metaDescription: "Transform your home with motorised blinds & curtains. Learn about smart home integration, energy efficiency, Alexa & Google Home compatibility from Tip Top Blinds.",
     content: `
 The evolution of smart home technology has revolutionised how we interact with our living spaces. One of the most transformative additions is motorised curtains and blinds.
@@ -3718,7 +3718,7 @@ Book a consultation or visit our showroom to explore the range of motorised solu
     slug: "maximizing-outdoor-living-the-alfresco-zip-screen-revolution",
     title: "Maximizing Outdoor Living: The Alfresco Zip Screen Revolution",
     excerpt: "Transform your patio into a cosy haven for year-round dining with Tiptop Blinds' alfresco zip screens – stylish protection and functionality.",
-    metaTitle: "Alfresco Zip Screen Revolution | Tip Top Blinds Melbourne",
+    metaTitle: "Alfresco Zip Screen Revolution | Tiptop Blinds Melbourne",
     metaDescription: "Maximise outdoor living with alfresco zip screens from Tip Top Blinds Melbourne. Year-round protection, stylish design & direct factory supply.",
     content: `
 The allure of winter need not confine us indoors. With Tiptop Blinds' Alfresco zip screens, your patio or terrace can become a cosy haven for winter dining.
@@ -3774,7 +3774,7 @@ Contact us to explore how we can bring the Alfresco zip screen revolution to you
     slug: "transforming-light-the-art-and-science-behind-tiptop-blinds",
     title: "Transforming Light: The Art and Science Behind tiptop Blinds",
     excerpt: "Explore how Tiptop Blinds combines the art and science of light control to transform Melbourne homes with innovative window furnishings.",
-    metaTitle: "Light Control Blinds Melbourne: Art & Science | Tip Top",
+    metaTitle: "Light Control Blinds Melbourne: Art & Science | Tiptop Blinds",
     metaDescription: "Discover how Tip Top Blinds transforms Melbourne homes through expert light control. From light-filtering to blackout solutions, energy efficiency & design inspiration.",
     content: `
 The quality of light within a space can uplift spirits, define ambiance, and transform the ordinary into the extraordinary. At Tiptop Blinds, we craft experiences that enhance the harmony and beauty of your living spaces.
@@ -3813,7 +3813,7 @@ Our design experts provide personalised consultations to guide you towards the p
     slug: "what-are-the-popular-options-for-blinds",
     title: "Privacy & Room Darkening – What Are The Popular Options?",
     excerpt: "Understand the differences between double roller blinds, sheer curtains with blockout roller blinds, and double curtains for privacy and room darkening.",
-    metaTitle: "Privacy & Room Darkening Options | Tip Top Blinds Melbourne",
+    metaTitle: "Privacy & Room Darkening Options | Tiptop Blinds Melbourne",
     metaDescription: "Compare double roller blinds, sheer curtains with blockout roller blinds & double curtains for privacy and room darkening in Melbourne homes.",
     content: `
 Window furnishings play an important role in setting the tone and mood of any room in a home. The bedroom, living spaces, and home office in particular, require privacy during the day and complete room darkening for a good night's sleep. As such, choosing the right window furnishings is crucial for achieving the desired ambiance and functionality in these rooms.
@@ -3856,7 +3856,7 @@ Visit the [Tiptop Clayton showroom](/showroom) to view the available options and
     slug: "choosing-the-right-blinds",
     title: "Why a Showroom Visit is Essential for Your Next Building or Renovation Project",
     excerpt: "Discover why visiting the Tiptop Blinds showroom is essential for choosing the right window furnishings for your building or renovation project.",
-    metaTitle: "Choosing the Right Blinds Melbourne | Tip Top Blinds",
+    metaTitle: "Choosing the Right Blinds Melbourne | Tiptop Blinds",
     metaDescription: "Visit the Tip Top Blinds Clayton showroom – see full-size fabric samples, motorisation displays, plantation shutters, skylight blinds, awnings & more.",
     content: `
 The Tiptop showroom serves as an inspiration centre for window furnishings and is the perfect place for customers renovating or building new homes and designers who want to explain to their clients what their options are. Our showroom offers a unique opportunity to see, touch and feel the full-size fabric samples of our [roller blinds](/products/blinds/roller-blinds) and [sheer curtains](/products/curtains/sheer-curtains). This allows you to see the colour options, textures, and transparency levels of the fabrics, so you can make the right decision for your home.
@@ -3913,7 +3913,7 @@ The [Tiptop Blinds showroom](/showroom) is open every day between 9am and 4pm, a
     slug: "transform-your-bathroom-shutters",
     title: "Transform Your Bathroom with Plantation Shutters",
     excerpt: "Discover why plantation shutters are the ideal choice for bathrooms – from moisture resistance and privacy control to style and customisation.",
-    metaTitle: "Plantation Shutters for Bathrooms Melbourne | Tip Top Blinds",
+    metaTitle: "Plantation Shutters for Bathrooms Melbourne | Tiptop Blinds",
     metaDescription: "Transform your bathroom with PVC plantation shutters from Tip Top Blinds Melbourne. Moisture-resistant, adjustable privacy, custom Dulux colour matching available.",
     content: `
 Plantation shutters have become a popular option for window furnishings in bathrooms due to their durability and versatility. Here are your reasons for using plantation shutters in your bathroom.

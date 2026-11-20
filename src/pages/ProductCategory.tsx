@@ -140,7 +140,7 @@ const ProductCategory = () => {
               Our Products
             </span>
             <h1 className="heading-display text-primary-foreground mb-6">
-              {product.name}
+              {category === "blinds" ? "Blinds Melbourne" : product.name}
             </h1>
             <p className="text-xl text-primary-foreground/80">
               {product.tagline}
@@ -158,6 +158,9 @@ const ProductCategory = () => {
               <p className="text-body-lg mb-8">
                 {product.description}
               </p>
+              {category === "blinds" && (
+                <p className="text-body mb-8">Want something made to measure? See our <Link to="/custom-blinds-melbourne" className="underline">custom blinds made in Clayton</Link>.</p>
+              )}
               {editorial && (
                 <div className="space-y-5 text-body mb-12">
                   {editorial.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

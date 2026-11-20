@@ -2,13 +2,11 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import BlogPost from "@/pages/BlogPost";
 import { getBlogPostBySlug } from "@/data/blogPosts";
 import { supabase } from "@/integrations/supabase/client";
+import { seoTitle } from "@/lib/seoTitle";
 
 // Keep fallback titles within 60 characters: keyword first, brand last.
 function fitTitle(title: string): string {
-  for (const brand of [" | Tip Top Blinds", " | Tip Top"]) {
-    if (title.length + brand.length <= 60) return `${title}${brand}`;
-  }
-  return title;
+  return seoTitle(title);
 }
 
 interface PostMeta {
@@ -33,7 +31,7 @@ export const Route = createFileRoute("/blog/$slug")({
     // A static post flagged as an editorial replacement takes precedence over the DB post with the same slug.
     if (staticPost?.editorialReplacement) {
       return {
-        title: staticPost.metaTitle || fitTitle(staticPost.title),
+        title: fitTitle(staticPost.metaTitle || staticPost.title),
         description: staticPost.metaDescription || staticPost.excerpt || undefined,
         image: staticPost.image || undefined,
         publishedAt: staticPost.publishedAt,
@@ -65,7 +63,7 @@ export const Route = createFileRoute("/blog/$slug")({
 
     if (dbPost) {
       return {
-        title: dbPost.meta_title || fitTitle(dbPost.title ?? "Blog"),
+        title: fitTitle(dbPost.meta_title || dbPost.title || "Blog"),
         description: dbPost.meta_description || dbPost.excerpt || undefined,
         image: dbPost.featured_image || undefined,
         publishedAt: dbPost.publish_at ?? undefined,
@@ -75,7 +73,7 @@ export const Route = createFileRoute("/blog/$slug")({
 
     if (staticPost) {
       return {
-        title: staticPost.metaTitle || fitTitle(staticPost.title),
+        title: fitTitle(staticPost.metaTitle || staticPost.title),
         description: staticPost.metaDescription || staticPost.excerpt || undefined,
         image: staticPost.image || undefined,
         publishedAt: staticPost.publishedAt,
@@ -88,16 +86,16 @@ export const Route = createFileRoute("/blog/$slug")({
 
     // Unknown slugs must return a real HTTP 404 (admin draft previews excepted).
     if (!deps.preview) throw notFound();
-    return { title: "Blog | Tip Top Blinds", found: false };
+    return { title: "Blog | Tiptop Blinds", found: false };
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Blog | Tip Top Blinds" }] };
+      return { meta: [{ title: "Blog | Tiptop Blinds" }] };
     }
     if (!loaderData.found) {
       return {
         meta: [
-          { title: "Post not found | Tip Top Blinds Blog" },
+          { title: "Post not found | Tiptop Blinds Blog" },
           { name: "robots", content: "noindex" },
         ],
       };
@@ -114,7 +112,9 @@ export const Route = createFileRoute("/blog/$slug")({
         { title },
         ...(description ? [{ name: "description", content: description }] : []),
         { property: "og:title", content: title },
-        ...(description ? [{ property: "og:description", content: description }] : []),
+        ...(description ? [{ property: "og:description", content: description.replace(/Tip Top Blinds/g, "Tiptop Blinds") }] : []),
+        { name: "twitter:title", content: title },
+        ...(description ? [{ name: "twitter:description", content: description.replace(/Tip Top Blinds/g, "Tiptop Blinds") }] : []),
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
         ...(absImage ? [{ property: "og:image", content: absImage }] : []),
@@ -133,7 +133,7 @@ export const Route = createFileRoute("/blog/$slug")({
             author: { "@type": "Organization", name: "Tiptop Blinds Team" },
             publisher: {
               "@type": "Organization",
-              name: "Tip Top Blinds",
+              name: "Tiptop Blinds",
               url: "https://tiptopblinds.com.au",
             },
             areaServed: { "@type": "City", name: "Melbourne" },

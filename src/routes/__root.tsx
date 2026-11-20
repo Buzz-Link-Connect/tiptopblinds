@@ -21,7 +21,7 @@ import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
 
-const SITE_TITLE = "Tip Top Blinds | Premium Window Furnishings Melbourne";
+const SITE_TITLE = "Tiptop Blinds | Premium Window Furnishings Melbourne";
 const SITE_DESCRIPTION =
   "Melbourne's trusted window furnishings specialist. Custom blinds, curtains, shutters & awnings. Free measure & quote. Showroom in Clayton.";
 const OG_IMAGE =
@@ -30,7 +30,7 @@ const OG_IMAGE =
 const LOCAL_BUSINESS_JSONLD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: "Tip Top Blinds",
+  name: "Tiptop Blinds",
   description:
     "Premium window furnishings for Melbourne homes. Quality blinds, curtains, shutters and awnings with free measure and quote.",
   url: "https://tiptopblinds.com.au",

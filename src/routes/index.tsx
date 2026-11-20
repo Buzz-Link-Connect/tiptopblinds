@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import Index from "@/pages/Index";
 import heroMobilePicture from "@/assets/hero-mobile.jpg?responsive";
 
-const TITLE = "Blinds, Curtains & Shutters Melbourne | Tip Top Blinds";
+const TITLE = "Blinds, Curtains & Shutters Melbourne | Tiptop Blinds";
 const DESCRIPTION =
   "Melbourne's trusted window furnishings specialist. Custom blinds, curtains, shutters & awnings. Free measure & quote. Showroom in Clayton.";
 

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import TermsOfService from "@/pages/TermsOfService";
 
-const TITLE = "Terms of Service | Tip Top Blinds";
+const TITLE = "Terms of Service | Tiptop Blinds";
 const DESCRIPTION =
   "Read the Tip Top Blinds terms of service for using our website, including intellectual property, external links and liability.";
 

@@ -5,7 +5,7 @@ import { applySeoMeta } from "@/lib/seoMeta";
 const TermsOfService = () => {
   useEffect(() => {
     const cleanup = applySeoMeta({
-      title: "Terms of Service | Tip Top Blinds",
+      title: "Terms of Service | Tiptop Blinds",
       description:
         "Read the Tip Top Blinds terms of service for using our website, including intellectual property, external links and liability.",
       canonicalUrl: "https://tiptopblinds.com.au/terms",
