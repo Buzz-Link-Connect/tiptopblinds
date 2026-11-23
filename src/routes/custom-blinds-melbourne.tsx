@@ -4,6 +4,6 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 // 301 from legacyRedirects before rendering; this covers client navigation.
 export const Route = createFileRoute("/custom-blinds-melbourne")({
   beforeLoad: () => {
-    throw redirect({ to: "/products/blinds", statusCode: 301 });
+    throw redirect({ to: "/products/$category", params: { category: "blinds" }, statusCode: 301 });
   },
 });
