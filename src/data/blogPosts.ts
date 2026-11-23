@@ -71,6 +71,59 @@ import { recoveredBlogPosts } from "./recoveredBlogPosts";
 export const blogPosts: BlogPost[] = [
   ...recoveredBlogPosts,
   {
+    slug: "best-curtains-large-windows-floor-to-ceiling",
+    title: "Best Curtains for Large Windows or Floor-to-Ceiling Glass",
+    excerpt: "Large or floor-to-ceiling windows need a different approach to curtains — here's what actually works in a Melbourne home.",
+    metaTitle: "Best Curtains for Large Windows | Tiptop Blinds",
+    metaDescription: "Large or floor-to-ceiling windows need a different approach to curtains — here's what actually works in a Melbourne home.",
+    content: `
+Large windows are exactly where curtains earn their keep — but they need to be fitted generously to work properly.
+
+The key is coverage well beyond the glass itself: hung ceiling-to-floor and extending past the window frame on both sides, so the curtain covers more wall than window. On a large or floor-to-ceiling window, that extra margin makes a much bigger difference than it would on a small window, both for insulation and for how the room feels.
+
+For very large expanses of glass, a [double curtain](/products/curtains/double-curtains) setup — sheer for daytime softness, [blockout](/products/curtains/blockout-curtains) for night-time warmth and darkness — is usually the strongest option, since a single layer can start to feel thin against that much glass. Fullness (how much fabric is gathered across the width) also matters more visually on a large window, giving a richer look rather than a flat, stretched appearance.
+
+![Blockout curtains hung ceiling-to-floor across a large window in a Melbourne home](/images/blog/best-curtains-large-windows-floor-to-ceiling/blockout-curtains-large-window.jpg)
+
+## FAQs
+
+### What are the best curtains for a large or floor-to-ceiling window?
+
+Curtains hung ceiling-to-floor and extending well past the window frame perform best on large windows. For very large glass expanses, a double curtain setup with both sheer and blockout layers is usually the strongest option.
+
+### Do large windows need more fabric fullness?
+
+Generally yes — more fullness gives a richer, more finished look on a large window, whereas a flatter curtain can look stretched or thin against a lot of glass.
+
+### Is a single curtain layer enough for a floor-to-ceiling window?
+
+It can be for a straightforward room, but for very large glass expanses many homeowners prefer a double curtain setup for extra warmth, darkness and a fuller look.
+
+### Do large windows cost significantly more to curtain?
+
+Larger windows use more fabric, so cost does increase with size — a free in-home measure and quote is the most accurate way to know the number for your specific window.
+
+## Related reading
+
+[What's the Best Window Covering for a Cold Bedroom?](/blog/best-window-covering-cold-bedroom)
+
+**Curtaining a large window?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-11-23",
+    updatedAt: "2026-11-23",
+    category: "Buying Guides",
+    tags: ["large windows", "floor-to-ceiling glass", "double curtains", "blockout curtains", "melbourne"],
+    image: "/images/blog/best-curtains-large-windows-floor-to-ceiling/floor-to-ceiling-double-curtains.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "What are the best curtains for a large or floor-to-ceiling window?", answer: "Curtains hung ceiling-to-floor and extending well past the window frame perform best on large windows. For very large glass expanses, a double curtain setup with both sheer and blockout layers is usually the strongest option." },
+      { question: "Do large windows need more fabric fullness?", answer: "Generally yes — more fullness gives a richer, more finished look on a large window, whereas a flatter curtain can look stretched or thin against a lot of glass." },
+      { question: "Is a single curtain layer enough for a floor-to-ceiling window?", answer: "It can be for a straightforward room, but for very large glass expanses many homeowners prefer a double curtain setup for extra warmth, darkness and a fuller look." },
+      { question: "Do large windows cost significantly more to curtain?", answer: "Larger windows use more fabric, so cost does increase with size — a free in-home measure and quote is the most accurate way to know the number for your specific window." },
+    ],
+  },
+  {
     slug: "best-window-furnishing-for-bathroom",
     title: "What's the Best Window Furnishing for a Bathroom?",
     excerpt: "Bathrooms need privacy and moisture resistance more than warmth — here's why plantation shutters are usually the best fit.",
