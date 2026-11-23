@@ -17,14 +17,13 @@ const Testimonials = () => {
     if (ogDesc) ogDesc.setAttribute('content', "Read verified customer reviews of Tiptop Blinds Melbourne. 5-star rated on Google. See why Melbourne homeowners trust us.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/testimonials");
-    const s = document.createElement("script"); s.type = "application/ld+json"; s.id = "testimonials-jsonld";
-    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Testimonials","item":"https://tiptopblinds.com.au/testimonials"}]},{"@type":"WebPage","name":"Customer Reviews | Tiptop Blinds Melbourne","description":"Read verified customer reviews. 5-star rated on Google.","url":"https://tiptopblinds.com.au/testimonials","about":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business"}}]});
-    document.head.appendChild(s);
-    return () => { document.getElementById("testimonials-jsonld")?.remove(); };
+    
+    return () => {  };
   }, []);
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Testimonials","item":"https://tiptopblinds.com.au/testimonials"}]},{"@type":"WebPage","name":"Customer Reviews | Tiptop Blinds Melbourne","description":"Read verified customer reviews. 5-star rated on Google.","url":"https://tiptopblinds.com.au/testimonials","about":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business"}}]}) }} />
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8 text-center">

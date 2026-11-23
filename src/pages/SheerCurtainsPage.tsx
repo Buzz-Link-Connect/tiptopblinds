@@ -1,3 +1,4 @@
+import { contentImageAlt } from "@/lib/contentImageAlt";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, Play, MapPin, Clock, Award, Shield, Star, Truck, Upload, ChevronLeft, ChevronRight, HelpCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -123,7 +124,7 @@ const AnimatedSection = ({
                   <div className="relative overflow-hidden rounded-sm w-full h-full">
                     <motion.img 
                       src={imageUrl} 
-                      alt="" 
+                      alt={contentImageAlt(imageUrl, "Sheer curtains", caption)} 
                       className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
                       style={{ scale }}
                     />
@@ -139,7 +140,7 @@ const AnimatedSection = ({
                 >
                   <motion.img 
                     src={imageUrl} 
-                    alt="" 
+                    alt={contentImageAlt(imageUrl, "Sheer curtains", caption)} 
                     className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
                     style={{ scale }}
                   />
@@ -161,7 +162,7 @@ const AnimatedSection = ({
                   <div className="relative overflow-hidden rounded-sm w-full h-full">
                     <motion.img 
                       src={imageUrl} 
-                      alt="" 
+                      alt={contentImageAlt(imageUrl, "Sheer curtains", caption)} 
                       className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
                       style={{ scale }}
                     />
@@ -177,7 +178,7 @@ const AnimatedSection = ({
                 >
                   <motion.img 
                     src={imageUrl} 
-                    alt="" 
+                    alt={contentImageAlt(imageUrl, "Sheer curtains", caption)} 
                     className={`absolute inset-0 w-full h-full object-cover ${imageClassName}`}
                     style={{ scale }}
                   />
@@ -243,7 +244,7 @@ const DualImageSection = ({
         <>
           <motion.div className="bg-foreground/20 rounded-md shadow-md p-2 md:p-3 aspect-[3/4]" style={{ y: y1 }}>
             <div className="relative overflow-hidden rounded-sm w-full h-full">
-              <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image1} alt={contentImageAlt(image1, "Sheer curtains")} className="w-full h-full object-cover" />
               {caption1 && (
                 <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                   <p className="text-xs text-muted-foreground">{caption1}</p>
@@ -253,7 +254,7 @@ const DualImageSection = ({
           </motion.div>
           <motion.div className="bg-foreground/20 rounded-md shadow-md p-2 md:p-3 aspect-[3/4]" style={{ y: y2 }}>
             <div className="relative overflow-hidden rounded-sm w-full h-full">
-              <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image2} alt={contentImageAlt(image2, "Sheer curtains")} className="w-full h-full object-cover" />
               {(caption2 || caption) && (
                 <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                   <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
@@ -265,7 +266,7 @@ const DualImageSection = ({
       ) : (
         <>
           <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-            <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={image1} alt={contentImageAlt(image1, "Sheer curtains")} className="w-full h-full object-cover" />
             {caption1 && (
               <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">{caption1}</p>
@@ -273,7 +274,7 @@ const DualImageSection = ({
             )}
           </motion.div>
           <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y2 }}>
-            <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={image2} alt={contentImageAlt(image2, "Sheer curtains")} className="w-full h-full object-cover" />
             {(caption2 || caption) && (
               <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm hidden md:block">
                 <p className="text-xs text-muted-foreground">{caption2 || caption}</p>
@@ -475,12 +476,8 @@ const SheerCurtainsPage = () => {
   }, []);
 
   useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(sheerCurtainsJsonLd);
-    script.id = "sheer-curtains-jsonld";
-    document.head.appendChild(script);
-    return () => { document.getElementById("sheer-curtains-jsonld")?.remove(); };
+    
+    return () => {  };
   }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -493,6 +490,7 @@ const SheerCurtainsPage = () => {
   
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(sheerCurtainsJsonLd) }} />
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div 
@@ -1528,7 +1526,7 @@ const SheerCurtainsPage = () => {
         </div>
 
         {/* FAQ JSON-LD Schema */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           "mainEntity": [

@@ -47,21 +47,7 @@ const ProductCategory = () => {
     ? heroImageSrc
     : heroImageSrc ? `https://tiptopblinds.com.au${heroImageSrc}` : undefined;
 
-  useEffect(() => {
-    const seo = CATEGORY_SEO[product.slug];
-    const seoTitle = seo?.title ?? `${product.name} | Tiptop Blinds`;
-    const desc = seo?.description ?? product.description.slice(0, 155);
-    const cleanupSeo = applySeoMeta({
-      title: seoTitle,
-      description: desc,
-      canonicalUrl,
-      ogTitle: seoTitle,
-      ogDescription: desc,
-      ogUrl: canonicalUrl,
-      ogType: "website",
-      ogImage: absoluteImage,
-    });
-
+  const pageJsonLd = (() => {
     const collectionLd = {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
@@ -106,24 +92,30 @@ const ProductCategory = () => {
         { "@type": "ListItem", position: 3, name: product.name, item: canonicalUrl },
       ],
     };
-    const scripts: HTMLScriptElement[] = [];
-    [
-      { id: "product-category-collection-jsonld", data: collectionLd },
-      { id: "product-category-breadcrumb-jsonld", data: breadcrumbLd },
-      ...(faqLd ? [{ id: "product-category-faq-jsonld", data: faqLd }] : []),
-    ].forEach(({ id, data }) => {
-      const s = document.createElement("script");
-      s.type = "application/ld+json";
-      s.id = id;
-      s.textContent = JSON.stringify(data);
-      document.head.appendChild(s);
-      scripts.push(s);
+    return [collectionLd, breadcrumbLd, ...(faqLd ? [faqLd] : [])];
+  })();
+
+  useEffect(() => {
+    const seo = CATEGORY_SEO[product.slug];
+    const seoTitle = seo?.title ?? `${product.name} | Tiptop Blinds`;
+    const desc = seo?.description ?? product.description.slice(0, 155);
+    const cleanupSeo = applySeoMeta({
+      title: seoTitle,
+      description: desc,
+      canonicalUrl,
+      ogTitle: seoTitle,
+      ogDescription: desc,
+      ogUrl: canonicalUrl,
+      ogType: "website",
+      ogImage: absoluteImage,
     });
-    return () => { scripts.forEach((s) => s.remove()); cleanupSeo(); };
+
+    return cleanupSeo;
   }, [product, canonicalUrl, absoluteImage]);
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       {/* Hero */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="absolute inset-0">

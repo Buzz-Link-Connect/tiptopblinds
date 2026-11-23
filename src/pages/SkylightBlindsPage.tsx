@@ -1,3 +1,4 @@
+import { contentImageAlt } from "@/lib/contentImageAlt";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, MapPin, Clock, Award, Shield, Truck, Sun, Zap, Download, HelpCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -80,7 +81,7 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                <motion.img src={imageUrl} alt={contentImageAlt(imageUrl, "Skylight blinds", caption)} className="w-full h-full object-cover" style={{ scale }} />
                 <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                   <p className="text-xs text-muted-foreground">{caption || "Skylight Blinds • Melbourne Project"}</p>
                 </div>
@@ -89,7 +90,7 @@ const AnimatedSection = ({
             <div className="px-6 lg:px-0">{children}</div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                <motion.img src={imageUrl} alt={contentImageAlt(imageUrl, "Skylight blinds", caption)} className="w-full h-full object-cover" style={{ scale }} />
                 <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                   <p className="text-xs text-muted-foreground">{caption || "Skylight Blinds • Melbourne Project"}</p>
                 </div>
@@ -140,10 +141,10 @@ const DualImageSection = ({
   const imageBlock = (
     <div className="grid grid-cols-2 gap-4 overflow-hidden">
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-        <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={image1} alt={contentImageAlt(image1, "Skylight blinds")} className="w-full h-full object-cover" />
       </motion.div>
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
-        <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={image2} alt={contentImageAlt(image2, "Skylight blinds")} className="w-full h-full object-cover" />
         {caption && (
           <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm">
             <p className="text-xs text-muted-foreground">{caption}</p>
@@ -371,8 +372,8 @@ const SkylightBlindsPage = () => {
   }, []);
 
   useEffect(() => {
-    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(skylightBlindsJsonLd); s.id = "skylight-jsonld"; document.head.appendChild(s);
-    return () => { document.getElementById("skylight-jsonld")?.remove(); };
+    
+    return () => {  };
   }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -385,6 +386,7 @@ const SkylightBlindsPage = () => {
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(skylightBlindsJsonLd) }} />
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>
@@ -684,7 +686,7 @@ const SkylightBlindsPage = () => {
       </section>
 
       {/* JSON-LD FAQ Schema — derived from SKYLIGHT_FAQS so it can never drift from the visible Accordion */}
-      <script
+      <script suppressHydrationWarning
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(skylightFaqJsonLd) }}
       />

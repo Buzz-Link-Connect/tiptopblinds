@@ -79,11 +79,11 @@ const MelbourneSEOSection = ({
   return (
     <section className="bg-secondary/30 py-20 lg:py-28">
       {/* JSON-LD: Google accepts JSON-LD anywhere in the DOM */}
-      <script
+      <script suppressHydrationWarning
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <script
+      <script suppressHydrationWarning
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
       />

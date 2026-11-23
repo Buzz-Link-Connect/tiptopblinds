@@ -1,6 +1,7 @@
 import "./lib/error-capture";
 
 import { resolveServerRedirect } from "./lib/legacyRedirects";
+import { normalizeSchemaHtml } from "./lib/schemaParity.server";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -99,7 +100,13 @@ export default {
 
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      if (normalized.status === 200 && normalized.headers.get("content-type")?.includes("text/html")) {
+        const headers = new Headers(normalized.headers);
+        headers.delete("content-length");
+        return new Response(normalizeSchemaHtml(await normalized.text()), { status: normalized.status, headers });
+      }
+      return normalized;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

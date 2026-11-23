@@ -51,15 +51,14 @@ const Gallery = () => {
     if (ogUrl) ogUrl.setAttribute('content', pageUrl);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', pageUrl);
-    const s = document.createElement("script"); s.type = "application/ld+json"; s.id = "gallery-jsonld";
-    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Gallery","item":"https://tiptopblinds.com.au/gallery"}]},{"@type":"WebPage","name":"Gallery | Window Furnishing Inspiration","description":"Browse our gallery of premium blinds, curtains, shutters and awnings installations across Melbourne homes.","url":"https://tiptopblinds.com.au/gallery","isPartOf":{"@id":"https://tiptopblinds.com.au/#website"}}]});
-    document.head.appendChild(s);
-    return () => { document.getElementById("gallery-jsonld")?.remove(); if (ogUrl) ogUrl.setAttribute('content', "https://tiptopblinds.com.au"); };
+    
+    return () => {  if (ogUrl) ogUrl.setAttribute('content', "https://tiptopblinds.com.au"); };
   }, []);
 
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Gallery","item":"https://tiptopblinds.com.au/gallery"}]},{"@type":"WebPage","name":"Gallery | Window Furnishing Inspiration","description":"Browse our gallery of premium blinds, curtains, shutters and awnings installations across Melbourne homes.","url":"https://tiptopblinds.com.au/gallery","isPartOf":{"@id":"https://tiptopblinds.com.au/#website"}}]}) }} />
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8 text-center">

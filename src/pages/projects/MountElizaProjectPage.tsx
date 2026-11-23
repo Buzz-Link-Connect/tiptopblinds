@@ -333,7 +333,7 @@ Rather than competing with the architecture, Tiptop Blinds' solutions work in ha
         </div>
       </section>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "CreativeWork",
         "name": "Mount Eliza Project",

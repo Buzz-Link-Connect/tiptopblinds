@@ -1,3 +1,4 @@
+import { contentImageAlt } from "@/lib/contentImageAlt";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, HelpCircle, Shield, Sun, Ruler, Award, Zap, Settings, Eye } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -266,7 +267,7 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          {mobileImageUrl && <img loading="lazy" decoding="async" src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" />}
+          {mobileImageUrl && <img loading="lazy" decoding="async" src={mobileImageUrl} alt={contentImageAlt(mobileImageUrl, "Zipscreen blinds", caption)} className="w-full h-full object-cover lg:hidden" />}
           <img loading="lazy" decoding="async" src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
@@ -291,8 +292,8 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                {mobileImageUrl && <motion.img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
-                <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
+                {mobileImageUrl && <motion.img src={mobileImageUrl} alt={contentImageAlt(mobileImageUrl, "Zipscreen blinds", caption)} className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
+                <motion.img src={imageUrl} alt={contentImageAlt(imageUrl, "Zipscreen blinds", caption)} className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
@@ -305,8 +306,8 @@ const AnimatedSection = ({
             </div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                {mobileImageUrl && <motion.img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
-                <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
+                {mobileImageUrl && <motion.img src={mobileImageUrl} alt={contentImageAlt(mobileImageUrl, "Zipscreen blinds", caption)} className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
+                <motion.img src={imageUrl} alt={contentImageAlt(imageUrl, "Zipscreen blinds", caption)} className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
@@ -367,12 +368,12 @@ const DualImageSection = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-5">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y: y1 }}>
-              <img loading="lazy" decoding="async" src={image1} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image1} alt={contentImageAlt(image1, "Zipscreen blinds")} className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-4">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[4/5]" style={{ y: y2 }}>
-              <img loading="lazy" decoding="async" src={image2} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image2} alt={contentImageAlt(image2, "Zipscreen blinds")} className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-3 flex flex-col justify-center pb-8">
@@ -426,18 +427,15 @@ const ZipScreensPage = () => {
   }, []);
 
   useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(zipScreensJsonLd);
-    script.id = "zipscreens-jsonld";
-    document.head.appendChild(script);
-    return () => { document.getElementById("zipscreens-jsonld")?.remove(); };
+    
+    return () => {  };
   }, []);
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(zipScreensJsonLd) }} />
       {/* SEO */}
-      <script
+      <script suppressHydrationWarning
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({

@@ -27,9 +27,8 @@ const SuburbPage = () => {
   const testimonials = useMemo(() => getSuburbTestimonials(), []);
 
   // JSON-LD Structured Data & Meta Tags
-  useEffect(() => {
-    if (!suburb) return;
-
+  const pageJsonLd = (() => {
+    if (!suburb) return {};
     const siteUrl = "https://tiptopblinds.com.au";
     const pageUrl = `${siteUrl}/service-areas/${suburb.slug}`;
     const businessId = `${siteUrl}/#business`;
@@ -129,30 +128,8 @@ const SuburbPage = () => {
       ]
     };
 
-    // Create and inject script
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'suburb-jsonld';
-    script.textContent = JSON.stringify(jsonLd);
-
-    // Remove existing script if present
-    const existingScript = document.getElementById('suburb-jsonld');
-    if (existingScript) {
-      existingScript.remove();
-    }
-
-    document.head.appendChild(script);
-
-    // Title, description, OG and canonical are server-rendered by the route head().
-
-    // Cleanup on unmount
-    return () => {
-      const scriptToRemove = document.getElementById('suburb-jsonld');
-      if (scriptToRemove) {
-        scriptToRemove.remove();
-      }
-    };
-   }, [suburb, hubContent]);
+    return jsonLd;
+  })();
   
   if (!suburb) {
     return <Navigate to="/service-areas" replace />;
@@ -160,6 +137,7 @@ const SuburbPage = () => {
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       {/* Breadcrumb */}
       <div className="pt-24 md:pt-28">
         <SuburbBreadcrumb suburbName={suburb.name} suburbSlug={suburb.slug} />

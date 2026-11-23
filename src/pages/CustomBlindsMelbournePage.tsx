@@ -161,13 +161,9 @@ const CustomBlindsMelbournePage = () => {
 
 
   useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(customBlindsJsonLd);
-    script.id = "custom-blinds-jsonld";
-    document.head.appendChild(script);
+    
     return () => {
-      document.getElementById("custom-blinds-jsonld")?.remove();
+      
     };
   }, []);
 
@@ -178,6 +174,7 @@ const CustomBlindsMelbournePage = () => {
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(customBlindsJsonLd) }} />
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>

@@ -21,6 +21,7 @@ import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
 import { syncTwitterDocument } from "@/lib/twitterMeta";
+import { syncPageSchemas } from "@/lib/schemaParity.browser";
 
 const SITE_TITLE = "Tiptop Blinds | Premium Window Furnishings Melbourne";
 const SITE_DESCRIPTION =
@@ -135,7 +136,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // dataLayer + gtag queue are set up immediately so any early events are
       // kept; the heavy third-party files load later (see DEFERRED_THIRD_PARTY).
       { children: GA_SNIPPET },
-      { type: "application/ld+json", children: LOCAL_BUSINESS_JSONLD },
+      { id: "site-business-jsonld", type: "application/ld+json", children: LOCAL_BUSINESS_JSONLD },
       { children: DEFERRED_THIRD_PARTY },
     ],
   }),
@@ -187,6 +188,13 @@ function RootComponent() {
     observer.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ["content"] });
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    syncPageSchemas();
+    const observer = new MutationObserver(syncPageSchemas);
+    observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, [pathname]);
 
   // ported from App.tsx — GTM click tracking for tel/mailto/outbound links
   useEffect(() => {

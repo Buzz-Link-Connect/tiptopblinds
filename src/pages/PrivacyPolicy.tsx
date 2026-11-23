@@ -13,10 +13,17 @@ const PrivacyPolicy = () => {
       ogType: "website",
     });
 
-    const s = document.createElement("script");
-    s.type = "application/ld+json";
-    s.id = "privacy-jsonld";
-    s.textContent = JSON.stringify({
+    
+
+    return () => {
+      cleanup();
+      
+    };
+  }, []);
+
+  return (
+    <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
@@ -33,17 +40,7 @@ const PrivacyPolicy = () => {
           item: "https://tiptopblinds.com.au/privacy",
         },
       ],
-    });
-    document.head.appendChild(s);
-
-    return () => {
-      cleanup();
-      document.getElementById("privacy-jsonld")?.remove();
-    };
-  }, []);
-
-  return (
-    <Layout>
+    }) }} />
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8 text-center">
           <span className="label-uppercase block mb-4">Legal</span>

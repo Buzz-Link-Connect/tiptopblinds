@@ -1,4 +1,7 @@
 # Architecture
+- Render page schemas in HTML, consolidate top-level types and derive FAQ answers from the rendered page on server and navigation; this prevents duplicate entities and hidden-answer mismatches without changing layout.
+- Keep accordion answers mounted while visually collapsed; this makes existing answers readable in initial HTML without changing the closed appearance.
+- Resolve generated internal links through the shared permanent-redirect map; this avoids hops while preserving restored-page exceptions and redirect rules.
 - Mirror route-specific Open Graph titles/descriptions into Twitter tags before router creation and after legacy head effects; both SSR and navigation must share the same page copy.
 - Keep restored suburb/product exceptions in one explicit catalogue shared by redirects, local metadata and inbound links; only listed pairs bypass consolidation, with evidence-based copy separate from the unchanged Mount Waverley page.
 - Keep public loader catalogues and auth clients behind dynamic imports, and booking dialogs behind click-triggered hooks; public initial downloads must not include full articles or closed forms.

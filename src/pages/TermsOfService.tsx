@@ -13,10 +13,17 @@ const TermsOfService = () => {
       ogType: "website",
     });
 
-    const s = document.createElement("script");
-    s.type = "application/ld+json";
-    s.id = "terms-jsonld";
-    s.textContent = JSON.stringify({
+    
+
+    return () => {
+      cleanup();
+      
+    };
+  }, []);
+
+  return (
+    <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
@@ -33,17 +40,7 @@ const TermsOfService = () => {
           item: "https://tiptopblinds.com.au/terms",
         },
       ],
-    });
-    document.head.appendChild(s);
-
-    return () => {
-      cleanup();
-      document.getElementById("terms-jsonld")?.remove();
-    };
-  }, []);
-
-  return (
-    <Layout>
+    }) }} />
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8 text-center">
           <span className="label-uppercase block mb-4">Legal</span>

@@ -1,3 +1,4 @@
+import { contentImageAlt } from "@/lib/contentImageAlt";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, Shield, Sun, Ruler, Award, Thermometer, Eye, HelpCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -76,7 +77,7 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                <motion.img src={imageUrl} alt={contentImageAlt(imageUrl, "External venetian blinds", caption)} className="w-full h-full object-cover" style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
                     <p className="text-white/90 text-sm font-light tracking-wide">{caption}</p>
@@ -89,7 +90,7 @@ const AnimatedSection = ({
             </div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                <motion.img src={imageUrl} alt="" className="w-full h-full object-cover" style={{ scale }} />
+                <motion.img src={imageUrl} alt={contentImageAlt(imageUrl, "External venetian blinds", caption)} className="w-full h-full object-cover" style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
                     <p className="text-white/90 text-sm font-light tracking-wide">{caption}</p>
@@ -151,12 +152,12 @@ const DualImageSection = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-5">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-              <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image1} alt={contentImageAlt(image1, "External venetian blinds")} className="w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-4">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-0 lg:mt-24" style={{ y: y2 }}>
-              <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image2} alt={contentImageAlt(image2, "External venetian blinds")} className="w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-3 flex flex-col justify-center">
@@ -188,14 +189,15 @@ const ExternalVenetiansPage = () => {
   }, []);
 
   useEffect(() => {
-    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(externalVenetiansJsonLd); s.id = "external-venetians-jsonld"; document.head.appendChild(s);
-    return () => { document.getElementById("external-venetians-jsonld")?.remove(); };
+    
+    return () => {  };
   }, []);
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(externalVenetiansJsonLd) }} />
       {/* SEO JSON-LD */}
-      <script
+      <script suppressHydrationWarning
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({

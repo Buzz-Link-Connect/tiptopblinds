@@ -3594,16 +3594,16 @@ Book a free measure and quote today to explore our wide range of thermal insulat
   },
   {
     slug: "window-treatment-trends-elevate-your-home-decor",
-    title: "2025 Window Treatment Trends: Elevate Your Home Décor",
-    excerpt: "A complete guide to 2025's popular window furnishing options – from curtains and sheers to blinds and plantation shutters for Melbourne homes.",
-    metaTitle: "2025 Window Treatment Trends Melbourne | Tiptop Blinds",
-    metaDescription: "Discover 2025 window treatment trends for Melbourne homes including sheer curtains, S-fold headings, roller blinds, plantation shutters & expert layering tips.",
+    title: "2026 Window Treatment Trends: Elevate Your Home Décor",
+    excerpt: "A complete guide to 2026's popular window furnishing options – from curtains and sheers to blinds and plantation shutters for Melbourne homes.",
+    metaTitle: "2026 Window Treatment Trends Melbourne | Tiptop Blinds",
+    metaDescription: "Discover 2026 window treatment trends for Melbourne homes including sheer curtains, S-fold headings, roller blinds, plantation shutters & expert layering tips.",
     content: `
-If you are building or renovating a home in Melbourne, the right window treatments enhance privacy, transform interiors, improve energy efficiency, and add the finishing touch that defines your home's style. Here is a complete guide to popular window furnishing options for 2025.
+If you are building or renovating a home in Melbourne, the right window treatments enhance privacy, transform interiors, improve energy efficiency, and add the finishing touch that defines your home's style. Here is a complete guide to popular window furnishing options for 2026.
 
 ## Curtains – But Not as You Know Them
 
-In 2025, think full-height, wall-to-wall installations. The popular S-fold heading style and organic, soft fabrics that drape beautifully elevate even the most minimalist spaces.
+In 2026, think full-height, wall-to-wall installations. The popular S-fold heading style and organic, soft fabrics that drape beautifully elevate even the most minimalist spaces.
 
 - **Popular colors**: Soft, neutral, and earthy tones like porridge, greige, warm whites, and taupe
 - **Heading styles**: S-fold and wave-fold dominate; pencil pleat making a comeback
@@ -3613,7 +3613,7 @@ In 2025, think full-height, wall-to-wall installations. The popular S-fold headi
 
 ## Sheer Curtains – Privacy and Style
 
-Over the past seven years, the popularity of sheer curtains has soared. In 2025, they're about organic fabrics with subtle texture and movement.
+Over the past seven years, the popularity of sheer curtains has soared. In 2026, they're about organic fabrics with subtle texture and movement.
 
 - Install wall-to-wall and floor-to-ceiling for best results
 - Choose fabric that complements hard finishes: flooring, tiles, carpet, paint
@@ -3621,7 +3621,7 @@ Over the past seven years, the popularity of sheer curtains has soared. In 2025,
 
 ## Double Curtains – Doubled Versatility
 
-In 2025, sheer curtains are typically installed in front of blockout lining curtains. This keeps the sheers as the visual feature while the blockout behind ensures night-time privacy.
+In 2026, sheer curtains are typically installed in front of blockout lining curtains. This keeps the sheers as the visual feature while the blockout behind ensures night-time privacy.
 
 ## Roman Blinds – Timeless Appeal
 
@@ -3647,9 +3647,9 @@ Visit our Tiptop Blinds Clayton showroom for inspiration and expert guidance.
     `,
     author: "The Tiptop Blinds Team",
     publishedAt: "2024-05-25",
-    updatedAt: "2024-05-25",
+    updatedAt: "2026-11-23",
     category: "Design Inspiration",
-    tags: ["window trends", "2025 trends", "curtains", "sheer curtains", "roller blinds", "shutters"],
+    tags: ["window trends", "2026 trends", "curtains", "sheer curtains", "roller blinds", "shutters"],
     image: imgSheerMolesworth,
     readTime: 10,
   },

@@ -357,7 +357,7 @@ Every detail has been carefully resolved to ensure the window treatments feel li
         </div>
       </section>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "CreativeWork",
         "name": "Caulfield North Residence",

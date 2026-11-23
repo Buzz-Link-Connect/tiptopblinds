@@ -210,21 +210,18 @@ const VenetianBlindsMelbourneGuidePage = () => {
     set('meta[property="og:url"]', "content", url);
     set('link[rel="canonical"]', "href", url);
 
-    const s = document.createElement("script");
-    s.type = "application/ld+json";
-    s.id = "venetian-guide-jsonld";
-    s.textContent = JSON.stringify(guideJsonLd);
-    document.head.appendChild(s);
+    
 
     return () => {
       const ogUrl = document.querySelector('meta[property="og:url"]');
       if (ogUrl) ogUrl.setAttribute("content", "https://tiptopblinds.com.au");
-      document.getElementById("venetian-guide-jsonld")?.remove();
+      
     };
   }, []);
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(guideJsonLd) }} />
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 10, ease: [0.25, 0.1, 0.25, 1] }} style={{ scale: heroScale }}>

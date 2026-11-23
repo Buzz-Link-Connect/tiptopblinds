@@ -28,14 +28,13 @@ const ServiceAreas = () => {
     if (ogDesc) ogDesc.setAttribute('content', "Tiptop Blinds serves all Melbourne suburbs. Free measure & quote across south-east Melbourne. Professional installation guaranteed.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/service-areas");
-    const s = document.createElement("script"); s.type = "application/ld+json"; s.id = "service-areas-jsonld";
-    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Service Areas","item":"https://tiptopblinds.com.au/service-areas"}]},{"@type":"WebPage","name":"Service Areas Melbourne","description":"Tip Top Blinds serves all Melbourne suburbs with free measure and quote.","url":"https://tiptopblinds.com.au/service-areas","isPartOf":{"@id":"https://tiptopblinds.com.au/#website"},"about":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business"}}]});
-    document.head.appendChild(s);
-    return () => { document.getElementById("service-areas-jsonld")?.remove(); document.title = "Tiptop Blinds | Premium Window Furnishings Melbourne"; };
+    
+    return () => {  document.title = "Tiptop Blinds | Premium Window Furnishings Melbourne"; };
   }, []);
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Service Areas","item":"https://tiptopblinds.com.au/service-areas"}]},{"@type":"WebPage","name":"Service Areas Melbourne","description":"Tip Top Blinds serves all Melbourne suburbs with free measure and quote.","url":"https://tiptopblinds.com.au/service-areas","isPartOf":{"@id":"https://tiptopblinds.com.au/#website"},"about":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business"}}]}) }} />
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8 text-center">

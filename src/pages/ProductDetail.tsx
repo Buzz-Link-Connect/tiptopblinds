@@ -74,19 +74,7 @@ const ProductDetail = () => {
     ? productImageSrc
     : `https://tiptopblinds.com.au${productImageSrc}`;
 
-  useEffect(() => {
-    const ogDescription = seo?.description ?? subProduct.description.slice(0, 155);
-    const cleanupSeo = applySeoMeta({
-      title: seo?.title ?? `${subProduct.name} | ${categoryData.name} | Tiptop Blinds`,
-      description: ogDescription,
-      canonicalUrl,
-      ogTitle: seo?.title ?? `${subProduct.name} — Tiptop Blinds`,
-      ogDescription,
-      ogUrl: canonicalUrl,
-      ogType: "product",
-      ogImage: absoluteImage,
-    });
-
+  const pageJsonLd = (() => {
     const productLd = {
       "@context": "https://schema.org",
       "@type": "Product",
@@ -120,23 +108,28 @@ const ProductDetail = () => {
         { "@type": "ListItem", position: 4, name: subProduct.name, item: canonicalUrl },
       ],
     };
-    const scripts: HTMLScriptElement[] = [];
-    [
-      { id: "product-detail-product-jsonld", data: productLd },
-      { id: "product-detail-breadcrumb-jsonld", data: breadcrumbLd },
-    ].forEach(({ id, data }) => {
-      const s = document.createElement("script");
-      s.type = "application/ld+json";
-      s.id = id;
-      s.textContent = JSON.stringify(data);
-      document.head.appendChild(s);
-      scripts.push(s);
+    return [productLd, breadcrumbLd];
+  })();
+
+  useEffect(() => {
+    const ogDescription = seo?.description ?? subProduct.description.slice(0, 155);
+    const cleanupSeo = applySeoMeta({
+      title: seo?.title ?? `${subProduct.name} | ${categoryData.name} | Tiptop Blinds`,
+      description: ogDescription,
+      canonicalUrl,
+      ogTitle: seo?.title ?? `${subProduct.name} — Tiptop Blinds`,
+      ogDescription,
+      ogUrl: canonicalUrl,
+      ogType: "product",
+      ogImage: absoluteImage,
     });
-    return () => { scripts.forEach((s) => s.remove()); cleanupSeo(); };
+
+    return cleanupSeo;
   }, [subProduct.name, subProduct.description, categoryData.name, category, productSlug, absoluteImage, canonicalUrl]);
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       {/* Hero */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="absolute inset-0">

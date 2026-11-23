@@ -1,3 +1,4 @@
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useEffect } from "react";
 import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
@@ -98,6 +99,29 @@ const setMeta = (selector: string, attr: string, value: string) => {
   }
   el.setAttribute(attr, value);
 };
+
+const telfordFaqs = [
+  {
+    "question": "What window furnishings were used at 13a Telford Highett?",
+    "answer": "The project features wall-to-wall S-fold sheer curtains throughout the living areas and bedrooms, double curtain systems (sheer plus blockout) in the master suites, and a single lined curtain solution in a bedroom with fluted glass for a clean, consistent finish."
+  },
+  {
+    "question": "What is a double curtain system?",
+    "answer": "A double curtain system uses two tracks: a sheer curtain at the front for daytime privacy and softness, and a blockout lining curtain behind it for room darkening at night. During the day the lining stacks neatly behind the sheer to keep the window unobstructed."
+  },
+  {
+    "question": "Why are S-fold sheer curtains used in modern townhouses?",
+    "answer": "S-fold sheers create uniform, architectural waves that recess seamlessly into joinery. They diffuse natural light, soften black aluminium window frames, and visually enhance the height and width of open-plan living spaces."
+  },
+  {
+    "question": "Does Tiptop Blinds work on developer and townhouse projects in Melbourne?",
+    "answer": "Yes. Tiptop Blinds regularly supplies and installs premium window furnishings for boutique developments, townhouses and custom homes across Melbourne's south-east and bayside suburbs including Highett, Hampton, Brighton, Sandringham and Bentleigh."
+  },
+  {
+    "question": "Where is 13a Telford located?",
+    "answer": "The 13a Telford project is a boutique two-townhouse development located in Highett, Victoria, in Melbourne's bayside region."
+  }
+];
 
 const TelfordHighettPage = () => {
   useEffect(() => {
@@ -282,6 +306,8 @@ const TelfordHighettPage = () => {
         </div>
       </section>
 
+      <section className="section-padding"><div className="container mx-auto px-6 lg:px-8 max-w-4xl"><SectionHeading>Frequently Asked Questions</SectionHeading><Accordion type="single" collapsible>{telfordFaqs.map((faq, index) => <AccordionItem key={faq.question} value={`faq-${index}`}><AccordionTrigger>{faq.question}</AccordionTrigger><AccordionContent className="text-body">{faq.answer}</AccordionContent></AccordionItem>)}</Accordion></div></section>
+
       {/* CTA */}
       <section className="section-padding bg-primary">
         <div className="container mx-auto px-6 lg:px-8 text-center">
@@ -306,7 +332,7 @@ const TelfordHighettPage = () => {
       </section>
 
       {/* JSON-LD: Multi-entity graph for SEO + AEO */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@graph": [
           {
@@ -360,33 +386,7 @@ const TelfordHighettPage = () => {
           {
             "@type": "FAQPage",
             "@id": `${PAGE_URL}#faq`,
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "What window furnishings were used at 13a Telford Highett?",
-                "acceptedAnswer": { "@type": "Answer", "text": "The project features wall-to-wall S-fold sheer curtains throughout the living areas and bedrooms, double curtain systems (sheer plus blockout) in the master suites, and a single lined curtain solution in a bedroom with fluted glass for a clean, consistent finish." }
-              },
-              {
-                "@type": "Question",
-                "name": "What is a double curtain system?",
-                "acceptedAnswer": { "@type": "Answer", "text": "A double curtain system uses two tracks: a sheer curtain at the front for daytime privacy and softness, and a blockout lining curtain behind it for room darkening at night. During the day the lining stacks neatly behind the sheer to keep the window unobstructed." }
-              },
-              {
-                "@type": "Question",
-                "name": "Why are S-fold sheer curtains used in modern townhouses?",
-                "acceptedAnswer": { "@type": "Answer", "text": "S-fold sheers create uniform, architectural waves that recess seamlessly into joinery. They diffuse natural light, soften black aluminium window frames, and visually enhance the height and width of open-plan living spaces." }
-              },
-              {
-                "@type": "Question",
-                "name": "Does Tiptop Blinds work on developer and townhouse projects in Melbourne?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tiptop Blinds regularly supplies and installs premium window furnishings for boutique developments, townhouses and custom homes across Melbourne's south-east and bayside suburbs including Highett, Hampton, Brighton, Sandringham and Bentleigh." }
-              },
-              {
-                "@type": "Question",
-                "name": "Where is 13a Telford located?",
-                "acceptedAnswer": { "@type": "Answer", "text": "The 13a Telford project is a boutique two-townhouse development located in Highett, Victoria, in Melbourne's bayside region." }
-              }
-            ]
+            "mainEntity": telfordFaqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } }))
           },
           {
             "@type": "Service",

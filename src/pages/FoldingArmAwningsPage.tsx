@@ -1,3 +1,4 @@
+import { contentImageAlt } from "@/lib/contentImageAlt";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, HelpCircle, Shield, Sun, Ruler, Award, Zap, Settings, Download } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -100,8 +101,8 @@ const AnimatedSection = ({
           <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center`}>
             {imagePosition === "left" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                {mobileImageUrl && <motion.img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
-                <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
+                {mobileImageUrl && <motion.img src={mobileImageUrl} alt={contentImageAlt(mobileImageUrl, "Folding arm awnings", caption)} className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
+                <motion.img src={imageUrl} alt={contentImageAlt(imageUrl, "Folding arm awnings", caption)} className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
@@ -114,8 +115,8 @@ const AnimatedSection = ({
             </div>
             {imagePosition === "right" && (
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
-                {mobileImageUrl && <motion.img src={mobileImageUrl} alt="" className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
-                <motion.img src={imageUrl} alt="" className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
+                {mobileImageUrl && <motion.img src={mobileImageUrl} alt={contentImageAlt(mobileImageUrl, "Folding arm awnings", caption)} className="w-full h-full object-cover lg:hidden" style={{ scale }} />}
+                <motion.img src={imageUrl} alt={contentImageAlt(imageUrl, "Folding arm awnings", caption)} className={`w-full h-full object-cover ${mobileImageUrl ? 'hidden lg:block' : ''}`} style={{ scale }} />
                 {caption && (
                   <div className="hidden lg:block absolute bottom-4 left-4 bg-background/90 backdrop-blur-xs px-4 py-2 rounded-sm">
                     <p className="text-xs text-muted-foreground">{caption}</p>
@@ -177,12 +178,12 @@ const DualImageSection = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <div className="lg:col-span-5">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y: y1 }}>
-              <img loading="lazy" decoding="async" src={image1} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image1} alt={contentImageAlt(image1, "Folding arm awnings")} className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-4">
             <motion.div className="relative overflow-hidden rounded-sm aspect-[4/3] lg:aspect-[4/5]" style={{ y: y2 }}>
-              <img loading="lazy" decoding="async" src={image2} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={image2} alt={contentImageAlt(image2, "Folding arm awnings")} className="absolute inset-0 w-full h-full object-cover" />
             </motion.div>
           </div>
           <div className="lg:col-span-3 flex flex-col justify-center pb-8">
@@ -255,8 +256,8 @@ const FoldingArmAwningsPage = () => {
   const featuredTestimonials = getFeaturedTestimonials("awnings");
 
   useEffect(() => {
-    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(foldingArmJsonLd); s.id = "folding-arm-jsonld"; document.head.appendChild(s);
-    return () => { document.getElementById("folding-arm-jsonld")?.remove(); };
+    
+    return () => {  };
   }, []);
 
   const faqs = [
@@ -312,8 +313,9 @@ const FoldingArmAwningsPage = () => {
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(foldingArmJsonLd) }} />
       {/* SEO */}
-      <script
+      <script suppressHydrationWarning
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
@@ -1023,7 +1025,7 @@ const FoldingArmAwningsPage = () => {
             {MELBOURNE_SUBURBS.map((s) => (
               <Link
                 key={s}
-                to={`/service-areas/${s.toLowerCase().replace(/\s+/g, "-")}/folding-arm-awnings`}
+                to="/products/awnings/folding-arm-awnings"
                 className="text-sm text-muted-foreground hover:text-primary border border-border/60 hover:border-primary/40 rounded-sm px-3 py-1.5 transition-colors"
               >
                 {s}

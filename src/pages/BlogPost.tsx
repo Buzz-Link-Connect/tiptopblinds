@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts, getRelatedPosts } from "@/data/blogPosts";
 import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 import { seoTitle } from "@/lib/seoTitle";
+import { missingExistingFaqs, showExistingHtmlFaqs } from "@/lib/existingFaqs";
 
 // Map blog tags/categories to the most relevant product category page
 const PRODUCT_LINK_MAP: { match: RegExp; path: string; label: string }[] = [
@@ -47,6 +48,8 @@ const BlogPost = () => {
   const blockedFromPublic = asPublic && dbMatch && !publiclyVisible;
   const post = blockedFromPublic ? undefined : (dbMatch || (slug ? getBlogPostBySlug(slug) : undefined));
   const isHtmlPost = (!!dbMatch || !!post?.contentHtml) && !blockedFromPublic;
+  const articleContent = post?.contentHtml || post?.content || "";
+  const missingFaqs = missingExistingFaqs(articleContent, post?.faqs);
   const relatedPosts = useMemo(() => {
     const candidates = allPosts.filter((p) => p.slug !== slug);
     if (candidates.length === 0) return [];
@@ -107,107 +110,6 @@ const BlogPost = () => {
     }
     canonical.setAttribute('href', canonicalUrl);
 
-    // Collect all images referenced in the post body for SEO
-    const bodyImageMatches = Array.from(post.content.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)).map(m => m[1]);
-    const absoluteImage = (src: string) => src.startsWith('http') ? src : `https://tiptopblinds.com.au${src}`;
-    const articleImages = [post.image, ...bodyImageMatches].map(absoluteImage);
-
-    // JSON-LD for Article
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": post.title,
-      "description": post.metaDescription || post.excerpt,
-      "image": articleImages,
-      "author": {
-        "@type": "Person",
-        "name": post.author
-      },
-      "datePublished": post.publishedAt,
-      "dateModified": post.updatedAt,
-      "publisher": {
-        "@type": "Organization",
-        "name": "Tiptop Blinds",
-        "url": "https://tiptopblinds.com.au",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://tiptopblinds.com.au/logo.png"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": `https://tiptopblinds.com.au/blog/${post.slug}`
-      },
-      "speakable": {
-        "@type": "SpeakableSpecification",
-        "cssSelector": [".blog-tldr", ".blog-takeaways", "h1", "article p:first-of-type"]
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Melbourne"
-      }
-    };
-
-    // BreadcrumbList schema
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tiptopblinds.com.au/blog" },
-        { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://tiptopblinds.com.au/blog/${post.slug}` }
-      ]
-    };
-
-
-    const scripts: HTMLScriptElement[] = [];
-
-    const articleScript = document.createElement('script');
-    articleScript.type = 'application/ld+json';
-    articleScript.id = 'blog-jsonld';
-    articleScript.textContent = JSON.stringify(jsonLd);
-    const existingArticle = document.getElementById('blog-jsonld');
-    if (existingArticle) existingArticle.remove();
-    document.head.appendChild(articleScript);
-    scripts.push(articleScript);
-
-    const breadcrumbScript = document.createElement('script');
-    breadcrumbScript.type = 'application/ld+json';
-    breadcrumbScript.id = 'blog-breadcrumb-jsonld';
-    breadcrumbScript.textContent = JSON.stringify(breadcrumbSchema);
-    const existingBreadcrumb = document.getElementById('blog-breadcrumb-jsonld');
-    if (existingBreadcrumb) existingBreadcrumb.remove();
-    document.head.appendChild(breadcrumbScript);
-    scripts.push(breadcrumbScript);
-
-
-    // FAQ schema if post has FAQs
-    if (post.faqs && post.faqs.length > 0) {
-      const faqSchema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": post.faqs.map(faq => ({
-          "@type": "Question",
-          "name": faq.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.answer
-          }
-        }))
-      };
-      const faqScript = document.createElement('script');
-      faqScript.type = 'application/ld+json';
-      faqScript.id = 'blog-faq-jsonld';
-      faqScript.textContent = JSON.stringify(faqSchema);
-      const existingFaq = document.getElementById('blog-faq-jsonld');
-      if (existingFaq) existingFaq.remove();
-      document.head.appendChild(faqScript);
-      scripts.push(faqScript);
-    }
-
-    return () => {
-      scripts.forEach(s => s.remove());
-    };
   }, [post]);
 
   if (!post && dbLoading) {
@@ -336,7 +238,7 @@ const BlogPost = () => {
               {isHtmlPost ? (
                 <div
                   className="buzzlink-content"
-                  dangerouslySetInnerHTML={{ __html: (post as any).contentHtml || post.content }}
+                  dangerouslySetInnerHTML={{ __html: showExistingHtmlFaqs(articleContent, missingFaqs) }}
                 />
               ) : (
               <>
@@ -570,6 +472,12 @@ const BlogPost = () => {
                 });
               })()}
               </>
+              )}
+              {!isHtmlPost && missingFaqs.length > 0 && (
+                <>
+                  <h2 className="heading-section text-foreground mt-12 mb-6">Frequently Asked Questions</h2>
+                  {missingFaqs.map((faq) => <div key={faq.question}><h3 className="font-serif text-xl font-medium text-foreground mt-8 mb-4">{faq.question}</h3><p className="text-body mb-6">{faq.answer}</p></div>)}
+                </>
               )}
             </article>
 

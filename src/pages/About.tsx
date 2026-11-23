@@ -89,12 +89,8 @@ const About = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
 
   useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(aboutJsonLd);
-    script.id = "about-jsonld";
-    document.head.appendChild(script);
-    return () => { document.getElementById("about-jsonld")?.remove(); };
+    
+    return () => {  };
   }, []);
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
@@ -114,6 +110,7 @@ const About = () => {
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }} />
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8">

@@ -219,7 +219,7 @@ const ProjectsPage = () => {
       </section>
 
       {/* JSON-LD */}
-      <script
+      <script suppressHydrationWarning
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({

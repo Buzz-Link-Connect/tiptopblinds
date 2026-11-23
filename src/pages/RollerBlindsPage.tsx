@@ -1,3 +1,4 @@
+import { contentImageAlt } from "@/lib/contentImageAlt";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, MapPin, Clock, Award, Shield, Star, Truck, ChevronLeft, ChevronRight, HelpCircle, Download, Zap } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -100,7 +101,7 @@ const AnimatedSection = ({
               >
                 <motion.img
                   src={imageUrl}
-                  alt=""
+                  alt={contentImageAlt(imageUrl, "Roller blinds", caption)}
                   className="w-full h-full object-cover"
                   style={{ scale }}
                 />
@@ -119,7 +120,7 @@ const AnimatedSection = ({
                 >
                   <motion.img
                     src={mobileImageUrl || imageUrl}
-                    alt=""
+                    alt={contentImageAlt(mobileImageUrl || imageUrl, "Roller blinds", caption)}
                     className="w-full h-full object-cover"
                     style={{ scale }}
                   />
@@ -136,13 +137,13 @@ const AnimatedSection = ({
                   <>
                     <motion.img
                       src={mobileImageUrl}
-                      alt=""
+                      alt={contentImageAlt(mobileImageUrl, "Roller blinds", caption)}
                       className="w-full h-full object-cover lg:hidden"
                       style={{ scale }}
                     />
                     <motion.img
                       src={imageUrl}
-                      alt=""
+                      alt={contentImageAlt(imageUrl, "Roller blinds", caption)}
                       className="w-full h-full object-cover hidden lg:block"
                       style={{ scale }}
                     />
@@ -150,7 +151,7 @@ const AnimatedSection = ({
                 ) : (
                   <motion.img
                     src={imageUrl}
-                    alt=""
+                    alt={contentImageAlt(imageUrl, "Roller blinds", caption)}
                     className="w-full h-full object-cover"
                     style={{ scale }}
                   />
@@ -205,10 +206,10 @@ const DualImageSection = ({
   const imageBlock = (
     <div className="grid grid-cols-2 gap-4 overflow-hidden">
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
-        <img loading="lazy" decoding="async" src={image1} alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={image1} alt={contentImageAlt(image1, "Roller blinds")} className="w-full h-full object-cover" />
       </motion.div>
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4] mt-12" style={{ y: y2 }}>
-        <img loading="lazy" decoding="async" src={image2} alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src={image2} alt={contentImageAlt(image2, "Roller blinds")} className="w-full h-full object-cover" />
         {caption && (
           <div className="absolute bottom-4 left-4 right-4 bg-background/90 backdrop-blur-xs px-3 py-2 rounded-sm">
             <p className="text-xs text-muted-foreground">{caption}</p>
@@ -404,12 +405,8 @@ const RollerBlindsPage = () => {
   }, []);
 
   useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(rollerBlindsJsonLd);
-    script.id = "roller-blinds-jsonld";
-    document.head.appendChild(script);
-    return () => { document.getElementById("roller-blinds-jsonld")?.remove(); };
+    
+    return () => {  };
   }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -422,6 +419,7 @@ const RollerBlindsPage = () => {
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(rollerBlindsJsonLd) }} />
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden bg-neutral-900">
@@ -954,7 +952,7 @@ const RollerBlindsPage = () => {
       </section>
 
       {/* ── JSON-LD FAQ SCHEMA ── */}
-      <script
+      <script suppressHydrationWarning
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
@@ -1082,7 +1080,7 @@ const RollerBlindsPage = () => {
       <MelbourneSEOSection
         keyword="Roller Blinds Melbourne"
         heading="Melbourne's factory-direct roller blinds — made locally, fitted by our own team"
-        pagePath="/products/roller-blinds"
+        pagePath="/products/blinds/roller-blinds"
         tldr="Roller blinds in Melbourne typically run $150–$450 per window installed, depending on fabric (blockout, sunscreen, or light-filtering) and whether you choose motorisation. Tip Top Blinds makes them in our Clayton factory, measures and fits in-house, and backs every blind with a 5-year warranty — usually delivered within 2–4 weeks."
         takeaways={[
           "Factory-direct pricing: typically 20–30% below retail chains because we cut out the middleman",

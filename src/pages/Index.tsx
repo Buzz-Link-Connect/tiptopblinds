@@ -112,15 +112,12 @@ const homepageJsonLd = {
 
 const Index = () => {
   useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(homepageJsonLd);
-    script.id = "homepage-jsonld";
-    document.head.appendChild(script);
-    return () => { document.getElementById("homepage-jsonld")?.remove(); };
+    
+    return () => {  };
   }, []);
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd) }} />
       <HeroSection />
       <TrustIndicators />
       <ProductsOverview />

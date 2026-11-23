@@ -1,3 +1,4 @@
+import { contentImageAlt } from "@/lib/contentImageAlt";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, MapPin, Clock, Award, Shield, Truck, Layers, Moon, Thermometer, Volume2, HelpCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -108,7 +109,7 @@ const AnimatedSection = ({
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img
                   src={imageUrl}
-                  alt=""
+                  alt={contentImageAlt(imageUrl, "Double curtains", caption)}
                   className="w-full h-full object-cover"
                   style={{ scale, objectPosition: imageObjectPosition }}
                 />
@@ -119,7 +120,7 @@ const AnimatedSection = ({
               <motion.div className="relative overflow-hidden rounded-none lg:rounded-sm aspect-[4/3] lg:aspect-[3/4]" style={{ y }}>
                 <motion.img
                   src={imageUrl}
-                  alt=""
+                  alt={contentImageAlt(imageUrl, "Double curtains", caption)}
                   className="w-full h-full object-cover"
                   style={{ scale, objectPosition: imageObjectPosition }}
                 />
@@ -175,7 +176,7 @@ const DualImageSection = ({
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
         <img loading="lazy" decoding="async"
           src={image1}
-          alt=""
+          alt={contentImageAlt(image1, "Double curtains")}
           className="w-full h-full object-cover"
           style={{ objectPosition: image1ObjectPosition }}
         />
@@ -183,7 +184,7 @@ const DualImageSection = ({
       <motion.div className="relative overflow-hidden rounded-sm aspect-[3/4]" style={{ y: y1 }}>
         <img loading="lazy" decoding="async"
           src={image2}
-          alt=""
+          alt={contentImageAlt(image2, "Double curtains")}
           className="w-full h-full object-cover"
           style={{ objectPosition: image2ObjectPosition }}
         />
@@ -255,8 +256,8 @@ const DoubleCurtainsPage = () => {
   }, []);
 
   useEffect(() => {
-    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(doubleCurtainsJsonLd); s.id = "double-curtains-jsonld"; document.head.appendChild(s);
-    return () => { document.getElementById("double-curtains-jsonld")?.remove(); };
+    
+    return () => {  };
   }, []);
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -269,6 +270,7 @@ const DoubleCurtainsPage = () => {
 
   return (
     <Layout>
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(doubleCurtainsJsonLd) }} />
 
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-[75vh] md:h-screen flex items-center justify-center overflow-hidden">
@@ -873,7 +875,7 @@ const DoubleCurtainsPage = () => {
 
       {/* JSON-LD FAQ Schema */}
       <div className="container mx-auto px-6 lg:px-8 pb-8"><p className="text-body"><Link to="/blog/layer-sheer-blockout-curtains" className="underline">How to Layer Sheer and Blockout Curtains</Link></p></div>
-      <script
+      <script suppressHydrationWarning
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
