@@ -373,8 +373,7 @@ const rollerBlindsJsonLd = {
         "offerCount": "6",
         "availability": "https://schema.org/InStock",
         "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name }))
-      },
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+      }
     },
     {
       "@type": "LocalBusiness",
@@ -391,8 +390,7 @@ const rollerBlindsJsonLd = {
         "postalCode": "3168",
         "addressCountry": "AU"
       },
-      "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name })),
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150" }
+      "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name }))
     }
   ]
 };
@@ -403,7 +401,7 @@ const RollerBlindsPage = () => {
 
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Roller Blinds Melbourne — custom-made blockout, sunscreen, light-filtering & motorised roller blinds. 70+ years family-owned, ★4.9 (150+ reviews). Free measure & quote. Call (03) 9544 4999.");
+    if (metaDesc) metaDesc.setAttribute('content', "Roller Blinds Melbourne — custom-made blockout, sunscreen, light-filtering & motorised roller blinds. 70+ years family-owned, ★4.3 (262 Google reviews). Free measure & quote. Call (03) 9544 4999.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', "Roller Blinds Melbourne | Custom Blockout & Sunscreen | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -876,7 +874,7 @@ const RollerBlindsPage = () => {
                 <Star key={i} className="w-5 h-5 text-primary fill-primary" />
               ))}
             </div>
-            <p className="text-muted-foreground">Based on 500+ verified reviews</p>
+            <p className="text-muted-foreground"><a href="https://share.google/nThiDm4lLxlinNIVT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Based on 262 Google reviews</a></p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, index) => (

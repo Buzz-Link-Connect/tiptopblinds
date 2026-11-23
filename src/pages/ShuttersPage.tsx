@@ -196,8 +196,7 @@ const shuttersJsonLd = {
       "name": "Plantation Shutters Melbourne",
       "description": "Premium PVC and basswood plantation shutters. Waterproof options for bathrooms, custom made and professionally installed across Melbourne's south-east.",
       "brand": { "@type": "Brand", "name": "Tiptop Blinds" },
-      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "300", "highPrice": "1500", "offerCount": "4" },
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "300", "highPrice": "1500", "offerCount": "4" }
     }
   ]
 };

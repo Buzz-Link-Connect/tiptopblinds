@@ -2586,7 +2586,7 @@ Three ways to start:
 
 ---
 
-Tiptop Blinds is a Melbourne family business with 65+ years of experience and a 4.3 Google rating across 15,000+ happy customers. Factory-direct prices, lifetime backing, and an honest opinion when you ask for one.
+Tiptop Blinds is a Melbourne family business with 70+ years of experience and a 4.3 Google rating across 15,000+ happy customers. Factory-direct prices, lifetime backing, and an honest opinion when you ask for one.
 
 **Ready to choose the right window treatments for your home? [Book your free in-home measure and quote](/contact) — or [visit our Clayton showroom](/showroom) to see every option in person.**
     `,

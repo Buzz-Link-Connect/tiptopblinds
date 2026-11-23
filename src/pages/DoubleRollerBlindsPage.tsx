@@ -210,7 +210,7 @@ const VideoSection = ({ videoId, title, className = "" }: { videoId: string; tit
   <YouTubeEmbed videoId={videoId} title={title} className={className} />
 );
 
-const doubleRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Double Roller Blinds", "item": "https://tiptopblinds.com.au/products/blinds/double-roller-blinds" }] }, { "@type": "Product", "name": "Double Roller Blinds Melbourne", "description": "Premium double roller blinds combining blockout and sunscreen fabrics on one bracket. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "300", "highPrice": "1200" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const doubleRollerBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Double Roller Blinds", "item": "https://tiptopblinds.com.au/products/blinds/double-roller-blinds" }] }, { "@type": "Product", "name": "Double Roller Blinds Melbourne", "description": "Premium double roller blinds combining blockout and sunscreen fabrics on one bracket. Custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "300", "highPrice": "1200" } }] };
 
 const DoubleRollerBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -521,7 +521,7 @@ const DoubleRollerBlindsPage = () => {
                 <Star key={i} className="w-5 h-5 text-primary fill-primary" />
               ))}
             </div>
-            <p className="text-muted-foreground">Based on 500+ verified reviews</p>
+            <p className="text-muted-foreground"><a href="https://share.google/nThiDm4lLxlinNIVT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Based on 262 Google reviews</a></p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, index) => (

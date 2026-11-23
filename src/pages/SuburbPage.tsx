@@ -61,6 +61,7 @@ const SuburbPage = () => {
           "sameAs": [
             "https://www.facebook.com/tiptopblinds",
             "https://www.instagram.com/tiptopblinds",
+            "https://share.google/nThiDm4lLxlinNIVT",
             "https://www.google.com/maps?cid=14086312263263680400",
           ],
         },

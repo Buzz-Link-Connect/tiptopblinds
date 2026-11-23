@@ -18,7 +18,7 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
       heading: "Indoor Blinds, Curtains & Shutters for Melbourne Homes",
       intro: [
         "The right window covering makes a room feel calm, private and comfortable. Our indoor range covers every window in the house, from bedrooms that need full blockout to living rooms that need soft, filtered light.",
-        "Every blind, curtain and shutter is made to measure in our own factory in Clayton. Because we make it ourselves, you pay factory-direct prices, and you get a better fit than any ready-made product. Our team has been doing this for more than 65 years.",
+        "Every blind, curtain and shutter is made to measure in our own factory in Clayton. Because we make it ourselves, you pay factory-direct prices, and you get a better fit than any ready-made product. Our team has been doing this for more than 70 years.",
         "Not sure where to start? Choose roller blinds for a clean, simple look. Pick sheer curtains to soften a room and keep daytime privacy. Go with shutters for a classic finish that lasts for decades. Or mix a blind with a curtain for day and night control.",
         "We offer a free measure and quote anywhere in Melbourne. A consultant brings fabric samples to your home, checks every window and gives you a clear price with no pressure. You can also visit our Clayton showroom to see and touch the full range.",
       ],
@@ -67,7 +67,7 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
       intro: [
         "Melbourne weather can change in minutes. An outdoor roof system lets you use your deck, patio or alfresco area in sun, wind and light rain, so the space works for more of the year.",
         "Our retractable and louvred roof systems give you shade when you want it and open sky when you don't. Pair them with Zipscreen side blinds to block wind and low sun, or add a folding arm awning to extend shade over a deck or window.",
-        "Everything is measured by our own team and made to suit your space. We work from our factory in Clayton, so you get factory-direct prices and a local crew who has been installing outdoor shade across Melbourne for more than 65 years.",
+        "Everything is measured by our own team and made to suit your space. We work from our factory in Clayton, so you get factory-direct prices and a local crew who has been installing outdoor shade across Melbourne for more than 70 years.",
         "Book a free measure and quote. A consultant will visit your home anywhere in Melbourne, look at your outdoor area, explain the options that suit it and give you a clear price. You can also see working outdoor systems at our Clayton showroom.",
       ],
       links: [
@@ -89,7 +89,7 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
       intro: [
         "Some windows are hard to cover. Skylights, tall voids, angled glass, bay windows and wide corner openings often need more than an off-the-shelf blind. That is where our custom work comes in.",
         "We measure every window ourselves and make each product in our factory in Clayton. Because we control the whole process, we can build blinds, curtains and tracks to unusual sizes and shapes, and still keep prices factory-direct.",
-        "Our team has solved problem windows for architects, builders and homeowners across Melbourne for more than 65 years. We can work from your plans before the build is finished, so wiring for motors and brackets for tracks are ready when you need them.",
+        "Our team has solved problem windows for architects, builders and homeowners across Melbourne for more than 70 years. We can work from your plans before the build is finished, so wiring for motors and brackets for tracks are ready when you need them.",
         "Book a free measure and quote anywhere in Melbourne. A consultant will look at the tricky spots, explain what will work and give you a clear price. You can also bring photos or plans to our Clayton showroom and talk it through in person.",
       ],
       links: [
@@ -111,7 +111,7 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
       intro: [
         "Melbourne weather can change in minutes. The right outdoor blinds and awnings let you use your deck, patio or alfresco area in sun, wind and light rain, so the space works for more of the year.",
         "Our outdoor range covers Zipscreen side-channel blinds, folding arm awnings, external venetians and retractable roof systems. Many can be motorised, so shade drops at the touch of a button or on a timer.",
-        "Everything is measured by our own team and made to suit your space in our Clayton factory. You get factory-direct prices and a local crew that has been installing outdoor shade across Melbourne for more than 65 years.",
+        "Everything is measured by our own team and made to suit your space in our Clayton factory. You get factory-direct prices and a local crew that has been installing outdoor shade across Melbourne for more than 70 years.",
         "Book a free measure and quote anywhere in Melbourne. A consultant will look at your outdoor area, explain the options that suit it and give you a clear price. You can also see working outdoor systems at our Clayton showroom.",
       ],
       links: [

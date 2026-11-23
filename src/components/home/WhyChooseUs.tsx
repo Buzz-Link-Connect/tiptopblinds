@@ -116,7 +116,7 @@ const WhyChooseUs = () => {
               { value: "70+", label: "Years Experience" },
               { value: "15,000+", label: "Happy Customers" },
               { value: "100%", label: "Custom Made" },
-              { value: "5★", label: "Average Rating" },
+              { value: "4.3★", label: "Google Rating" },
             ].map((stat, index) => (
               <motion.div 
                 key={stat.label}

@@ -48,12 +48,7 @@ const LOCAL_BUSINESS_JSONLD = JSON.stringify({
   },
   areaServed: "Melbourne",
   priceRange: "$$",
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "150",
-    bestRating: "5",
-  },
+  sameAs: ["https://www.facebook.com/tiptopblinds", "https://www.instagram.com/tiptopblinds", "https://share.google/nThiDm4lLxlinNIVT"],
 });
 
 // Google Tag Manager bootstrap (ported from index.html)

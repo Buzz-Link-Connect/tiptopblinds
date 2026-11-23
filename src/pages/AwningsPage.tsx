@@ -198,8 +198,7 @@ const awningsJsonLd = {
       "name": "Awnings Melbourne",
       "description": "Premium folding arm awnings, window awnings and outdoor blinds. UV protection and weather resistance, custom made and professionally installed across Melbourne.",
       "brand": { "@type": "Brand", "name": "Tiptop Blinds" },
-      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "400", "highPrice": "3000", "offerCount": "5" },
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "400", "highPrice": "3000", "offerCount": "5" }
     }
   ]
 };

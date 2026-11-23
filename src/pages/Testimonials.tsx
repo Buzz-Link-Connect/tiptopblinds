@@ -10,11 +10,11 @@ import TestimonialCard from "@/components/TestimonialCard";
 const Testimonials = () => {
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Read verified customer reviews of Tip Top Blinds Melbourne. 5-star rated on Google. See why Melbourne homeowners trust us.");
+    if (metaDesc) metaDesc.setAttribute('content', "Read verified customer reviews of Tip Top Blinds Melbourne. Rated 4.3★ from 262 Google reviews. See why Melbourne homeowners trust us.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', "Customer Reviews | 5-Star Rated | Tiptop Blinds Melbourne");
+    if (ogTitle) ogTitle.setAttribute('content', "Customer Reviews | 4.3★ on Google | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Read verified customer reviews of Tiptop Blinds Melbourne. 5-star rated on Google. See why Melbourne homeowners trust us.");
+    if (ogDesc) ogDesc.setAttribute('content', "Read verified customer reviews of Tiptop Blinds Melbourne. Rated 4.3★ from 262 Google reviews. See why Melbourne homeowners trust us.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/testimonials");
     
@@ -23,7 +23,7 @@ const Testimonials = () => {
 
   return (
     <Layout>
-      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Testimonials","item":"https://tiptopblinds.com.au/testimonials"}]},{"@type":"WebPage","name":"Customer Reviews | Tiptop Blinds Melbourne","description":"Read verified customer reviews. 5-star rated on Google.","url":"https://tiptopblinds.com.au/testimonials","about":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business"}}]}) }} />
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Testimonials","item":"https://tiptopblinds.com.au/testimonials"}]},{"@type":"WebPage","name":"Customer Reviews | Tiptop Blinds Melbourne","description":"Read verified customer reviews. Rated 4.3★ from 262 Google reviews.","url":"https://tiptopblinds.com.au/testimonials","about":{"@type":"LocalBusiness","@id":"https://tiptopblinds.com.au/#business"}}]}) }} />
       {/* Hero */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
         <div className="container mx-auto px-6 lg:px-8 text-center">
@@ -73,11 +73,11 @@ const Testimonials = () => {
               <span className="text-sm text-muted-foreground">Google Rating</span>
             </div>
             <div>
-              <span className="font-serif text-5xl font-medium text-accent block mb-2">200+</span>
+              <span className="font-serif text-5xl font-medium text-accent block mb-2">262</span>
               <span className="text-sm text-muted-foreground">Google Reviews</span>
             </div>
             <div>
-              <span className="font-serif text-5xl font-medium text-accent block mb-2">65+</span>
+              <span className="font-serif text-5xl font-medium text-accent block mb-2">70+</span>
               <span className="text-sm text-muted-foreground">Years in Business</span>
             </div>
             <div>

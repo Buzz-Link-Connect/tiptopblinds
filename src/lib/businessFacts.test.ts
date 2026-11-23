@@ -55,3 +55,9 @@ test("business structured addresses use the en-dash Buckland Street address", as
     for (const address of addresses) assert.equal(address, "46–50 Buckland Street");
   }
 });
+test("batch 8: no aggregateRating markup or retired trust claims", async () => {
+  const { readdirSync, readFileSync, statSync } = await import("node:fs");
+  const walk = (d: string): string[] => readdirSync(d).flatMap((n) => { const p = `${d}/${n}`; return statSync(p).isDirectory() ? walk(p) : /\.(tsx?|txt)$/.test(p) && !p.endsWith(".test.ts") ? [p] : []; });
+  const text = [...walk("src"), "public/llms.txt"].map((f) => readFileSync(f, "utf8")).join("\n");
+  assert.doesNotMatch(text, /aggregateRating|65\+ years|1,500\+ happy|500\+ verified|5-Star Rated|5★/i);
+});

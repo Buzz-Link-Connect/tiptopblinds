@@ -236,7 +236,6 @@ const foldingArmJsonLd = {
         availability: "https://schema.org/InStock",
         seller: { "@type": "LocalBusiness", name: "Tiptop Blinds" },
       },
-      aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "150", bestRating: "5" },
     },
     {
       "@type": "LocalBusiness",

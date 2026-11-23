@@ -403,8 +403,7 @@ const zipScreensJsonLd = {
       "brand": { "@type": "Brand", "name": "Tiptop Blinds" },
       "category": "Outdoor Blinds",
       "areaServed": { "@type": "City", "name": "Melbourne" },
-      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1000", "highPrice": "4000", "offerCount": "5" },
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "1000", "highPrice": "4000", "offerCount": "5" }
     }
   ]
 };
@@ -415,11 +414,11 @@ const ZipScreensPage = () => {
 
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed across Melbourne. Free measure. ★4.9 from 150+ reviews.");
+    if (metaDesc) metaDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed across Melbourne. Free measure. ★4.3 from 262 Google reviews.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', "Zipscreen Blinds Melbourne | Outdoor Blinds | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed. Free measure. ★4.9 from 150+ reviews.");
+    if (ogDesc) ogDesc.setAttribute('content', "Zipscreen blinds Melbourne — wind-rated channel-guided outdoor blinds. Custom made & installed. Free measure. ★4.3 from 262 Google reviews.");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/outdoor/zipscreens");
     return () => {

@@ -91,12 +91,6 @@ const ProductDetail = () => {
         url: canonicalUrl,
         seller: { "@type": "Organization", name: "Tiptop Blinds" },
       },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.3",
-        reviewCount: "1500",
-        bestRating: "5",
-      },
     };
     const breadcrumbLd = {
       "@context": "https://schema.org",
@@ -281,7 +275,7 @@ const ProductDetail = () => {
                 <Star key={i} className="w-5 h-5 text-primary fill-primary" />
               ))}
             </div>
-            <p className="text-muted-foreground">Based on 500+ verified reviews</p>
+            <p className="text-muted-foreground"><a href="https://share.google/nThiDm4lLxlinNIVT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Based on 262 Google reviews</a></p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -451,8 +451,7 @@ const sheerCurtainsJsonLd = {
       "name": "Sheer Curtains Melbourne",
       "description": "Luxury sheer curtains in S-Fold and pencil pleat styles. Premium linen and voile fabrics, custom made and professionally installed across Melbourne.",
       "brand": { "@type": "Brand", "name": "Tiptop Blinds" },
-      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "200", "highPrice": "1200", "offerCount": "5" },
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+      "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "200", "highPrice": "1200", "offerCount": "5" }
     }
   ]
 };
@@ -1376,7 +1375,7 @@ const SheerCurtainsPage = () => {
                 <Star key={i} className="w-5 h-5 text-primary fill-primary" />
               ))}
             </div>
-            <p className="text-muted-foreground">Based on 500+ verified reviews</p>
+            <p className="text-muted-foreground"><a href="https://share.google/nThiDm4lLxlinNIVT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Based on 262 Google reviews</a></p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

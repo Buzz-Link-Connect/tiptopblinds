@@ -192,7 +192,7 @@ const MelbourneSEOSection = ({
           <div className="mt-12 flex items-center gap-2 text-sm text-muted-foreground">
             <Star className="w-4 h-4 fill-primary text-primary" />
             <span>
-              4.3 Google rating · 65+ years in business · Factory-direct prices ·{" "}
+              <a href="https://share.google/nThiDm4lLxlinNIVT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">4.3 Google rating (262 reviews)</a> · 70+ years in business · Factory-direct prices ·{" "}
               <Link to="/showroom" className="underline hover:text-primary">
                 Visit our Clayton showroom
               </Link>

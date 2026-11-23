@@ -156,7 +156,7 @@ const faqs = [
   },
   {
     q: "Do you install venetian blinds across Melbourne?",
-    a: "Yes. Tip Top Blinds custom-makes and professionally installs timber, aluminium and PVC venetian blinds across all Melbourne suburbs from our Clayton showroom, with over 65 years of experience.",
+    a: "Yes. Tip Top Blinds custom-makes and professionally installs timber, aluminium and PVC venetian blinds across all Melbourne suburbs from our Clayton showroom, with over 70 years of experience.",
   },
 ];
 

@@ -335,8 +335,7 @@ const skylightBlindsJsonLd = {
         "offerCount": "3",
         "availability": "https://schema.org/InStock",
         "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name }))
-      },
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" }
+      }
     },
     {
       "@type": "LocalBusiness",

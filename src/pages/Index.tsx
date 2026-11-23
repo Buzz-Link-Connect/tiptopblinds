@@ -69,7 +69,8 @@ const homepageJsonLd = {
       ],
       "sameAs": [
         "https://www.facebook.com/tiptopblinds",
-        "https://www.instagram.com/tiptopblinds"
+        "https://www.instagram.com/tiptopblinds",
+        "https://share.google/nThiDm4lLxlinNIVT"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -82,12 +83,6 @@ const homepageJsonLd = {
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Zipscreen Blinds" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Motorised Blinds" } }
         ]
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "150",
-        "bestRating": "5"
       }
     },
     {
@@ -130,7 +125,7 @@ const Index = () => {
         keyword="Custom Blinds Melbourne"
         heading="Custom blinds in Melbourne — what they cost, how long they take, and whether they're worth it"
         pagePath="/"
-        tldr="Custom blinds in Melbourne typically cost $150–$600 per window installed, depending on style (roller, roman, venetian, blockout) and motorisation. Tip Top Blinds manufactures every blind to the millimetre in our Clayton factory, measures and fits in-house, and delivers in 2–4 weeks — backed by a 5-year warranty and 65+ years in business."
+        tldr="Custom blinds in Melbourne typically cost $150–$600 per window installed, depending on style (roller, roman, venetian, blockout) and motorisation. Tip Top Blinds manufactures every blind to the millimetre in our Clayton factory, measures and fits in-house, and delivers in 2–4 weeks — backed by a 5-year warranty and 70+ years in business."
         takeaways={[
           "Average price per window: $150–$280 (basic roller), $250–$450 (blockout/sunscreen), $400–$900 (custom roman or motorised)",
           "Whole-home pricing: a 4-bedroom Melbourne home typically lands between $3,500 and $9,000 fully measured and installed",

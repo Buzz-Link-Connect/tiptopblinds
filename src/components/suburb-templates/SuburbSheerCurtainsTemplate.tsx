@@ -429,7 +429,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
           "@id": businessId,
           "name": "Tiptop Blinds",
-          "description": `Family-owned curtains, blinds, shutters & awnings showroom in Clayton, servicing ${suburb.name} and across south-east Melbourne for over 65 years.`,
+          "description": `Family-owned curtains, blinds, shutters & awnings showroom in Clayton, servicing ${suburb.name} and across south-east Melbourne for over 70 years.`,
           "url": `${siteUrl}/`,
           "telephone": "(03) 9544 4999",
           "email": "info@tiptopblinds.com.au",
@@ -445,10 +445,10 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
             { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "08:30", "closes": "17:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "15:00" },
             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "12:30" },
           ],
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": "200", "bestRating": "5" },
           "sameAs": [
             "https://www.facebook.com/tiptopblinds",
             "https://www.instagram.com/tiptopblinds",
+            "https://share.google/nThiDm4lLxlinNIVT",
             "https://www.google.com/maps?cid=14086312263263680400",
           ],
         },
@@ -470,7 +470,6 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
             { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude }, "geoRadius": suburbGeo.radiusMeters },
           ],
           "priceRange": "$$",
-          "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": "200", "bestRating": "5" },
           "openingHoursSpecification": [
             { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "08:30", "closes": "17:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "15:00" },
             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "12:30" },
@@ -608,7 +607,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-primary-foreground/90">
             <div className="flex items-center gap-2"><Shield className="w-4 h-4 text-accent" /><span className="text-sm">5 Year Warranty</span></div>
             <div className="flex items-center gap-2"><Truck className="w-4 h-4 text-accent" /><span className="text-sm">Free {suburb.name} Installation</span></div>
-            <div className="flex items-center gap-2"><Star className="w-4 h-4 text-accent" /><span className="text-sm">500+ 5-Star Reviews</span></div>
+            <div className="flex items-center gap-2"><Star className="w-4 h-4 text-accent" /><span className="text-sm"><a href="https://share.google/nThiDm4lLxlinNIVT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">4.3★ Google Rating (262 reviews)</a></span></div>
             <div className="flex items-center gap-2"><Home className="w-4 h-4 text-accent" /><span className="text-sm">70+ Years Experience</span></div>
           </div>
         </div>
@@ -1049,7 +1048,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
                 <Star key={i} className="w-5 h-5 text-primary fill-primary" />
               ))}
             </div>
-            <p className="text-muted-foreground">Based on 500+ verified reviews</p>
+            <p className="text-muted-foreground"><a href="https://share.google/nThiDm4lLxlinNIVT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Based on 262 Google reviews</a></p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, index) => (

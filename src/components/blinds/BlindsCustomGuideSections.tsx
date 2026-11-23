@@ -132,14 +132,14 @@ const BlindsCustomGuideSections = () => (
       {/* ── FACTORY / TRUST (image feature) ── */}
       <FeatureRow imageUrl={factoryFloor} caption="Our Clayton Factory • Melbourne" imagePosition="left" className="bg-secondary/40">
         <span className="label-uppercase block mb-4">Factory-Direct, Family-Owned</span>
-        <h2 className="heading-section text-foreground mb-6">Made Locally in Clayton for 65+ Years</h2>
+        <h2 className="heading-section text-foreground mb-6">Made Locally in Clayton for 70+ Years</h2>
         <p className="text-body mb-6">
           Because we own the whole process — from our fabric library to our workroom to your installation — there is no markup from a third-party supplier. That is how we deliver premium, made-to-measure
           blinds at factory-direct prices.
         </p>
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Star className="w-4 h-4 fill-primary text-primary" />
-          <span>4.3 Google rating · 1,500+ happy customers · Free measure &amp; quote</span>
+          <span><a href="https://share.google/nThiDm4lLxlinNIVT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">4.3 Google rating (262 reviews)</a> · 15,000+ happy customers · Free measure &amp; quote</span>
         </div>
       </FeatureRow>
 
@@ -164,7 +164,7 @@ const BlindsCustomGuideSections = () => (
             { feature: "Fabric choice", tiptop: "Hundreds of premium & designer fabrics", generic: "Limited stock range" },
             { feature: "Motorisation", tiptop: "Battery & hardwired options fitted", generic: "Rarely available" },
             { feature: "Measure & install", tiptop: "We measure and professionally install", generic: "DIY — you measure and fit" },
-            { feature: "Warranty & support", tiptop: "Local warranty, family-owned 65+ years", generic: "Generic returns policy" },
+            { feature: "Warranty & support", tiptop: "Local warranty, family-owned 70+ years", generic: "Generic returns policy" },
             { feature: "Price", tiptop: "Factory-direct, no middleman markup", generic: "Cheap upfront, replace sooner" },
           ],
         }}

@@ -57,7 +57,8 @@ const aboutJsonLd = {
       },
       "sameAs": [
         "https://www.facebook.com/tiptopblinds",
-        "https://www.instagram.com/tiptopblinds"
+        "https://www.instagram.com/tiptopblinds",
+        "https://share.google/nThiDm4lLxlinNIVT"
       ],
       "knowsAbout": [
         "Roller Blinds", "Sheer Curtains", "Plantation Shutters",

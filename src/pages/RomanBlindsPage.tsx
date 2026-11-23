@@ -191,7 +191,7 @@ const SpecBox = ({ title, items }: { title: string; items: string[] }) => (
   </div>
 );
 
-const romanBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Roman Blinds", "item": "https://tiptopblinds.com.au/products/curtains/roman-blinds" }] }, { "@type": "Product", "name": "Roman Blinds Melbourne", "description": "Elegant Roman blinds in premium fabrics. Soft fold and flat fold styles, custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "250", "highPrice": "1000" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "150", "bestRating": "5" } }] };
+const romanBlindsJsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" }, { "@type": "ListItem", "position": 2, "name": "Blinds", "item": "https://tiptopblinds.com.au/products" }, { "@type": "ListItem", "position": 3, "name": "Roman Blinds", "item": "https://tiptopblinds.com.au/products/curtains/roman-blinds" }] }, { "@type": "Product", "name": "Roman Blinds Melbourne", "description": "Elegant Roman blinds in premium fabrics. Soft fold and flat fold styles, custom made and installed across Melbourne.", "brand": { "@type": "Brand", "name": "Tiptop Blinds" }, "offers": { "@type": "AggregateOffer", "priceCurrency": "AUD", "lowPrice": "250", "highPrice": "1000" } }] };
 
 const RomanBlindsPage = () => {
   const { openCalendly, CalendlyDialog } = useCalendly();
@@ -472,7 +472,7 @@ const RomanBlindsPage = () => {
                 <Star key={i} className="w-5 h-5 text-primary fill-primary" />
               ))}
             </div>
-            <p className="text-muted-foreground">Based on 500+ verified reviews</p>
+            <p className="text-muted-foreground"><a href="https://share.google/nThiDm4lLxlinNIVT" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Based on 262 Google reviews</a></p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, index) => (
