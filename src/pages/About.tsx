@@ -44,7 +44,7 @@ const aboutJsonLd = {
       "telephone": "(03) 9544 4999",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "46-50 Buckland Street",
+        "streetAddress": "46–50 Buckland Street",
         "addressLocality": "Clayton",
         "addressRegion": "VIC",
         "postalCode": "3168",

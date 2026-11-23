@@ -494,7 +494,7 @@ const ExternalVenetiansPage = () => {
           "Motorised with wind sensors — auto-retract above 50 km/h to prevent storm damage",
           "Available in 80+ powder-coat colours to match architect-specified facades",
           "Adjustable tilt: 0° fully open (view + winter sun) to 90° fully closed (privacy + total blockout)",
-          "10-year warranty on slats and mechanism; 5-year on motor",
+          "5-year warranty on slats and mechanism; 5-year on motor",
         ]}
         comparison={{
           heading: "External venetians vs. internal venetian blinds in Melbourne",

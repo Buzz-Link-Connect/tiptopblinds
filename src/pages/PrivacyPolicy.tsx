@@ -82,7 +82,7 @@ const PrivacyPolicy = () => {
                 <br />
                 ABN 34 165 431 014
                 <br />
-                46-50 Buckland Street, Clayton VIC 3168
+                46–50 Buckland Street, Clayton VIC 3168
                 <br />
                 Phone:{" "}
                 <a

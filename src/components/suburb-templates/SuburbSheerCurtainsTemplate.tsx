@@ -400,7 +400,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
     },
     {
       question: `Can I visit your showroom to see sheer curtains before buying?`,
-      answer: `Yes! Our Clayton showroom at 46-50 Buckland Street is ${seoContent?.distanceFromShowroom || 'conveniently close to'} ${suburb.name}. Visit us Monday–Thursday 8:30am–5pm, Friday 8:30am–3pm or Sunday 9:30am–12:30pm to see our full range including an 8-metre motorised S-fold display. You can also book a showroom visit online.`,
+      answer: `Yes! Our Clayton showroom at 46–50 Buckland Street is ${seoContent?.distanceFromShowroom || 'conveniently close to'} ${suburb.name}. Visit us Monday–Thursday 8:30am–5pm, Friday 8:30am–3pm or Sunday 9:30am–12:30pm to see our full range including an 8-metre motorised S-fold display. You can also book a showroom visit online.`,
     },
     {
       question: `Are sheer curtains still in style for 2025?`,
@@ -434,7 +434,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           "email": "info@tiptopblinds.com.au",
           "image": `${siteUrl}/og-image.jpg`,
           "logo": `${siteUrl}/og-image.jpg`,
-          "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
+          "address": { "@type": "PostalAddress", "streetAddress": "46–50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
           "geo": { "@type": "GeoCoordinates", "latitude": SHOWROOM_GEO.latitude, "longitude": SHOWROOM_GEO.longitude },
           "hasMap": "https://www.google.com/maps?cid=14086312263263680400",
           "priceRange": "$$",
@@ -461,7 +461,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           "telephone": "(03) 9544 4999",
           "image": `${siteUrl}/og-image.jpg`,
           "parentOrganization": { "@id": businessId },
-          "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
+          "address": { "@type": "PostalAddress", "streetAddress": "46–50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
           "geo": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude },
           "hasMap": `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${suburb.name} VIC ${suburb.postcode}`)}`,
           "areaServed": [
@@ -699,7 +699,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
             Our Clayton showroom is {seoContent?.distanceFromShowroom || 'conveniently close to'} {suburb.name}. Touch and feel our extensive fabric library. See our motorised 8-metre S-fold display in action.
           </p>
           <p className="text-lg text-primary-foreground/80 mb-8">
-            Open Monday–Thursday 8:30am–5pm, Friday 8:30am–3pm and Sunday 9:30am–12:30pm at 46-50 Buckland Street, Clayton.
+            Open Monday–Thursday 8:30am–5pm, Friday 8:30am–3pm and Sunday 9:30am–12:30pm at 46–50 Buckland Street, Clayton.
           </p>
           <div className="flex flex-wrap gap-4">
             <Button variant="brass" size="lg" onClick={openCalendly}>

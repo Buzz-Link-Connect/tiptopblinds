@@ -70,7 +70,7 @@ const ShowroomDistanceBlock = ({
             <div className="flex flex-col sm:flex-row gap-3">
               <Button asChild variant="brass" size="lg">
                 <a
-                  href={`https://www.google.com/maps/dir/?api=1&destination=46-50+Buckland+Street+Clayton+VIC+3168&origin=${encodeURIComponent(suburb.name + " VIC " + suburb.postcode)}`}
+                  href={`https://www.google.com/maps/dir/?api=1&destination=46%E2%80%9350+Buckland+Street+Clayton+VIC+3168&origin=${encodeURIComponent(suburb.name + " VIC " + suburb.postcode)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

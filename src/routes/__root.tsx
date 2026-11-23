@@ -39,7 +39,7 @@ const LOCAL_BUSINESS_JSONLD = JSON.stringify({
   email: "info@tiptopblinds.com.au",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "46-50 Buckland Street",
+    streetAddress: "46–50 Buckland Street",
     addressLocality: "Clayton",
     addressRegion: "VIC",
     postalCode: "3168",

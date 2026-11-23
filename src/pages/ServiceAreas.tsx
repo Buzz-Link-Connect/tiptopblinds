@@ -92,11 +92,11 @@ const ServiceAreas = () => {
               </p>
               <address className="not-italic text-primary-foreground/80 mb-6">
                 <strong className="text-primary-foreground">Tip Top Blinds</strong><br />
-                46-50 Buckland Street, Clayton VIC 3168
+                46–50 Buckland Street, Clayton VIC 3168
               </address>
               <Button asChild variant="brass">
                 <a 
-                  href="https://maps.google.com/?q=46-50+Buckland+Street+Clayton+VIC+3168" 
+                  href="https://maps.google.com/?q=46%E2%80%9350+Buckland+Street+Clayton+VIC+3168" 
                   target="_blank" 
                   rel="noopener noreferrer"
                 >

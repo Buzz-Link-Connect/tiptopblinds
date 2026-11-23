@@ -57,7 +57,7 @@ const customBlindsJsonLd = {
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "46-50 Buckland Street",
+        streetAddress: "46–50 Buckland Street",
         addressLocality: "Clayton",
         addressRegion: "VIC",
         postalCode: "3168",
@@ -123,7 +123,7 @@ const PRICE_GUIDE = [
   { item: "Roman blind (made-to-measure)", range: "$300 – $600" },
   { item: "Plantation shutters (per window)", range: "$350 – $900" },
   { item: "Motorised blind (per window)", range: "$400 – $1,200" },
-  { item: "Whole-home fit-out (avg. 3-bed)", range: "$3,500 – $9,000" },
+  { item: "Whole-home fit-out (avg. 3-bed)", range: "$2,400 – $6,000" },
 ];
 
 const PRODUCT_RANGE = [
@@ -375,11 +375,11 @@ const CustomBlindsMelbournePage = () => {
         keyword="Custom Blinds Melbourne"
         heading="Custom Blinds Melbourne — Cost, Lead Times & What to Expect"
         pagePath="/custom-blinds-melbourne"
-        tldr="Custom blinds in Melbourne typically cost $150–$450 per window, with whole-home fit-outs from around $3,500. Tip Top Blinds measures, manufactures in our Clayton factory, and installs your blinds at factory-direct prices, with a free measure and quote."
+        tldr="Custom blinds in Melbourne typically cost $150–$450 per window, with whole-home fit-outs from around $2,400. Tip Top Blinds measures, manufactures in our Clayton factory, and installs your blinds at factory-direct prices, with a free measure and quote."
         takeaways={[
           "A single custom roller blind usually costs $150–$350; blockout bedroom blinds $200–$450.",
           "Plantation shutters run $350–$900 per window; motorised blinds $400–$1,200 per window.",
-          "A typical 3-bedroom whole-home fit-out lands between $3,500 and $9,000 depending on fabrics and motorisation.",
+          "A typical 3-bedroom whole-home fit-out lands between $2,400 and $6,000 depending on fabrics and motorisation.",
           "Custom blinds are made to the exact size of each window, so they fit flush with no light gaps.",
           "Lead times are usually 2–4 weeks from measure to installation, depending on the fabric range.",
           "Factory-direct pricing means no middleman markup — we measure, make and install everything ourselves.",
@@ -399,7 +399,7 @@ const CustomBlindsMelbournePage = () => {
           {
             question: "How much do custom blinds cost in Melbourne?",
             answer:
-              "Most custom blinds in Melbourne cost between $150 and $450 per window, depending on size, fabric and control type. Plantation shutters and motorised blinds cost more. A typical 3-bedroom whole-home fit-out ranges from about $3,500 to $9,000. The most accurate figure comes from a free measure and quote.",
+              "Most custom blinds in Melbourne cost between $150 and $450 per window, depending on size, fabric and control type. Plantation shutters and motorised blinds cost more. A typical 3-bedroom whole-home fit-out ranges from about $2,400 to $6,000. The most accurate figure comes from a free measure and quote.",
           },
           {
             question: "Are custom blinds worth it compared to off-the-shelf?",

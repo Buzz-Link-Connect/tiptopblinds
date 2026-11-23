@@ -1010,7 +1010,7 @@ const ZipScreensPage = () => {
             {[
               { step: "01", title: "Free Measure", time: "Day 1", desc: "On-site consultation across Melbourne — no obligation." },
               { step: "02", title: "Quote", time: "24–48 hours", desc: "Detailed written quote with fabric and motor options." },
-              { step: "03", title: "Manufacture", time: "3–4 weeks", desc: "Custom-built to spec by our trusted Australian suppliers." },
+              { step: "03", title: "Manufacture", time: "2–4 weeks", desc: "Custom-built to spec by our trusted Australian suppliers." },
               { step: "04", title: "Installation", time: "½ day", desc: "Professional installation by our in-house team." },
             ].map((s) => (
               <div key={s.step} className="bg-background p-6 border border-border">

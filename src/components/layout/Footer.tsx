@@ -158,7 +158,7 @@ const Footer = () => {
                 <div>
                   <p className="text-sm text-primary-foreground/70">Showroom</p>
                   <Link to="/showroom" className="hover:text-accent transition-colors">
-                    <p className="text-sm font-medium">46-50 Buckland Street</p>
+                    <p className="text-sm font-medium">46–50 Buckland Street</p>
                   </Link>
                   <p className="text-sm font-medium"><Link to="/service-areas/clayton" className="hover:text-accent transition-colors">Clayton</Link>, VIC 3168</p>
                 </div>

@@ -49,7 +49,7 @@ const SuburbPage = () => {
           "email": "info@tiptopblinds.com.au",
           "image": `${siteUrl}/og-image.jpg`,
           "logo": `${siteUrl}/og-image.jpg`,
-          "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
+          "address": { "@type": "PostalAddress", "streetAddress": "46–50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
           "geo": { "@type": "GeoCoordinates", "latitude": SHOWROOM_GEO.latitude, "longitude": SHOWROOM_GEO.longitude },
           "hasMap": "https://www.google.com/maps?cid=14086312263263680400",
           "priceRange": "$$",

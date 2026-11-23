@@ -210,7 +210,7 @@ const Showroom = () => {
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-accent shrink-0" />
-                <span>46-50 Buckland St, Clayton 3168</span>
+                <span>46–50 Buckland Street, Clayton VIC 3168</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-accent shrink-0" />
@@ -565,7 +565,7 @@ const Showroom = () => {
                 <div className="flex items-start gap-4">
                   <MapPin className="w-5 h-5 text-accent mt-0.5" />
                   <div>
-                    <p className="font-medium text-foreground">46-50 Buckland Street</p>
+                    <p className="font-medium text-foreground">46–50 Buckland Street</p>
                     <p className="text-sm text-muted-foreground">Clayton, VIC 3168</p>
                   </div>
                 </div>
@@ -627,7 +627,7 @@ const Showroom = () => {
       {/* Map */}
       <section className="w-full h-[400px]">
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3148.5!2d145.1191!3d-37.9254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad66b5c1e3e7e1d%3A0x1a0b3e5c0f2d4e6a!2s46-50+Buckland+St%2C+Clayton+VIC+3168!5e0!3m2!1sen!2sau!4v1"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3148.5!2d145.1191!3d-37.9254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad66b5c1e3e7e1d%3A0x1a0b3e5c0f2d4e6a!2s46%E2%80%9350+Buckland+Street%2C+Clayton+VIC+3168!5e0!3m2!1sen!2sau!4v1"
           className="w-full h-full border-0"
           allowFullScreen
           loading="lazy"

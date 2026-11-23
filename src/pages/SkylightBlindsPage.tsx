@@ -259,8 +259,8 @@ const SKYLIGHT_FAQS: readonly SkylightFaq[] = [
   {
     id: "q7",
     question: "How long does installation take from measure to install?",
-    answerHtml: "The full process typically takes <strong>3–5 weeks</strong> from your free in-home measure to final installation. After your free measure & quote (booked within 24–48 hours), we manufacture your skylight blinds in our Clayton factory over <strong>2–3 weeks</strong>. Installation itself usually takes <strong>30–60 minutes per skylight</strong> and is completed by our own technicians (not subcontractors). Hardwired motors may add an electrician visit; battery and solar motors install in a single visit. We confirm a 2-hour arrival window the day before so there's no waiting around.",
-    answerPlain: "The full process typically takes 3–5 weeks from your free in-home measure to final installation. Manufacturing takes 2–3 weeks in our Clayton factory. Installation is 30–60 minutes per skylight by our own technicians. Battery and solar motors install in a single visit; hardwired motors may require an electrician. We confirm a 2-hour arrival window the day before.",
+    answerHtml: "The full process typically takes <strong>2–4 weeks</strong> from your free in-home measure to final installation. After your free measure & quote (booked within 24–48 hours), we manufacture your skylight blinds in our Clayton factory over <strong>2–4 weeks</strong>. Installation itself usually takes <strong>30–60 minutes per skylight</strong> and is completed by our own technicians (not subcontractors). Hardwired motors may add an electrician visit; battery and solar motors install in a single visit. We confirm a 2-hour arrival window the day before so there's no waiting around.",
+    answerPlain: "The full process typically takes 2–4 weeks from your free in-home measure to final installation. Manufacturing takes 2–4 weeks in our Clayton factory. Installation is 30–60 minutes per skylight by our own technicians. Battery and solar motors install in a single visit; hardwired motors may require an electrician. We confirm a 2-hour arrival window the day before.",
   },
   {
     id: "q8",
@@ -343,7 +343,7 @@ const skylightBlindsJsonLd = {
       "name": "Tiptop Blinds",
       "image": "https://tiptopblinds.com.au/og-image.jpg",
       "telephone": "+61395444999",
-      "address": { "@type": "PostalAddress", "streetAddress": "46-50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
+      "address": { "@type": "PostalAddress", "streetAddress": "46–50 Buckland Street", "addressLocality": "Clayton", "addressRegion": "VIC", "postalCode": "3168", "addressCountry": "AU" },
       "url": "https://tiptopblinds.com.au/products/blinds/skylight-blinds",
       "priceRange": "$$",
       "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name }))
