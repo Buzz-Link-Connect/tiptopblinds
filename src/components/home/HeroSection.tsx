@@ -78,8 +78,10 @@ const HeroSection = () => {
       >
         <motion.h1
           className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase"
-          initial={{ opacity: 0, letterSpacing: "0.35em" }}
-          animate={{ opacity: 1, letterSpacing: "0.2em" }}
+          // Visible in the server HTML (no fade from opacity 0) so it counts as
+          // painted on first render instead of after hydration (mobile LCP).
+          initial={{ letterSpacing: "0.35em" }}
+          animate={{ letterSpacing: "0.2em" }}
           transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
         >
           Blinds, Curtains & Awnings

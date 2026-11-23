@@ -15,7 +15,7 @@ function fitoutRanges(text: string, bedrooms: number) {
 }
 
 test("three-bedroom fit-outs cost 2400 to 6000 AUD", async () => {
-  const ranges = fitoutRanges(await pageText("/custom-blinds-melbourne"), 3);
+  const ranges = fitoutRanges(await pageText("/products/blinds"), 3);
   assert.ok(ranges.length >= 3);
   for (const range of ranges) assert.deepEqual(range, [2400, 6000]);
 });

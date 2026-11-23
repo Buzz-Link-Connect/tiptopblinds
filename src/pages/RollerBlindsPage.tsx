@@ -1,3 +1,4 @@
+import { responsivePublicImage } from "@/lib/publicImage";
 import { contentImageAlt } from "@/lib/contentImageAlt";
 import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, MapPin, Clock, Award, Shield, Star, Truck, ChevronLeft, ChevronRight, HelpCircle, Download, Zap } from "lucide-react";
@@ -72,7 +73,7 @@ const AnimatedSection = ({
         transition={{ duration: 0.8 }}
       >
         <motion.div className="absolute inset-0" style={{ scale }}>
-          <img loading="lazy" decoding="async" src={imageUrl} alt="" className="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" {...responsivePublicImage(imageUrl, "100vw")} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-transparent" />
         </motion.div>
         <div className="container relative z-10 mx-auto px-6 lg:px-8">
@@ -100,7 +101,9 @@ const AnimatedSection = ({
                 style={{ y }}
               >
                 <motion.img
-                  src={imageUrl}
+                  loading="lazy"
+                  decoding="async"
+                  {...responsivePublicImage(imageUrl)}
                   alt={contentImageAlt(imageUrl, "Roller blinds", caption)}
                   className="w-full h-full object-cover"
                   style={{ scale }}
@@ -119,7 +122,9 @@ const AnimatedSection = ({
                   style={{ y }}
                 >
                   <motion.img
-                    src={mobileImageUrl || imageUrl}
+                    loading="lazy"
+                  decoding="async"
+                  {...responsivePublicImage(mobileImageUrl || imageUrl)}
                     alt={contentImageAlt(mobileImageUrl || imageUrl, "Roller blinds", caption)}
                     className="w-full h-full object-cover"
                     style={{ scale }}
@@ -136,13 +141,17 @@ const AnimatedSection = ({
                 {mobileImageUrl && !afterImageContent ? (
                   <>
                     <motion.img
-                      src={mobileImageUrl}
+                      loading="lazy"
+                  decoding="async"
+                  {...responsivePublicImage(mobileImageUrl)}
                       alt={contentImageAlt(mobileImageUrl, "Roller blinds", caption)}
                       className="w-full h-full object-cover lg:hidden"
                       style={{ scale }}
                     />
                     <motion.img
-                      src={imageUrl}
+                      loading="lazy"
+                  decoding="async"
+                  {...responsivePublicImage(imageUrl)}
                       alt={contentImageAlt(imageUrl, "Roller blinds", caption)}
                       className="w-full h-full object-cover hidden lg:block"
                       style={{ scale }}
@@ -150,7 +159,9 @@ const AnimatedSection = ({
                   </>
                 ) : (
                   <motion.img
-                    src={imageUrl}
+                    loading="lazy"
+                  decoding="async"
+                  {...responsivePublicImage(imageUrl)}
                     alt={contentImageAlt(imageUrl, "Roller blinds", caption)}
                     className="w-full h-full object-cover"
                     style={{ scale }}
@@ -640,7 +651,7 @@ const RollerBlindsPage = () => {
               </Button>
             </div>
             <div>
-              <img src="/images/motorised-mounteliza.jpg" alt="Motorised Roller Blinds Melbourne – Mount Eliza Project" className="w-full rounded-sm object-contain" loading="lazy" />
+              <img {...responsivePublicImage("/images/motorised-mounteliza.jpg")} decoding="async" alt="Motorised Roller Blinds Melbourne – Mount Eliza Project" className="w-full rounded-sm object-contain" loading="lazy" />
               <div className="flex items-center justify-center gap-8 mt-6 text-primary-foreground/80">
                 <div className="text-center">
                   <p className="text-3xl font-serif font-medium text-accent">15,000+</p>

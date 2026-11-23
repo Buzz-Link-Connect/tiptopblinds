@@ -93,7 +93,7 @@ export const HUBS: Record<"indoor" | "outdoor" | "motorisation" | "roof-systems"
         "Book a free measure and quote anywhere in Melbourne. A consultant will look at the tricky spots, explain what will work and give you a clear price. You can also bring photos or plans to our Clayton showroom and talk it through in person.",
       ],
       links: [
-        { to: "/custom-blinds-melbourne", name: "Custom Blinds", blurb: "Made-to-measure blinds for any window size or shape." },
+        { to: "/products/blinds", name: "Custom Blinds", blurb: "Made-to-measure blinds for any window size or shape." },
         { to: "/products/blinds/skylight-blinds", name: "Skylight Blinds", blurb: "Manual and motorised blinds for roof windows." },
         { to: "/products/motorisation/motorised-curtains", name: "Motorised Void Curtains", blurb: "Electric tracks for tall voids and hard-to-reach glass." },
         { to: "/projects", name: "Our Projects", blurb: "See how we have solved complex windows in real homes." },

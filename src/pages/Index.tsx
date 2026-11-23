@@ -159,7 +159,7 @@ const Index = () => {
           { question: "How do I get a quote for custom blinds in Melbourne?", answer: "Three ways: (1) book a free in-home measure and we come to you anywhere across Melbourne, (2) visit our Clayton showroom 7 days a week to touch fabrics and get instant pricing, or (3) submit your house plans and we'll prepare a quote without an appointment. All three are free and obligation-free." },
         ]}
         pillarLink={{
-          href: "/custom-blinds-melbourne",
+          href: "/products/blinds",
           label: "Read the full Custom Blinds Melbourne cost & buying guide",
         }}
       />

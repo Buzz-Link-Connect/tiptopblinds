@@ -10,6 +10,7 @@ import { getProductBySlug } from "@/data/products";
 import { applySeoMeta } from "@/lib/seoMeta";
 import { CATEGORY_EDITORIAL, CATEGORY_SEO } from "@/data/categorySeo";
 import { consolidatedUrl } from "@/lib/consolidatedUrls";
+import BlindsCustomGuideSections from "@/components/blinds/BlindsCustomGuideSections";
 
 
 // Product gallery images
@@ -74,7 +75,8 @@ const ProductCategory = () => {
         })),
       },
     };
-    const faqLd = editorial ? {
+    // Blinds FAQs render (and emit FAQPage) once, inside BlindsCustomGuideSections.
+    const faqLd = editorial && category !== "blinds" ? {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: editorial.faq.map((faq) => ({
@@ -151,9 +153,6 @@ const ProductCategory = () => {
               <p className="text-body-lg mb-8">
                 {product.description}
               </p>
-              {category === "blinds" && (
-                <p className="text-body mb-8">Want something made to measure? See our <Link to="/custom-blinds-melbourne" className="underline">custom blinds made in Melbourne</Link>.</p>
-              )}
               {editorial && (
                 <div className="space-y-5 text-body mb-12">
                   {editorial.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -201,7 +200,7 @@ const ProductCategory = () => {
                 ))}
               </div>
 
-              {editorial && (
+              {editorial && category !== "blinds" && (
                 <div className="mb-12">
                   <h2 className="heading-subsection text-foreground mb-6">Common Questions About {product.name}</h2>
                   <div className="space-y-6">
@@ -246,6 +245,8 @@ const ProductCategory = () => {
           </div>
         </div>
       </section>
+
+      {category === "blinds" && <BlindsCustomGuideSections />}
 
       {/* Gallery Section */}
       {galleryImages.length > 0 && (
