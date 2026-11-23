@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { sendToGhl } from "@/lib/sendToGhl";
+import { requestGuestUploads, signPlanUploads } from "@/lib/guestSubmissions.functions";
 
 const ACCEPTED_FILE_TYPES = ".pdf,.jpg,.jpeg,.png,.dwg,.dxf";
 const MAX_FILE_SIZE_MB = 20;
@@ -77,29 +78,23 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
   };
 
   const uploadFiles = async (): Promise<string[]> => {
-    const urls: string[] = [];
-    const submissionId = (crypto as any).randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    for (const file of files) {
-      const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const safeName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-      const path = `${submissionId}/${safeName}`;
-      const { error } = await supabase.storage
-        .from("contact-plans")
-        .upload(path, file);
+    if (files.length === 0) return [];
+    const folder = crypto.randomUUID();
+    const { uploads } = await requestGuestUploads({
+      data: { bucket: "contact-plans", folder, files: files.map((f) => ({ name: f.name })) },
+    });
+    const done: string[] = [];
+    for (let i = 0; i < uploads.length; i++) {
+      const u = uploads[i]!;
+      const { error } = await supabase.storage.from("contact-plans").uploadToSignedUrl(u.path, u.token, files[i]!);
       if (error) {
         console.error("Upload error:", error);
         continue;
       }
-      // Bucket is private; generate a long-lived signed URL for admin/CRM access (1 year)
-      const { data: urlData, error: signErr } = await supabase.storage
-        .from("contact-plans")
-        .createSignedUrl(path, 60 * 60 * 24 * 365);
-      if (signErr || !urlData) {
-        console.error("Signed URL error:", signErr);
-        continue;
-      }
-      urls.push(urlData.signedUrl);
+      done.push(u.path);
     }
+    if (done.length === 0) return [];
+    const { urls } = await signPlanUploads({ data: { folder, paths: done } });
     return urls;
   };
 

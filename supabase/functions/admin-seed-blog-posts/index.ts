@@ -8,8 +8,26 @@ import posts from "./posts.json" with { type: "json" };
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
+async function requireAdmin(req: Request): Promise<Response | null> {
+  const auth = req.headers.get("Authorization") ?? "";
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  const deny = (status: number) =>
+    new Response(JSON.stringify({ error: status === 401 ? "Unauthorized" : "Forbidden" }), {
+      status, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  if (!token) return deny(401);
+  const admin = createClient(SUPABASE_URL, SERVICE_KEY);
+  const { data: userData, error } = await admin.auth.getUser(token);
+  if (error || !userData?.user) return deny(401);
+  const { data: isAdmin } = await admin.rpc("has_role", { _user_id: userData.user.id, _role: "admin" });
+  if (!isAdmin) return deny(403);
+  return null;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
 
   const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
   const now = Date.now();

@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { submitBrochureLead } from "@/lib/guestSubmissions.functions";
 import { motion, AnimatePresence } from "framer-motion";
 import promoImage from "@/assets/zipscreen-autumn-offer.jpg";
 import { sendToGhl } from "@/lib/sendToGhl";
@@ -84,13 +84,13 @@ const ExitIntentPopup = () => {
 
     try {
       // Save to database
-      const { error } = await supabase.from("brochure_leads").insert({
+      const { error } = await submitBrochureLead({ data: {
         name: data.name,
         email: data.email,
         phone: data.phone,
         suburb: "",
         source_page: "Exit Intent - Zipscreen Autumn Offer",
-      });
+      } }).then(() => ({ error: null as unknown }), (e: unknown) => ({ error: e }));
 
       if (error) throw error;
 

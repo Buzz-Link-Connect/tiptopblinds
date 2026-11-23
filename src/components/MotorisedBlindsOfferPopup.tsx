@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { submitBrochureLead } from "@/lib/guestSubmissions.functions";
 import { motion, AnimatePresence } from "framer-motion";
 import promoImage from "@/assets/eofy-offer.png";
 import { sendToGhl } from "@/lib/sendToGhl";
@@ -146,13 +146,13 @@ const MotorisedBlindsOfferPopup = ({
     setIsSubmitting(true);
 
     try {
-      const { error } = await supabase.from("brochure_leads").insert({
+      const { error } = await submitBrochureLead({ data: {
         name: data.name,
         email: data.email,
         phone: data.phone,
         suburb: "",
         source_page: "EOFY 20% Off All Curtains & Blinds Offer Popup",
-      });
+      } }).then(() => ({ error: null as unknown }), (e: unknown) => ({ error: e }));
 
       if (error) throw error;
 

@@ -18,6 +18,7 @@ import { useEstimatorState } from '@/hooks/useEstimatorState';
 import { calculateProjectEstimate, type LineItemEstimate } from '@/utils/estimatorPricing';
 import { calculateLeadScore, isHighIntent, generateTags } from '@/utils/estimatorScoring';
 import { supabase } from '@/integrations/supabase/client';
+import { requestGuestUploads, submitEstimatorLead } from '@/lib/guestSubmissions.functions';
 import { useToast } from '@/hooks/use-toast';
 
 const EstimatorPage = () => {
@@ -72,13 +73,20 @@ const EstimatorPage = () => {
       const leadId = generateUuid();
 
       // Upload photos if any (best-effort; failures won't block showing the estimate)
-      for (const file of state.photoFiles) {
-        const path = `${leadId}/${Date.now()}-${file.name}`;
-        await supabase.storage.from('estimator-photos').upload(path, file);
+      if (state.photoFiles.length > 0) {
+        try {
+          const { uploads } = await requestGuestUploads({
+            data: { bucket: 'estimator-photos', folder: leadId, files: state.photoFiles.slice(0, 10).map((f) => ({ name: f.name })) },
+          });
+          await Promise.all(uploads.map((u, i) =>
+            supabase.storage.from('estimator-photos').uploadToSignedUrl(u.path, u.token, state.photoFiles[i]!)));
+        } catch (photoError) {
+          console.warn('Estimator photo upload failed:', photoError);
+        }
       }
 
       // Save lead to database (no .select() to avoid read-permission errors)
-      const { error: leadError } = await supabase.from('estimator_leads').insert({
+      const leadRow = {
         id: leadId,
         property_type: state.propertyType,
         project_type: state.projectType,
@@ -108,12 +116,9 @@ const EstimatorPage = () => {
         lead_score: leadScore,
         tags,
         motorisation_interest: state.motorisationPreference !== 'manual' && state.motorisationPreference !== '',
-      });
+      };
 
-      if (leadError) throw leadError;
-
-      // Save line items (best-effort)
-      try {
+      {
         const lineItemsToInsert = result.lineItems.map((item) => ({
           lead_id: leadId,
           area_name: item.areaName,
@@ -131,10 +136,7 @@ const EstimatorPage = () => {
           estimate_high: item.totalHigh,
         }));
 
-        const { error: lineItemsError } = await supabase.from('estimator_line_items').insert(lineItemsToInsert);
-        if (lineItemsError) console.warn('Estimator line items insert failed:', lineItemsError);
-      } catch (lineItemsError) {
-        console.warn('Estimator line items insert failed:', lineItemsError);
+        await submitEstimatorLead({ data: { lead: leadRow, lineItems: lineItemsToInsert.map(({ lead_id: _l, ...rest }) => rest) } });
       }
 
       window.dataLayer = window.dataLayer || [];

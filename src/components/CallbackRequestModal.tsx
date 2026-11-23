@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { submitBrochureLead } from "@/lib/guestSubmissions.functions";
 import { sendToGhl } from "@/lib/sendToGhl";
 
 interface CallbackRequestModalProps {
@@ -60,13 +60,13 @@ const CallbackRequestModal = ({ open, onOpenChange }: CallbackRequestModalProps)
 
     try {
       // Store the callback request in Supabase
-      const { error: dbError } = await supabase.from("brochure_leads").insert({
+      const { error: dbError } = await submitBrochureLead({ data: {
         name: formData.name.trim(),
         email: `callback-${Date.now()}@callback-request.internal`,
         phone: formData.phone.trim(),
         source_page: `callback-request:${window.location.pathname}`,
         suburb: formData.message.trim() || null,
-      });
+      } }).then(() => ({ error: null as unknown }), (e: unknown) => ({ error: e }));
 
       if (dbError) {
         console.error("Database error:", dbError);

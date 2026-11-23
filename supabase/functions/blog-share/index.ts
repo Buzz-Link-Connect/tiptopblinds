@@ -67,6 +67,8 @@ Deno.serve(async (req) => {
     .from("blog_posts")
     .select("slug,title,excerpt,meta_title,meta_description,featured_image,content_html")
     .eq("slug", slug)
+    .eq("status", "scheduled")
+    .lte("publish_at", new Date().toISOString())
     .maybeSingle();
 
   // Unknown slug -> just send the visitor to the blog post URL anyway.
