@@ -400,7 +400,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
     },
     {
       question: `Can I visit your showroom to see sheer curtains before buying?`,
-      answer: `Yes! Our Clayton showroom at 46-50 Buckland Street is ${seoContent?.distanceFromShowroom || 'conveniently close to'} ${suburb.name}. Visit us Monday–Friday 9am–5pm or Sunday 9am–1pm to see our full range including an 8-metre motorised S-fold display. You can also book a showroom visit online.`,
+      answer: `Yes! Our Clayton showroom at 46-50 Buckland Street is ${seoContent?.distanceFromShowroom || 'conveniently close to'} ${suburb.name}. Visit us Monday–Thursday 8:30am–5pm, Friday 8:30am–3pm or Sunday 9:30am–12:30pm to see our full range including an 8-metre motorised S-fold display. You can also book a showroom visit online.`,
     },
     {
       question: `Are sheer curtains still in style for 2025?`,
@@ -441,8 +441,8 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           "currenciesAccepted": "AUD",
           "paymentAccepted": "Cash, Credit Card, EFT",
           "openingHoursSpecification": [
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "13:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "08:30", "closes": "17:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "15:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "12:30" },
           ],
           "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": "200", "bestRating": "5" },
           "sameAs": [
@@ -471,8 +471,8 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           "priceRange": "$$",
           "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": "200", "bestRating": "5" },
           "openingHoursSpecification": [
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "13:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "08:30", "closes": "17:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "15:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "12:30" },
           ],
           "makesOffer": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `S-Fold Sheer Curtains in ${suburb.name}` } },
@@ -699,7 +699,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
             Our Clayton showroom is {seoContent?.distanceFromShowroom || 'conveniently close to'} {suburb.name}. Touch and feel our extensive fabric library. See our motorised 8-metre S-fold display in action.
           </p>
           <p className="text-lg text-primary-foreground/80 mb-8">
-            Open Monday–Friday 9am–5pm and Sunday 9am–1pm at 46-50 Buckland Street, Clayton.
+            Open Monday–Thursday 8:30am–5pm, Friday 8:30am–3pm and Sunday 9:30am–12:30pm at 46-50 Buckland Street, Clayton.
           </p>
           <div className="flex flex-wrap gap-4">
             <Button variant="brass" size="lg" onClick={openCalendly}>

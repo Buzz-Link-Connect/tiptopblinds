@@ -1109,7 +1109,7 @@ const RollerBlindsPage = () => {
           { question: "How long do roller blinds take to install in Melbourne?", answer: "From the free in-home measure to install is usually 2–3 weeks. Because we manufacture in our Clayton factory rather than importing, we can rush settlement jobs in under 10 working days when needed." },
           { question: "Do you service my Melbourne suburb?", answer: "Yes — we service all of metropolitan Melbourne and the Mornington Peninsula, including Brighton, Toorak, Kew, Camberwell, Glen Waverley, Doncaster, Berwick, Werribee, Point Cook, Mentone, and Frankston. Free in-home measure across the entire metro area." },
           { question: "Can roller blinds be motorised?", answer: "Yes. We install Somfy hardwired and rechargeable battery motors that work with smartphone apps, Alexa, and Google Home. Battery motors avoid the need for an electrician and recharge once every 6–12 months depending on use." },
-          { question: "Where can I see roller blinds before buying?", answer: "Visit our Clayton showroom at 46–50 Buckland Street — open Monday to Friday 9am–5pm and Sunday 9am–1pm. You can touch every fabric, see motorisation demos, and get instant pricing." },
+          { question: "Where can I see roller blinds before buying?", answer: "Visit our Clayton showroom at 46–50 Buckland Street — open Monday–Thursday 8:30am–5pm, Friday 8:30am–3pm and Sunday 9:30am–12:30pm. You can touch every fabric, see motorisation demos, and get instant pricing." },
         ]}
       />
       <SuburbLinksSection productSlug="roller-blinds" productName="Roller Blinds" />

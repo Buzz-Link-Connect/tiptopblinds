@@ -20,8 +20,8 @@ export const SHOWROOM_SCHEMA = {
       telephone: "(03) 9544 4999",
       geo: { "@type": "GeoCoordinates", latitude: SHOWROOM_GEO.latitude, longitude: SHOWROOM_GEO.longitude },
       openingHoursSpecification: [
-        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" },
-        { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "09:00", closes: "13:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday"], opens: "08:30", closes: "17:00" }, { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "08:30", closes: "15:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "09:30", closes: "12:30" },
       ],
     },
   ],

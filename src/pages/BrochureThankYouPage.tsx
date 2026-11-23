@@ -142,7 +142,7 @@ const BrochureThankYouPage = () => {
               <span className="font-medium">(03) 9544 4999</span>
             </a>
             <p className="text-xs text-center text-muted-foreground mt-2">
-              Mon–Fri 9am–5pm · Sun 9am–1pm
+              Mon–Thu 8:30am–5pm · Fri 8:30am–3pm · Sun 9:30am–12:30pm
             </p>
           </motion.div>
 

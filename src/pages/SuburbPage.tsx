@@ -56,8 +56,8 @@ const SuburbPage = () => {
           "currenciesAccepted": "AUD",
           "paymentAccepted": "Cash, Credit Card, EFT",
            "openingHoursSpecification": [
-             { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00" },
-             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "13:00" },
+             { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "08:30", "closes": "17:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "15:00" },
+             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "12:30" },
            ],
           "sameAs": [
             "https://www.facebook.com/tiptopblinds",

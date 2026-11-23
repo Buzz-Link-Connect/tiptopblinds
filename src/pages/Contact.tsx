@@ -42,7 +42,7 @@ const Contact = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/contact");
     const s = document.createElement("script"); s.type = "application/ld+json"; s.id = "contact-jsonld";
-    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://tiptopblinds.com.au/contact"}]},{"@type":"ContactPage","name":"Contact Tiptop Blinds","description":"Contact us for a free measure and quote on blinds, curtains, shutters and awnings in Melbourne.","url":"https://tiptopblinds.com.au/contact","mainEntity":{"@type":["LocalBusiness","HomeAndConstructionBusiness"],"@id":"https://tiptopblinds.com.au/#business","name":"Tiptop Blinds","url":"https://tiptopblinds.com.au","telephone":"(03) 9544 4999","email":"info@tiptopblinds.com.au","address":{"@type":"PostalAddress","streetAddress":"46-50 Buckland Street","addressLocality":"Clayton","addressRegion":"VIC","postalCode":"3168","addressCountry":"AU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"13:00"}],"areaServed":{"@type":"City","name":"Melbourne"}}},{"@type":"FAQPage","mainEntity":contactFaqs.map((faq)=>({"@type":"Question","name":faq.question,"acceptedAnswer":{"@type":"Answer","text":faq.answer}}))}]});
+    s.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiptopblinds.com.au"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://tiptopblinds.com.au/contact"}]},{"@type":"ContactPage","name":"Contact Tiptop Blinds","description":"Contact us for a free measure and quote on blinds, curtains, shutters and awnings in Melbourne.","url":"https://tiptopblinds.com.au/contact","mainEntity":{"@type":["LocalBusiness","HomeAndConstructionBusiness"],"@id":"https://tiptopblinds.com.au/#business","name":"Tiptop Blinds","url":"https://tiptopblinds.com.au","telephone":"(03) 9544 4999","email":"info@tiptopblinds.com.au","address":{"@type":"PostalAddress","streetAddress":"46-50 Buckland Street","addressLocality":"Clayton","addressRegion":"VIC","postalCode":"3168","addressCountry":"AU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"08:30","closes":"17:00"}, {"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"08:30","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:30","closes":"12:30"}],"areaServed":{"@type":"City","name":"Melbourne"}}},{"@type":"FAQPage","mainEntity":contactFaqs.map((faq)=>({"@type":"Question","name":faq.question,"acceptedAnswer":{"@type":"Answer","text":faq.answer}}))}]});
     document.head.appendChild(s);
     return () => { document.getElementById("contact-jsonld")?.remove(); if (ogUrl) ogUrl.setAttribute('content', "https://tiptopblinds.com.au"); };
   }, []);
@@ -169,8 +169,9 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Hours</p>
-                      <p className="text-muted-foreground">Mon–Fri: 9am – 5pm</p>
-                      <p className="text-muted-foreground">Sunday: 9am – 1pm</p>
+                      <p className="text-muted-foreground">Mon–Thu: 8:30am – 5pm</p>
+                      <p className="text-muted-foreground">Friday: 8:30am – 3pm</p>
+                      <p className="text-muted-foreground">Sunday: 9:30am – 12:30pm</p>
                     </div>
                   </div>
                 </div>
@@ -203,7 +204,7 @@ const Contact = () => {
             <div><h3 className="font-serif text-xl font-medium mb-3">3. You Receive a Clear Quote</h3><p className="text-body">We explain the recommended products and provide a written, itemised quote. There is no obligation. If you proceed, your order is made to measure in our Clayton factory before installation.</p></div>
           </div>
           <h2 className="heading-section text-foreground mb-5">Visit, Call or Book a Home Appointment</h2>
-          <p className="text-body mb-10">The showroom and factory are at 46–50 Buckland Street, Clayton VIC 3168. We are open Monday to Friday from 9am to 5pm and Sunday from 9am to 1pm. Home appointments are available across metropolitan Melbourne, including the south-east, bayside, inner east and Mornington Peninsula areas listed on our service pages. If your suburb is not shown, contact us and we will confirm availability.</p>
+          <p className="text-body mb-10">The showroom and factory are at 46–50 Buckland Street, Clayton VIC 3168. We are open Monday to Thursday from 8:30am to 5pm, Friday from 8:30am to 3pm and Sunday from 9:30am to 12:30pm. Home appointments are available across metropolitan Melbourne, including the south-east, bayside, inner east and Mornington Peninsula areas listed on our service pages. If your suburb is not shown, contact us and we will confirm availability.</p>
           <h2 className="heading-section text-foreground mb-6">Quick Questions</h2>
           <div className="space-y-6">{contactFaqs.map((faq) => <div key={faq.question}><h3 className="font-serif text-lg font-medium text-foreground mb-2">{faq.question}</h3><p className="text-body">{faq.answer}</p></div>)}</div>
         </div>

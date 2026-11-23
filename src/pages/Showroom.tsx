@@ -206,7 +206,7 @@ const Showroom = () => {
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 text-background/80 text-xs md:text-sm whitespace-nowrap">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-accent shrink-0" />
-                <span>Mon–Fri 9am–5pm &nbsp;|&nbsp; Sun 9am–1pm</span>
+                <span>Mon–Thu 8:30am–5pm &nbsp;|&nbsp; Fri 8:30am–3pm &nbsp;|&nbsp; Sun 9:30am–12:30pm</span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-accent shrink-0" />
@@ -573,8 +573,9 @@ const Showroom = () => {
                   <Clock className="w-5 h-5 text-accent mt-0.5" />
                   <div>
                     <p className="font-medium text-foreground">Opening Hours</p>
-                    <p className="text-sm text-muted-foreground">Mon–Fri: 9am – 5pm</p>
-                    <p className="text-sm text-muted-foreground">Sunday: 9am – 1pm</p>
+                    <p className="text-sm text-muted-foreground">Mon–Thu: 8:30am – 5pm</p>
+                    <p className="text-sm text-muted-foreground">Friday: 8:30am – 3pm</p>
+                    <p className="text-sm text-muted-foreground">Sunday: 9:30am – 12:30pm</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
