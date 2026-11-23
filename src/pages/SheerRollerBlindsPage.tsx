@@ -346,7 +346,7 @@ const SheerRollerBlindsPage = () => {
           Sunscreen Roller Blinds – <em className="italic">for Daytime Privacy and Glare Reduction</em>
         </h2>
         <p className="text-body mb-6">
-          Our sheer roller blinds, often referred to as sunscreen roller blinds or e-screens, are a modern window treatment that offers daytime privacy, reduces heat and glare, all while providing an unobstructed view of the outdoors. They come in a vast array of fabrics, colours, and hardware options, making them favoured in contemporary homes due to their sleek design and appealing aesthetic.
+          Our sheer <Link to="/products/blinds/roller-blinds" className="underline">roller blinds</Link>, often referred to as sunscreen roller blinds or e-screens, are a modern window treatment that offers daytime privacy, reduces heat and glare, all while providing an unobstructed view of the outdoors. They come in a vast array of fabrics, colours, and hardware options, making them favoured in contemporary homes due to their sleek design and appealing aesthetic.
         </p>
         <p className="text-body mb-6">
           These blinds are commonly used in living areas, kitchens, and other windows where complete darkness at night is not required, as well as in commercial environments and offices.

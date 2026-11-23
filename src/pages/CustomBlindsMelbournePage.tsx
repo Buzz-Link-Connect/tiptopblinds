@@ -217,7 +217,7 @@ const CustomBlindsMelbournePage = () => {
           <span className="label-uppercase block mb-4">65+ Years • Family-Owned • Factory-Direct</span>
           <h2 className="heading-section text-foreground mb-6">Window Coverings Made to Fit Your Home — Not the Other Way Around</h2>
           <p className="text-body mb-4">
-            Off-the-shelf blinds come in fixed sizes, so they rarely fit Melbourne homes properly. Gaps let light leak in, and the finish looks cheap. Custom blinds are built to the exact size of every
+            Off-the-shelf blinds come in fixed sizes, so they rarely fit Melbourne homes properly. Gaps let light leak in, and the finish looks cheap. Custom blinds, including <Link to="/products/blinds/roller-blinds" className="underline">roller blinds</Link>, are built to the exact size of every
             window, so they sit flush, block light the way you want, and last for years.
           </p>
           <p className="text-body">

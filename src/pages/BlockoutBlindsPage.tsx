@@ -312,7 +312,7 @@ const BlockoutBlindsPage = () => {
         </motion.div>
         <motion.div className="relative z-10 text-center" style={{ opacity: heroOpacity }}>
           <motion.h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white tracking-[0.2em] uppercase" initial={{ opacity: 0, letterSpacing: "0.35em" }} animate={{ opacity: 1, letterSpacing: "0.2em" }} transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}>
-            Blockout Blinds
+            Blockout Blinds Melbourne
           </motion.h1>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease: "easeOut" }} className="mt-8">
             <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
@@ -350,7 +350,7 @@ const BlockoutBlindsPage = () => {
           Blockout blinds create a barrier between the window and the room, insulating the space from harsh sun, wind or drafts. Blackout roller blinds can be manually operated by chain, spring, or motorised for added luxury. They are typically installed in the window's reveal or fixed on the architrave or ceiling.
         </p>
         <p className="text-body mb-6">
-          By backward rolling the fabric, the blackout blind fits closer to the window, minimising the gap through which light can enter. For those requiring superior blackout properties that completely darken the room, our roller blinds with cassettes offer a cassette and channels that frame the blind, eliminating the gap between the roller blind and the window.
+          By backward rolling the fabric, the blackout blind fits closer to the window, minimising the gap through which light can enter. For those requiring superior blackout properties that completely darken the room, our <Link to="/products/blinds/roller-blinds" className="underline">roller blinds in Melbourne</Link> with cassettes offer a cassette and channels that frame the blind, eliminating the gap between the roller blind and the window.
         </p>
         <Button asChild variant="premium">
           <Link to="/contact">

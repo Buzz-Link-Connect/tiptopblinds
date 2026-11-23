@@ -18,7 +18,7 @@ const products = [
   { name: "Curtains", image: curtainsImage, slug: "curtains/sheer-curtains", tagline: "Timeless luxury" },
   { name: "Awnings", image: awningsImage, slug: "awnings", tagline: "Alfresco living" },
   { name: "Shutters", image: shuttersImage, slug: "shutters", tagline: "Enduring elegance" },
-  { name: "Roof Systems", image: roofSystemsImg, slug: "roof-systems", tagline: "Overhead shade" },
+  { name: "Roof Systems", image: roofSystemsImg, slug: "outdoor/external-roof-systems", tagline: "Overhead shade" },
   { name: "Motorisation", image: motorisationImg, slug: "motorisation", tagline: "Smart control" },
 ];
 

@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import SuburbPage from "@/pages/SuburbPage";
 import { getAllSuburbs, getSuburbBySlug } from "@/data/serviceAreas";
+import { SHOWROOM_SCHEMA } from "@/data/showroomSeo";
 
 // Rotating phrasing so each hub's description reads differently (all <=155 chars).
 const DESCRIPTION_TEMPLATES: Array<(name: string) => string> = [
@@ -27,8 +28,13 @@ export const Route = createFileRoute("/service-areas/$suburb/")({
       };
     }
     const index = getAllSuburbs().findIndex((s) => s.slug === suburb.slug);
-    const title = `Blinds & Curtains ${suburb.name} | Tiptop Blinds`;
-    const description = DESCRIPTION_TEMPLATES[index % DESCRIPTION_TEMPLATES.length](suburb.name);
+    const title = suburb.slug === "clayton"
+      ? "Blinds & Curtains Clayton | Showroom & Factory | Tiptop Blinds"
+      : `Blinds & Curtains ${suburb.name} | Tiptop Blinds`;
+    const originalDescription = DESCRIPTION_TEMPLATES[index % DESCRIPTION_TEMPLATES.length](suburb.name);
+    const description = ["dandenong-north", "bentleigh-east"].includes(suburb.slug)
+      ? originalDescription.replaceAll("Clayton", "Melbourne")
+      : originalDescription;
     return {
       meta: [
         { title },
@@ -38,6 +44,12 @@ export const Route = createFileRoute("/service-areas/$suburb/")({
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+      ...(suburb.slug === "clayton" ? {
+        scripts: [{ type: "application/ld+json", children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": SHOWROOM_SCHEMA["@graph"].filter((entity) => "telephone" in entity),
+        }) }],
+      } : {}),
     };
   },
   component: SuburbPage,

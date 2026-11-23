@@ -177,10 +177,16 @@ const SuburbPage = () => {
               Blinds, Curtains, Shutters & Awnings Shop in {suburb.name}
             </h1>
             <p className="text-body-lg mb-8">
-               {hubContent?.introduction ?? suburb.description}
+               {(() => {
+                 const introduction = hubContent?.introduction ?? suburb.description;
+                 if (!["dandenong-north", "bentleigh-east"].includes(suburb.slug)) return introduction;
+                 const position = introduction.indexOf("Clayton");
+                 if (position < 0) return introduction;
+                 return <>{introduction.slice(0, position)}<Link to="/service-areas/clayton" className="underline">Clayton</Link>{introduction.slice(position + "Clayton".length)}</>;
+               })()}
             </p>
             {suburb.slug === "clayton" && (
-              <p className="text-body-lg mb-8"><Link to="/showroom" className="underline font-medium">Visit our Clayton showroom at 46–50 Buckland Street</Link></p>
+              <p className="text-body-lg mb-8"><Link to="/showroom" className="underline font-medium">Visit our showroom at 46–50 Buckland Street, Clayton</Link></p>
             )}
             <div className="flex flex-wrap gap-4">
               <Button asChild variant="premium" size="lg">

@@ -64,7 +64,7 @@ const WhyChooseUs = () => {
             </h2>
             <p className="text-body-lg mb-8">
               For over 70 years, we've been transforming Australian homes with 
-              beautifully crafted window furnishings. Our commitment to quality, 
+              beautifully crafted window furnishings, including <Link to="/custom-blinds-melbourne" className="underline">custom blinds Melbourne</Link>. Our commitment to quality, 
               service, and attention to detail sets us apart.
             </p>
             

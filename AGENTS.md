@@ -1,4 +1,5 @@
 # Architecture
+- Mirror route-specific Open Graph titles/descriptions into Twitter tags before router creation and after legacy head effects; both SSR and navigation must share the same page copy.
 - Keep restored suburb/product exceptions in one explicit catalogue shared by redirects, local metadata and inbound links; only listed pairs bypass consolidation, with evidence-based copy separate from the unchanged Mount Waverley page.
 - Keep public loader catalogues and auth clients behind dynamic imports, and booking dialogs behind click-triggered hooks; public initial downloads must not include full articles or closed forms.
 - Preserve bearer middleware session/header behaviour through a deferred client import; protected calls must retain authentication without loading it on ordinary public visits.

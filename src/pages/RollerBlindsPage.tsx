@@ -395,7 +395,8 @@ const RollerBlindsPage = () => {
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', "Roller Blinds Melbourne | Custom Blockout & Sunscreen | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', "Roller Blinds Melbourne — custom-made blockout, sunscreen & motorised roller blinds. ★4.9 from 150+ reviews. Free measure & quote.");
+    const description = metaDesc?.getAttribute('content');
+    if (ogDesc && description) ogDesc.setAttribute('content', description);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/products/blinds/roller-blinds");
     return () => {

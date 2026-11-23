@@ -20,6 +20,7 @@ import PageTransition from "@/components/PageTransition";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
+import { syncTwitterDocument } from "@/lib/twitterMeta";
 
 const SITE_TITLE = "Tiptop Blinds | Premium Window Furnishings Melbourne";
 const SITE_DESCRIPTION =
@@ -179,6 +180,13 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const needsAuth = pathname.startsWith("/admin") || pathname.startsWith("/auth");
+
+  useEffect(() => {
+    syncTwitterDocument();
+    const observer = new MutationObserver(syncTwitterDocument);
+    observer.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ["content"] });
+    return () => observer.disconnect();
+  }, []);
 
   // ported from App.tsx — GTM click tracking for tel/mailto/outbound links
   useEffect(() => {

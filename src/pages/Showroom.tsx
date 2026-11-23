@@ -266,7 +266,7 @@ const Showroom = () => {
                   If you're building, renovating, updating your window furnishings or planning outdoor shade solutions, a visit to the Tiptop Blinds Clayton showroom is the ideal place to start. Located at the front of our factory, our purpose-built inspiration centre lets you see and operate full-size displays of sheer and blockout roller blinds, double roller blinds, curtains and sheers, plantation shutters, motorised systems, outdoor awnings, Zip-style pergola blinds and retractable roof systems — all in one space.
                 </p>
                 <p>
-                  Instead of choosing from small swatches, you'll experience how fabrics fall, how blinds glide, how motors operate, and how colours, textures and hardware finishes look at scale in real settings.
+                  Instead of choosing from small swatches, you'll experience how fabrics fall, how blinds glide, how motors operate, and how colours, textures and hardware finishes look at scale in real settings for <Link to="/service-areas/clayton" className="underline">blinds and curtains in Clayton</Link>.
                 </p>
                 <p>
                   We offer a complimentary 1-hour design consultation with an experienced specialist, providing tailored advice on layering curtains with blinds, balancing privacy and natural light, selecting bedroom blockout options, choosing the right sunscreen openness, and integrating hard-wired or battery motorisation. For alfresco areas and exterior windows, we assess sun direction, wind exposure and usability to recommend the most effective awnings, pergola blinds or retractable roofing systems for year-round comfort.

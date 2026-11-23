@@ -2,6 +2,7 @@ import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
 import { consolidatedUrl } from "./consolidatedUrls";
 import { resolveServerRedirect } from "./legacyRedirects";
+import server from "../server";
 
 describe("SEO batch 2 permanent destinations", () => {
   const cases = [
@@ -18,6 +19,12 @@ describe("SEO batch 2 permanent destinations", () => {
       assert.equal(consolidatedUrl(from), to);
       assert.equal(consolidatedUrl(`${from}?source=test#details`), `${to}?source=test#details`);
       assert.equal(resolveServerRedirect(to), undefined);
+    });
+    test(`${from} returns HTTP 301 before rendering`, async () => {
+      const response = await server.fetch(new Request(`http://localhost:8080${from}`), {}, {});
+      assert.equal(response.status, 301);
+      assert.equal(response.headers.get("location"), to);
+      assert.equal(await response.text(), "");
     });
   }
   test("existing suburb awning redirects remain unchanged", () => {

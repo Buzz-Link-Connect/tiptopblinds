@@ -160,7 +160,7 @@ const ProductCategory = () => {
                 {product.description}
               </p>
               {category === "blinds" && (
-                <p className="text-body mb-8">Want something made to measure? See our <Link to="/custom-blinds-melbourne" className="underline">custom blinds made in Clayton</Link>.</p>
+                <p className="text-body mb-8">Want something made to measure? See our <Link to="/custom-blinds-melbourne" className="underline">custom blinds made in Melbourne</Link>.</p>
               )}
               {editorial && (
                 <div className="space-y-5 text-body mb-12">
