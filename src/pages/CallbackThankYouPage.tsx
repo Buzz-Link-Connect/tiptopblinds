@@ -131,7 +131,7 @@ const CallbackThankYouPage = () => {
               <span className="font-medium">(03) 9544 4999</span>
             </a>
             <p className="text-xs text-center text-muted-foreground mt-2">
-              Mon–Fri 9am–5pm · Sat 10am–4pm
+              Mon–Fri 9am–5pm · Sun 9am–1pm
             </p>
           </motion.div>
 
