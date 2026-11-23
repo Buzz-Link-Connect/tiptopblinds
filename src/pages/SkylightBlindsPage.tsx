@@ -356,8 +356,8 @@ const SkylightBlindsPage = () => {
   const testimonials = getFeaturedTestimonials("blinds");
 
   useEffect(() => {
-    const TITLE = "Skylight Blinds Melbourne | Motorised Roof Window Blinds | Tiptop Blinds";
-    const DESC = "Skylight blinds Melbourne — motorised blockout & translucent skylight blinds for roof windows. Somfy motors, factory-direct, installed across Melbourne. ★4.9 (150+ reviews).";
+    const TITLE = "Skylight Blinds Melbourne | Stop Heat & Glare | Tiptop Blinds";
+    const DESC = "Too hot or bright under your skylight? Motorised skylight blinds in blockout or light-filtering fabric with Somfy motors. Free measure & quote across Melbourne.";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', DESC);
     const ogTitle = document.querySelector('meta[property="og:title"]');

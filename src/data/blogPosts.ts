@@ -3106,8 +3106,8 @@ Explore our collection at Tiptop Blinds to find the perfect match for your space
     slug: "combining-roller-blinds-with-sheer-curtains-for-a-stylish-home",
     title: "The Perfect Pair: Combining Roller Blinds with Sheer Curtains for a Stylish Home (2026 Guide)",
     excerpt: "Discover how to combine roller blinds with sheer curtains for the ultimate layered window treatment — light control, daytime privacy, energy efficiency and 2026 design trends from Melbourne's award-winning specialists.",
-    metaTitle: "Roller Blinds with Sheer Curtains Melbourne | Tiptop Blinds",
-    metaDescription: "Combining roller blinds with sheer curtains — Melbourne's most popular layered window treatment. Expert fabric, colour, motorisation & price guide for 2026. ★4.9 (150+ reviews).",
+    metaTitle: "Roller Blinds with Sheer Curtains: 2026 Ideas | Tiptop Blinds",
+    metaDescription: "Want daytime privacy and full blockout at night? See how Melbourne homes pair roller blinds with sheer curtains, with fabric, colour and motorisation tips.",
     content: `
 Your window treatments play a major role in defining the look and feel of your interiors, especially when it comes to creating a modern, stylish home. Roller blinds paired with sheer curtains are one of the most popular combinations. Let's see how to achieve the perfect balance for your space by pairing blinds with sheer curtains.
 

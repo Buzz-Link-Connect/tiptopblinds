@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import SkylightBlindsPage from "@/pages/SkylightBlindsPage";
 import { productJsonLd } from "@/lib/productSchema";
 
-const TITLE = "Skylight Blinds Melbourne | Motorised | Tiptop Blinds";
+const TITLE = "Skylight Blinds Melbourne | Stop Heat & Glare | Tiptop Blinds";
 const DESCRIPTION =
-  "Custom motorised skylight blinds for roof windows and skylights. Blockout & translucent fabrics, Somfy motors, installed across Melbourne. Free measure & quote.";
+  "Too hot or bright under your skylight? Motorised skylight blinds in blockout or light-filtering fabric with Somfy motors. Free measure & quote across Melbourne.";
 
 export const Route = createFileRoute("/products/blinds/skylight-blinds")({
   head: () => ({

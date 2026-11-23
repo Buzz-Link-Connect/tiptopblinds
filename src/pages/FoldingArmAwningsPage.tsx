@@ -296,8 +296,8 @@ const FoldingArmAwningsPage = () => {
 
 
   useEffect(() => {
-    const TITLE = "Folding Arm Awnings Melbourne | Retractable & Motorised | Tiptop Blinds";
-    const DESC = "Folding arm awnings Melbourne — retractable motorised awnings with wind & rain sensors. Custom-made in Clayton. Free measure. ★4.9 (150+ reviews).";
+    const TITLE = "Folding Arm Awnings Melbourne | Free Quote | Tiptop Blinds";
+    const DESC = "Shade your deck in seconds. Retractable folding arm awnings with motor and wind sensor options, custom made in our Clayton factory. Book a free measure & quote.";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', DESC);
     const ogTitle = document.querySelector('meta[property="og:title"]');

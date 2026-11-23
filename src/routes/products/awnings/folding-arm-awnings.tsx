@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import FoldingArmAwningsPage from "@/pages/FoldingArmAwningsPage";
 import { productJsonLd } from "@/lib/productSchema";
 
-const TITLE = "Folding Arm Awnings Melbourne | Retractable | Tiptop Blinds";
+const TITLE = "Folding Arm Awnings Melbourne | Free Quote | Tiptop Blinds";
 const DESCRIPTION =
-  "Premium folding arm awnings — retractable, motorised options with wind & rain sensors. Custom made in Clayton and installed across Melbourne. Cassette and open-arm models from Italian designer Mario Mazzer.";
+  "Shade your deck in seconds. Retractable folding arm awnings with motor and wind sensor options, custom made in our Clayton factory. Book a free measure & quote.";
 
 export const Route = createFileRoute("/products/awnings/folding-arm-awnings")({
   head: () => ({
