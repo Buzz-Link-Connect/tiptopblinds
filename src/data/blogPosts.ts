@@ -71,6 +71,61 @@ import { recoveredBlogPosts } from "./recoveredBlogPosts";
 export const blogPosts: BlogPost[] = [
   ...recoveredBlogPosts,
   {
+    slug: "best-window-furnishings-high-ceilings-void-windows",
+    title: "Best Window Furnishings for High Ceilings and Void Windows",
+    excerpt: "Void windows and high ceilings raise practical challenges most furnishings can't solve manually — here's what works.",
+    metaTitle: "Window Furnishings for High Ceilings | Tiptop Blinds",
+    metaDescription: "Void windows and high ceilings raise practical challenges most furnishings can't solve manually — here's what works.",
+    content: `
+Void windows — the tall, often hard-to-reach glass above a stairwell or double-height living space — raise a practical problem before a style one: how do you actually operate a furnishing you can't reach by hand?
+
+This is where [motorisation](/products/motorisation) earns its place. A motorised sheer and [blockout roller blind](/products/blinds/blockout-blinds) combination is a common solution for void windows, giving the same daytime softness and night-time darkness as a double curtain, but operated from a phone, smart watch, or automated schedule rather than a cord or wand you'd need a ladder to reach.
+
+For high ceilings more broadly, even where the window itself is reachable, curtains hung close to the ceiling line tend to make the most of the height, drawing the eye upward rather than stopping partway up the wall.
+
+![Blockout roller blinds in a Melbourne home](/images/blog/best-window-furnishings-high-ceilings-void-windows/blockout-roller-blinds.jpg)
+
+## FAQs
+
+### What's the best window furnishing for a void window?
+
+A motorised sheer and blockout roller blind combination is a common solution for void windows, since it gives daytime and night-time performance without needing to be operated by hand.
+
+### Do I need motorisation for a high window?
+
+Not always, but for windows that are genuinely hard to reach, motorisation solves a practical problem that manual operation can't — being able to open and close the furnishing at all, safely.
+
+### Do curtains work well with high ceilings?
+
+Yes — curtains hung close to the ceiling line tend to make the most of a high ceiling, drawing the eye upward rather than stopping partway up the wall.
+
+### Is motorisation reliable for windows that are rarely accessed?
+
+Motorised systems are designed for exactly this kind of window — set on an automated schedule, they don't require regular manual access to operate day to day.
+
+## Related reading
+
+[Best Curtains for Large Windows or Floor-to-Ceiling Glass](/blog/best-curtains-large-windows-floor-to-ceiling)
+
+[Smart Living: Transform Your Home with Motorised Blinds](/blog/smart-living-transform-your-home-with-motorised-window-treatments)
+
+**Got a void or high window?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-11-25",
+    updatedAt: "2026-11-25",
+    category: "Buying Guides",
+    tags: ["void windows", "high ceilings", "motorisation", "blockout roller blinds", "melbourne"],
+    image: "/images/blog/best-window-furnishings-high-ceilings-void-windows/motorised-blinds-void-window.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "What's the best window furnishing for a void window?", answer: "A motorised sheer and blockout roller blind combination is a common solution for void windows, since it gives daytime and night-time performance without needing to be operated by hand." },
+      { question: "Do I need motorisation for a high window?", answer: "Not always, but for windows that are genuinely hard to reach, motorisation solves a practical problem that manual operation can't — being able to open and close the furnishing at all, safely." },
+      { question: "Do curtains work well with high ceilings?", answer: "Yes — curtains hung close to the ceiling line tend to make the most of a high ceiling, drawing the eye upward rather than stopping partway up the wall." },
+      { question: "Is motorisation reliable for windows that are rarely accessed?", answer: "Motorised systems are designed for exactly this kind of window — set on an automated schedule, they don't require regular manual access to operate day to day." },
+    ],
+  },
+  {
     slug: "best-curtains-large-windows-floor-to-ceiling",
     title: "Best Curtains for Large Windows or Floor-to-Ceiling Glass",
     excerpt: "Large or floor-to-ceiling windows need a different approach to curtains — here's what actually works in a Melbourne home.",
