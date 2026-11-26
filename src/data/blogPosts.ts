@@ -71,6 +71,59 @@ import { recoveredBlogPosts } from "./recoveredBlogPosts";
 export const blogPosts: BlogPost[] = [
   ...recoveredBlogPosts,
   {
+    slug: "are-motorised-blinds-curtains-worth-it",
+    title: "Are Motorised Blinds and Curtains Worth It?",
+    excerpt: "Motorisation isn't essential for every home, but it earns its cost in specific situations — here's how to know if it's worth it for yours.",
+    metaTitle: "Are Motorised Blinds & Curtains Worth It? | Tiptop Blinds",
+    metaDescription: "Motorisation isn't essential for every home, but it earns its cost in specific situations — here's how to know if it's worth it for yours.",
+    content: `
+For some homes, clearly yes. For others, it's a nice-to-have rather than a necessity — it depends on the windows involved.
+
+[Motorisation](/products/motorisation) makes the most sense where manual operation is genuinely inconvenient or impractical: hard-to-reach windows, void spaces above stairwells, very wide sliding doors, or homes with a lot of glazing and serious sun exposure. It also earns its place in homes already using smart-home automation, where adding blinds and curtains to an existing routine is a small step rather than a new system to learn.
+
+Beyond convenience, motorised blockout curtains and blinds can be programmed to close automatically at dusk, which helps with both security and keeping warmth in overnight. For a home with a handful of easily reached, standard-sized windows, manual operation may do the job just as well without the added cost.
+
+## FAQs
+
+### Are motorised blinds and curtains worth it?
+
+It depends on the home. Motorisation earns its cost most clearly on hard-to-reach windows, void spaces, homes with heavy sun exposure, or homes already using smart-home automation. For simple, easily reached windows, manual operation can be just as effective.
+
+### What are the main benefits of motorised window furnishings?
+
+Convenience, automatic dusk closing for security and warmth retention, and integration with a smart-home system are the main advantages beyond not having to operate the furnishing by hand.
+
+### Do motorised blinds save on heating and cooling?
+
+They can help — closing automatically at dusk keeps warmth in overnight, and scheduling blinds to close during peak sun can reduce heat build-up in summer.
+
+### Is motorisation only useful for hard-to-reach windows?
+
+No — while it solves a real access problem for hard-to-reach windows, it's also chosen purely for convenience and smart-home integration in homes where every window is easily reachable.
+
+## Related reading
+
+[Smart Living: Transform Your Home with Motorised Blinds](/blog/smart-living-transform-your-home-with-motorised-window-treatments)
+
+[Best Window Furnishings for High Ceilings and Void Windows](/blog/best-window-furnishings-high-ceilings-void-windows)
+
+**Wondering if motorisation suits your home?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-11-27",
+    updatedAt: "2026-11-27",
+    category: "Buying Guides",
+    tags: ["motorisation", "motorised blinds", "motorised curtains", "smart home", "melbourne"],
+    image: "/images/blog/are-motorised-blinds-curtains-worth-it/motorised-blinds-curtains.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "Are motorised blinds and curtains worth it?", answer: "It depends on the home. Motorisation earns its cost most clearly on hard-to-reach windows, void spaces, homes with heavy sun exposure, or homes already using smart-home automation. For simple, easily reached windows, manual operation can be just as effective." },
+      { question: "What are the main benefits of motorised window furnishings?", answer: "Convenience, automatic dusk closing for security and warmth retention, and integration with a smart-home system are the main advantages beyond not having to operate the furnishing by hand." },
+      { question: "Do motorised blinds save on heating and cooling?", answer: "They can help — closing automatically at dusk keeps warmth in overnight, and scheduling blinds to close during peak sun can reduce heat build-up in summer." },
+      { question: "Is motorisation only useful for hard-to-reach windows?", answer: "No — while it solves a real access problem for hard-to-reach windows, it's also chosen purely for convenience and smart-home integration in homes where every window is easily reachable." },
+    ],
+  },
+  {
     slug: "best-curtains-nursery-kids-room",
     title: "Best Curtains for a Nursery or Kids' Room",
     excerpt: "For a nursery or kids' room, darkness and cord safety matter as much as style. Here's what to look for.",
