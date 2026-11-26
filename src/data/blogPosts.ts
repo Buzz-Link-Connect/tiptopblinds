@@ -71,6 +71,59 @@ import { recoveredBlogPosts } from "./recoveredBlogPosts";
 export const blogPosts: BlogPost[] = [
   ...recoveredBlogPosts,
   {
+    slug: "best-curtains-nursery-kids-room",
+    title: "Best Curtains for a Nursery or Kids' Room",
+    excerpt: "For a nursery or kids' room, darkness and cord safety matter as much as style. Here's what to look for.",
+    metaTitle: "Best Curtains for a Nursery or Kids' Room | Tiptop Blinds",
+    metaDescription: "For a nursery or kids' room, darkness and cord safety matter as much as style. Here's what to look for.",
+    content: `
+Two things matter more in a kids' room than almost anywhere else in the house: how dark the room can get, and cord safety.
+
+[Blockout curtains](/products/curtains/blockout-curtains), hung ceiling-to-floor, give the strongest and most reliable darkness for daytime naps and early bedtimes — far more forgiving than blinds if the goal is genuinely making the room night-dark at 3pm. Because curtains don't use the looped operating cords found on some corded blinds, they also remove a safety consideration parents of young children need to think about.
+
+If blinds are wanted in the room as well — paired with curtains, or on their own in an older child's room — [cordless](/products/motorisation) options are the safer choice. Australian regulations require safety devices on corded internal window coverings, but cordless remains the option Product Safety Australia recommends for homes with children under six.
+
+## FAQs
+
+### What are the best curtains for a nursery or kids' room?
+
+Blockout curtains hung ceiling-to-floor give the strongest, most reliable darkness for naps and early bedtimes, and avoid the looped cords found on some corded blinds.
+
+### Are curtains safer than blinds for a kids' room?
+
+Curtains don't use the looped operating cords that pose a strangulation risk with corded blinds, which is one reason many parents prefer them for a nursery. If blinds are also used in the room, cordless options are the safer choice.
+
+### Will blockout curtains make daytime naps easier?
+
+Yes — blockout curtains are one of the most effective ways to get a room genuinely dark during the day, which can help settle daytime sleep.
+
+### Do I need to choose between curtains and blinds in a kids' room?
+
+No — many homes use blockout curtains for darkness and warmth, with a cordless blind added if extra daytime light control is wanted.
+
+## Related reading
+
+[Sheer or Blockout Curtains: Which Is Right for a Bedroom?](/blog/sheer-vs-blockout-curtains-bedroom)
+
+[Discover the Innovative Features of Motorised Roller Blinds](/blog/discover-the-innovative-features-of-motorised-roller-blinds)
+
+**Planning a nursery or kids' room?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-11-26",
+    updatedAt: "2026-11-26",
+    category: "Buying Guides",
+    tags: ["nursery", "kids room", "blockout curtains", "cord safety", "melbourne"],
+    image: "/images/blog/best-curtains-nursery-kids-room/blockout-curtains-kids-room.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "What are the best curtains for a nursery or kids' room?", answer: "Blockout curtains hung ceiling-to-floor give the strongest, most reliable darkness for naps and early bedtimes, and avoid the looped cords found on some corded blinds." },
+      { question: "Are curtains safer than blinds for a kids' room?", answer: "Curtains don't use the looped operating cords that pose a strangulation risk with corded blinds, which is one reason many parents prefer them for a nursery. If blinds are also used in the room, cordless options are the safer choice." },
+      { question: "Will blockout curtains make daytime naps easier?", answer: "Yes — blockout curtains are one of the most effective ways to get a room genuinely dark during the day, which can help settle daytime sleep." },
+      { question: "Do I need to choose between curtains and blinds in a kids' room?", answer: "No — many homes use blockout curtains for darkness and warmth, with a cordless blind added if extra daytime light control is wanted." },
+    ],
+  },
+  {
     slug: "best-window-furnishings-high-ceilings-void-windows",
     title: "Best Window Furnishings for High Ceilings and Void Windows",
     excerpt: "Void windows and high ceilings raise practical challenges most furnishings can't solve manually — here's what works.",
