@@ -71,6 +71,57 @@ import { recoveredBlogPosts } from "./recoveredBlogPosts";
 export const blogPosts: BlogPost[] = [
   ...recoveredBlogPosts,
   {
+    slug: "motorised-curtains-smart-home-integration",
+    title: "How Do Motorised Curtains Work with a Smart Home System?",
+    excerpt: "Motorised curtains connect to your smart hub for phone, voice or scheduled control — here's how the integration actually works.",
+    metaTitle: "Motorised Curtains & Smart Home Integration | Tiptop Blinds",
+    metaDescription: "Motorised curtains connect to your smart hub for phone, voice or scheduled control — here's how the integration actually works.",
+    content: `
+[Motorised curtains](/products/motorisation) connect to a smart hub, the same way many other smart-home devices do — from there, they can be controlled from a phone, a smart watch, a computer, or folded into a broader home automation routine.
+
+Once connected, curtains can be set to open and close on a schedule, respond to sunrise and sunset, or trigger alongside other actions — closing automatically when a security system arms, for example, or opening as part of a morning routine with lighting and temperature. This kind of automation is also where the energy-efficiency benefit comes in: curtains that close at dusk without anyone needing to remember to do it help retain warmth on cold Melbourne evenings.
+
+Setup generally involves the motorised track or roller mechanism, a hub or bridge that connects it to your home network, and an app to configure schedules and routines — most of which is handled as part of installation rather than left for the homeowner to figure out.
+
+## FAQs
+
+### How do motorised curtains work with a smart home system?
+
+Motorised curtains connect to a smart hub, allowing control from a phone, smart watch or computer, and can be scheduled to open and close automatically or combined with other smart-home routines.
+
+### Can motorised curtains work with voice assistants?
+
+Many smart-home hubs that support motorised curtains also support voice assistant integration, though exact compatibility depends on the specific system installed.
+
+### Do I need to set up the automation myself?
+
+Generally no — setup of the hub, app and schedules is typically handled as part of installation, not left for the homeowner to configure alone.
+
+### Can motorised curtains be controlled without a smart hub?
+
+Basic remote control is often available without a full smart-home hub, though scheduling and integration with other devices generally requires the hub connection.
+
+## Related reading
+
+[Best Window Furnishings for High Ceilings and Void Windows](/blog/best-window-furnishings-high-ceilings-void-windows)
+
+**Planning motorised curtains for your home?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-11-27",
+    updatedAt: "2026-11-27",
+    category: "Buying Guides",
+    tags: ["motorised curtains", "motorisation", "smart home", "automation", "melbourne"],
+    image: "/images/blog/are-motorised-blinds-curtains-worth-it/motorised-blinds-curtains.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "How do motorised curtains work with a smart home system?", answer: "Motorised curtains connect to a smart hub, allowing control from a phone, smart watch or computer, and can be scheduled to open and close automatically or combined with other smart-home routines." },
+      { question: "Can motorised curtains work with voice assistants?", answer: "Many smart-home hubs that support motorised curtains also support voice assistant integration, though exact compatibility depends on the specific system installed." },
+      { question: "Do I need to set up the automation myself?", answer: "Generally no — setup of the hub, app and schedules is typically handled as part of installation, not left for the homeowner to configure alone." },
+      { question: "Can motorised curtains be controlled without a smart hub?", answer: "Basic remote control is often available without a full smart-home hub, though scheduling and integration with other devices generally requires the hub connection." },
+    ],
+  },
+  {
     slug: "are-motorised-blinds-curtains-worth-it",
     title: "Are Motorised Blinds and Curtains Worth It?",
     excerpt: "Motorisation isn't essential for every home, but it earns its cost in specific situations — here's how to know if it's worth it for yours.",
