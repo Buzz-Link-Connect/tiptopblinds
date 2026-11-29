@@ -71,6 +71,59 @@ import { recoveredBlogPosts } from "./recoveredBlogPosts";
 export const blogPosts: BlogPost[] = [
   ...recoveredBlogPosts,
   {
+    slug: "do-motorised-blinds-need-power-points",
+    title: "Do Motorised Blinds Need Power Points Near Every Window?",
+    excerpt: "Not every motorised blind needs a nearby power point — here's how battery and wired options compare.",
+    metaTitle: "Do Motorised Blinds Need Power Points? | Tiptop Blinds",
+    metaDescription: "Not every motorised blind needs a nearby power point — here's how battery and wired options compare.",
+    content: `
+Not necessarily. [Motorised blinds and curtains](/products/motorisation) can run on either mains-wired or battery-powered motors, and the choice usually comes down to the window itself.
+
+Battery-operated motors are often used exactly where wiring in a power point would be impractical — hard-to-reach windows, void spaces, or retrofits where running new electrical cable isn't straightforward. The trade-off is that batteries need periodic charging or replacing, which can be less convenient if the window is genuinely hard to access.
+
+For new builds or renovations where electrical work is already planned, wiring motorised tracks directly to mains power avoids the battery question altogether. The right approach usually comes down to how accessible the window is and whether the home is being built, renovated, or retrofitted.
+
+## FAQs
+
+### Do motorised blinds need power points near every window?
+
+Not always — battery-operated motors avoid the need for a nearby power point, which is often the preferred option for hard-to-reach windows or homes where new wiring isn't practical.
+
+### Are battery-operated motorised blinds reliable?
+
+Yes, but they do require periodic charging or battery replacement, which is worth considering for windows that are difficult to access.
+
+### Is it better to wire motorised blinds to mains power?
+
+For new builds or renovations where electrical work is already planned, wiring to mains avoids the ongoing battery consideration. For retrofits, battery power is often more practical.
+
+### Can I mix battery and wired motorised blinds in the same home?
+
+Yes — the choice can be made window by window based on accessibility and whether wiring is practical for that location.
+
+## Related reading
+
+[Best Window Furnishings for High Ceilings and Void Windows](/blog/best-window-furnishings-high-ceilings-void-windows)
+
+[How Do Motorised Curtains Work with a Smart Home System?](/blog/motorised-curtains-smart-home-integration)
+
+**Unsure whether to wire or go battery?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    category: "Buying Guides",
+    tags: ["motorisation", "motorised blinds", "battery motors", "mains wiring", "melbourne"],
+    image: "/images/blog/do-motorised-blinds-need-power-points/motorised-blinds-power-point.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "Do motorised blinds need power points near every window?", answer: "Not always — battery-operated motors avoid the need for a nearby power point, which is often the preferred option for hard-to-reach windows or homes where new wiring isn't practical." },
+      { question: "Are battery-operated motorised blinds reliable?", answer: "Yes, but they do require periodic charging or battery replacement, which is worth considering for windows that are difficult to access." },
+      { question: "Is it better to wire motorised blinds to mains power?", answer: "For new builds or renovations where electrical work is already planned, wiring to mains avoids the ongoing battery consideration. For retrofits, battery power is often more practical." },
+      { question: "Can I mix battery and wired motorised blinds in the same home?", answer: "Yes — the choice can be made window by window based on accessibility and whether wiring is practical for that location." },
+    ],
+  },
+  {
     slug: "motorised-curtains-smart-home-integration",
     title: "How Do Motorised Curtains Work with a Smart Home System?",
     excerpt: "Motorised curtains connect to your smart hub for phone, voice or scheduled control — here's how the integration actually works.",
@@ -104,6 +157,8 @@ Basic remote control is often available without a full smart-home hub, though sc
 ## Related reading
 
 [Best Window Furnishings for High Ceilings and Void Windows](/blog/best-window-furnishings-high-ceilings-void-windows)
+
+[Do Motorised Blinds Need Power Points Near Every Window?](/blog/do-motorised-blinds-need-power-points)
 
 **Planning motorised curtains for your home?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
     `,
