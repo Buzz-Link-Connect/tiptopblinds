@@ -71,6 +71,59 @@ import { recoveredBlogPosts } from "./recoveredBlogPosts";
 export const blogPosts: BlogPost[] = [
   ...recoveredBlogPosts,
   {
+    slug: "can-motorised-blinds-save-on-heating-cooling-bills",
+    title: "Can Motorised Blinds Save on Heating and Cooling Bills?",
+    excerpt: "Scheduled blinds can genuinely help with heating and cooling costs — here's how the automation actually saves energy.",
+    metaTitle: "Can Motorised Blinds Cut Energy Bills? | Tiptop Blinds",
+    metaDescription: "Scheduled blinds can genuinely help with heating and cooling costs — here's how the automation actually saves energy.",
+    content: `
+The saving doesn't come from the motor itself — it comes from consistency. [Motorised blinds](/products/motorisation) close automatically at the right time, every time, rather than depending on someone remembering to do it manually.
+
+In winter, blockout blinds or curtains closing automatically at dusk help hold warmth generated inside the home in, rather than letting it escape through the glass overnight — a difference that adds up over a Melbourne winter. In summer, blinds scheduled to close during peak sun exposure can reduce how much heat builds up inside before the day's warmest hours, easing the load on cooling.
+
+The effect is genuine but incremental — motorisation on its own won't replace proper insulation or double-fitted furnishings, but paired with the right fabric and coverage, consistent automatic operation is a real contributor to a more energy-efficient home.
+
+## FAQs
+
+### Can motorised blinds save on heating and cooling bills?
+
+Yes, to a meaningful degree — scheduled automatic closing at dusk in winter and during peak sun in summer helps retain or block heat more consistently than manual operation, which depends on someone remembering to do it.
+
+### How much can I expect to save with motorised blinds?
+
+This varies by home, window size and climate, so it's hard to give one figure — the saving comes from consistent operation rather than the motor itself, and compounds with good fabric and coverage choices.
+
+### Do I need blockout fabric to get an energy benefit from motorisation?
+
+Blockout fabric contributes the most to the insulation side of the benefit — sunscreen fabric helps more with glare and heat build-up than warmth retention, so the fabric choice matters alongside the automation.
+
+### Is motorisation a substitute for proper insulation?
+
+No — it's a contributor, not a replacement. The strongest results come from pairing motorisation with well-fitted, well-covered blockout furnishings rather than relying on automation alone.
+
+## Related reading
+
+[Are Motorised Blinds and Curtains Worth It?](/blog/are-motorised-blinds-curtains-worth-it)
+
+[Blockout Roller Blinds vs Double Curtains: Which Insulates Better?](/blog/blockout-roller-blinds-vs-double-curtains-insulation)
+
+**Want your blinds to work harder on your energy bills?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    category: "Buying Guides",
+    tags: ["motorisation", "motorised blinds", "energy efficiency", "heating and cooling", "melbourne"],
+    image: "/images/blog/can-motorised-blinds-save-on-heating-cooling-bills/motorised-blinds-energy.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "Can motorised blinds save on heating and cooling bills?", answer: "Yes, to a meaningful degree — scheduled automatic closing at dusk in winter and during peak sun in summer helps retain or block heat more consistently than manual operation, which depends on someone remembering to do it." },
+      { question: "How much can I expect to save with motorised blinds?", answer: "This varies by home, window size and climate, so it's hard to give one figure — the saving comes from consistent operation rather than the motor itself, and compounds with good fabric and coverage choices." },
+      { question: "Do I need blockout fabric to get an energy benefit from motorisation?", answer: "Blockout fabric contributes the most to the insulation side of the benefit — sunscreen fabric helps more with glare and heat build-up than warmth retention, so the fabric choice matters alongside the automation." },
+      { question: "Is motorisation a substitute for proper insulation?", answer: "No — it's a contributor, not a replacement. The strongest results come from pairing motorisation with well-fitted, well-covered blockout furnishings rather than relying on automation alone." },
+    ],
+  },
+  {
     slug: "do-motorised-blinds-need-power-points",
     title: "Do Motorised Blinds Need Power Points Near Every Window?",
     excerpt: "Not every motorised blind needs a nearby power point — here's how battery and wired options compare.",
