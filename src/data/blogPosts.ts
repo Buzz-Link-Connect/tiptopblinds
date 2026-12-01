@@ -71,6 +71,63 @@ import { recoveredBlogPosts } from "./recoveredBlogPosts";
 export const blogPosts: BlogPost[] = [
   ...recoveredBlogPosts,
   {
+    slug: "how-to-measure-windows-for-blinds-curtains",
+    title: "How to Measure Your Windows for Blinds or Curtains",
+    excerpt: "A rough guide to measuring your windows for blinds or curtains — and why a professional measure still matters for the final fit.",
+    metaTitle: "How to Measure Windows for Blinds/Curtains | Tiptop Blinds",
+    metaDescription: "A rough guide to measuring your windows for blinds or curtains — and why a professional measure still matters for the final fit.",
+    content: `
+It's useful to have a rough idea of your window sizes before you start looking at options, even though the final measurements that matter come from a professional visit.
+
+**Want it done right the first time?** [Book your Free Measure & Quote](/contact) — a consultant comes to you, anywhere across Melbourne.
+
+For a rough check: measure the width and height of the window opening at a few points (top, middle and bottom, or left, centre and right) rather than assuming it's a perfect rectangle — older homes especially can have small variations frame to frame. For curtains, it also helps to know how far the wall extends past the window frame on each side, since coverage beyond the glass is what makes the biggest difference to warmth and light block.
+
+The reason a professional measure still matters is that a few millimetres out on a custom curtain or blind can affect how well it performs — gaps at the edges reduce insulation and let light through. A free in-home measure and quote takes that guesswork out entirely: a consultant measures the actual window, accounts for any irregularities, and the number and fit you get back reflect your window exactly, not an estimate.
+
+**Skip the tape measure.** [Book a Free Measure & Quote](/contact) and we'll measure every window for you.
+
+## FAQs
+
+### How do I measure my windows for blinds or curtains?
+
+For a rough idea, measure the window opening's width and height at a few points rather than assuming it's uniform. For the final, accurate measurement that determines fit and performance, a professional in-home measure is the reliable option.
+
+### Why can't I just use my own measurements for a custom order?
+
+Small variations of just a few millimetres can affect how well a custom curtain or blind performs, particularly around light block and insulation — a professional measure accounts for irregularities that a DIY measurement can miss.
+
+### What tools do I need to get a rough measurement myself?
+
+A steel tape measure is enough for a rough check. Measure to the nearest few millimetres rather than rounding, and check width and height at multiple points on the same window.
+
+### Does Tiptop Blinds offer professional measuring?
+
+Yes — every free measure and quote includes a professional in-home measurement of your actual windows.
+
+## Related reading
+
+[How Long Do Custom Blinds Take in Melbourne?](/blog/how-long-do-custom-blinds-take-in-melbourne)
+
+[Why a Showroom Visit is Essential for Your Next Building or Renovation Project](/blog/choosing-the-right-blinds)
+
+**Ready for an exact fit?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    category: "Buying Guides",
+    tags: ["measuring", "free measure and quote", "blinds", "curtains", "melbourne"],
+    image: "/images/blog/how-to-measure-windows-for-blinds-curtains/window-furnishings-home.jpg",
+    readTime: 2,
+    faqs: [
+      { question: "How do I measure my windows for blinds or curtains?", answer: "For a rough idea, measure the window opening's width and height at a few points rather than assuming it's uniform. For the final, accurate measurement that determines fit and performance, a professional in-home measure is the reliable option." },
+      { question: "Why can't I just use my own measurements for a custom order?", answer: "Small variations of just a few millimetres can affect how well a custom curtain or blind performs, particularly around light block and insulation — a professional measure accounts for irregularities that a DIY measurement can miss." },
+      { question: "What tools do I need to get a rough measurement myself?", answer: "A steel tape measure is enough for a rough check. Measure to the nearest few millimetres rather than rounding, and check width and height at multiple points on the same window." },
+      { question: "Does Tiptop Blinds offer professional measuring?", answer: "Yes — every free measure and quote includes a professional in-home measurement of your actual windows." },
+    ],
+  },
+  {
     slug: "can-motorised-blinds-save-on-heating-cooling-bills",
     title: "Can Motorised Blinds Save on Heating and Cooling Bills?",
     excerpt: "Scheduled blinds can genuinely help with heating and cooling costs — here's how the automation actually saves energy.",
