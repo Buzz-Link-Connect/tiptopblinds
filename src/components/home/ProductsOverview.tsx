@@ -13,7 +13,7 @@ import motorisationImg from "@/assets/products/motorisation-new.jpg?responsive";
 
 const products = [
   { name: "Indoor", image: blindsImage, slug: "indoor", tagline: "Interior solutions" },
-  { name: "Rollers", image: rollerBlindsImg, slug: "blinds/roller-blinds", tagline: "Sleek & versatile" },
+  { name: "Rollers", image: rollerBlindsImg, slug: "blinds/roller-blinds", tagline: "Sleek & versatile", ariaLabel: "Roller blinds Melbourne" },
   { name: "Outdoor", image: outdoorImg, slug: "awnings/folding-arm-awnings", tagline: "Weather protection" },
   { name: "Curtains", image: curtainsImage, slug: "curtains/sheer-curtains", tagline: "Timeless luxury" },
   { name: "Awnings", image: awningsImage, slug: "awnings", tagline: "Alfresco living" },
@@ -80,6 +80,7 @@ const ProductsOverview = () => {
             >
               <Link
                 to={`/products/${product.slug}`}
+                {...("ariaLabel" in product && product.ariaLabel ? { "aria-label": product.ariaLabel } : {})}
                 className="group relative block w-full overflow-hidden aspect-[3/4] shadow-soft hover:shadow-large transition-shadow duration-700"
               >
                 {/* Image with hover zoom */}

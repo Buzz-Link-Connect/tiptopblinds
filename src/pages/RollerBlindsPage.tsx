@@ -15,6 +15,8 @@ import { getFeaturedTestimonials } from "@/data/testimonials";
 import SuburbLinksSection from "@/components/SuburbLinksSection";
 import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
 import MelbourneSEOSection from "@/components/MelbourneSEOSection";
+import RollerQuoteSection from "@/components/roller/RollerQuoteSection";
+import SummerHeatSection from "@/components/roller/SummerHeatSection";
 
 // Images successfully downloaded
 import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
@@ -494,9 +496,21 @@ const RollerBlindsPage = () => {
                 Book Consult
               </Link>
             </Button>
+            <Button asChild size="lg" className="mt-3 sm:mt-0 sm:ml-3 bg-white text-foreground hover:bg-white/90 tracking-[0.25em] uppercase font-medium text-xs px-10">
+              <a href="#roller-quote">Get Roller Blind Pricing</a>
+            </Button>
           </motion.div>
         </motion.div>
       </section>
+
+      <RollerQuoteSection />
+      <SummerHeatSection />
+      <a
+        href="#roller-quote"
+        className="md:hidden fixed bottom-4 left-4 z-40 bg-primary text-primary-foreground shadow-large px-5 py-3 text-xs font-medium tracking-[0.15em] uppercase rounded-sm"
+      >
+        Get Roller Blind Pricing
+      </a>
 
       {/* ── VIDEO CAROUSEL ── */}
       <section className="section-padding-sm bg-secondary">

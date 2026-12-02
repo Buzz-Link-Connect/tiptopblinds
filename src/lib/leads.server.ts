@@ -48,6 +48,12 @@ const WEBHOOK_CONFIG: Record<
     tags: ["Plans Upload", "Website Lead", "Builder/Renovator"],
     leadSource: "Website - Submit Your Plans",
   },
+  roller_quote: {
+    envVar: "GHL_WEBHOOK_URL",
+    tags: ["Roller Blinds Quote", "Website Lead"],
+    leadSource: "Roller Blinds Quote (website)",
+    method: "api",
+  },
   // Fallback for legacy requests without formType
   default: {
     envVar: "GHL_WEBHOOK_URL",
@@ -80,6 +86,7 @@ export const LeadSchema = z.object({
       "brochure",
       "callback",
       "plans_upload",
+      "roller_quote",
       "default",
     ])
     .optional(),

@@ -193,6 +193,7 @@ const ProductCategory = () => {
                     key={subProduct.slug}
                     to={consolidatedUrl(`/products/${product.slug}/${subProduct.slug}`)}
                     className="group p-4 bg-secondary rounded-sm hover:bg-secondary/80 transition-colors"
+                    {...(product.slug === "blinds" && subProduct.slug === "roller-blinds" ? { "aria-label": "Roller blinds Melbourne" } : {})}
                   >
                     <span className="font-medium text-foreground group-hover:text-accent transition-colors flex items-center justify-between mb-2">{subProduct.name}<ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" /></span>
                     <span className="text-sm text-muted-foreground">{subProduct.description}</span>
