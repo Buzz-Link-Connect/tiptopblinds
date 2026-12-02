@@ -3136,7 +3136,7 @@ Visit our Clayton showroom to explore our full range of durable roller blind fab
     slug: "discover-the-benefits-of-blockout-roller-blinds-melbourne",
     title: "Discover the Benefits of Blockout Roller Blinds Melbourne",
     excerpt: "Learn how blockout roller blinds deliver superior light control, privacy, energy savings, and UV protection for Melbourne homes.",
-    metaTitle: "Blockout Roller Blinds Explained: Benefits for Bedrooms & Media Rooms",
+    metaTitle: "Blockout Roller Blinds: Bedrooms & Media Rooms",
     metaDescription: "Discover blockout roller blinds Melbourne benefits including superior light control, energy savings, UV protection & professional installation options.",
     content: `
 Blockout roller blinds are purpose-built window coverings that block light, improve privacy and reduce heat transfer. In this guide you will learn how [blockout roller blinds](/products/blinds/blockout-blinds) work, the main benefits they deliver for bedrooms, living areas and home theatres, and the key installation and maintenance choices that influence performance, so you can choose the right [roller blinds in Melbourne](/products/blinds/roller-blinds).
