@@ -9,6 +9,10 @@ test("the approved motorised features title is not rewritten into the product ke
   assert.equal(seoTitle(title), title);
 });
 
+test("the blockout product title retains its dedicated keyword and brand in full", () => {
+  assert.equal(seoTitle("Blockout Roller Blinds Melbourne | Tiptop Blinds"), "Blockout Roller Blinds Melbourne | Tiptop Blinds");
+});
+
 test("the Clayton showroom is in Clayton, not a kilometre away", () => {
   const suburb = getSuburbBySlug("clayton");
   assert.ok(suburb);

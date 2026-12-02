@@ -17,6 +17,7 @@ import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
 import MelbourneSEOSection from "@/components/MelbourneSEOSection";
 import RollerQuoteSection from "@/components/roller/RollerQuoteSection";
 import SummerHeatSection from "@/components/roller/SummerHeatSection";
+import RollerProjectsSection from "@/components/roller/RollerProjectsSection";
 
 // Images successfully downloaded
 import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
@@ -505,6 +506,7 @@ const RollerBlindsPage = () => {
 
       <RollerQuoteSection />
       <SummerHeatSection />
+      <RollerProjectsSection />
       <a
         href="#roller-quote"
         className="md:hidden fixed bottom-4 left-4 z-40 bg-primary text-primary-foreground shadow-large px-5 py-3 text-xs font-medium tracking-[0.15em] uppercase rounded-sm"
@@ -566,6 +568,7 @@ const RollerBlindsPage = () => {
         <p className="text-body mb-6">
           Whether you prefer chain-operated or fully motorised blinds, hardwired or battery-operated, Tiptop Blinds ensures your roller blinds are practical, elegant, and tailored to your home, combining professional results, convenience, and exceptional value in every installation.
         </p>
+        <p className="text-body mb-6">Explore our <Link to="/products/blinds/sheer-roller-blinds" className="underline">sunscreen roller blinds</Link>.</p>
       </AnimatedSection>
 
       {/* ── BLOCK 2: SUNSCREEN ROLLER BLINDS ── */}

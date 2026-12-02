@@ -280,6 +280,7 @@ const DoubleRollerBlindsPage = () => {
         <p className="text-body mb-6">
           Designed and manufactured in our Melbourne facility, our dual roller blinds can be custom made to suit any residential or commercial application where light control and privacy are essential. Whether you're outfitting a bedroom that needs complete darkness at night, or a living area that benefits from soft filtered light during the day, double roller blinds provide the perfect solution.
         </p>
+        <p className="text-body mb-6">Compare <Link to="/products/blinds/blockout-blinds" className="underline">blockout roller blinds</Link> and <Link to="/products/blinds/sheer-roller-blinds" className="underline">sunscreen roller blinds</Link> in our <Link to="/products/blinds/roller-blinds" className="underline">roller blinds Melbourne</Link> range.</p>
         <SpecBox
           title="Double Roller Blind Features"
           items={[

@@ -16,3 +16,4 @@
 - `/products/blinds` is the single blinds hub; `/custom-blinds-melbourne` and its legacy aliases 301 there, and moved guide sections live in `src/components/blinds/` so one FAQPage matches the visible FAQ.
 - Serve `/public/images/*.jpg` photos through `responsivePublicImage` (pre-built WebP siblings); the JPG originals are multi-megabyte and stall mobile LCP.
 - Product-page quote forms build their lead in a pure `src/lib/<name>Quote.ts` helper that takes the sender as an argument, and add a `formType` with its own lead source in `leads.server.ts`; this lets tests mock `sendToGhl` and keeps CRM source names server-side.
+- Product project cards use existing public photos and verbatim excerpts in a focused section without importing project-page modules; this preserves evidence and avoids downloading entire case-study pages.
