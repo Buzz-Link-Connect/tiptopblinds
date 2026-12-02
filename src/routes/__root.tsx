@@ -22,6 +22,7 @@ import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
 import { syncTwitterDocument } from "@/lib/twitterMeta";
 import { syncPageSchemas } from "@/lib/schemaParity.browser";
+import { handleGhlLeadMessage } from "@/lib/trackLead";
 
 const SITE_TITLE = "Tiptop Blinds | Premium Window Furnishings Melbourne";
 const SITE_DESCRIPTION =
@@ -176,6 +177,11 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const needsAuth = pathname.startsWith("/admin") || pathname.startsWith("/auth");
+
+  useEffect(() => {
+    window.addEventListener("message", handleGhlLeadMessage);
+    return () => window.removeEventListener("message", handleGhlLeadMessage);
+  }, []);
 
   useEffect(() => {
     syncTwitterDocument();

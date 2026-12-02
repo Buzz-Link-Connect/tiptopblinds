@@ -45,10 +45,10 @@ const ShowroomDistanceBlock = ({
               {shopLabel} Near {suburb.name}
             </span>
             <h2 className="heading-section mb-5">
-              Visit Our Clayton Showroom — <em className="italic">{distance}</em> from {suburb.name}
+              {suburb.slug === "clayton" ? <>Visit Our Showroom — <em className="italic">Right Here in Clayton</em></> : <>Visit Our Clayton Showroom — <em className="italic">{distance}</em> from {suburb.name}</>}
             </h2>
             <p className="text-base md:text-lg text-primary-foreground/80 mb-6">
-              Looking for a {shopLabel.toLowerCase()} near {suburb.name}? Our flagship Clayton showroom is {distance} away — the closest premium {productKeyword} store servicing {suburb.name} ({suburb.postcode}). See, touch, and compare every product before you buy.
+              {suburb.slug === "clayton" ? "Our showroom and factory are right here in Clayton at 46–50 Buckland Street, Clayton VIC 3168. See, touch, and compare every product before you buy." : <>Looking for a {shopLabel.toLowerCase()} near {suburb.name}? Our flagship Clayton showroom is {distance} away — the closest premium {productKeyword} store servicing {suburb.name} ({suburb.postcode}). See, touch, and compare every product before you buy.</>}
             </p>
 
             <div className="space-y-3 mb-8 text-sm">

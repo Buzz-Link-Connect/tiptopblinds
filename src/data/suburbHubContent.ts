@@ -98,10 +98,15 @@ export const getSuburbHubContent = (suburb: Suburb) => {
     : neighbourNames[0] ?? "nearby Melbourne suburbs";
   const variant = allSuburbs.findIndex((item) => item.slug === suburb.slug) % introOpeners.length;
   const areaType = getHubAreaType(suburb);
-  const introduction = `${introOpeners[variant](suburb)} The Clayton factory and showroom is about ${distanceKm} km away by road, so you can compare working displays before choosing. We also work in nearby ${neighbourText}, making it easy to plan one room or a full-home update.`;
+  const opener = introOpeners[variant](suburb);
+  const localOpener = suburb.slug === "dandenong-north" ? opener.replace("Our Clayton team", "Our team") : opener;
+  const showroomSentence = suburb.slug === "clayton"
+    ? "Our showroom and factory are right here in Clayton at 46–50 Buckland Street, Clayton VIC 3168, so you can compare working displays before choosing."
+    : `The Clayton factory and showroom is about ${distanceKm} km away by road, so you can compare working displays before choosing.`;
+  const introduction = `${localOpener} ${showroomSentence} We also work in nearby ${neighbourText}, making it easy to plan one room or a full-home update.`;
   const faqs = [
     { question: `Do you measure and install in ${suburb.name}?`, answer: `Yes. We visit homes in ${suburb.name} and nearby suburbs for a free measure and quote. We bring suitable samples, check each window and arrange installation once your made-to-measure products are ready.` },
-    { question: `How far is the Clayton showroom from ${suburb.name}?`, answer: `The Clayton factory and showroom at 46–50 Buckland Street is about ${distanceKm} km from the centre of ${suburb.name}. The distance is an approximate road distance, so your trip can vary with your starting point and route.` },
+    { question: `How far is the Clayton showroom from ${suburb.name}?`, answer: suburb.slug === "clayton" ? "Our showroom and factory are right here in Clayton at 46–50 Buckland Street, Clayton VIC 3168." : `The Clayton factory and showroom at 46–50 Buckland Street is about ${distanceKm} km from the centre of ${suburb.name}. The distance is an approximate road distance, so your trip can vary with your starting point and route.` },
     { question: `How long does installation take in ${suburb.name}?`, answer: `Timing depends on the product, number of windows and installation details. We confirm the expected timing with your written quote. Where timing is critical, ask whether a 7–10 working-day rush job is available for your order. Our workmanship is covered by a five-year warranty.` },
   ];
   return { distanceKm, neighbours, introduction, products: popularProducts[areaType], project: projects[suburb.slug], faqs };

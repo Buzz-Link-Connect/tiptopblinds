@@ -11,6 +11,7 @@ import LazyImage from "@/components/LazyImage";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import ShowroomVideoSlider from "@/components/ShowroomVideoSlider";
 import { useCalendly } from "@/hooks/useCalendly";
+import { trackLeadSubmission } from "@/lib/trackLead";
 
 // Images - using existing + newly downloaded
 import showroomHero from "@/assets/showroom/showroom-hero-banner.png";
@@ -44,6 +45,17 @@ const Showroom = () => {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const onBooking = (event: MessageEvent) => {
+      if (event.origin !== "https://calendly.com" || event.data?.event !== "calendly.event_scheduled") return;
+      const fromBookingFrame = [...document.querySelectorAll<HTMLIFrameElement>('iframe[src*="calendly.com/"]')]
+        .some((frame) => frame.contentWindow === event.source);
+      if (fromBookingFrame) trackLeadSubmission({ formName: "showroom_booking" });
+    };
+    window.addEventListener("message", onBooking);
+    return () => window.removeEventListener("message", onBooking);
+  }, []);
 
   useEffect(() => {
     if (document.querySelector('script[src="https://assets.calendly.com/assets/external/widget.js"]')) return;
@@ -217,6 +229,7 @@ const Showroom = () => {
                 <a href="tel:95444999" className="text-accent hover:underline font-medium">9544 4999</a>
               </div>
             </div>
+            <p className="text-background/80 text-sm">Visit our showroom for <Link to="/service-areas/clayton" className="underline">blinds and curtains in Clayton</Link>.</p>
             <Button size="lg" className="md:hidden w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" onClick={openCalendly}>
               Book a Showroom Visit
             </Button>

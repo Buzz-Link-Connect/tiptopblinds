@@ -3215,10 +3215,10 @@ Book a free consultation to receive a tailored quote for your Melbourne home.
     slug: "discover-the-innovative-features-of-motorised-roller-blinds",
     title: "Discover the Innovative Features of Motorised Roller Blinds",
     excerpt: "Everything you need to know about motorised roller blinds: benefits, smart home integration, energy efficiency, and installation options.",
-    metaTitle: "Motorised Roller Blinds Melbourne: Features | Tiptop Blinds",
+    metaTitle: "Motorised Roller Blinds Explained: Features & Smart Home Options",
     metaDescription: "Discover motorised roller blinds features including smart home integration, energy efficiency, battery vs wired options & professional installation in Melbourne.",
     content: `
-Motorised roller blinds are automated window coverings that raise and lower using an integrated tubular motor, control system, and chosen fabric to transform comfort, privacy, and energy performance.
+[motorised roller blinds in Melbourne](/products/motorisation/motorised-roller-blinds) are automated window coverings that raise and lower using an integrated tubular motor, control system, and chosen fabric to transform comfort, privacy, and energy performance.
 
 ## What Are the Key Benefits of Motorised Roller Blinds?
 

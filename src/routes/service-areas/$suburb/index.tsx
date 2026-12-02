@@ -29,7 +29,7 @@ export const Route = createFileRoute("/service-areas/$suburb/")({
     }
     const index = getAllSuburbs().findIndex((s) => s.slug === suburb.slug);
     const title = suburb.slug === "clayton"
-      ? "Blinds & Curtains Clayton | Showroom & Factory | Tiptop Blinds"
+      ? "Blinds & Curtains Clayton | Showroom at 46–50 Buckland St | Tiptop Blinds"
       : `Blinds & Curtains ${suburb.name} | Tiptop Blinds`;
     const originalDescription = DESCRIPTION_TEMPLATES[index % DESCRIPTION_TEMPLATES.length](suburb.name);
     const description = ["dandenong-north", "bentleigh-east"].includes(suburb.slug)

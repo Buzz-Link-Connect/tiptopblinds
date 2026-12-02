@@ -20,6 +20,7 @@ import { calculateLeadScore, isHighIntent, generateTags } from '@/utils/estimato
 import { supabase } from '@/integrations/supabase/client';
 import { requestGuestUploads, submitEstimatorLead } from '@/lib/guestSubmissions.functions';
 import { useToast } from '@/hooks/use-toast';
+import { trackLeadSubmission } from '@/lib/trackLead';
 
 const EstimatorPage = () => {
   const { state, updateState, currentStep, nextStep, prevStep, goToStep, resetEstimator, totalSteps } = useEstimatorState();
@@ -138,6 +139,8 @@ const EstimatorPage = () => {
 
         await submitEstimatorLead({ data: { lead: leadRow, lineItems: lineItemsToInsert.map(({ lead_id: _l, ...rest }) => rest) } });
       }
+
+      trackLeadSubmission({ formName: 'estimator_lead' });
 
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({

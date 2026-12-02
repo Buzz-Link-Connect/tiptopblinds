@@ -153,7 +153,7 @@ const SuburbPage = () => {
               <span className="label-uppercase">{suburb.region}</span>
             </div>
             <h1 className="heading-display text-foreground mb-6">
-              Blinds, Curtains, Shutters & Awnings Shop in {suburb.name}
+              {suburb.slug === "clayton" ? "Blinds & Curtains in Clayton" : <>Blinds, Curtains, Shutters & Awnings Shop in {suburb.name}</>}
             </h1>
             <p className="text-body-lg mb-8">
                {(() => {

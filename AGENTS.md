@@ -1,4 +1,5 @@
 # Architecture
+- Successful lead delivery uses the shared fail-open tracking helper; one root listener handles verified embedded-form messages so duplicate callbacks cannot count twice within ten seconds.
 - Render page schemas in HTML, consolidate top-level types and derive FAQ answers from the rendered page on server and navigation; this prevents duplicate entities and hidden-answer mismatches without changing layout.
 - Keep accordion answers mounted while visually collapsed; this makes existing answers readable in initial HTML without changing the closed appearance.
 - Resolve generated internal links through the shared permanent-redirect map; this avoids hops while preserving restored-page exceptions and redirect rules.
