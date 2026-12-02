@@ -71,6 +71,257 @@ import { recoveredBlogPosts } from "./recoveredBlogPosts";
 export const blogPosts: BlogPost[] = [
   ...recoveredBlogPosts,
   {
+    slug: "roller-blinds-keep-heat-out",
+    title: "Do Roller Blinds Keep Heat Out? Beating Summer Glare & Heat in Melbourne",
+    excerpt: "How roller blinds reduce heat and glare in a Melbourne summer — fabrics, light colours, cassettes and the most effective setups for hot rooms.",
+    metaTitle: "Do Roller Blinds Keep Heat Out? Melbourne",
+    metaDescription: "How roller blinds reduce heat and glare in a Melbourne summer — fabrics, light colours, cassettes and the most effective setups for hot rooms.",
+    content: `
+Anyone who has lived through a Melbourne summer knows the feeling of a west-facing room turning into an oven by mid-afternoon.
+
+The good news is that the right [roller blinds](/products/blinds/roller-blinds) can make a real difference to how hot a room gets — and to how hard your air conditioning has to work.
+
+## How heat gets in through windows
+
+Glass is one of the weakest thermal points in a home.
+
+On a hot day, sunlight pours through the glass and the heat builds inside the room. The larger the window, and the more direct the sun, the faster a room heats up.
+
+A roller blind works by intercepting that sunlight before it fills the room — and the type of blind and its colour both matter.
+
+## Which roller blinds reduce heat most
+
+[Sunscreen roller blinds](/products/blinds/sheer-roller-blinds) are designed for exactly this. The woven fabric cuts glare and reflects a good portion of the sun's heat while still letting you see out. For living areas, they are often the first choice in summer.
+
+[Blockout roller blinds](/products/blinds/blockout-blinds) stop sunlight entirely, which is very effective at keeping a room cool and dark — though you lose the view and the daylight while they are down.
+
+[Double roller blinds](/products/blinds/double-roller-blinds) give you the best of both: the sunscreen layer by day to tame glare and heat without losing the view, and the blockout layer when you want the room fully shaded.
+
+## Why fabric colour matters
+
+A lighter-coloured fabric reflects more heat away from the glass, while a darker fabric absorbs more of it.
+
+If keeping a room cool is the priority, a lighter blockout or sunscreen fabric will generally outperform a dark one. It is a small choice that makes a genuine difference on a 38-degree day.
+
+## Closing the gaps
+
+Heat, like light, finds the edges of a blind.
+
+Fitting a roller blind a little wider than the glass, adding side channels, or finishing the top with a cassette all help reduce the gaps where hot air and sunlight sneak around the blind. These details lift the performance of any roller blind noticeably.
+
+## A note on energy bills
+
+When blinds reduce the heat entering a room, your cooling system does not have to work as hard.
+
+Closing blinds on the hottest part of the day — especially on sun-facing windows — can take real pressure off the air conditioner and help keep summer running costs down. [Motorised](/products/motorisation/motorised-roller-blinds) blinds make this effortless, as they can be set to close automatically at the hottest time of day.
+
+## Frequently asked questions
+
+### Do roller blinds keep heat out?
+Roller blinds reduce the heat entering a room by intercepting sunlight before it fills the space. Sunscreen and blockout fabrics both help, and a lighter colour reflects more heat than a dark one. Reducing the gaps around the blind with side channels or a cassette improves the effect.
+
+### Which roller blinds are best for keeping a room cool?
+Sunscreen roller blinds are a strong choice for keeping a room cool while preserving the view, as the woven fabric reflects heat and cuts glare. Blockout roller blinds keep a room cooler still by stopping sunlight entirely, and a double roller blind combines both options on one window.
+
+### Do blockout or sunscreen blinds block more heat?
+Blockout roller blinds block more direct sunlight and therefore more radiant heat, but they also remove the view and daylight. Sunscreen blinds block less heat while keeping the view, which is why many Melbourne homes use a double roller blind to switch between the two.
+
+### Does the colour of a roller blind affect heat?
+A lighter-coloured roller blind reflects more of the sun's heat away from the glass, while a darker fabric absorbs more heat. For keeping a room cool, a lighter fabric generally performs better.
+
+### Do roller blinds reduce energy bills?
+Roller blinds can help reduce cooling costs by lowering the heat entering a room, so the air conditioner works less. Closing blinds on sun-facing windows during the hottest part of the day has the biggest effect, and motorised blinds can do this automatically.
+
+### Do light-filtering blinds block heat?
+Light-filtering roller blinds reduce some heat and soften daylight, but they are designed mainly for diffused light rather than heat control. For stronger heat reduction while keeping a view, a sunscreen fabric is generally more effective.
+
+**Want to keep your home cooler this summer?** [Book a Free Measure & Quote](/products/blinds/roller-blinds#roller-quote) with Tiptop Blinds — we'll recommend the right fabric and fit for your sunniest rooms, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-12-16",
+    updatedAt: "2026-12-16",
+    category: "Buying Guides",
+    tags: ["roller blinds", "summer heat", "glare", "energy efficiency", "melbourne"],
+    image: imgSunscreenRoller,
+    readTime: 4,
+    faqs: [
+      { question: "Do roller blinds keep heat out?", answer: "Roller blinds reduce the heat entering a room by intercepting sunlight before it fills the space. Sunscreen and blockout fabrics both help, and a lighter colour reflects more heat than a dark one. Reducing the gaps around the blind with side channels or a cassette improves the effect." },
+      { question: "Which roller blinds are best for keeping a room cool?", answer: "Sunscreen roller blinds are a strong choice for keeping a room cool while preserving the view, as the woven fabric reflects heat and cuts glare. Blockout roller blinds keep a room cooler still by stopping sunlight entirely, and a double roller blind combines both options on one window." },
+      { question: "Do blockout or sunscreen blinds block more heat?", answer: "Blockout roller blinds block more direct sunlight and therefore more radiant heat, but they also remove the view and daylight. Sunscreen blinds block less heat while keeping the view, which is why many Melbourne homes use a double roller blind to switch between the two." },
+      { question: "Does the colour of a roller blind affect heat?", answer: "A lighter-coloured roller blind reflects more of the sun's heat away from the glass, while a darker fabric absorbs more heat. For keeping a room cool, a lighter fabric generally performs better." },
+      { question: "Do roller blinds reduce energy bills?", answer: "Roller blinds can help reduce cooling costs by lowering the heat entering a room, so the air conditioner works less. Closing blinds on sun-facing windows during the hottest part of the day has the biggest effect, and motorised blinds can do this automatically." },
+      { question: "Do light-filtering blinds block heat?", answer: "Light-filtering roller blinds reduce some heat and soften daylight, but they are designed mainly for diffused light rather than heat control. For stronger heat reduction while keeping a view, a sunscreen fabric is generally more effective." },
+    ],
+  },
+  {
+    slug: "blockout-vs-sunscreen-roller-blinds",
+    title: "Blockout vs Sunscreen Roller Blinds: Which Is Right for Your Melbourne Home?",
+    excerpt: "Blockout or sunscreen roller blinds? Compare light control, privacy, heat and views to choose the right fabric for each room in your Melbourne home.",
+    metaTitle: "Blockout vs Sunscreen Roller Blinds",
+    metaDescription: "Blockout or sunscreen roller blinds? Compare light control, privacy, heat and views to choose the right fabric for each room in your Melbourne home.",
+    content: `
+Blockout and sunscreen are the two most common [roller blind fabrics](/products/blinds/roller-blinds) — and they do almost opposite jobs.
+
+Choosing between them comes down to one question: what does this particular room need?
+
+## What blockout roller blinds do best
+
+[Blockout roller blinds](/products/blinds/blockout-blinds) are made from a dense, layered fabric that blocks light, provides full privacy, and helps insulate the window.
+
+They are the right choice when a room needs to be properly dark — bedrooms, nurseries, and media rooms in particular.
+
+Because the fabric is solid, a blockout blind also helps keep warmth in during winter and reduces heat coming through the glass in summer, especially in a light colour that reflects the sun.
+
+The one thing a blockout blind does not do is let you see out. When it is down, the view and the daylight are gone.
+
+## What sunscreen roller blinds do best
+
+[Sunscreen roller blinds](/products/blinds/sheer-roller-blinds) are made from a finely woven mesh fabric.
+
+They cut glare, reduce heat, and block a large amount of UV — while still letting you see out and keeping soft natural light in the room.
+
+This makes them ideal for living rooms, kitchens, and home offices, where you want to tame harsh afternoon sun without losing the view or sitting in the dark.
+
+The trade-off is privacy. During the day, a sunscreen blind gives good privacy from outside. At night, when it is darker outside than in, people can see into a lit room through the fabric.
+
+## Privacy, day and night
+
+This day-and-night difference is the single most important thing to understand about sunscreen blinds.
+
+In daylight, you can see out and others cannot easily see in. After dark, with the lights on inside, that reverses.
+
+If a room needs privacy at night — like a bedroom or a street-facing living room — a sunscreen blind on its own is not enough. That is exactly why so many Melbourne homes pair the two, or choose a [double roller blind](/products/blinds/double-roller-blinds).
+
+## A quick room-by-room guide
+
+Bedrooms and nurseries generally suit blockout, for darkness and night privacy.
+
+Living rooms, kitchens, and studies generally suit sunscreen, for glare control and views.
+
+Rooms used all day and night — main living areas and main bedrooms — often suit a double roller blind, which combines both fabrics on one window so you can switch as the day changes.
+
+## Frequently asked questions
+
+### What is the difference between blockout and sunscreen roller blinds?
+Blockout roller blinds use a dense fabric that blocks light, gives full privacy, and helps insulate the window, making them suited to bedrooms and media rooms. Sunscreen roller blinds use a woven mesh that reduces glare, heat, and UV while preserving the view and daylight, making them suited to living rooms and home offices.
+
+### Can you see through sunscreen blinds at night?
+At night, when a room is lit and it is darker outside, people can see into the room through a sunscreen blind. During the day the effect reverses, giving privacy from outside while preserving the view. For nighttime privacy, a sunscreen blind is usually paired with a blockout layer.
+
+### Do sunscreen roller blinds block UV?
+Sunscreen roller blinds block a high proportion of UV rays while still allowing a view through the fabric, which helps protect furniture, flooring, and artwork from fading. The exact amount depends on the fabric's openness factor, with tighter weaves blocking more.
+
+### Which is better for a bedroom, blockout or sunscreen?
+Blockout roller blinds are generally better for bedrooms because they provide darkness for sleep and full privacy at night. Sunscreen blinds suit bedrooms only when paired with a blockout layer, such as in a double roller blind setup.
+
+### Do blockout roller blinds keep heat out?
+Blockout roller blinds help reduce heat coming through the glass, particularly in a light colour that reflects sunlight rather than absorbing it. They also help hold warmth in during winter, though curtains generally insulate more because they wrap the window more completely.
+
+### Can I have both blockout and sunscreen on one window?
+Both fabrics can be combined on one window using a double roller blind, which mounts a sunscreen blind and a blockout blind on a single double bracket. This allows daytime views and glare control, then nighttime privacy and darkness, from the same window.
+
+**Not sure which fabric suits each room?** [Book a Free Measure & Quote](/products/blinds/roller-blinds#roller-quote) with Tiptop Blinds and we'll talk it through, window by window, across Melbourne.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
+    category: "Buying Guides",
+    tags: ["roller blinds", "blockout blinds", "sunscreen blinds", "light control", "privacy", "melbourne"],
+    image: imgDuoComboSheers,
+    readTime: 4,
+    faqs: [
+      { question: "What is the difference between blockout and sunscreen roller blinds?", answer: "Blockout roller blinds use a dense fabric that blocks light, gives full privacy, and helps insulate the window, making them suited to bedrooms and media rooms. Sunscreen roller blinds use a woven mesh that reduces glare, heat, and UV while preserving the view and daylight, making them suited to living rooms and home offices." },
+      { question: "Can you see through sunscreen blinds at night?", answer: "At night, when a room is lit and it is darker outside, people can see into the room through a sunscreen blind. During the day the effect reverses, giving privacy from outside while preserving the view. For nighttime privacy, a sunscreen blind is usually paired with a blockout layer." },
+      { question: "Do sunscreen roller blinds block UV?", answer: "Sunscreen roller blinds block a high proportion of UV rays while still allowing a view through the fabric, which helps protect furniture, flooring, and artwork from fading. The exact amount depends on the fabric's openness factor, with tighter weaves blocking more." },
+      { question: "Which is better for a bedroom, blockout or sunscreen?", answer: "Blockout roller blinds are generally better for bedrooms because they provide darkness for sleep and full privacy at night. Sunscreen blinds suit bedrooms only when paired with a blockout layer, such as in a double roller blind setup." },
+      { question: "Do blockout roller blinds keep heat out?", answer: "Blockout roller blinds help reduce heat coming through the glass, particularly in a light colour that reflects sunlight rather than absorbing it. They also help hold warmth in during winter, though curtains generally insulate more because they wrap the window more completely." },
+      { question: "Can I have both blockout and sunscreen on one window?", answer: "Both fabrics can be combined on one window using a double roller blind, which mounts a sunscreen blind and a blockout blind on a single double bracket. This allows daytime views and glare control, then nighttime privacy and darkness, from the same window." },
+    ],
+  },
+  {
+    slug: "roller-blinds-cost-melbourne",
+    title: "How Much Do Roller Blinds Cost in Melbourne? (2026 Price Guide)",
+    excerpt: "A clear 2026 price guide to roller blinds in Melbourne — fabric, size, motorisation and what drives the cost. Book a free measure & quote.",
+    metaTitle: "How Much Do Roller Blinds Cost in Melbourne?",
+    metaDescription: "A clear 2026 price guide to roller blinds in Melbourne — fabric, size, motorisation and what drives the cost. Book a free measure & quote.",
+    content: `
+The honest answer is that [roller blinds](/products/blinds/roller-blinds) in Melbourne vary quite a bit in price — and that is a good thing, because it means there is a sensible option for most homes and budgets.
+
+Rather than quote a single figure, it is more useful to understand what actually drives the cost, so you can judge what a fair price looks like for your home.
+
+## What roller blinds typically cost
+
+Roller blinds are one of the most affordable custom window furnishings available, which is part of why they are so popular across Melbourne.
+
+Price depends mostly on the size of the window, the fabric you choose, and whether the blind is manual or motorised. A small, manual sunscreen blind sits at the lower end. A large, motorised blockout blind on a wide living-room window sits at the higher end.
+
+A custom quote is always the most accurate guide, because every window is measured individually.
+
+## What drives the price
+
+**Size.** Larger windows use more fabric and a sturdier tube, so a wide living-room window naturally costs more than a small bathroom window.
+
+**Fabric.** Sunscreen, blockout, and light-filtering fabrics sit at different price points, and within each there are everyday ranges and premium designer ranges.
+
+**Single or double.** A [double roller blind](/products/blinds/double-roller-blinds) — two fabrics on one window — costs more than a single blind, because you are buying two blinds and a double bracket.
+
+**Motorisation.** Adding a motor and remote or app control increases the price per blind, though many homeowners find it well worth it for large or hard-to-reach windows.
+
+**Finishing touches.** A fabric-wrapped pelmet, a cassette, or side channels to reduce light gaps all add a little to the cost while improving the look and performance.
+
+## Ready-made versus custom-made
+
+Ready-made roller blinds from a hardware store can look like the cheaper option at first glance.
+
+In practice, Melbourne windows are rarely a perfect standard size — particularly in older homes where reveals are slightly out of square. A blind that does not fit properly leaves light gaps, looks ill-fitting, and often needs replacing sooner.
+
+Custom-made roller blinds are measured and built for your exact window. They fit cleanly, last longer, and almost always represent better value over the life of the blind.
+
+## Getting an accurate price
+
+Because every window is different, the only way to get a genuine price is to have the windows measured.
+
+Tiptop offers a free in-home measure and quote across Melbourne. We measure each window, talk through the fabric and operation that suits the room, and give you a clear, itemised price with no obligation.
+
+## Frequently asked questions
+
+### How much do roller blinds cost in Melbourne?
+Roller blind prices in Melbourne depend mainly on window size, fabric, and whether the blind is manual or motorised. Roller blinds are among the most affordable custom window furnishings, and the most accurate guide is a free in-home measure and quote, because each window is priced on its exact dimensions.
+
+### Are blockout roller blinds more expensive than sunscreen?
+[Blockout](/products/blinds/blockout-blinds) and [sunscreen roller blinds](/products/blinds/sheer-roller-blinds) sit at similar price points, with the final cost driven more by fabric range, window size, and operation than by the fabric type alone. Premium designer fabrics in either category cost more than everyday ranges.
+
+### How much more do motorised roller blinds cost?
+Motorised roller blinds cost more than manual blinds because of the motor, the power source, and the control system. The increase is per blind, and motorisation is often most worthwhile on large, high, or hard-to-reach windows where a chain is impractical.
+
+### Why are custom roller blinds worth more than ready-made?
+Custom roller blinds are measured and made for the exact window, so they fit cleanly, minimise light gaps, and tend to last longer. Ready-made blinds rarely fit Melbourne windows precisely, particularly in older homes, and often need replacing sooner.
+
+### Do double roller blinds cost more than single?
+Double roller blinds cost more than single roller blinds because they include two fabrics and a double bracket on the one window. The trade-off is day-and-night control of light and privacy from a single window.
+
+### Is there a cost for a quote?
+Tiptop provides a free in-home measure and quote across Melbourne with no obligation. Measuring in the home is the only reliable way to price roller blinds accurately.
+
+**Want a clear price for your windows?** [Book a Free Measure & Quote](/products/blinds/roller-blinds#roller-quote) with Tiptop Blinds — in-home, across Melbourne, with no obligation.
+    `,
+    author: "Tiptop Blinds Team",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    category: "Buying Guides",
+    tags: ["roller blinds", "cost", "pricing", "custom blinds", "melbourne"],
+    image: imgRollerBlindsHero,
+    readTime: 4,
+    faqs: [
+      { question: "How much do roller blinds cost in Melbourne?", answer: "Roller blind prices in Melbourne depend mainly on window size, fabric, and whether the blind is manual or motorised. Roller blinds are among the most affordable custom window furnishings, and the most accurate guide is a free in-home measure and quote, because each window is priced on its exact dimensions." },
+      { question: "Are blockout roller blinds more expensive than sunscreen?", answer: "Blockout and sunscreen roller blinds sit at similar price points, with the final cost driven more by fabric range, window size, and operation than by the fabric type alone. Premium designer fabrics in either category cost more than everyday ranges." },
+      { question: "How much more do motorised roller blinds cost?", answer: "Motorised roller blinds cost more than manual blinds because of the motor, the power source, and the control system. The increase is per blind, and motorisation is often most worthwhile on large, high, or hard-to-reach windows where a chain is impractical." },
+      { question: "Why are custom roller blinds worth more than ready-made?", answer: "Custom roller blinds are measured and made for the exact window, so they fit cleanly, minimise light gaps, and tend to last longer. Ready-made blinds rarely fit Melbourne windows precisely, particularly in older homes, and often need replacing sooner." },
+      { question: "Do double roller blinds cost more than single?", answer: "Double roller blinds cost more than single roller blinds because they include two fabrics and a double bracket on the one window. The trade-off is day-and-night control of light and privacy from a single window." },
+      { question: "Is there a cost for a quote?", answer: "Tiptop provides a free in-home measure and quote across Melbourne with no obligation. Measuring in the home is the only reliable way to price roller blinds accurately." },
+    ],
+  },
+  {
     slug: "how-to-measure-windows-for-blinds-curtains",
     title: "How to Measure Your Windows for Blinds or Curtains",
     excerpt: "A rough guide to measuring your windows for blinds or curtains — and why a professional measure still matters for the final fit.",
