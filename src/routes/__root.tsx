@@ -60,15 +60,14 @@ const GTM_SNIPPET =
 const GA_SNIPPET =
   "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-6HM8PL1YK9');";
 
-// Third-party integrations loaded async (LeadConnector chat widget + Buzzlink form embed),
-// appended via JS so custom data-* attributes survive the head manager unchanged.
+// Third-party integrations loaded async (chat widget + Buzzlink form embed).
 // This runs as a <head> script, so document.body may not exist yet — defer until
 // DOM ready before appending.
 const THIRD_PARTY_LOADERS_SNIPPET =
-  '(function(){function load(){var t=document.body;if(!t)return;var c=document.createElement("script");c.src="https://beta.leadconnectorhq.com/loader.js";c.setAttribute("data-resources-url","https://beta.leadconnectorhq.com/chat-widget/loader.js");c.setAttribute("data-widget-id","68fb2e0abb21f104767757db");c.async=true;c.crossOrigin="anonymous";t.appendChild(c);var f=document.createElement("script");f.src="https://link.tiptopblinds.co/js/form_embed.js";f.async=true;f.crossOrigin="anonymous";t.appendChild(f);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",load);}else{load();}})();';
+  '(function(){function load(){var t=document.body;if(!t)return;window.company_id="6b1100517659cf7f23d29387";var c=document.createElement("script");c.src="https://api.nextlevelai.site/widget/widget.js";c.async=true;c.crossOrigin="anonymous";document.head.appendChild(c);var f=document.createElement("script");f.src="https://link.tiptopblinds.co/js/form_embed.js";f.async=true;f.crossOrigin="anonymous";t.appendChild(f);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",load);}else{load();}})();';
 
 // Loads GTM (which also fires GA4, Google Ads and the Facebook pixel), gtag.js,
-// and the LeadConnector chat widget on the first user interaction
+// and the chat widget on the first user interaction
 // or ~3.5s after page load (whichever comes first), so they don't compete with
 // the first paint on mobile. Everything still loads on every page.
 const DEFERRED_THIRD_PARTY =
