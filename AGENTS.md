@@ -18,3 +18,5 @@
 - Product-page quote forms build their lead in a pure `src/lib/<name>Quote.ts` helper that takes the sender as an argument, and add a `formType` with its own lead source in `leads.server.ts`; this lets tests mock `sendToGhl` and keeps CRM source names server-side.
 - Product project cards use existing public photos and verbatim excerpts in a focused section without importing project-page modules; this preserves evidence and avoids downloading entire case-study pages.
 - Start the chat widget's async download in the head independently of deferred marketing/form scripts; this removes the interaction/idle delay without changing tracking timing.
+
+- Keep restored commercial project copy and asset references in one browser-safe catalogue with archived source URLs; listing and detail pages share this evidence without importing residential pages.

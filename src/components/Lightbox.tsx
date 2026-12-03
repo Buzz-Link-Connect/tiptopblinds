@@ -113,6 +113,7 @@ const Lightbox = ({ images, currentIndex, onClose, onNavigate }: LightboxProps) 
         >
           <picture>
             {currentImage.src.startsWith("/") &&
+              !currentImage.src.startsWith("/__l5e/assets-v1/") &&
               !currentImage.src.startsWith("/src/") &&
               !currentImage.src.startsWith("/@") &&
               !currentImage.src.startsWith("/node_modules/") &&

@@ -212,6 +212,7 @@ import { Route as ProductsOutdoorExternalRoofSystemsRouteImport } from './routes
 import { Route as ProductsOutdoorExternalVenetiansRouteImport } from './routes/products/outdoor/external-venetians'
 import { Route as ProductsOutdoorMotorisedOutdoorBlindsRouteImport } from './routes/products/outdoor/motorised-outdoor-blinds'
 import { Route as ProductsOutdoorZipscreensRouteImport } from './routes/products/outdoor/zipscreens'
+import { Route as ProjectsCommercialSlugRouteImport } from './routes/projects/commercial_.$slug'
 import { Route as ProjectsResidentialIndexRouteImport } from './routes/projects/residential/index'
 import { Route as ProjectsResidential13aTelfordHighettRouteImport } from './routes/projects/residential/13a-telford-highett'
 import { Route as ServiceAreasSuburbIndexRouteImport } from './routes/service-areas/$suburb/index'
@@ -1302,6 +1303,11 @@ const ProductsOutdoorZipscreensRoute =
     path: '/products/outdoor/zipscreens',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjectsCommercialSlugRoute = ProjectsCommercialSlugRouteImport.update({
+  id: '/projects/commercial_/$slug',
+  path: '/projects/commercial/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsResidentialIndexRoute =
   ProjectsResidentialIndexRouteImport.update({
     id: '/projects/residential/',
@@ -1536,6 +1542,7 @@ export interface FileRoutesByFullPath {
   '/products/outdoor/external-venetians': typeof ProductsOutdoorExternalVenetiansRoute
   '/products/outdoor/motorised-outdoor-blinds': typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   '/products/outdoor/zipscreens': typeof ProductsOutdoorZipscreensRoute
+  '/projects/commercial/$slug': typeof ProjectsCommercialSlugRoute
   '/projects/residential/13a-telford-highett': typeof ProjectsResidential13aTelfordHighettRoute
   '/service-areas/$suburb/$product': typeof ServiceAreasSuburbProductRoute
   '/service-areas/mt-waverley/sheer-curtains': typeof ServiceAreasMtWaverleySheerCurtainsRoute
@@ -1747,6 +1754,7 @@ export interface FileRoutesByTo {
   '/products/outdoor/external-venetians': typeof ProductsOutdoorExternalVenetiansRoute
   '/products/outdoor/motorised-outdoor-blinds': typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   '/products/outdoor/zipscreens': typeof ProductsOutdoorZipscreensRoute
+  '/projects/commercial/$slug': typeof ProjectsCommercialSlugRoute
   '/projects/residential/13a-telford-highett': typeof ProjectsResidential13aTelfordHighettRoute
   '/service-areas/$suburb/$product': typeof ServiceAreasSuburbProductRoute
   '/service-areas/mt-waverley/sheer-curtains': typeof ServiceAreasMtWaverleySheerCurtainsRoute
@@ -1959,6 +1967,7 @@ export interface FileRoutesById {
   '/products/outdoor/external-venetians': typeof ProductsOutdoorExternalVenetiansRoute
   '/products/outdoor/motorised-outdoor-blinds': typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   '/products/outdoor/zipscreens': typeof ProductsOutdoorZipscreensRoute
+  '/projects/commercial_/$slug': typeof ProjectsCommercialSlugRoute
   '/projects/residential/13a-telford-highett': typeof ProjectsResidential13aTelfordHighettRoute
   '/service-areas/$suburb/$product': typeof ServiceAreasSuburbProductRoute
   '/service-areas/mt-waverley/sheer-curtains': typeof ServiceAreasMtWaverleySheerCurtainsRoute
@@ -2172,6 +2181,7 @@ export interface FileRouteTypes {
     | '/products/outdoor/external-venetians'
     | '/products/outdoor/motorised-outdoor-blinds'
     | '/products/outdoor/zipscreens'
+    | '/projects/commercial/$slug'
     | '/projects/residential/13a-telford-highett'
     | '/service-areas/$suburb/$product'
     | '/service-areas/mt-waverley/sheer-curtains'
@@ -2383,6 +2393,7 @@ export interface FileRouteTypes {
     | '/products/outdoor/external-venetians'
     | '/products/outdoor/motorised-outdoor-blinds'
     | '/products/outdoor/zipscreens'
+    | '/projects/commercial/$slug'
     | '/projects/residential/13a-telford-highett'
     | '/service-areas/$suburb/$product'
     | '/service-areas/mt-waverley/sheer-curtains'
@@ -2594,6 +2605,7 @@ export interface FileRouteTypes {
     | '/products/outdoor/external-venetians'
     | '/products/outdoor/motorised-outdoor-blinds'
     | '/products/outdoor/zipscreens'
+    | '/projects/commercial_/$slug'
     | '/projects/residential/13a-telford-highett'
     | '/service-areas/$suburb/$product'
     | '/service-areas/mt-waverley/sheer-curtains'
@@ -2806,6 +2818,7 @@ export interface RootRouteChildren {
   ProductsOutdoorExternalVenetiansRoute: typeof ProductsOutdoorExternalVenetiansRoute
   ProductsOutdoorMotorisedOutdoorBlindsRoute: typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   ProductsOutdoorZipscreensRoute: typeof ProductsOutdoorZipscreensRoute
+  ProjectsCommercialSlugRoute: typeof ProjectsCommercialSlugRoute
   ProjectsResidential13aTelfordHighettRoute: typeof ProjectsResidential13aTelfordHighettRoute
   ServiceAreasSuburbProductRoute: typeof ServiceAreasSuburbProductRoute
   ServiceAreasMtWaverleySheerCurtainsRoute: typeof ServiceAreasMtWaverleySheerCurtainsRoute
@@ -4243,6 +4256,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsOutdoorZipscreensRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/commercial_/$slug': {
+      id: '/projects/commercial_/$slug'
+      path: '/projects/commercial/$slug'
+      fullPath: '/projects/commercial/$slug'
+      preLoaderRoute: typeof ProjectsCommercialSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/residential/': {
       id: '/projects/residential/'
       path: '/projects/residential'
@@ -4513,6 +4533,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsOutdoorMotorisedOutdoorBlindsRoute:
     ProductsOutdoorMotorisedOutdoorBlindsRoute,
   ProductsOutdoorZipscreensRoute: ProductsOutdoorZipscreensRoute,
+  ProjectsCommercialSlugRoute: ProjectsCommercialSlugRoute,
   ProjectsResidential13aTelfordHighettRoute:
     ProjectsResidential13aTelfordHighettRoute,
   ServiceAreasSuburbProductRoute: ServiceAreasSuburbProductRoute,
