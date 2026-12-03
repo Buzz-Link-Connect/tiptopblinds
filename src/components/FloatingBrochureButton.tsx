@@ -26,7 +26,7 @@ const FloatingBrochureButton = () => {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 100 }}
           transition={{ type: "spring", stiffness: 260, damping: 20 }}
-          className="fixed right-4 bottom-20 md:bottom-24 z-40 flex items-center gap-2 hidden md:flex"
+          className="fixed right-4 bottom-80 z-40 flex items-center gap-2 hidden md:flex"
         >
           <button
             onClick={() => setIsDismissed(true)}

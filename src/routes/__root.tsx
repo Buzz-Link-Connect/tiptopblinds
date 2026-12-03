@@ -60,14 +60,17 @@ const GTM_SNIPPET =
 const GA_SNIPPET =
   "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-6HM8PL1YK9');";
 
-// Third-party integrations loaded async (chat widget + Buzzlink form embed).
-// This runs as a <head> script, so document.body may not exist yet — defer until
-// DOM ready before appending.
+// Chat downloads immediately, independently of deferred marketing/form scripts.
+// The vendor handles DOM readiness itself, so the head can start its request.
+const CHAT_WIDGET_SNIPPET =
+  '(function(){window.company_id="6b1100517659cf7f23d29387";var c=document.createElement("script");c.src="https://api.nextlevelai.site/widget/widget.js";c.async=true;c.crossOrigin="anonymous";document.head.appendChild(c);})();';
+
+// Buzzlink form embed still waits for a body and the existing deferred trigger.
 const THIRD_PARTY_LOADERS_SNIPPET =
-  '(function(){function load(){var t=document.body;if(!t)return;window.company_id="6b1100517659cf7f23d29387";var c=document.createElement("script");c.src="https://api.nextlevelai.site/widget/widget.js";c.async=true;c.crossOrigin="anonymous";document.head.appendChild(c);var f=document.createElement("script");f.src="https://link.tiptopblinds.co/js/form_embed.js";f.async=true;f.crossOrigin="anonymous";t.appendChild(f);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",load);}else{load();}})();';
+  '(function(){function load(){var t=document.body;if(!t)return;var f=document.createElement("script");f.src="https://link.tiptopblinds.co/js/form_embed.js";f.async=true;f.crossOrigin="anonymous";t.appendChild(f);}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",load);}else{load();}})();';
 
 // Loads GTM (which also fires GA4, Google Ads and the Facebook pixel), gtag.js,
-// and the chat widget on the first user interaction
+// and form embeds on the first user interaction
 // or ~3.5s after page load (whichever comes first), so they don't compete with
 // the first paint on mobile. Everything still loads on every page.
 const DEFERRED_THIRD_PARTY =
@@ -113,6 +116,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
+      { rel: "preconnect", href: "https://api.nextlevelai.site", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://widget.nextlevelai.site", crossOrigin: "anonymous" },
       // Self-hosted fonts: preload only the two weights used above the fold.
       { rel: "preload", href: "/fonts/Metropolis-Light.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "preload", href: "/fonts/Metropolis-Regular.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
@@ -131,6 +136,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // dataLayer + gtag queue are set up immediately so any early events are
       // kept; the heavy third-party files load later (see DEFERRED_THIRD_PARTY).
       { children: GA_SNIPPET },
+      { children: CHAT_WIDGET_SNIPPET },
       { id: "site-business-jsonld", type: "application/ld+json", children: LOCAL_BUSINESS_JSONLD },
       { children: DEFERRED_THIRD_PARTY },
     ],
