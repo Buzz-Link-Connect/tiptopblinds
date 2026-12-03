@@ -22,6 +22,20 @@
       "when": 1795408410989,
       "tag": "0002_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796280573304,
+      "tag": "0003_internal_cron_tokens",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796280602142,
+      "tag": "0004_daily_blog_trigger_fn",
+      "breakpoints": true
     }
   ]
 }

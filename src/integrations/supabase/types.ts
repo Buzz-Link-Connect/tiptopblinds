@@ -34,6 +34,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string
           category?: string
@@ -91,6 +92,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -135,6 +137,7 @@ export type Database = {
           source_page: string | null
           suburb: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -158,19 +161,20 @@ export type Database = {
       estimator_config: {
         Row: {
           config_key: string
-          config_value: Json
+          config_value: NonNullable<Json>
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           config_key: string
-          config_value: Json
+          config_value: NonNullable<Json>
           id?: string
           updated_at?: string
         }
         Update: {
           config_key?: string
-          config_value?: Json
+          config_value?: NonNullable<Json>
           id?: string
           updated_at?: string
         }
@@ -209,6 +213,7 @@ export type Database = {
           timeline: string | null
           window_count: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           best_time?: string | null
@@ -294,6 +299,7 @@ export type Database = {
           width_mm: number | null
           window_shape: string | null
         }
+        ComputedFields: never
         Insert: {
           access_difficulty?: string | null
           area_name?: string | null
@@ -340,6 +346,25 @@ export type Database = {
           },
         ]
       }
+      internal_cron_tokens: {
+        Row: {
+          created_at: string
+          name: string
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          name: string
+          token: string
+        }
+        Update: {
+          created_at?: string
+          name?: string
+          token?: string
+        }
+        Relationships: []
+      }
       rate_limits: {
         Row: {
           created_at: string
@@ -349,6 +374,7 @@ export type Database = {
           request_count: number
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
@@ -374,6 +400,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -406,13 +433,20 @@ export type Database = {
           reset_time: string
         }[]
       }
-      cleanup_old_rate_limits: { Args: never; Returns: undefined }
+      cleanup_old_rate_limits: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      run_daily_blog_publisher: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
     }
     Enums: {

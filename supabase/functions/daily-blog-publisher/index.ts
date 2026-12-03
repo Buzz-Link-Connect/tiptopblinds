@@ -489,6 +489,13 @@ async function requireAdmin(req: Request): Promise<Response | null> {
     });
   if (!token) return deny(401);
   const admin = createClient(SUPABASE_URL, SERVICE_KEY);
+  // Scheduled daily run: token stored in a private table, read by pg_cron.
+  const { data: cron } = await admin.from("internal_cron_tokens").select("token").eq("name", "daily-blog-publisher").maybeSingle();
+  if (cron?.token && token.length === cron.token.length) {
+    let diff = 0;
+    for (let i = 0; i < token.length; i++) diff |= token.charCodeAt(i) ^ cron.token.charCodeAt(i);
+    if (diff === 0) return null;
+  }
   const { data: userData, error } = await admin.auth.getUser(token);
   if (error || !userData?.user) return deny(401);
   const { data: isAdmin } = await admin.rpc("has_role", { _user_id: userData.user.id, _role: "admin" });
