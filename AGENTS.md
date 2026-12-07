@@ -20,3 +20,4 @@
 - Start the chat widget's async download in the head independently of deferred marketing/form scripts; this removes the interaction/idle delay without changing tracking timing.
 
 - Keep restored commercial project copy and asset references in one browser-safe catalogue with archived source URLs; listing and detail pages share this evidence without importing residential pages.
+- The Learning Centre (`/learning-centre`) groups existing blog posts by the Endless Customers "Big 5" in `src/data/learningCentre.ts` with titles only, checked against the blog catalogue by test; the page must not import full article bodies.

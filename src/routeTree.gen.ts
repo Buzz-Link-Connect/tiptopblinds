@@ -56,6 +56,7 @@ import { Route as HollandBlindsRouteImport } from './routes/holland-blinds'
 import { Route as HollandBlindsMelbourneRouteImport } from './routes/holland-blinds-melbourne'
 import { Route as HyattProjectRouteImport } from './routes/hyatt-project'
 import { Route as LaTrobeUniversityNursingSchoolRouteImport } from './routes/la-trobe-university-nursing-school'
+import { Route as LearningCentreRouteImport } from './routes/learning-centre'
 import { Route as LightFilteringBlindsRouteImport } from './routes/light-filtering-blinds'
 import { Route as MadeToMeasureBlindsMelbourneRouteImport } from './routes/made-to-measure-blinds-melbourne'
 import { Route as MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRouteImport } from './routes/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
@@ -467,6 +468,11 @@ const LaTrobeUniversityNursingSchoolRoute =
     path: '/la-trobe-university-nursing-school',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LearningCentreRoute = LearningCentreRouteImport.update({
+  id: '/learning-centre',
+  path: '/learning-centre',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LightFilteringBlindsRoute = LightFilteringBlindsRouteImport.update({
   id: '/light-filtering-blinds',
   path: '/light-filtering-blinds',
@@ -1392,6 +1398,7 @@ export interface FileRoutesByFullPath {
   '/holland-blinds-melbourne': typeof HollandBlindsMelbourneRoute
   '/hyatt-project': typeof HyattProjectRoute
   '/la-trobe-university-nursing-school': typeof LaTrobeUniversityNursingSchoolRoute
+  '/learning-centre': typeof LearningCentreRoute
   '/light-filtering-blinds': typeof LightFilteringBlindsRoute
   '/made-to-measure-blinds-melbourne': typeof MadeToMeasureBlindsMelbourneRoute
   '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution': typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
@@ -1604,6 +1611,7 @@ export interface FileRoutesByTo {
   '/holland-blinds-melbourne': typeof HollandBlindsMelbourneRoute
   '/hyatt-project': typeof HyattProjectRoute
   '/la-trobe-university-nursing-school': typeof LaTrobeUniversityNursingSchoolRoute
+  '/learning-centre': typeof LearningCentreRoute
   '/light-filtering-blinds': typeof LightFilteringBlindsRoute
   '/made-to-measure-blinds-melbourne': typeof MadeToMeasureBlindsMelbourneRoute
   '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution': typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
@@ -1817,6 +1825,7 @@ export interface FileRoutesById {
   '/holland-blinds-melbourne': typeof HollandBlindsMelbourneRoute
   '/hyatt-project': typeof HyattProjectRoute
   '/la-trobe-university-nursing-school': typeof LaTrobeUniversityNursingSchoolRoute
+  '/learning-centre': typeof LearningCentreRoute
   '/light-filtering-blinds': typeof LightFilteringBlindsRoute
   '/made-to-measure-blinds-melbourne': typeof MadeToMeasureBlindsMelbourneRoute
   '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution': typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
@@ -2031,6 +2040,7 @@ export interface FileRouteTypes {
     | '/holland-blinds-melbourne'
     | '/hyatt-project'
     | '/la-trobe-university-nursing-school'
+    | '/learning-centre'
     | '/light-filtering-blinds'
     | '/made-to-measure-blinds-melbourne'
     | '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
@@ -2243,6 +2253,7 @@ export interface FileRouteTypes {
     | '/holland-blinds-melbourne'
     | '/hyatt-project'
     | '/la-trobe-university-nursing-school'
+    | '/learning-centre'
     | '/light-filtering-blinds'
     | '/made-to-measure-blinds-melbourne'
     | '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
@@ -2455,6 +2466,7 @@ export interface FileRouteTypes {
     | '/holland-blinds-melbourne'
     | '/hyatt-project'
     | '/la-trobe-university-nursing-school'
+    | '/learning-centre'
     | '/light-filtering-blinds'
     | '/made-to-measure-blinds-melbourne'
     | '/maximizing-outdoor-living-the-alfresco-zip-screen-revolution'
@@ -2668,6 +2680,7 @@ export interface RootRouteChildren {
   HollandBlindsMelbourneRoute: typeof HollandBlindsMelbourneRoute
   HyattProjectRoute: typeof HyattProjectRoute
   LaTrobeUniversityNursingSchoolRoute: typeof LaTrobeUniversityNursingSchoolRoute
+  LearningCentreRoute: typeof LearningCentreRoute
   LightFilteringBlindsRoute: typeof LightFilteringBlindsRoute
   MadeToMeasureBlindsMelbourneRoute: typeof MadeToMeasureBlindsMelbourneRoute
   MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute: typeof MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute
@@ -3162,6 +3175,13 @@ declare module '@tanstack/react-router' {
       path: '/la-trobe-university-nursing-school'
       fullPath: '/la-trobe-university-nursing-school'
       preLoaderRoute: typeof LaTrobeUniversityNursingSchoolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-centre': {
+      id: '/learning-centre'
+      path: '/learning-centre'
+      fullPath: '/learning-centre'
+      preLoaderRoute: typeof LearningCentreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/light-filtering-blinds': {
@@ -4361,6 +4381,7 @@ const rootRouteChildren: RootRouteChildren = {
   HollandBlindsMelbourneRoute: HollandBlindsMelbourneRoute,
   HyattProjectRoute: HyattProjectRoute,
   LaTrobeUniversityNursingSchoolRoute: LaTrobeUniversityNursingSchoolRoute,
+  LearningCentreRoute: LearningCentreRoute,
   LightFilteringBlindsRoute: LightFilteringBlindsRoute,
   MadeToMeasureBlindsMelbourneRoute: MadeToMeasureBlindsMelbourneRoute,
   MaximizingOutdoorLivingTheAlfrescoZipScreenRevolutionRoute:

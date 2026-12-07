@@ -18,6 +18,7 @@ const announcements: Announcement[] = [
 const topNavLinks = [
   { name: "Gallery", path: "/gallery" },
   { name: "Projects", path: "/projects" },
+  { name: "Learning Centre", path: "/learning-centre" },
   { name: "Service Areas", path: "/service-areas" },
   { name: "Testimonials", path: "/testimonials" },
   { name: "Showroom", path: "/showroom", highlight: true },
