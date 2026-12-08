@@ -6,6 +6,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import ProjectImageCollage, { CollageImage } from "@/components/projects/ProjectImageCollage";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
+import RollerQuoteCTA from "@/components/roller/RollerQuoteCTA";
 
 const IMG = "/projects/mount-eliza";
 const HERO = `${IMG}/hero.jpg`;
@@ -305,6 +306,7 @@ Every decision was made to enhance the home's natural light while ensuring priva
 
 Rather than competing with the architecture, Tiptop Blinds' solutions work in harmony with it—refined, precise, and beautifully executed.`}
             </Body>
+            <RollerQuoteCTA />
           </div>
           <ProjectImageCollage images={resultGrid} />
         </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
 import { Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,19 @@ const RollerQuoteSection = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const showQuote = () => {
+      if (window.location.hash !== "#roller-quote") return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        document.getElementById("roller-quote")?.scrollIntoView({ behavior: "instant", block: "start" });
+      }, 250);
+    };
+    showQuote();
+    window.addEventListener("hashchange", showQuote);
+    return () => { clearTimeout(timer); window.removeEventListener("hashchange", showQuote); };
+  }, []);
   const set = (k: keyof RollerQuoteValues) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -53,7 +66,7 @@ const RollerQuoteSection = () => {
   };
 
   return (
-    <section id="roller-quote" className="section-padding bg-background scroll-mt-24">
+    <section id="roller-quote" className="section-padding bg-secondary/30 scroll-mt-44 md:scroll-mt-64">
       <div className="container mx-auto px-6 lg:px-8 max-w-2xl">
         <div className="text-center mb-8">
           <span className="label-uppercase block mb-3">Free Measure & Quote</span>
@@ -107,7 +120,7 @@ const RollerQuoteSection = () => {
               <input type="text" id="roller-quote-website" name="website" tabIndex={-1} autoComplete="off" />
               <input type="text" id="roller-quote-company" name="company" tabIndex={-1} autoComplete="off" />
             </div>
-            <Button type="submit" className="w-full sm:col-span-2" disabled={isSubmitting}>
+            <Button type="submit" size="xl" className="w-full sm:col-span-2" disabled={isSubmitting}>
               {isSubmitting ? (<><Loader2 className="w-4 h-4 mr-2 animate-spin" />Sending...</>) : "Get Roller Blind Pricing"}
             </Button>
           </form>

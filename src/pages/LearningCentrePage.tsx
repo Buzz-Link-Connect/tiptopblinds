@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { learningTopics, clientProjects } from "@/data/learningCentre";
 import { responsivePublicImage } from "@/lib/publicImage";
 import { searchLearningCentre } from "@/lib/learningSearch";
+import RollerQuoteCTA from "@/components/roller/RollerQuoteCTA";
 
 const hero = responsivePublicImage("/images/motorised-mounteliza.jpg", "100vw");
 const topics = [
@@ -143,6 +144,7 @@ const LearningCentrePage = () => {
                       {project.products.map((product) => <li key={product} className="rounded-sm border border-border bg-background px-3 py-1.5 text-xs leading-relaxed text-foreground">{product}</li>)}
                     </ul>
                     <p className="text-body text-muted-foreground">{project.story}</p>
+                    <RollerQuoteCTA />
                   </article>
                 ))}
               </div>

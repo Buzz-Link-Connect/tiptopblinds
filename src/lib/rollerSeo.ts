@@ -1,0 +1,1 @@
+export const ROLLER_DESCRIPTION = "Custom roller blinds in Melbourne, made in our Clayton factory. Choose blockout, sunscreen or motorised options. Book a free measure and quote.";

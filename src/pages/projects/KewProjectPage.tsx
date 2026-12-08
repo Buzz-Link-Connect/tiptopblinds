@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import ProjectImageCollage, { CollageImage } from "@/components/projects/ProjectImageCollage";
+import RollerQuoteCTA from "@/components/roller/RollerQuoteCTA";
 
 
 const IMG = "/projects/kew";
@@ -225,6 +226,7 @@ const KewProjectPage = () => {
             <Body>
               The alfresco outdoor room is further enhanced with blockout roller blinds, designed to control heat and glare while maintaining comfort when enjoying the fireplace, TV and poolside outlook—extending the usability of the space throughout the year.
             </Body>
+            <RollerQuoteCTA />
           </div>
           <ProjectImageCollage images={outdoorRoomImage} />
         </div>

@@ -7,6 +7,8 @@ import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts, getRelated
 import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 import { seoTitle } from "@/lib/seoTitle";
 import { missingExistingFaqs, showExistingHtmlFaqs } from "@/lib/existingFaqs";
+import RollerQuoteCTA from "@/components/roller/RollerQuoteCTA";
+import { isRollerGuide } from "@/lib/rollerQuoteLinks";
 
 // Map blog tags/categories to the most relevant product category page
 const PRODUCT_LINK_MAP: { match: RegExp; path: string; label: string }[] = [
@@ -480,7 +482,7 @@ const BlogPost = () => {
                 </>
               )}
             </article>
-
+            {isRollerGuide(post) && <RollerQuoteCTA />}
 
             {/* Tags */}
             <div className="mt-12 pt-8 border-t border-border">

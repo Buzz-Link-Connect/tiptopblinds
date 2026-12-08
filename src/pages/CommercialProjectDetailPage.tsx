@@ -6,6 +6,8 @@ import Lightbox from "@/components/Lightbox";
 import { Button } from "@/components/ui/button";
 import CommercialProjectCTA from "@/components/CommercialProjectCTA";
 import type { CommercialProject } from "@/data/commercialProjects";
+import RollerQuoteCTA from "@/components/roller/RollerQuoteCTA";
+import { isRollerProject } from "@/lib/rollerQuoteLinks";
 
 export default function CommercialProjectDetailPage({ project }: { project: CommercialProject }) {
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
@@ -34,7 +36,7 @@ export default function CommercialProjectDetailPage({ project }: { project: Comm
     <section className="section-padding">
       <div className="container mx-auto px-6 lg:px-8 grid md:grid-cols-[1fr_2fr] gap-10">
         <dl className="space-y-6">{project.details.map(detail => <div key={detail.label}><dt className="label-uppercase mb-2">{detail.label}</dt><dd className="text-body">{detail.value}</dd></div>)}</dl>
-        <div className="space-y-6">{project.paragraphs.map((paragraph, index) => <p key={index} className="text-body">{paragraph}</p>)}</div>
+        <div className="space-y-6">{project.paragraphs.map((paragraph, index) => <p key={index} className="text-body">{paragraph}</p>)}{isRollerProject(project.paragraphs.join(" ")) && <RollerQuoteCTA />}</div>
       </div>
     </section>
     {images.length > 0 && <section className="section-padding bg-secondary">

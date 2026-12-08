@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import RollerQuoteCTA from "@/components/roller/RollerQuoteCTA";
 
 const IMG = "/projects/glen-waverley";
 const HERO = `${IMG}/hero.jpg`;
@@ -169,6 +170,7 @@ const GlenWaverleyProjectPage = () => {
 
 The transformation is immediate and powerful. What was once a vast, open volume is now a soft, balanced, and highly functional living space—enhanced, not overwhelmed, by its scale. The before and after speaks for itself.`}
             </Body>
+            <RollerQuoteCTA />
           </div>
         </div>
       </section>

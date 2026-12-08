@@ -18,6 +18,7 @@ import MelbourneSEOSection from "@/components/MelbourneSEOSection";
 import RollerQuoteSection from "@/components/roller/RollerQuoteSection";
 import SummerHeatSection from "@/components/roller/SummerHeatSection";
 import RollerProjectsSection from "@/components/roller/RollerProjectsSection";
+import { ROLLER_DESCRIPTION } from "@/lib/rollerSeo";
 
 // Images successfully downloaded
 import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
@@ -404,7 +405,7 @@ const RollerBlindsPage = () => {
 
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Roller Blinds Melbourne — custom-made blockout, sunscreen, light-filtering & motorised roller blinds. 70+ years family-owned, ★4.3 (262 Google reviews). Free measure & quote. Call (03) 9544 4999.");
+    if (metaDesc) metaDesc.setAttribute('content', ROLLER_DESCRIPTION);
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', "Roller Blinds Melbourne | Custom Blockout & Sunscreen | Tiptop Blinds");
     const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -490,15 +491,15 @@ const RollerBlindsPage = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1.2, ease: "easeOut" }}
-            className="mt-8"
+            className="mt-8 flex flex-col items-center gap-4 px-6 sm:flex-row sm:justify-center"
           >
-            <Button asChild size="lg" className="bg-transparent border border-white/70 text-white hover:bg-white/10 tracking-[0.25em] uppercase font-medium text-xs px-10">
+            <Button asChild size="xl" variant="secondary" className="order-first h-auto min-h-14 w-full max-w-sm whitespace-normal bg-background text-foreground shadow-large hover:bg-secondary sm:w-auto">
+              <a href="#roller-quote">Get Roller Blind Pricing <ArrowRight aria-hidden="true" /></a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="h-auto min-h-12 w-full max-w-sm whitespace-normal border-background/70 bg-transparent text-background hover:bg-background/10 hover:text-background sm:w-auto">
               <Link to="/contact">
                 Book Consult
               </Link>
-            </Button>
-            <Button asChild size="lg" className="mt-3 sm:mt-0 sm:ml-3 bg-white text-foreground hover:bg-white/90 tracking-[0.25em] uppercase font-medium text-xs px-10">
-              <a href="#roller-quote">Get Roller Blind Pricing</a>
             </Button>
           </motion.div>
         </motion.div>
@@ -507,12 +508,9 @@ const RollerBlindsPage = () => {
       <RollerQuoteSection />
       <SummerHeatSection />
       <RollerProjectsSection />
-      <a
-        href="#roller-quote"
-        className="md:hidden fixed bottom-4 left-4 z-40 bg-primary text-primary-foreground shadow-large px-5 py-3 text-xs font-medium tracking-[0.15em] uppercase rounded-sm"
-      >
-        Get Roller Blind Pricing
-      </a>
+      <Button asChild size="lg" className="md:hidden fixed bottom-36 left-4 z-40 max-w-[calc(100%-7rem)] h-auto min-h-12 whitespace-normal shadow-large px-4 py-3 text-sm">
+        <a href="#roller-quote">Get Roller Blind Pricing <ArrowRight aria-hidden="true" /></a>
+      </Button>
 
       {/* ── VIDEO CAROUSEL ── */}
       <section className="section-padding-sm bg-secondary">
