@@ -4,7 +4,7 @@ import heroMobilePicture from "@/assets/hero-mobile.jpg?w=480;800&format=webp&qu
 
 const TITLE = "Blinds, Curtains & Shutters Melbourne | Tiptop Blinds";
 const DESCRIPTION =
-  "Melbourne's trusted window furnishings specialist. Custom blinds, curtains, shutters & awnings. Free measure & quote. Showroom in Clayton.";
+  "Custom roller blinds in Melbourne. Choose blockout, sunscreen or motorised blinds at factory direct prices. Book a free measure and quote. Visit our Clayton showroom.";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
