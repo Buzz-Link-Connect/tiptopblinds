@@ -1,10 +1,13 @@
 import { Link } from "@/lib/router-compat";
-import { ArrowRight, ArrowUpRight, BookOpen, Clock, MapPin, Star } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, BookOpen, Clock, MapPin, Search, Star, X } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { learningTopics, clientProjects } from "@/data/learningCentre";
 import { responsivePublicImage } from "@/lib/publicImage";
+import { searchLearningCentre } from "@/lib/learningSearch";
 
 const hero = responsivePublicImage("/images/motorised-mounteliza.jpg", "100vw");
 const topics = [
@@ -14,7 +17,13 @@ const topics = [
 ];
 const panelClass = "mt-0 data-[state=inactive]:hidden motion-safe:data-[state=active]:animate-fade-in";
 
-const LearningCentrePage = () => (
+const LearningCentrePage = () => {
+  const [query, setQuery] = useState("");
+  const [topic, setTopic] = useState("cost");
+  const [selectedProject, setSelectedProject] = useState<string | null>(null);
+  const searching = query.trim().length > 0;
+  const results = searchLearningCentre(query);
+  return (
   <Layout>
     <section className="relative overflow-hidden pt-36 pb-16 md:pt-56 md:pb-20">
       <img {...hero} alt="Motorised roller blinds in a Mount Eliza living room" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
@@ -32,7 +41,15 @@ const LearningCentrePage = () => (
 
     <section className="bg-background py-10 md:py-14">
       <div className="container mx-auto px-6 lg:px-8">
-        <Tabs defaultValue="cost">
+        <div className="mb-8 max-w-2xl">
+          <label htmlFor="learning-search" className="mb-3 block text-sm font-medium text-foreground">Search the Learning Centre</label>
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input id="learning-search" type="search" placeholder="Search products, guides or keywords…" value={query} onChange={(event) => setQuery(event.target.value)} className="h-14 rounded-sm pl-12 pr-14 text-base [&::-webkit-search-cancel-button]:appearance-none" />
+            {query && <Button type="button" variant="ghost" size="icon" aria-label="Clear search" onClick={() => setQuery("")} className="absolute right-2 top-1/2 -translate-y-1/2"><X className="h-4 w-4" /></Button>}
+          </div>
+        </div>
+        <Tabs value={topic} onValueChange={(value) => { setTopic(value); setQuery(""); setSelectedProject(null); }}>
           <TabsList aria-label="Learning Centre topics" className="mb-10 grid h-auto w-full grid-cols-2 justify-start gap-2 rounded-none border-b border-border bg-transparent p-0 pb-8 sm:grid-cols-3 lg:flex lg:flex-wrap">
             {topics.map((topic) => (
               <TabsTrigger key={topic.id} value={topic.id} className="min-h-12 whitespace-normal rounded-sm border border-border px-4 py-3 text-left text-sm text-foreground shadow-none transition-colors hover:border-primary hover:bg-secondary/40 data-[state=active]:border-foreground data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-none motion-reduce:transition-none">
@@ -42,6 +59,21 @@ const LearningCentrePage = () => (
           </TabsList>
 
           <div className="min-h-[640px] lg:min-h-[590px]">
+            {searching && <section aria-label="Search results">
+              <p role="status" className="mb-6 text-sm text-muted-foreground">{results.length} {results.length === 1 ? "result" : "results"} for “{query.trim()}”</p>
+              {results.length ? <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {results.map((result) => <li key={`${result.kind}-${result.id}`} className="min-w-0">
+                  <article className="flex h-full flex-col gap-5 rounded-sm border border-border bg-secondary/20 p-6">
+                    <span className="text-xs text-muted-foreground">{result.kind === "guide" ? "Guide" : "Project"} · {result.category}</span>
+                    <h2 className="text-lg font-medium leading-snug text-foreground">{result.title}</h2>
+                    <div className="mt-auto">
+                      {result.kind === "guide" ? <Button asChild variant="link" className="h-auto justify-start p-0 text-foreground"><Link to={`/blog/${result.id}`}>Read guide <ArrowUpRight className="ml-2 h-4 w-4" /></Link></Button> : <Button variant="link" className="h-auto justify-start p-0 text-foreground" onClick={() => { setSelectedProject(result.id); setTopic("projects"); setQuery(""); }}>View project <ArrowRight className="ml-2 h-4 w-4" /></Button>}
+                    </div>
+                  </article>
+                </li>)}
+              </ul> : <p className="text-body text-muted-foreground">No matches found. Try “roller blinds”, “curtains” or “cost”.</p>}
+            </section>}
+            <div hidden={searching}>
             {learningTopics.map((topic, index) => (
               <TabsContent key={topic.id} value={topic.id} forceMount className={panelClass}>
                 <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
@@ -99,7 +131,7 @@ const LearningCentrePage = () => (
                 <p className="text-body text-muted-foreground">How we solved light, height and access problems for a bar, a home and an office.</p>
               </div>
               <div className="grid gap-6 lg:grid-cols-3">
-                {clientProjects.map((project, index) => (
+                {clientProjects.filter((project) => !selectedProject || project.id === selectedProject).map((project, index) => (
                   <article key={project.id} id={project.id} className="flex min-w-0 flex-col rounded-sm bg-secondary/40 p-6 md:p-8">
                     <div className="mb-6 flex items-center justify-between gap-3 border-b border-border pb-5">
                       <span className="text-4xl font-light text-primary">{String(index + 1).padStart(2, "0")}</span>
@@ -115,6 +147,7 @@ const LearningCentrePage = () => (
                 ))}
               </div>
             </TabsContent>
+            </div>
           </div>
         </Tabs>
       </div>
@@ -131,6 +164,7 @@ const LearningCentrePage = () => (
       </div>
     </section>
   </Layout>
-);
+  );
+};
 
 export default LearningCentrePage;

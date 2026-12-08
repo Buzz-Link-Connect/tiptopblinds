@@ -21,3 +21,4 @@
 
 - Keep restored commercial project copy and asset references in one browser-safe catalogue with archived source URLs; listing and detail pages share this evidence without importing residential pages.
 - The Learning Centre (`/learning-centre`) groups existing blog posts by the Endless Customers "Big 5" in `src/data/learningCentre.ts` with titles only, checked against the blog catalogue by test; use shared accessible tabs for in-place topic, review and project selection, keeping inactive panels mounted but hidden for initial HTML discovery without importing full article bodies.
+- Learning Centre search uses a pure browser-safe helper over the lightweight topic catalogue and client project text; match all keywords across topics without downloading full blog bodies.
