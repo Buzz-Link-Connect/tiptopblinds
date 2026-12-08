@@ -47,7 +47,7 @@ test("stated product warranty durations are five years", async () => {
 });
 
 test("business structured addresses use the en-dash Buckland Street address", async () => {
-  for (const path of ["/", "/showroom", "/contact", "/service-areas/clayton"]) {
+  for (const path of ["/", "/about", "/showroom", "/contact", "/service-areas/clayton"]) {
     const response = await fetch(`${origin}${path}`);
     const html = await response.text();
     const addresses = [...html.matchAll(/"streetAddress"\s*:\s*"([^"]+)"/g)].map((match) => match[1]);

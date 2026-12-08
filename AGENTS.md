@@ -23,3 +23,4 @@
 - The Learning Centre (`/learning-centre`) groups existing blog posts by the Endless Customers "Big 5" in `src/data/learningCentre.ts` with titles only, checked against the blog catalogue by test; use shared accessible tabs for in-place topic, review and project selection, keeping inactive panels mounted but hidden for initial HTML discovery without importing full article bodies.
 - Learning Centre search uses a pure browser-safe helper over the lightweight topic catalogue and client project text; match all keywords across topics without downloading full blog bodies.
 - Share roller page descriptions between route metadata and legacy head effects; use the shared roller quote CTA and relevance helpers for guide/project links so unrelated content retains its existing calls to action.
+- Share skylight search metadata through a browser-safe module used by route heads and legacy effects; this prevents snippets changing after hydration.

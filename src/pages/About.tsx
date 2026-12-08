@@ -39,7 +39,7 @@ const aboutJsonLd = {
       "name": "Tiptop Blinds",
       "url": "https://tiptopblinds.com.au",
       "logo": "https://tiptopblinds.com.au/logo.png",
-      "description": "Premium blinds, curtains, shutters and awnings supplier and installer in Melbourne's south-east. Over 15 years of experience in quality window furnishings.",
+      "description": "Premium blinds, curtains, shutters and awnings supplier and installer in Melbourne's south-east. Family-owned since 1956, with a showroom and factory in Clayton.",
       "foundingDate": "1956",
       "telephone": "(03) 9544 4999",
       "address": {
@@ -78,7 +78,7 @@ const aboutJsonLd = {
       "@id": "https://tiptopblinds.com.au/about/#webpage",
       "url": "https://tiptopblinds.com.au/about",
       "name": "About Tiptop Blinds — Premium Window Furnishings Melbourne",
-      "description": "Learn about Tip Top Blinds — Melbourne's trusted supplier of premium blinds, curtains, shutters and awnings since 1956. Quality craftsmanship and customer-focused service.",
+      "description": "Learn about Tiptop Blinds — Melbourne's trusted supplier of premium blinds, curtains, shutters and awnings since 1956. Quality craftsmanship and customer-focused service.",
       "isPartOf": { "@id": "https://tiptopblinds.com.au/#website" },
       "about": { "@id": "https://tiptopblinds.com.au/#organization" },
       "breadcrumb": { "@id": "https://tiptopblinds.com.au/about/#breadcrumb" }
@@ -95,7 +95,7 @@ const About = () => {
   }, []);
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', "Learn about Tip Top Blinds - Melbourne's trusted window furnishing specialists. Family business with showroom in Clayton. Quality guaranteed.");
+    if (metaDesc) metaDesc.setAttribute('content', "Learn about Tiptop Blinds - Melbourne's trusted window furnishing specialists. Family business with showroom in Clayton. Quality guaranteed.");
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', "About Tiptop Blinds | Melbourne Window Furnishing Experts");
     const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -118,12 +118,12 @@ const About = () => {
           <div className="max-w-3xl">
             <span className="label-uppercase block mb-4">About Us</span>
             <h1 className="heading-display text-foreground mb-6">
-              Crafting Beautiful Spaces Since 1956
+              Melbourne Window Furnishings Since 1956
             </h1>
             <p className="text-body-lg">
-              For over 70 years, Tip Top Blinds has been the trusted choice for 
-              discerning homeowners seeking premium window furnishings across Sydney 
-              and surrounding areas.
+              Since 1956, Tip Top Blinds has been the trusted choice for
+              discerning homeowners seeking premium window furnishings across Melbourne
+              and surrounding areas. Visit our showroom and factory at 46–50 Buckland Street, Clayton VIC 3168.
             </p>
           </div>
         </div>
@@ -139,7 +139,7 @@ const About = () => {
               </h2>
               <div className="space-y-4 text-body">
                 <p>
-                  What began as a small family business has grown into one of Sydney's 
+                  What began as a small family business has grown into one of Melbourne's
                   most respected window furnishing specialists. Our journey started with 
                   a simple belief: every home deserves beautiful, quality window treatments 
                   that stand the test of time.
@@ -159,8 +159,8 @@ const About = () => {
             <div className="bg-secondary p-8 lg:p-12 rounded-sm">
               <div className="grid grid-cols-2 gap-8">
                 <div className="text-center">
-                  <span className="font-serif text-5xl font-medium text-accent block mb-2">70+</span>
-                  <span className="text-sm text-muted-foreground">Years of Experience</span>
+                  <span className="font-serif text-5xl font-medium text-accent block mb-2">1956</span>
+                  <span className="text-sm text-muted-foreground">Established</span>
                 </div>
                 <div className="text-center">
                   <span className="font-serif text-5xl font-medium text-accent block mb-2">15,000+</span>

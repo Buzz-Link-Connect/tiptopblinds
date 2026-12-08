@@ -9,6 +9,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import { SKYLIGHT_TITLE, SKYLIGHT_DESCRIPTION } from "@/lib/skylightSeo";
 
 // Images
 import skylightBlindsNew from "@/assets/showroom/skylight-blinds-new.png";
@@ -356,8 +357,8 @@ const SkylightBlindsPage = () => {
   const testimonials = getFeaturedTestimonials("blinds");
 
   useEffect(() => {
-    const TITLE = "Skylight Blinds Melbourne | Stop Heat & Glare | Tiptop Blinds";
-    const DESC = "Too hot or bright under your skylight? Motorised skylight blinds in blockout or light-filtering fabric with Somfy motors. Free measure & quote across Melbourne.";
+    const TITLE = SKYLIGHT_TITLE;
+    const DESC = SKYLIGHT_DESCRIPTION;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', DESC);
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -503,6 +504,28 @@ const SkylightBlindsPage = () => {
       </AnimatedSection>
 
       {/* ── BLOCK 4: PERFECT FIT & FABRICS ── */}
+      <section className="section-padding bg-secondary/30" aria-labelledby="skylight-power-heading">
+        <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
+          <h2 id="skylight-power-heading" className="heading-section text-foreground mb-6">Solar, Battery or Hardwired Skylight Blinds?</h2>
+          <p className="text-body mb-8">The right power option depends on roof access, sunlight and whether you are building or updating your home. We check the skylight brand, size and reveal before recommending a fit, including for Velux skylights.</p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-sm border-collapse">
+              <caption className="sr-only">Compare power, installation and ongoing access for motorised skylight blinds</caption>
+              <thead className="bg-secondary text-foreground">
+                <tr>{["Power option", "Power supply", "Best suited to", "What to plan for"].map((heading) => <th key={heading} scope="col" className="p-4 font-medium">{heading}</th>)}</tr>
+              </thead>
+              <tbody className="text-muted-foreground">
+                <tr className="border-b border-border"><th scope="row" className="p-4 font-medium text-foreground">Solar</th><td className="p-4">A small solar panel charges the motor battery.</td><td className="p-4">Skylights with suitable sunlight and no nearby wiring.</td><td className="p-4">Panel placement and roof access need checking. Keep the panel clear so it can charge.</td></tr>
+                <tr className="border-b border-border"><th scope="row" className="p-4 font-medium text-foreground">Battery</th><td className="p-4">A rechargeable battery, without permanent mains wiring.</td><td className="p-4">Existing homes and retrofits.</td><td className="p-4">Plan safe access for recharging. How often depends on the motor, blind size and use.</td></tr>
+                <tr className="border-b border-border"><th scope="row" className="p-4 font-medium text-foreground">Hardwired</th><td className="p-4">A permanent 240V power supply.</td><td className="p-4">New builds and renovations where wiring can be planned.</td><td className="p-4">Arrange an electrician and allow for cable access before ceilings are finished. No routine battery charging.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-body mt-6 mb-6">Remote and smart-home control depend on the selected motor and accessories. We confirm the available controls and installation needs at your free measure and quote.</p>
+          <Button asChild variant="premium"><Link to="/contact">Get a Free Skylight Blind Quote<ArrowRight className="w-4 h-4 ml-2" /></Link></Button>
+        </div>
+      </section>
+
       <DualImageSection
         image1={fabricLibrary}
         image2={interiorDesigners}

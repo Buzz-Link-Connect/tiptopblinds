@@ -1,0 +1,2 @@
+export const SKYLIGHT_TITLE = "Skylight Blinds Melbourne | Stop Heat & Glare | Tiptop Blinds";
+export const SKYLIGHT_DESCRIPTION = "Factory-direct skylight blinds in Melbourne. Blockout, battery, solar or hardwired options. Ask about a fit for your Velux skylight. Free measure & quote.";

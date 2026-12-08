@@ -5,7 +5,7 @@ const milestones = [
   {
     year: "1956",
     title: "Humble Beginnings",
-    description: "Founded as a small family workshop in Sydney, crafting custom blinds by hand for local homes.",
+    description: "Founded as a small family workshop in Melbourne, crafting custom blinds by hand for local homes.",
     icon: Building,
   },
   {
@@ -17,7 +17,7 @@ const milestones = [
   {
     year: "1982",
     title: "Growing the Team",
-    description: "Expanded to 20+ skilled craftspeople and began serving the greater Sydney metropolitan area.",
+    description: "Expanded to 20+ skilled craftspeople and began serving the greater Melbourne metropolitan area.",
     icon: Users,
   },
   {
@@ -29,7 +29,7 @@ const milestones = [
   {
     year: "2008",
     title: "Award-Winning Service",
-    description: "Recognised as Sydney's leading window furnishing specialist with industry excellence awards.",
+    description: "Recognised as Melbourne's leading window furnishing specialist with industry excellence awards.",
     icon: Award,
   },
   {
@@ -69,10 +69,10 @@ const CompanyTimeline = () => {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="label-uppercase block mb-4">Our Journey</span>
           <h2 className="heading-section text-foreground">
-            70+ Years of Excellence
+            Family-Owned Since 1956
           </h2>
           <p className="text-body mt-4">
-            From a small family workshop to Sydney's most trusted window furnishing specialists.
+            From a small family workshop to Melbourne's most trusted window furnishing specialists.
           </p>
         </div>
 
