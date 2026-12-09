@@ -144,6 +144,7 @@ const LearningCentrePage = () => {
                       {project.products.map((product) => <li key={product} className="rounded-sm border border-border bg-background px-3 py-1.5 text-xs leading-relaxed text-foreground">{product}</li>)}
                     </ul>
                     <p className="text-body text-muted-foreground">{project.story}</p>
+                    <Button asChild variant="link" className="mt-4 h-auto justify-start p-0 text-foreground"><Link to={`/projects/case-studies/${project.id}`}>View project page <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
                     <RollerQuoteCTA />
                   </article>
                 ))}
