@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import ProjectsPage from "@/pages/ProjectsPage";
+import ProjectsPage, { PROJECTS_DESC } from "@/pages/ProjectsPage";
 
 export const Route = createFileRoute("/projects/")({
   head: () => ({
     meta: [
       { title: "Window Furnishing Projects Melbourne | Tiptop Blinds" },
-      { name: "description", content: "A boutique development of two high-end, contemporary townhouses in Highett VIC 3190 — featuring wall-to-wall S-fold sheers, double curtain master suites, and a cohesive design language throughout." },
+      { name: "description", content: PROJECTS_DESC },
       { property: "og:title", content: "Window Furnishing Projects Melbourne | Tiptop Blinds" },
-      { property: "og:description", content: "A boutique development of two high-end, contemporary townhouses in Highett VIC 3190 — featuring wall-to-wall S-fold sheers, double curtain master suites, and a cohesive design language throughout." },
+      { property: "og:description", content: PROJECTS_DESC },
+      { property: "og:url", content: "https://tiptopblinds.com.au/projects" },
+      { property: "og:type", content: "website" },
     ],
   }),
   component: ProjectsPage,

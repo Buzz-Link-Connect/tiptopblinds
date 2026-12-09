@@ -29,7 +29,7 @@ export default function ClientProjectPage({ project }: { project: ClientProject 
     <article>
       <header className="pt-32 pb-10 md:pt-40">
         <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
-          <Link to="/learning-centre" className="label-uppercase block mb-6">Projects</Link>
+          <Link to="/projects" className="label-uppercase block mb-6">Projects</Link>
           <h1 className="heading-display text-foreground mb-10">{project.name}</h1>
           <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-y border-border py-6">{details.map((d) => <div key={d.label} className="min-w-0"><dt className="label-uppercase mb-2">{d.label}</dt><dd className="text-body text-foreground">{d.value}</dd></div>)}</dl>
         </div>
@@ -42,7 +42,7 @@ export default function ClientProjectPage({ project }: { project: ClientProject 
         </div>
       </section>
       <nav aria-label="More projects" className="container mx-auto px-6 lg:px-8 max-w-5xl pb-16 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
-        <Button asChild variant="outline"><Link to="/learning-centre"><ArrowLeft className="w-4 h-4 mr-2" />All Projects</Link></Button>
+        <Button asChild variant="outline"><Link to="/projects"><ArrowLeft className="w-4 h-4 mr-2" />All Projects</Link></Button>
         {next && next.id !== project.id && <Button asChild variant="outline" className="max-w-full h-auto whitespace-normal py-2"><Link to={`/projects/case-studies/${next.id}`}>Next: {next.name}<ArrowRight className="w-4 h-4 ml-2" /></Link></Button>}
       </nav>
     </article>

@@ -1,4 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { commercialProjects } from "@/data/commercialProjects";
+import { clientProjects } from "@/data/learningCentre";
 import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -7,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import LazyImage from "@/components/LazyImage";
 
 interface ProjectCard {
+  kind?: "Residential" | "Commercial";
   slug: string;
   name: string;
   location: string;
@@ -99,13 +102,34 @@ const projects: ProjectCard[] = [
   },
 ];
 
+type Filter = "All" | "Residential" | "Commercial";
+
+const allProjects: ProjectCard[] = [
+  ...projects.map((p) => ({ ...p, kind: "Residential" as const })),
+  ...clientProjects.map((p) => ({
+    kind: (p.type === "Commercial" || p.type === "Hospitality" ? "Commercial" : "Residential") as ProjectCard["kind"],
+    slug: p.id, name: p.name, location: p.location,
+    description: p.story.length > 220 ? p.story.slice(0, 220).replace(/\s+\S*$/, "") + "…" : p.story,
+    image: "", alt: "", href: `/projects/case-studies/${p.id}`,
+  })),
+  ...commercialProjects.map((p) => ({
+    kind: "Commercial" as const, slug: p.slug, name: p.title, location: "Melbourne VIC",
+    description: p.listingDescription.length > 220 ? p.listingDescription.slice(0, 220).replace(/\s+\S*$/, "") + "…" : p.listingDescription,
+    image: p.images[p.heroIndex] ?? p.images[0], alt: `${p.title} — commercial window furnishings by Tiptop Blinds`,
+    href: `/projects/commercial/${p.slug}`,
+  })),
+];
+
+export const PROJECTS_DESC = "Real Melbourne homes and businesses fitted with roller blinds, curtains, sheers and shutters by Tiptop Blinds. See the rooms, the products and why we chose them.";
+
 const ProjectsPage = () => {
+  const [filter, setFilter] = useState<Filter>("All");
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc)
       metaDesc.setAttribute(
         "content",
-        "A curated portfolio of premium window furnishing installations across Melbourne — featuring sheer curtains, motorised blinds, and outdoor shade systems by Tiptop Blinds."
+        PROJECTS_DESC
       );
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute("content", "Window Furnishing Projects Melbourne | Tiptop Blinds");
@@ -113,7 +137,7 @@ const ProjectsPage = () => {
     if (ogDesc)
       ogDesc.setAttribute(
         "content",
-        "Explore our curated portfolio of premium window furnishing installations across Melbourne."
+        PROJECTS_DESC
       );
   }, []);
 
@@ -142,49 +166,44 @@ const ProjectsPage = () => {
       </section>
 
       {/* Project Grid */}
-      <section className="section-padding">
+      <section className="section-padding" aria-labelledby="all-projects">
         <div className="container mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
-            {projects.map((project, idx) => (
-              <motion.article
-                key={project.slug}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="group"
-              >
-                <Link to={project.href} className="block">
-                  <div className="overflow-hidden rounded-sm bg-secondary">
-                    <div className="md:aspect-[4/3] md:overflow-hidden">
-                      <img
-                        src={project.image}
-                        alt={project.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-auto md:h-full md:object-cover transition-transform duration-700 ease-out md:group-hover:scale-[1.04] block"
-                      />
-                    </div>
-                    <div className="p-6 md:p-8 bg-background border border-t-0 border-border">
-                      <span className="label-uppercase block mb-3 text-muted-foreground">
-                        Residential Project
-                      </span>
-                      <h2 className="text-2xl md:text-3xl font-light text-foreground mb-4 tracking-tight">
-                        {project.name}
-                      </h2>
-                      <p className="text-body text-muted-foreground mb-6">
-                        {project.description}
-                      </p>
-                      <Button asChild variant="brass" size="lg">
-                        <span className="inline-flex items-center">
-                          View Project
-                          <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-                        </span>
-                      </Button>
-                    </div>
+          <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <h2 id="all-projects" className="heading-section text-foreground">All projects <span className="text-muted-foreground font-light">({allProjects.length})</span></h2>
+            <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
+              {(["All", "Residential", "Commercial"] as Filter[]).map((f) => (
+                <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}
+                  className={`rounded-sm border px-5 py-2.5 text-sm transition-colors ${filter === f ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground hover:border-foreground"}`}>
+                  {f}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {allProjects.map((project) => (
+              <article key={project.href} className={`group ${filter !== "All" && project.kind !== filter ? "hidden" : ""}`}>
+                <Link to={project.href} className="flex h-full flex-col">
+                  <div className="aspect-[13/10] overflow-hidden rounded-sm bg-secondary">
+                    {project.image ? (
+                      <img src={project.image} alt={project.alt} loading="lazy" decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+                    ) : (
+                      <div className="flex h-full w-full flex-col justify-end p-6 bg-primary text-primary-foreground">
+                        <span className="label-uppercase text-primary-foreground/70 mb-2">{project.location}</span>
+                        <span className="text-2xl font-light">{project.name}</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col pt-5">
+                    <span className="label-uppercase block mb-2 text-muted-foreground">{project.kind} · {project.location}</span>
+                    <h3 className="text-xl md:text-2xl font-light text-foreground mb-3 tracking-tight">{project.name}</h3>
+                    <p className="text-body text-muted-foreground mb-5 line-clamp-3">{project.description}</p>
+                    <span className="mt-auto inline-flex items-center text-sm font-medium text-foreground">
+                      View project <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                    </span>
                   </div>
                 </Link>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>
@@ -229,12 +248,16 @@ const ProjectsPage = () => {
             description:
               "A curated portfolio of premium window furnishing installations across Melbourne.",
             url: "https://tiptopblinds.com.au/projects",
-            hasPart: projects.map((p) => ({
-              "@type": "CreativeWork",
-              name: p.name,
-              url: `https://tiptopblinds.com.au${p.href}`,
-              image: `https://tiptopblinds.com.au${p.image}`,
-            })),
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: allProjects.length,
+              itemListElement: allProjects.map((p, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: `https://tiptopblinds.com.au${p.href}`,
+                name: p.name,
+              })),
+            },
           }),
         }}
       />
