@@ -24,3 +24,4 @@
 - Learning Centre search uses a pure browser-safe helper over the lightweight topic catalogue and client project text; match all keywords across topics without downloading full blog bodies.
 - Share roller page descriptions between route metadata and legacy head effects; use the shared roller quote CTA and relevance helpers for guide/project links so unrelated content retains its existing calls to action.
 - Share skylight search metadata through a browser-safe module used by route heads and legacy effects; this prevents snippets changing after hydration.
+- Project case studies use one template (`src/pages/ClientProjectPage.tsx`) fed by `src/data/projectCaseStudies.ts`; optional sections (brief, solution, price, media, testimonial) hide when absent so new projects need data only, never invented copy or prices.

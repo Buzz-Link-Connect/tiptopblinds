@@ -1,19 +1,20 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { clientProjects } from "@/data/learningCentre";
+import { findCaseStudy, caseStudySummary } from "@/data/projectCaseStudies";
 import ClientProjectPage from "@/pages/ClientProjectPage";
 
 const base = "https://tiptopblinds.com.au/projects/case-studies/";
 
 export const Route = createFileRoute("/projects/case-studies/$id")({
   loader: ({ params }) => {
-    const project = clientProjects.find((item) => item.id === params.id);
+    const project = findCaseStudy(params.id);
     if (!project) throw notFound();
     return project;
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Project | Tiptop Blinds" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.name} | Roller Blinds Project | Tiptop Blinds`;
-    const description = loaderData.story.slice(0, 155).replace(/\s+\S*$/, "") + "…";
+    const title = `${loaderData.title} | ${loaderData.suburb} Project | Tiptop Blinds`;
+    const full = caseStudySummary(loaderData);
+    const description = full.length > 158 ? full.slice(0, 155).replace(/\s+\S*$/, "") + "…" : full;
     const url = base + loaderData.id;
     return {
       meta: [
