@@ -47,7 +47,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
         mentions: project.products.map((p) => ({ "@type": "Product", name: p.name, ...(p.href && { url: SITE + p.href }), brand: { "@type": "Brand", name: "Tiptop Blinds" } })),
         ...(project.testimonial && { review: { "@type": "Review", reviewBody: project.testimonial.quote, author: { "@type": "Person", name: project.testimonial.name } } }),
       },
-      ...videos.map((v) => ({ "@type": "VideoObject", name: v.alt, description: v.alt, contentUrl: v.src.startsWith("http") ? v.src : SITE + v.src, ...(v.poster && { thumbnailUrl: SITE + v.poster }), uploadDate: project.completed })),
+      ...videos.map((v) => ({ "@type": "VideoObject", name: v.alt, description: v.alt, contentUrl: v.src.startsWith("http") ? v.src : SITE + v.src, ...(v.poster && { thumbnailUrl: v.poster.startsWith("http") ? v.poster : SITE + v.poster }), uploadDate: project.completed ?? "2024-12-11" })),
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE },
         { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE}/projects` },
@@ -69,7 +69,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
         </div>
       </header>
 
-      {images[0] && <div className="container mx-auto px-6 lg:px-8 max-w-6xl mb-10"><img src={images[0].src} alt={images[0].alt} className="w-full aspect-[16/9] object-cover rounded-sm" /></div>}
+      {images[0] && <div className="container mx-auto px-6 lg:px-8 max-w-6xl mb-10"><img src={images[0].src} alt={images[0].alt} className="w-full aspect-[4/5] md:aspect-[16/9] object-cover object-[50%_30%] rounded-sm" /></div>}
 
       <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
         <aside aria-label="Project summary" className="mb-6 rounded-sm bg-secondary/40 p-6 md:p-8">
@@ -98,9 +98,9 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
         {project.testimonial && <Section label="Client feedback" title="In their words"><blockquote className="text-xl font-light text-foreground">“{project.testimonial.quote}”</blockquote><p className="text-sm text-muted-foreground">— {project.testimonial.name}</p></Section>}
 
         {(images.length > 1 || videos.length > 0) && <Section label="Gallery" title="Photos and video">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {videos.map((v) => <video key={v.src} src={v.src} poster={v.poster} controls playsInline preload="metadata" className="w-full rounded-sm bg-secondary" aria-label={v.alt} />)}
-            {images.slice(1).map((m) => <img key={m.src} src={m.src} alt={m.alt} loading="lazy" className="w-full aspect-[4/5] object-cover rounded-sm" />)}
+          <div className="grid gap-4 grid-cols-2 lg:grid-cols-3">
+            {videos.map((v) => <video key={v.src} src={v.src} poster={v.poster} autoPlay muted loop playsInline preload="metadata" className="w-full aspect-[9/16] object-cover rounded-sm bg-secondary" aria-label={v.alt} />)}
+            {images.slice(1).map((m) => <img key={m.src} src={m.src} alt={m.alt} loading="lazy" className="w-full aspect-[9/16] object-cover rounded-sm" />)}
           </div>
         </Section>}
 

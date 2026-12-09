@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { commercialProjects } from "@/data/commercialProjects";
-import { clientProjects } from "@/data/learningCentre";
+import { caseStudies } from "@/data/projectCaseStudies";
 import { Link } from "@/lib/router-compat";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -106,12 +106,16 @@ type Filter = "All" | "Residential" | "Commercial";
 
 const allProjects: ProjectCard[] = [
   ...projects.map((p) => ({ ...p, kind: "Residential" as const })),
-  ...clientProjects.map((p) => ({
-    kind: (p.type === "Commercial" || p.type === "Hospitality" ? "Commercial" : "Residential") as ProjectCard["kind"],
-    slug: p.id, name: p.name, location: p.location,
-    description: p.story.length > 220 ? p.story.slice(0, 220).replace(/\s+\S*$/, "") + "…" : p.story,
-    image: "", alt: "", href: `/projects/case-studies/${p.id}`,
-  })),
+  ...caseStudies.map((p) => {
+    const text = (p.story ?? p.challenge ?? p.solution ?? []).join(" ");
+    const photo = p.media?.find((m) => m.kind !== "video");
+    return {
+      kind: (p.type === "Residential" ? "Residential" : "Commercial") as ProjectCard["kind"],
+      slug: p.id, name: p.title, location: p.suburb,
+      description: text.length > 220 ? text.slice(0, 220).replace(/\s+\S*$/, "") + "…" : text,
+      image: photo?.src ?? "", alt: photo?.alt ?? "", href: `/projects/case-studies/${p.id}`,
+    };
+  }),
   ...commercialProjects.map((p) => ({
     kind: "Commercial" as const, slug: p.slug, name: p.title, location: "Melbourne VIC",
     description: p.listingDescription.length > 220 ? p.listingDescription.slice(0, 220).replace(/\s+\S*$/, "") + "…" : p.listingDescription,
