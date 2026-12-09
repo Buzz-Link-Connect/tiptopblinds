@@ -97,12 +97,18 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
         {project.result && <Section label="The result" title="How it turned out"><p className="text-body">{project.result}</p></Section>}
         {project.testimonial && <Section label="Client feedback" title="In their words"><blockquote className="text-xl font-light text-foreground">“{project.testimonial.quote}”</blockquote><p className="text-sm text-muted-foreground">— {project.testimonial.name}</p></Section>}
 
-        {(images.length > 1 || videos.length > 0) && <Section label="Gallery" title="Photos and video">
-          <div className="grid gap-4 grid-cols-2 lg:grid-cols-3">
-            {videos.map((v) => <video key={v.src} src={v.src} poster={v.poster} autoPlay muted loop playsInline preload="metadata" className="w-full aspect-[9/16] object-cover rounded-sm bg-secondary" aria-label={v.alt} />)}
+        {(images.length > 1 || videos.length > 0) && <section className="border-t border-border py-10" aria-labelledby="project-gallery-title">
+          <span className="label-uppercase block mb-2">Gallery</span>
+          <h2 id="project-gallery-title" className="text-2xl font-light text-foreground mb-6">Photos and video</h2>
+          {videos.length > 0 && <div className="grid grid-cols-1 sm:grid-cols-2 items-start gap-6 mb-6">
+            {videos.map((v) => <div key={v.src} className="aspect-[9/16] w-full overflow-hidden rounded-sm bg-secondary">
+              <video src={v.src} poster={v.poster} autoPlay muted loop playsInline preload="metadata" className="block w-full h-full object-contain" aria-label={v.alt} />
+            </div>)}
+          </div>}
+          {images.length > 1 && <div className="grid gap-4 grid-cols-2 lg:grid-cols-3">
             {images.slice(1).map((m) => <img key={m.src} src={m.src} alt={m.alt} loading="lazy" className="w-full aspect-[9/16] object-cover rounded-sm" />)}
-          </div>
-        </Section>}
+          </div>}
+        </section>}
 
         <section className="border-t border-border py-10">
           <h2 className="heading-section text-foreground mb-4">Planning something similar in {project.suburb}?</h2>
