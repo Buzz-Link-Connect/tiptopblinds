@@ -181,8 +181,8 @@ export const clientProjects: ClientProject[] = [
     name: "Marmont Bar, Crown Casino",
     location: "Southbank",
     type: "Hospitality",
-    products: ["Motorised roller blinds", "Light-filtering fabric", "Drops over 4 m"],
-    story: "Located along the Crown Riverwalk in Melbourne’s prestigious Crown precinct, Marmont is a vibrant Californian-inspired restaurant and bar boasting spectacular views of the Yarra River and Melbourne’s city skyline. Designed to transition effortlessly from relaxed daytime dining to a sophisticated nightlife destination, the venue required a window furnishing solution that complemented its striking interiors. Tiptop Blinds manufactured and installed extra-high motorised roller blinds in a light-filtering fabric, softening the natural light while maintaining the open, airy feel of the space. With impressive drops exceeding 4 metres, specialised commercial-grade tubes and motors were used to ensure smooth, reliable operation. The result is spectacular — a seamless combination of functionality, understated elegance and large-scale commercial craftsmanship.",
+    products: ["Motorised roller blinds", "Somfy motorisation", "Textyle Jersey Light Filtering fabric"],
+    story: "At Marmont in Crown Melbourne, Southbank, Tiptop Blinds manufactured and installed custom motorised roller blinds for windows over 4 metres high. Textyle’s Jersey Light Filtering fabric in Organic softens daylight and reduces glare, while Somfy motors let staff adjust the blinds at the touch of a button. Commercial-grade tubes and anodised aluminium base rails provide reliable operation and a clean finish for the restaurant and bar.",
   },
   {
     id: "balwyn-north-residence",

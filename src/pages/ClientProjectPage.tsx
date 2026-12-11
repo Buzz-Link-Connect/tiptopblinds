@@ -23,31 +23,43 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
   const summary = caseStudySummary(project);
   const images = project.media?.filter((m) => m.kind !== "video") ?? [];
   const videos = project.media?.filter((m) => m.kind === "video") ?? [];
+  const locationLine = project.address
+    ? `${project.address}, ${project.suburb} VIC${project.postcode ? ` ${project.postcode}` : ""}`
+    : `${project.suburb}, Melbourne VIC`;
   const facts = [
     { label: "Suburb", value: `${project.suburb}, VIC` },
-    project.address && { label: "Address", value: project.address },
+    project.address && { label: "Location", value: locationLine },
     { label: "Project type", value: project.type },
-    project.client && { label: "Client", value: project.client },
+    project.client && { label: "Customer", value: project.client },
     project.builder && { label: "Builder / architect", value: project.builder },
     project.architect && { label: "Architect", value: project.architect },
     project.completed && { label: "Completed", value: project.completed },
     project.price && { label: "Investment", value: project.price },
   ].filter(Boolean) as { label: string; value: string }[];
+  const fullText = [
+    ...(project.challenge ?? []),
+    ...(project.solution ?? []),
+    ...(project.story ?? []),
+    ...(project.sections?.flatMap((section) => section.paragraphs) ?? []),
+    ...(project.result ? [project.result] : []),
+  ].join("\n\n");
 
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CreativeWork", "@id": `${url}#project`, name: project.title, url, abstract: summary,
-        text: [...(project.challenge ?? []), ...(project.solution ?? []), ...(project.story ?? [])].join("\n\n"),
-        ...(project.completed && { dateCreated: project.completed }),
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        text: fullText,
+        ...(project.completed && { dateCreated: project.completedDate ?? project.completed }),
         ...(images.length && { image: images.map((m) => (m.src.startsWith("http") ? m.src : SITE + m.src)) }),
-        locationCreated: { "@type": "Place", name: project.suburb, address: { "@type": "PostalAddress", ...(project.address && { streetAddress: project.address }), addressLocality: project.suburb, addressRegion: "VIC", addressCountry: "AU" } },
+        locationCreated: { "@type": "Place", name: locationLine, address: { "@type": "PostalAddress", ...(project.address && { streetAddress: project.address }), addressLocality: project.suburb, addressRegion: "VIC", ...(project.postcode && { postalCode: project.postcode }), addressCountry: "AU" } },
         creator: { "@type": "LocalBusiness", name: "Tiptop Blinds", url: SITE },
-        mentions: project.products.map((p) => ({ "@type": "Product", name: p.name, ...(p.href && { url: SITE + p.href }), brand: { "@type": "Brand", name: "Tiptop Blinds" } })),
+        mentions: project.products.map((p) => ({ "@type": "Product", name: p.name, ...(p.detail && { description: p.detail }), ...(p.href && { url: SITE + p.href }), brand: { "@type": "Brand", name: p.brand ?? "Tiptop Blinds" } })),
+        // Keep all clips on the project; the sitewide normaliser retains one top-level entity per type.
+        ...(videos.length && { video: videos.map((v) => ({ "@type": "VideoObject", name: v.alt, description: v.alt, contentUrl: v.src.startsWith("http") ? v.src : SITE + v.src, ...(v.poster && { thumbnailUrl: v.poster.startsWith("http") ? v.poster : SITE + v.poster }), uploadDate: project.completedDate ?? project.completed ?? "2024-12-11" })) }),
         ...(project.testimonial && { review: { "@type": "Review", reviewBody: project.testimonial.quote, author: { "@type": "Person", name: project.testimonial.name } } }),
       },
-      ...videos.map((v) => ({ "@type": "VideoObject", name: v.alt, description: v.alt, contentUrl: v.src.startsWith("http") ? v.src : SITE + v.src, ...(v.poster && { thumbnailUrl: v.poster.startsWith("http") ? v.poster : SITE + v.poster }), uploadDate: project.completed ?? "2024-12-11" })),
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE },
         { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE}/projects` },
@@ -62,14 +74,14 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
         <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
           <nav aria-label="Breadcrumb" className="label-uppercase mb-6 flex gap-2"><Link to="/projects">Projects</Link><span aria-hidden="true">/</span><span>{project.type}</span></nav>
           <h1 className="heading-display text-foreground mb-5">{project.title}</h1>
-          <p className="mb-10 flex items-center gap-2 text-body text-muted-foreground"><MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />{project.suburb}, Melbourne VIC</p>
+          <p className="mb-10 flex items-center gap-2 text-body text-muted-foreground"><MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />{locationLine}</p>
           <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 border-y border-border py-6">
             {facts.map((d) => <div key={d.label} className="min-w-0"><dt className="label-uppercase mb-2">{d.label}</dt><dd className="text-body text-foreground">{d.value}</dd></div>)}
           </dl>
         </div>
       </header>
 
-      {images[0] && <div className="container mx-auto px-6 lg:px-8 max-w-6xl mb-10"><img src={images[0].src} alt={images[0].alt} className="w-full aspect-[4/5] md:aspect-[16/9] object-cover object-[50%_30%] rounded-sm" /></div>}
+      {images[0] && <div className="container mx-auto px-6 lg:px-8 max-w-6xl mb-10"><img src={images[0].src} alt={images[0].alt} loading="eager" fetchPriority="high" decoding="async" className="w-full aspect-[4/5] md:aspect-[16/9] object-cover object-[50%_30%] rounded-sm" /></div>}
 
       <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
         <aside aria-label="Project summary" className="mb-6 rounded-sm bg-secondary/40 p-6 md:p-8">
@@ -80,6 +92,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
         {project.challenge && <Section label="The brief" title="What they needed">{project.challenge.map((t) => <p key={t} className="text-body">{t}</p>)}</Section>}
         {project.solution && <Section label="Our solution" title="What we did">{project.solution.map((t) => <p key={t} className="text-body">{t}</p>)}</Section>}
         {project.story && <Section label="The project" title="What they needed and what we did">{project.story.map((t) => <p key={t} className="text-body">{t}</p>)}</Section>}
+        {project.sections?.map((section) => <Section key={section.title} label="Our solution" title={section.title}>{section.paragraphs.map((t) => <p key={t} className="text-body">{t}</p>)}</Section>)}
 
         <Section label="Installed" title="Products we used">
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -93,7 +106,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
           </ul>
         </Section>
 
-        {project.price && <Section label="Pricing" title="Project investment"><p className="text-2xl font-light text-foreground">{project.price}</p>{project.priceNote && <p className="text-body">{project.priceNote}</p>}<p className="text-sm text-muted-foreground">Every home is different. Book a free measure and quote for exact pricing.</p></Section>}
+        {project.price && <Section label="Pricing" title="Project investment"><p className="text-2xl font-light text-foreground">{project.price}</p>{project.priceNote && <p className="text-body">{project.priceNote}</p>}<p className="text-sm text-muted-foreground">Every project is different. Book a free measure and quote for exact pricing.</p></Section>}
         {project.result && <Section label="The result" title="How it turned out"><p className="text-body">{project.result}</p></Section>}
         {project.testimonial && <Section label="Client feedback" title="In their words"><blockquote className="text-xl font-light text-foreground">“{project.testimonial.quote}”</blockquote><p className="text-sm text-muted-foreground">— {project.testimonial.name}</p></Section>}
 
@@ -111,8 +124,8 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
         </section>}
 
         <section className="border-t border-border py-10">
-          <h2 className="heading-section text-foreground mb-4">Planning something similar in {project.suburb}?</h2>
-          <p className="text-body mb-6">Book a free measure and quote, or <Link to="/showroom" className="underline underline-offset-4 text-foreground">visit our Clayton showroom</Link> to see these products working.</p>
+          <h2 className="heading-section text-foreground mb-4">{project.ctaTitle ?? `Planning something similar in ${project.suburb}?`}</h2>
+          <p className="text-body mb-6">{project.ctaText ?? <>Book a free measure and quote, or <Link to="/showroom" className="underline underline-offset-4 text-foreground">visit our Clayton showroom</Link> to see these products working.</>}</p>
           <RollerQuoteCTA /><Button asChild variant="outline" size="lg" className="mt-4"><Link to="/contact">Contact the team</Link></Button>
         </section>
       </div>
