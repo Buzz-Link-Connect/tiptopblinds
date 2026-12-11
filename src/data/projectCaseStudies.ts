@@ -25,6 +25,12 @@ import bnVideo2 from "@/assets/projects/balwyn-north/balwyn-north-motorised-roll
 import bnPoster2 from "@/assets/projects/balwyn-north/balwyn-north-motorised-roller-blinds-high-void-windows-poster.webp.asset.json";
 import bnVideo3 from "@/assets/projects/balwyn-north/balwyn-north-motorised-roller-blinds-recessed-pelmet.mp4.asset.json";
 import bnPoster3 from "@/assets/projects/balwyn-north/balwyn-north-motorised-roller-blinds-recessed-pelmet-poster.webp.asset.json";
+import mvHero from "@/assets/projects/malvern-retrofit/malvern-retrofit-motorised-roller-blinds-study.webp.asset.json";
+import mvVideo1 from "@/assets/projects/malvern-retrofit/malvern-retrofit-motorised-roller-blinds-raising.mp4.asset.json";
+import mvPoster1 from "@/assets/projects/malvern-retrofit/malvern-retrofit-motorised-roller-blinds-raising-poster.webp.asset.json";
+import mvVideo2 from "@/assets/projects/malvern-retrofit/malvern-retrofit-motorised-roller-blinds-lowering.mp4.asset.json";
+import mvPoster2 from "@/assets/projects/malvern-retrofit/malvern-retrofit-motorised-roller-blinds-lowering-poster.webp.asset.json";
+import mvChains from "@/assets/projects/malvern-retrofit/malvern-retrofit-old-chain-controls-removed.webp.asset.json";
 
 export interface CaseStudyProduct {
   name: string;
@@ -125,6 +131,12 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
     { kind: "video", src: bnVideo1.url, poster: bnPoster1.url, alt: "Motorised roller blinds lowering in unison from recessed pelmets across the living room glazing, Balwyn North" },
     { kind: "video", src: bnVideo2.url, poster: bnPoster2.url, alt: "Motorised roller blinds covering high, hard-to-reach void windows in a Balwyn North architectural home" },
     { kind: "video", src: bnVideo3.url, poster: bnPoster3.url, alt: "Light-filtering roller blinds lowering from concealed recessed pelmets above the sliding doors, Balwyn North" },
+  ],
+  "malvern-retrofit-motorised-roller-blinds": [
+    { src: mvHero.url, alt: "Sunscreen roller blinds retrofitted with rechargeable Acmeda motors behind striped lined curtains in an east-facing Malvern study overlooking the garden" },
+    { kind: "video", src: mvVideo1.url, poster: mvPoster1.url, alt: "Retrofitted motorised sunscreen roller blinds rising at the touch of a button to reveal the garden view, Malvern study" },
+    { kind: "video", src: mvVideo2.url, poster: mvPoster2.url, alt: "Motorised sunscreen roller blinds lowering to cut morning glare in a Malvern home office" },
+    { src: mvChains.url, alt: "Chain controls removed from the existing roller blinds during the motorisation retrofit" },
   ],
 };
 

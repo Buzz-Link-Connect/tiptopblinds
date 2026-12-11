@@ -35,6 +35,7 @@ test("supplied media keeps each hero first and matches every video to its poster
   const expectedMediaCounts = new Map([
     ["marmont-bar-crown", 9],
     ["balwyn-north-residence", 4],
+    ["malvern-retrofit-motorised-roller-blinds", 4],
     ["caulfield-motorised-blockout-roller-blinds-sheer-curtains", 2],
   ]);
   for (const id of sixIds) {
@@ -51,6 +52,11 @@ test("supplied media keeps each hero first and matches every video to its poster
   }
   const caulfield = findCaseStudy("caulfield-motorised-blockout-roller-blinds-sheer-curtains")?.media;
   assert.equal(caulfield?.[1]?.poster, caulfield?.[0]?.src, "Caulfield video uses its hero as its poster");
+  const malvern = findCaseStudy("malvern-retrofit-motorised-roller-blinds")?.media;
+  assert.match(malvern?.[0]?.src ?? "", /malvern-retrofit-motorised-roller-blinds-study\.webp$/);
+  assert.match(malvern?.[1]?.src ?? "", /malvern-retrofit-motorised-roller-blinds-raising\.mp4$/);
+  assert.match(malvern?.[2]?.src ?? "", /malvern-retrofit-motorised-roller-blinds-lowering\.mp4$/);
+  assert.match(malvern?.[3]?.src ?? "", /malvern-retrofit-old-chain-controls-removed\.webp$/);
 });
 
 test("all new entries have a publication date and existing entries retain supplied dates", () => {
