@@ -2,7 +2,8 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { findCaseStudy, caseStudySummary } from "@/data/projectCaseStudies";
 import ClientProjectPage from "@/pages/ClientProjectPage";
 
-const base = "https://tiptopblinds.com.au/projects/case-studies/";
+const SITE = "https://tiptopblinds.com.au";
+const base = `${SITE}/projects/case-studies/`;
 
 export const Route = createFileRoute("/projects/case-studies/$id")({
   loader: ({ params }) => {
@@ -16,14 +17,26 @@ export const Route = createFileRoute("/projects/case-studies/$id")({
     const full = caseStudySummary(loaderData);
     const description = loaderData.seoDescription ?? (full.length > 158 ? full.slice(0, 155).replace(/\s+\S*$/, "") + "…" : full);
     const url = base + loaderData.id;
+    const firstImage = loaderData.media?.find((item) => item.kind !== "video");
+    const image = firstImage ? (firstImage.src.startsWith("http") ? firstImage.src : SITE + firstImage.src) : undefined;
     return {
       meta: [
-        { title }, { name: "description", content: description },
-        { property: "og:title", content: title }, { property: "og:description", content: description },
-        { property: "og:type", content: "article" }, { property: "og:url", content: url },
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
+        ...(firstImage && image ? [
+          { property: "og:image", content: image },
+          { property: "og:image:alt", content: firstImage.alt },
+          { name: "twitter:image", content: image },
+        ] : []),
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: title }, { name: "twitter:description", content: description },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: Page,

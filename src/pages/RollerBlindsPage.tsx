@@ -19,6 +19,7 @@ import RollerQuoteSection from "@/components/roller/RollerQuoteSection";
 import SummerHeatSection from "@/components/roller/SummerHeatSection";
 import RollerProjectsSection from "@/components/roller/RollerProjectsSection";
 import { ROLLER_DESCRIPTION } from "@/lib/rollerSeo";
+import RecentProjects from "@/components/RecentProjects";
 
 // Images successfully downloaded
 import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
@@ -1066,6 +1067,8 @@ const RollerBlindsPage = () => {
           </p>
         </div>
       </section>
+
+      <RecentProjects productTags={["motorised-roller-blinds"]} productName="Roller blind" />
 
       {/* ── FINAL CTA ── */}
       <div className="container mx-auto px-6 lg:px-8 pb-8"><p className="text-body"><Link to="/blog/best-blinds-for-kitchen-splashback-windows-melbourne" className="underline">Best Blinds for Kitchen Splashback Windows in Melbourne</Link></p></div>

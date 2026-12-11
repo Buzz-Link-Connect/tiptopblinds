@@ -174,11 +174,19 @@ export const learningTopics: LearningTopic[] = [
 
 export interface ClientProject { id: string; name: string; location: string; type: string; products: string[]; story: string }
 
-// Client-supplied write-ups, verbatim (only obvious typos fixed).
+// Short catalogue entries link to the full, client-supplied case studies.
 export const clientProjects: ClientProject[] = [
   {
+    id: "brighton-6m-motorised-roller-blinds",
+    name: "Architectural Home, Brighton",
+    location: "Brighton",
+    type: "Residential",
+    products: ["Motorised blockout roller blinds", "Somfy hardwired motorisation", "Sheer curtains", "Alfresco Zipscreens"],
+    story: "Tiptop Blinds installed hardwired Somfy motorised blockout roller blinds at a height of 6 metres in a Brighton architectural home. Made in Shaw Palm Beach Blockout, colour Dusk, with black brackets and bottom rails, the blinds are synchronised to rise and lower in unison, with Molex cabling coordinated during construction.",
+  },
+  {
     id: "marmont-bar-crown",
-    name: "Marmont Bar, Crown Casino",
+    name: "Marmont Bar, Crown Melbourne",
     location: "Southbank",
     type: "Hospitality",
     products: ["Motorised roller blinds", "Somfy motorisation", "Textyle Jersey Light Filtering fabric"],
@@ -190,14 +198,30 @@ export const clientProjects: ClientProject[] = [
     location: "Balwyn North · Story Built & Karavasil Architects",
     type: "Residential",
     products: ["Motorised roller blinds", "Recessed pelmets", "Light-filtering fabric"],
-    story: "Complementing the home's refined architectural detailing and expansive glazing, Tiptop Blinds installed motorised light-filtering roller blinds throughout the residence. Carefully integrated into purpose-designed recessed pelmets, the blinds disappear completely when retracted, preserving the clean, minimalist aesthetic and uninterrupted views of the surrounding landscape. Motorisation ensures effortless operation, particularly for the higher, hard-to-reach windows. When lowered, the light-filtering fabric softens natural light, provides excellent daytime protection from sun and glare, and offers a degree of nighttime privacy. The result is a discreet yet highly functional window furnishing solution that respects the architectural intent of this beautifully considered home.",
+    story: "Tiptop Blinds installed custom motorised roller blinds throughout a Balwyn North home designed by Karavasil Architects and built by Story Built. The blinds use Shaw Linesque Light Filtering fabric in Owl and sit inside recessed pelmets, so they disappear completely when raised.",
   },
   {
     id: "ravenhall-office",
     name: "Commercial Office, Ravenhall",
     location: "Ravenhall",
     type: "Commercial",
-    products: ["Motorised sunscreen blinds", "Black sunscreen mesh", "Hardwired motors"],
-    story: "For this contemporary office space in Ravenhall, Tiptop Blinds installed motorised sunscreen roller blinds, providing instant protection from sun, heat and glare, as well as daytime privacy, at the touch of a button. Black sunscreen mesh was selected for its sleek commercial aesthetic and superior outward visibility, with the darker mesh allowing views of the blue sky and surrounding greenery to remain particularly clear. The project involved a challenging installation above a staircase, where windows were difficult to access. Our experienced installation team specialises in complex installations, with hardwired motorisation available for blinds in locations where recharging battery-operated motors is impractical. Our licensed electrician takes care of the electrical requirements, and we work closely with clients and builders during the planning stages to coordinate pre-wiring requirements, ensuring a seamless installation and effortless operation for years to come.",
+    products: ["Motorised sunscreen roller blinds", "Textyle Vivid Shade sunscreen in Charcoal", "Hardwired motorisation"],
+    story: "Tiptop Blinds installed motorised sunscreen roller blinds in Textyle Vivid Shade, colour Charcoal, for a Qanstruct office in Ravenhall. The dark mesh cuts sun, heat and glare while keeping clear views outside, including blinds above a staircase that are hardwired so they never need recharging.",
+  },
+  {
+    id: "malvern-retrofit-motorised-roller-blinds",
+    name: "Retrofitted Motorised Roller Blinds, Malvern",
+    location: "Malvern",
+    type: "Residential",
+    products: ["Retrofitted Acmeda battery motors", "Sunscreen roller blinds"],
+    story: "Tiptop Blinds upgraded the existing sunscreen roller blinds in an east-facing Malvern study with rechargeable Acmeda battery motors. No hardwiring was needed and the blinds didn't have to be replaced — the homeowner now raises and lowers them at the touch of a button once the morning glare has passed.",
+  },
+  {
+    id: "caulfield-motorised-blockout-roller-blinds-sheer-curtains",
+    name: "Teal Architects Renovation, Caulfield",
+    location: "Caulfield",
+    type: "Residential",
+    products: ["Motorised blockout roller blinds", "Linked roller blinds", "Sheer curtains", "Custom curved curtain tracks", "Acmeda battery motors"],
+    story: "For a Teal Architects renovation in Caulfield, Tiptop Blinds installed motorised blockout roller blinds in Shaw Linesque Blanco and sheer curtains in Nettex Bali Pearl across the master bedroom, living room, TV room and formal sitting room. Highlights include linked blinds on one 10-channel remote and custom-bent curtain tracks that follow a curved window.",
   },
 ];

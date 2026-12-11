@@ -13,6 +13,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import SuburbLinksSection from "@/components/SuburbLinksSection";
+import RecentProjects from "@/components/RecentProjects";
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg?responsive";
 import sheerCurtainsWhite from "@/assets/sheer-curtains-white.png";
 import showroomHero from "@/assets/showroom-hero.jpg";
@@ -1537,6 +1538,8 @@ const SheerCurtainsPage = () => {
           ]
         })}} />
       </section>
+
+      <RecentProjects productTags={["sheer-curtains"]} productName="Sheer curtain" />
 
       {/* ── FINAL CTA ── */}
       <section className="section-padding bg-primary">

@@ -220,6 +220,8 @@ Blockout roller blinds help reduce heat coming through the glass, particularly i
 ### Can I have both blockout and sunscreen on one window?
 Both fabrics can be combined on one window using a double roller blind, which mounts a sunscreen blind and a blockout blind on a single double bracket. This allows daytime views and glare control, then nighttime privacy and darkness, from the same window.
 
+See it in a real home: [Commercial Office, Ravenhall →](/projects/case-studies/ravenhall-office)
+
 **Not sure which fabric suits each room?** [Book a Free Measure & Quote](/products/blinds/roller-blinds#roller-quote) with Tiptop Blinds and we'll talk it through, window by window, across Melbourne.
     `,
     author: "Tiptop Blinds Team",
@@ -468,6 +470,8 @@ Yes — the choice can be made window by window based on accessibility and wheth
 
 [How Do Motorised Curtains Work with a Smart Home System?](/blog/motorised-curtains-smart-home-integration)
 
+See it in a real home: [Retrofitted Motorised Roller Blinds, Malvern →](/projects/case-studies/malvern-retrofit-motorised-roller-blinds)
+
 **Unsure whether to wire or go battery?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
     `,
     author: "Tiptop Blinds Team",
@@ -573,6 +577,8 @@ No — while it solves a real access problem for hard-to-reach windows, it's als
 [Smart Living: Transform Your Home with Motorised Blinds](/blog/smart-living-transform-your-home-with-motorised-window-treatments)
 
 [Best Window Furnishings for High Ceilings and Void Windows](/blog/best-window-furnishings-high-ceilings-void-windows)
+
+See it in a real home: [Retrofitted Motorised Roller Blinds, Malvern →](/projects/case-studies/malvern-retrofit-motorised-roller-blinds)
 
 **Wondering if motorisation suits your home?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
     `,
@@ -681,6 +687,8 @@ Motorised systems are designed for exactly this kind of window — set on an aut
 [Best Curtains for Large Windows or Floor-to-Ceiling Glass](/blog/best-curtains-large-windows-floor-to-ceiling)
 
 [Smart Living: Transform Your Home with Motorised Blinds](/blog/smart-living-transform-your-home-with-motorised-window-treatments)
+
+See it in a real home: [Architectural Home, Brighton →](/projects/case-studies/brighton-6m-motorised-roller-blinds)
 
 **Got a void or high window?** [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.
     `,
@@ -995,6 +1003,8 @@ Not if set up well — the blind and curtains can each be opened independently, 
 
 - [Sheer or Blockout Curtains: Which Is Right for a Bedroom?](/blog/sheer-vs-blockout-curtains-bedroom)
 - [Roller Blinds or Blockout Curtains: Which Blocks More Light?](/blog/roller-blinds-vs-blockout-curtains-light-blocking)
+
+See it in a real home: [Teal Architects Renovation, Caulfield →](/projects/case-studies/caulfield-motorised-blockout-roller-blinds-sheer-curtains)
 
 **Thinking about layering curtains and blinds? [Book a Free Measure & Quote](/contact) with Tiptop Blinds — in-home, across Melbourne.**
     `,

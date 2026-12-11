@@ -138,8 +138,8 @@ const MegaMenuHeader = () => {
           : "bg-background/95 backdrop-blur-xs"
       }`}
     >
-      {/* Rotating Announcement Bar */}
-      <div className="bg-red-600 text-white text-center py-2 px-4 relative overflow-hidden h-12 shadow-md">
+      {/* Rotating Announcement Bar (project case studies stay promotion-free) */}
+      {!location.pathname.startsWith("/projects/case-studies/") && <div className="bg-red-600 text-white text-center py-2 px-4 relative overflow-hidden h-12 shadow-md">
         {announcements.map((ann, i) => {
           const className = `text-sm sm:text-base font-bold uppercase tracking-wide hover:underline absolute inset-0 flex items-center justify-center transition-all duration-500 ${
             i === announcementIndex ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
@@ -180,7 +180,7 @@ const MegaMenuHeader = () => {
             </button>
           );
         })}
-      </div>
+      </div>}
 
       {/* Offer Popups triggered from announcement bar */}
       <AwningsOfferPopup showOnLoad={false} externalOpen={showOfferPopup} onExternalOpenChange={setShowOfferPopup} />

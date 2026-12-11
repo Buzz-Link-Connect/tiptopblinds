@@ -16,6 +16,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import { getSuburbGeo, SHOWROOM_GEO } from "@/data/suburbCoordinates";
 import { getSuburbHubContent } from "@/data/suburbHubContent";
 import { restoredSuburbProducts } from "@/data/restoredSuburbProducts";
+import RecentProjects from "@/components/RecentProjects";
 
 const SuburbPage = () => {
   const { suburb: suburbSlug } = useParams();
@@ -351,6 +352,8 @@ const SuburbPage = () => {
           </div>
         </div>
       </section>
+
+      <RecentProjects suburbHub={`/service-areas/${suburb.slug}`} suburb={suburb.name} />
 
       {/* CTA */}
       <section className="section-padding bg-primary">

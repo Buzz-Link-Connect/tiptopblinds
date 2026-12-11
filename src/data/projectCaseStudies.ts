@@ -1,8 +1,7 @@
 /**
  * Reusable project case-study template data.
- * To add a project: append one object to `caseStudies` below. Only `id`, `title`,
- * `suburb`, `type`, `products` and at least one of `story`/`challenge`/`solution` are required;
- * every other section is hidden when left out. Use the client's real wording — never invent prices.
+ * Add one short entry to clientProjects and one full override below. Optional
+ * sections stay hidden when their field is empty. Never invent copy or prices.
  */
 import { clientProjects } from "./learningCentre";
 import mbHero from "@/assets/projects/marmont-bar/marmont-bar-crown-southbank-exterior.webp.asset.json";
@@ -40,17 +39,24 @@ export interface CaseStudySection {
 export interface CaseStudy {
   id: string;
   title: string;
+  h1?: string;
   suburb: string;
   /** Street, venue or precinct, shown only when the client is happy to publish it. */
   address?: string;
   postcode?: string;
   type: "Residential" | "Commercial" | "Hospitality";
+  audience?: "homeowner" | "trade" | "commercial";
   completed?: string;
   /** ISO month or date for structured data, for example 2024-12. */
   completedDate?: string;
+  /** Publication date supplied when a new case study is added. */
+  datePublished?: string;
   client?: string;
   builder?: string;
   architect?: string;
+  fabrics?: { use: string; fabric: string }[];
+  operation?: string;
+  highlight?: string;
   /** What they needed. */
   challenge?: string[];
   /** What we did. */
@@ -66,6 +72,12 @@ export interface CaseStudy {
   result?: string;
   testimonial?: { quote: string; name: string };
   media?: CaseStudyMedia[];
+  suitsYouIf?: string[];
+  costFactors?: string[];
+  faqs?: { q: string; a: string }[];
+  suburbHub?: string;
+  relatedArticles?: string[];
+  productTags?: string[];
   /** Direct answer used in the visible summary and as the default search description. */
   summary?: string;
   seoTitle?: string;
@@ -100,11 +112,43 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
 /** Full client-supplied details that extend the short Learning Centre entries. */
 const projectOverrides: Record<string, Partial<CaseStudy>> = {
   "marmont-bar-crown": {
+    h1: "Motorised Roller Blinds at Marmont Bar, Crown Melbourne",
+    audience: "commercial",
     address: "Marmont, Crown Melbourne",
     postcode: "3006",
     client: "Otto Constructions",
     completed: "December 2024",
     completedDate: "2024-12",
+    fabrics: [{ use: "Roller blinds", fabric: "Textyle Jersey Light Filtering, colour Organic" }],
+    operation: "Somfy motors",
+    highlight: "Window heights over 4 metres",
+    productTags: ["motorised-roller-blinds", "light-filtering", "high-windows", "commercial"],
+    relatedArticles: ["best-window-furnishings-high-ceilings-void-windows", "are-motorised-blinds-curtains-worth-it", "roller-blinds-cost-melbourne"],
+    suitsYouIf: [
+      "You run a restaurant, bar or hotel that changes mood from day to night",
+      "Your windows are tall — 3 metres or more — and hard to reach",
+      "You want to soften glare without losing the view",
+    ],
+    costFactors: [
+      "Drop height — very tall windows need commercial-grade tubes and stronger motors",
+      "Motor type and how the blinds are controlled",
+      "Fabric range and finish, such as anodised base rails",
+      "Number of blinds and access for installation",
+    ],
+    faqs: [
+      {
+        q: "Can roller blinds be installed on windows over 4 metres high?",
+        a: "Yes. At Marmont Bar in Crown Melbourne, Tiptop Blinds installed roller blinds on windows more than 4 metres high, using specialised commercial-grade roller blind tubes and motors so the long fabric drops operate smoothly and reliably.",
+      },
+      {
+        q: "What roller blind fabric suits a restaurant or bar?",
+        a: "A light-filtering fabric is a good fit for venues that need to soften daylight without closing the space in. At Marmont, Tiptop Blinds used Textyle's Jersey Light Filtering fabric in Organic, which diffuses natural light and reduces glare while keeping the room open and airy.",
+      },
+      {
+        q: "Why motorise the blinds in a hospitality venue?",
+        a: "Motorised blinds let staff adjust every blind at the touch of a button as the light changes. At Marmont, Somfy motors make it easy to move from daytime dining to evening service without anyone reaching for tall windows.",
+      },
+    ],
     summary: "Marmont Bar at Crown Melbourne in Southbank has custom motorised roller blinds by Tiptop Blinds, with Textyle Jersey Light Filtering fabric, Somfy motors and commercial-grade parts for window drops over 4 metres.",
     seoTitle: "Marmont Bar Roller Blinds | Crown Melbourne | Tiptop Blinds",
     seoDescription: "Custom motorised roller blinds at Marmont Bar, Crown Melbourne. Textyle light-filtering fabric, Somfy motors and solutions for windows over 4 metres high.",
@@ -151,6 +195,381 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ctaTitle: "Planning a restaurant, hotel or commercial space?",
     ctaText: "Contact the Tiptop Blinds team to discuss a custom window furnishing solution for your next project. Book a free measure and quote, or visit our Clayton showroom to see our products working.",
   },
+  "balwyn-north-residence": {
+    title: "Balwyn North Residence",
+    h1: "Motorised Roller Blinds in Recessed Pelmets — Balwyn North",
+    seoTitle: "Motorised Roller Blinds Balwyn North | Tiptop Blinds",
+    seoDescription: "Motorised light-filtering roller blinds hidden in recessed pelmets for a Karavasil Architects home in Balwyn North, built by Story Built.",
+    summary: "Tiptop Blinds installed custom motorised roller blinds throughout a Balwyn North home designed by Karavasil Architects and built by Story Built. The blinds use Shaw Linesque Light Filtering fabric in Owl and sit inside recessed pelmets, so they disappear completely when raised.",
+    architect: "Karavasil Architects",
+    builder: "Story Built",
+    completed: "July 2024",
+    completedDate: "2024-07",
+    audience: "trade",
+    type: "Residential",
+    fabrics: [{ use: "Roller blinds", fabric: "Shaw Linesque Light Filtering, colour Owl" }],
+    operation: "Motorised",
+    highlight: "Concealed in recessed pelmets",
+    suburbHub: "/service-areas/balwyn",
+    productTags: ["motorised-roller-blinds", "light-filtering", "recessed-pelmets", "architect"],
+    relatedArticles: ["are-motorised-blinds-curtains-worth-it", "do-motorised-blinds-need-power-points", "best-window-furnishings-high-ceilings-void-windows"],
+    challenge: [
+      "This beautifully considered residence, designed by Karavasil Architects and constructed by Story Built, features refined architectural detailing, expansive glazing and uninterrupted views of the surrounding landscape. Tiptop Blinds installed custom-made motorised roller blinds throughout the home, providing a discreet window furnishing solution that complements its minimalist aesthetic without compromising functionality.",
+    ],
+    sections: [
+      {
+        title: "Light Filtering Roller Blinds",
+        paragraphs: ["The roller blinds were manufactured using Shaw’s Linesque Light Filtering fabric in the colour Owl. The beautifully textured fabric complements the home's refined material palette, gently diffusing natural light while providing excellent daytime protection from sun and glare, as well as a degree of nighttime privacy."],
+      },
+      {
+        title: "Seamless Architectural Integration",
+        paragraphs: ["Carefully integrated into purpose-designed recessed pelmets, the roller blinds disappear completely from view when retracted. This concealed installation preserves the home's clean architectural lines, allowing the expansive glazing and surrounding landscape to remain the focal points of each space."],
+      },
+      {
+        title: "Effortless Control with Motorisation",
+        paragraphs: ["All roller blinds were motorised for effortless operation at the touch of a button, a particularly practical solution for the higher, hard-to-reach windows throughout the residence. Motorisation allows the homeowners to easily adjust their blinds as lighting conditions change throughout the day, creating a comfortable living environment."],
+      },
+      {
+        title: "Window Furnishings That Respect the Architecture",
+        paragraphs: ["The finished project is a beautiful example of how thoughtfully specified window furnishings can enhance the comfort and functionality of a contemporary home while respecting the original architectural intent."],
+      },
+    ],
+    products: [
+      { name: "Motorised Roller Blinds", href: "/products/blinds/roller-blinds", detail: "Shaw Linesque Light Filtering in Owl, concealed in recessed pelmets" },
+      { name: "Motorisation", href: "/motorisation" },
+    ],
+    ctaTitle: "Planning a new build or renovation?",
+    ctaText: "Contact the Tiptop Blinds team to discuss how custom window furnishings can be seamlessly integrated into your home's architectural design.",
+    suitsYouIf: [
+      "You're building or renovating and want blinds that disappear when they're up",
+      "Your home has high or hard-to-reach windows",
+      "You want soft daytime light rather than full darkness",
+    ],
+    costFactors: [
+      "Number and size of windows",
+      "Motor type — battery or hardwired",
+      "Whether pelmets or recesses are built in during construction",
+      "Fabric range",
+    ],
+    faqs: [
+      {
+        q: "What is a recessed pelmet for roller blinds?",
+        a: "A recessed pelmet is a cavity built into the ceiling above the window that the roller blind sits inside. In this Balwyn North home, the blinds disappear completely from view when raised, keeping the clean architectural lines and views as the focus.",
+      },
+      {
+        q: "Do light-filtering roller blinds give privacy at night?",
+        a: "They give a degree of night-time privacy. The Shaw Linesque Light Filtering fabric used in Balwyn North diffuses daylight and protects from sun and glare during the day. If you need full privacy or room darkening at night, a blockout fabric is the better choice.",
+      },
+      {
+        q: "When should blinds be planned in a new home?",
+        a: "As early as possible. Recessed pelmets and wiring for motorised blinds are built in during construction, so it pays to involve Tiptop Blinds while the home is being designed rather than after it's finished.",
+      },
+    ],
+  },
+  "ravenhall-office": {
+    title: "Commercial Office, Ravenhall",
+    h1: "Motorised Sunscreen Roller Blinds for a Ravenhall Office",
+    seoTitle: "Office Sunscreen Roller Blinds | Ravenhall | Tiptop Blinds",
+    seoDescription: "Motorised sunscreen roller blinds in Textyle Vivid Shade Charcoal for a Qanstruct office in Ravenhall, including a hard-to-reach staircase install.",
+    summary: "Tiptop Blinds installed motorised sunscreen roller blinds in Textyle Vivid Shade, colour Charcoal, for a Qanstruct office in Ravenhall. The dark mesh cuts sun, heat and glare while keeping clear views outside, including blinds above a staircase that are hardwired so they never need recharging.",
+    client: "Qanstruct Building Group",
+    postcode: "3023",
+    completed: "May 2025",
+    completedDate: "2025-05",
+    audience: "commercial",
+    type: "Commercial",
+    fabrics: [{ use: "Roller blinds", fabric: "Textyle Vivid Shade sunscreen, colour Charcoal" }],
+    operation: "Motorised, hardwired where needed",
+    highlight: "Blinds installed above a staircase",
+    productTags: ["motorised-roller-blinds", "sunscreen", "commercial", "hardwired"],
+    relatedArticles: ["blockout-vs-sunscreen-roller-blinds", "roller-blinds-keep-heat-out", "do-motorised-blinds-need-power-points"],
+    challenge: [
+      "For this contemporary office space within an industrial precinct in Ravenhall, Tiptop Blinds worked with Qanstruct to deliver a practical and sophisticated window furnishing solution. With expansive glazing throughout the office, motorised sunscreen roller blinds were selected to provide effective protection from sun, heat and glare while maintaining a connection to the outdoors.",
+    ],
+    sections: [
+      {
+        title: "Sunscreen Roller Blinds for Commercial Spaces",
+        paragraphs: ["The roller blinds were manufactured using Textyle’s Vivid Shade sunscreen fabric in the colour Charcoal. The dark mesh complements the contemporary commercial interiors while offering excellent outward visibility. Darker sunscreen fabrics are particularly effective at preserving views of the blue sky and surrounding greenery, while providing daytime privacy and creating a more comfortable working environment."],
+      },
+      {
+        title: "Effortless Control with Motorisation",
+        paragraphs: ["Motorisation allows staff to adjust the roller blinds at the touch of a button, providing immediate protection from sun and glare as conditions change throughout the working day. This is particularly beneficial in large commercial spaces where multiple blinds need to be operated quickly and conveniently."],
+      },
+      {
+        title: "Specialised Installation for Hard-to-Reach Windows",
+        paragraphs: ["A particularly challenging aspect of this project was the installation of roller blinds above a staircase, where access to the windows was limited. Tiptop Blinds’ experienced installation team specialises in complex installations, with hardwired motorisation available for locations where recharging battery-operated motors is impractical."],
+      },
+      {
+        title: "Working with Builders from the Planning Stage",
+        paragraphs: ["Tiptop Blinds works closely with builders, architects and clients during the construction process to coordinate electrical and pre-wiring requirements. Our licensed electrician can manage the electrical connections, ensuring a seamless installation and reliable operation for years to come."],
+      },
+    ],
+    result: "The finished project demonstrates how thoughtfully specified window furnishings can enhance the comfort, appearance and everyday functionality of a contemporary commercial workspace.",
+    products: [
+      { name: "Motorised Sunscreen Roller Blinds", href: "/products/blinds/sheer-roller-blinds", detail: "Textyle Vivid Shade in Charcoal" },
+      { name: "Hardwired Motorisation", href: "/motorisation" },
+    ],
+    ctaTitle: "Planning a commercial or industrial development?",
+    ctaText: "Contact the Tiptop Blinds team to discuss custom window furnishing solutions tailored to your project.",
+    suitsYouIf: [
+      "Your office has large areas of glass and gets sun or screen glare",
+      "You want staff to keep their view outside",
+      "Some windows are hard to reach, like over stairs or voids",
+    ],
+    costFactors: [
+      "Number and size of blinds",
+      "Battery or hardwired motors, and electrical work",
+      "Access — stairwells and voids take more time and equipment",
+      "Fabric range",
+    ],
+    faqs: [
+      {
+        q: "What blinds suit an office with lots of glass?",
+        a: "Motorised sunscreen roller blinds are a practical choice. In this Ravenhall office, Tiptop Blinds used Textyle Vivid Shade sunscreen fabric to cut sun, heat and glare while keeping a connection to the outdoors, and staff can adjust them at the touch of a button.",
+      },
+      {
+        q: "Why choose a dark sunscreen fabric?",
+        a: "Darker sunscreen fabrics give better outward visibility. They are particularly good at preserving views of the sky and surrounding greenery while still giving daytime privacy, which is why Charcoal was chosen for the Ravenhall office.",
+      },
+      {
+        q: "Can motorised blinds be installed above a staircase?",
+        a: "Yes. Tiptop Blinds installed roller blinds above a staircase in this Ravenhall office. For hard-to-reach windows like these, hardwired motors are available so the blinds never need recharging, with the electrical work handled by Tiptop's licensed electrician.",
+      },
+    ],
+  },
+  "brighton-6m-motorised-roller-blinds": {
+    title: "Architectural Home, Brighton",
+    h1: "Motorised Roller Blinds at 6 Metres — Brighton Architectural Home",
+    seoTitle: "6m Motorised Roller Blinds | Brighton | Tiptop Blinds",
+    seoDescription: "Hardwired Somfy motorised blockout roller blinds installed at 6 metres in a Brighton architectural home, synchronised to rise and lower together.",
+    summary: "Tiptop Blinds installed hardwired Somfy motorised blockout roller blinds at a height of 6 metres in a Brighton architectural home. Made in Shaw Palm Beach Blockout, colour Dusk, with black brackets and bottom rails, the blinds are synchronised to rise and lower in unison, with Molex cabling coordinated during construction.",
+    datePublished: "2026-12-11",
+    postcode: "3186",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [{ use: "Roller blinds", fabric: "Shaw Palm Beach Blockout, colour Dusk" }],
+    operation: "Somfy hardwired motors",
+    highlight: "Installed at 6 metres",
+    suburbHub: "/service-areas/brighton",
+    productTags: ["motorised-roller-blinds", "blockout", "high-windows", "hardwired", "new-build"],
+    relatedArticles: ["best-window-furnishings-high-ceilings-void-windows", "are-motorised-blinds-curtains-worth-it", "do-motorised-blinds-need-power-points"],
+    challenge: [
+      "With soaring ceilings, expansive glazing and striking architectural detailing, this exceptional Brighton residence is a showstopper like no other. Tiptop Blinds supplied and installed window furnishings and outdoor shade solutions throughout the home, with the motorised roller blinds installed at an impressive height of 6 metres being a particular highlight.",
+    ],
+    sections: [
+      {
+        title: "Precision Planning and Installation",
+        paragraphs: ["A project of this scale required exceptional precision at every stage, from measuring and coordinating the installation of Molex cables during construction to manufacturing and installing the roller blinds at such extraordinary heights."],
+      },
+      {
+        title: "Architectural Finishing Details",
+        paragraphs: ["The roller blinds were manufactured using Shaw’s Palm Beach Blockout fabric in the colour Dusk, with black brackets and bottom rails perfectly complementing the black aluminium window frames. The dark fabric integrates beautifully with the home's bold architectural features."],
+      },
+      {
+        title: "Perfectly Synchronised Somfy Motorisation",
+        paragraphs: ["Hardwired Somfy motors were specified for reliable operation without the need for recharging. Particular attention was given to programming the motor limits and synchronising the blinds, ensuring they rise and lower in unison, creating a spectacular wow factor at the touch of a button."],
+      },
+      {
+        title: "A Complete Window Furnishing Solution",
+        paragraphs: ["Additional roller blinds, blockout drapes and sheer curtains were installed throughout the residence, along with alfresco Zipscreens, providing a comprehensive indoor and outdoor shading solution."],
+      },
+    ],
+    products: [
+      { name: "Motorised Blockout Roller Blinds", href: "/products/blinds/blockout-blinds", detail: "Shaw Palm Beach Blockout in Dusk, black brackets and bottom rails" },
+      { name: "Somfy Hardwired Motorisation", href: "/motorisation", brand: "Somfy" },
+      { name: "Sheer Curtains", href: "/products/curtains/sheer-curtains" },
+      { name: "Alfresco Zipscreens", href: "/products/outdoor/zipscreens" },
+    ],
+    ctaTitle: "Planning an exceptional architectural new build?",
+    ctaText: "Contact Tiptop Blinds to discuss your window furnishing requirements from the early stages of construction.",
+    suitsYouIf: [
+      "You have double-height ceilings, voids or very tall glazing",
+      "You're building and can plan wiring before the walls are closed",
+      "You want every blind to move together at the touch of a button",
+    ],
+    costFactors: [
+      "Drop height and access — 6-metre installs need specialist equipment",
+      "Hardwired motors and electrical connection",
+      "Number of blinds being synchronised",
+      "Fabric range and finishing details like black brackets and rails",
+    ],
+    faqs: [
+      {
+        q: "Can motorised roller blinds be installed at 6 metres high?",
+        a: "Yes. In this Brighton home, Tiptop Blinds manufactured and installed motorised roller blinds at a height of 6 metres. It takes precise measuring, coordinating cabling during construction, and careful installation at height.",
+      },
+      {
+        q: "Should high blinds be hardwired or battery-powered?",
+        a: "For very high windows, hardwired motors are usually the better choice because they never need recharging. Hardwired Somfy motors were specified in this Brighton home for reliable operation without the need to reach the blinds.",
+      },
+      {
+        q: "What is Molex cabling and why does it matter in a new build?",
+        a: "Molex cables are pre-installed plug-in connections that power motorised blinds. Tiptop Blinds coordinated their installation during construction of this Brighton home, so every motor could be connected neatly in exactly the right place.",
+      },
+      {
+        q: "Can several motorised blinds move together?",
+        a: "Yes. In Brighton, the motor limits were programmed and the blinds synchronised so they rise and lower in unison at the touch of a button.",
+      },
+    ],
+  },
+  "malvern-retrofit-motorised-roller-blinds": {
+    title: "Retrofitted Motorised Roller Blinds, Malvern",
+    h1: "Retrofitting Motorised Roller Blinds — Malvern",
+    seoTitle: "Retrofit Motorised Roller Blinds | Malvern | Tiptop Blinds",
+    seoDescription: "Existing sunscreen roller blinds in a Malvern study upgraded with rechargeable Acmeda battery motors — no new blinds and no hardwiring needed.",
+    summary: "Tiptop Blinds upgraded the existing sunscreen roller blinds in an east-facing Malvern study with rechargeable Acmeda battery motors. No hardwiring was needed and the blinds didn't have to be replaced — the homeowner now raises and lowers them at the touch of a button once the morning glare has passed.",
+    datePublished: "2026-12-11",
+    postcode: "3144",
+    type: "Residential",
+    audience: "homeowner",
+    operation: "Acmeda rechargeable battery motors (retrofitted)",
+    highlight: "Existing blinds upgraded, not replaced",
+    suburbHub: "/service-areas/malvern",
+    productTags: ["motorised-roller-blinds", "retrofit", "sunscreen", "battery"],
+    relatedArticles: ["are-motorised-blinds-curtains-worth-it", "do-motorised-blinds-need-power-points", "curtains-and-blinds-together"],
+    challenge: [
+      "In the east-facing study of this beautiful Malvern home, Tiptop Blinds upgraded the existing sunscreen roller blinds with rechargeable battery motors, providing effortless control over morning sun and glare.",
+    ],
+    sections: [
+      {
+        title: "Combining Curtains and Roller Blinds",
+        paragraphs: ["While the heavy, lined striped curtains provide night-time privacy and room darkening, the sunscreen roller blinds reduce morning glare on computer screens while maintaining views of the beautiful garden."],
+      },
+      {
+        title: "Retrofitting Motorisation for Everyday Convenience",
+        paragraphs: ["Rather than manually lowering the blinds each morning and leaving them down all day, the homeowner can now raise or lower them at the touch of a button, enjoying uninterrupted garden views as soon as the glare has passed."],
+      },
+      {
+        title: "Rechargeable Battery Motors",
+        paragraphs: ["With no hardwiring required and batteries typically needing recharging only every three to six months, retrofitting motorisation is a simple and convenient way to upgrade existing compatible roller blinds without replacing them."],
+      },
+    ],
+    products: [
+      { name: "Retrofitted Acmeda Battery Motors", href: "/motorisation", brand: "Acmeda", detail: "Rechargeable, no hardwiring" },
+      { name: "Sunscreen Roller Blinds", href: "/products/blinds/sheer-roller-blinds", detail: "Existing blinds, kept and upgraded" },
+    ],
+    ctaTitle: "Already have roller blinds in your home?",
+    ctaText: "Contact Tiptop Blinds to find out how you can upgrade your existing blinds with motorisation.",
+    suitsYouIf: [
+      "You already have roller blinds you're happy with",
+      "You raise and lower them at the same times every day",
+      "You'd rather not open walls or run new wiring",
+    ],
+    costFactors: [
+      "Number of blinds being upgraded",
+      "Whether your existing blinds are compatible with a motor",
+      "Remote or app control options",
+    ],
+    faqs: [
+      {
+        q: "Can you motorise existing roller blinds?",
+        a: "Yes, if they're compatible. In this Malvern home, Tiptop Blinds retrofitted rechargeable Acmeda battery motors to the existing sunscreen roller blinds, so the homeowner got motorised control without replacing the blinds.",
+      },
+      {
+        q: "How often do rechargeable blind motors need charging?",
+        a: "Batteries typically need recharging only every three to six months, depending on how often the blinds are used.",
+      },
+      {
+        q: "Do retrofitted blind motors need an electrician?",
+        a: "No. Rechargeable battery motors need no hardwiring, which makes retrofitting a simple and convenient upgrade.",
+      },
+      {
+        q: "What blinds help with glare on a computer screen?",
+        a: "Sunscreen roller blinds reduce glare on screens while keeping the view. In this Malvern study, they cut the morning sun on computer screens while keeping views of the garden.",
+      },
+    ],
+  },
+  "caulfield-motorised-blockout-roller-blinds-sheer-curtains": {
+    title: "Teal Architects Renovation, Caulfield",
+    h1: "Motorised Blockout Roller Blinds & Sheer Curtains — Caulfield Renovation",
+    seoTitle: "Motorised Blockout Roller Blinds Caulfield | Tiptop Blinds",
+    seoDescription: "Motorised blockout roller blinds, sheer curtains and custom curved tracks for a Teal Architects renovation in Caulfield. Acmeda battery motors.",
+    summary: "For a Teal Architects renovation in Caulfield, Tiptop Blinds installed motorised blockout roller blinds in Shaw Linesque Blanco and sheer curtains in Nettex Bali Pearl across the master bedroom, living room, TV room and formal sitting room. Highlights include linked blinds on one 10-channel remote and custom-bent curtain tracks that follow a curved window.",
+    datePublished: "2026-12-11",
+    postcode: "3162",
+    architect: "Teal Architects",
+    completed: "March 2026",
+    completedDate: "2026-03",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Roller blinds", fabric: "Shaw Linesque Blockout, colour Blanco" },
+      { use: "Sheer curtains", fabric: "Nettex Bali, colour Pearl" },
+    ],
+    operation: "Acmeda rechargeable battery motors, 10-channel remote",
+    highlight: "Custom curved curtain tracks",
+    suburbHub: "/service-areas/caulfield",
+    productTags: ["motorised-roller-blinds", "blockout", "sheer-curtains", "linked-blinds", "curved-track", "architect"],
+    relatedArticles: ["curtains-and-blinds-together", "best-blinds-curtains-for-sliding-doors", "blockout-vs-sunscreen-roller-blinds"],
+    challenge: [
+      "As part of this stunning Caulfield renovation by Teal Architects, Tiptop Blinds installed motorised blockout roller blinds and sheer curtains in the master bedroom, balancing privacy, light control and the home's refined architectural detailing.",
+      "As part of this stunning Caulfield renovation by Teal Architects, Tiptop Blinds installed motorised blockout roller blinds and sheer curtains throughout the living room, TV room and formal sitting room.",
+    ],
+    sections: [
+      {
+        title: "Master Bedroom: Motorised Roller Blinds for Room Darkening",
+        paragraphs: ["Three large linked roller blinds span the sliding doors, with three smaller blinds covering the fixed windows. Powered by Acmeda rechargeable battery motors, the blinds can be operated simultaneously or individually using a 10-channel remote, providing effortless control over light and privacy without the need for hardwiring."],
+      },
+      {
+        title: "Master Bedroom: Combining Sheer Curtains and Roller Blinds",
+        paragraphs: ["Sheer curtains in Nettex Bali Pearl soften the expansive sliding doors, while reveal-mounted blockout roller blinds provide a practical solution where the bedroom entrance restricts curtain placement."],
+      },
+      {
+        title: "Master Bedroom: Refined Finishing Details",
+        paragraphs: ["The roller blinds are back-rolled, positioning the fabric closer to the glass to minimise light leakage. Fabric-wrapped bottom rails in Shaw Linesque Blanco create an elevated, cohesive finish that beautifully complements the home's interiors."],
+      },
+      {
+        title: "TV Room: Motorised Blockout Roller Blinds",
+        paragraphs: ["The TV room features seven windows, all fitted with motorised blockout roller blinds, allowing the family to darken the room for comfortable television viewing and night-time privacy at the touch of a button."],
+      },
+      {
+        title: "Living Areas: Combining Sheer Curtains and Roller Blinds",
+        paragraphs: ["Five windows feature sheer curtains in Nettex Bali Pearl, softening the interiors and filtering natural light. The two smaller windows alongside the bar were fitted with roller blinds only, achieving a sharp, architectural finish."],
+      },
+      {
+        title: "Custom Curved Curtain Tracks",
+        paragraphs: ["Custom-bent curtain tracks follow the curvature of the main window, allowing the sheers to flow seamlessly around the bend. The roller blinds sit discreetly behind the curtains, balancing functionality with architectural elegance."],
+      },
+    ],
+    products: [
+      { name: "Motorised Blockout Roller Blinds", href: "/products/blinds/blockout-blinds", detail: "Shaw Linesque Blockout in Blanco, back-rolled, fabric-wrapped bottom rails" },
+      { name: "Linked Roller Blinds", href: "/products/blinds/roller-blinds" },
+      { name: "Sheer Curtains", href: "/products/curtains/sheer-curtains", detail: "Nettex Bali in Pearl" },
+      { name: "Custom Curved Curtain Tracks" },
+      { name: "Acmeda Battery Motors", href: "/motorisation", brand: "Acmeda" },
+    ],
+    ctaTitle: "Planning a new build or renovation?",
+    ctaText: "Contact Tiptop Blinds to discuss custom window furnishings for your home.",
+    suitsYouIf: [
+      "You want a bedroom or TV room that goes properly dark",
+      "You love the softness of sheers but need privacy at night",
+      "You have curved walls, wide sliding doors or awkward window placements",
+    ],
+    costFactors: [
+      "Number of rooms and windows",
+      "Battery or hardwired motors, and how many remote channels",
+      "Custom work such as curved curtain tracks",
+      "Fabric choices and finishing details like fabric-wrapped rails",
+    ],
+    faqs: [
+      {
+        q: "What does back-rolled mean for roller blinds?",
+        a: "A back-rolled roller blind has the fabric coming off the back of the roll, so it sits closer to the glass. In this Caulfield bedroom, it was used to minimise light leakage around the blockout blinds.",
+      },
+      {
+        q: "Can roller blinds and sheer curtains be used together?",
+        a: "Yes. In this Caulfield home, sheer curtains in Nettex Bali Pearl soften the windows and filter daylight, while motorised blockout roller blinds sit discreetly behind them for room darkening and night-time privacy.",
+      },
+      {
+        q: "Can curtain tracks follow a curved window?",
+        a: "Yes. Tiptop Blinds custom-bent the curtain tracks in this Caulfield living room to follow the curve of the main window, so the sheers flow seamlessly around the bend.",
+      },
+      {
+        q: "Can several motorised blinds be controlled with one remote?",
+        a: "Yes. In the Caulfield master bedroom, six blinds run on Acmeda rechargeable battery motors and can be operated together or individually from a single 10-channel remote, with no hardwiring needed.",
+      },
+    ],
+  },
 };
 
 export const caseStudies: CaseStudy[] = clientProjects.map((p) => {
@@ -158,12 +577,12 @@ export const caseStudies: CaseStudy[] = clientProjects.map((p) => {
   const base: CaseStudy = {
     id: p.id,
     title: p.name,
-    suburb,
-    builder: rest.length ? rest.join(" · ") : undefined,
+    suburb: suburb ?? p.location,
+    ...(rest.length ? { builder: rest.join(" · ") } : {}),
     type: (p.type as CaseStudy["type"]) ?? "Residential",
     story: [p.story],
     products: p.products.map((name) => ({ name, href: linkForProduct(name) })),
-    media: projectMedia[p.id],
+    ...(projectMedia[p.id] ? { media: projectMedia[p.id] } : {}),
   };
   const override = projectOverrides[p.id];
   if (!override) return base;
@@ -177,3 +596,24 @@ export const findCaseStudy = (id: string) => caseStudies.find((c) => c.id === id
 /** Plain-language one-line answer used for the summary box and search snippet. */
 export const caseStudySummary = (c: CaseStudy) =>
   c.summary ?? `${c.title}: ${c.products.map((p) => p.name.toLowerCase()).join(", ")} supplied and installed by Tiptop Blinds in ${c.suburb}, Melbourne.`;
+
+/** Shared product tags are the strongest signal, followed by suburb and type. */
+export function relatedCaseStudies(project: CaseStudy, limit = 3): CaseStudy[] {
+  return caseStudies
+    .filter((candidate) => candidate.id !== project.id)
+    .map((candidate, index) => ({
+      candidate,
+      index,
+      sharedTags: candidate.productTags?.filter((tag) => project.productTags?.includes(tag)).length ?? 0,
+      sameSuburb: Boolean(project.suburbHub && candidate.suburbHub === project.suburbHub),
+      sameType: candidate.type === project.type,
+    }))
+    .sort((a, b) =>
+      b.sharedTags - a.sharedTags
+      || Number(b.sameSuburb) - Number(a.sameSuburb)
+      || Number(b.sameType) - Number(a.sameType)
+      || a.index - b.index,
+    )
+    .slice(0, limit)
+    .map(({ candidate }) => candidate);
+}

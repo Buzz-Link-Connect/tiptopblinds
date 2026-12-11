@@ -11,6 +11,7 @@ import { applySeoMeta } from "@/lib/seoMeta";
 import { CATEGORY_EDITORIAL, CATEGORY_SEO } from "@/data/categorySeo";
 import { consolidatedUrl } from "@/lib/consolidatedUrls";
 import BlindsCustomGuideSections from "@/components/blinds/BlindsCustomGuideSections";
+import RecentProjects from "@/components/RecentProjects";
 
 
 // Product gallery images
@@ -276,6 +277,8 @@ const ProductCategory = () => {
           </div>
         </section>
       )}
+
+      {category === "motorisation" && <RecentProjects productTags={["motorised-roller-blinds"]} productName="Motorised blind" />}
 
       {/* CTA */}
       <section className="section-padding bg-primary">
