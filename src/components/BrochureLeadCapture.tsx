@@ -33,12 +33,16 @@ const BrochureLeadCapture = ({
 
     const handleMessage = (event: MessageEvent) => {
       // GHL widget posts messages from link.tiptopblinds.co / msgsndr.com domains
-      const origin = event.origin || "";
-      const allowedOrigin =
-        origin.includes("tiptopblinds.co") ||
-        origin.includes("msgsndr.com") ||
-        origin.includes("leadconnectorhq.com") ||
-        origin.includes("gohighlevel.com");
+      let host = "";
+      try {
+        const u = new URL(event.origin);
+        if (u.protocol !== "https:") return;
+        host = u.hostname.toLowerCase();
+      } catch {
+        return;
+      }
+      const allowedOrigin = ["tiptopblinds.co", "tiptopblinds.com.au", "msgsndr.com", "leadconnectorhq.com", "gohighlevel.com"]
+        .some((d) => host === d || host.endsWith(`.${d}`));
       if (!allowedOrigin) return;
 
       const data = event.data;

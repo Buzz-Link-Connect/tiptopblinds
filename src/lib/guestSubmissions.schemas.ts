@@ -51,5 +51,6 @@ export const UploadRequestSchema = z.object({
 export const SignPlansSchema = z.object({
   folder: z.string().uuid(),
   paths: z.array(z.string().max(300)).max(10),
+  ticket: z.string().min(10).max(5000),
 });
 

@@ -7,6 +7,7 @@ import { blogPosts as staticPosts, getBlogPostBySlug, getRecentPosts, getRelated
 import { useDbBlogPosts, mergePosts } from "@/hooks/useDbBlogPosts";
 import { seoTitle } from "@/lib/seoTitle";
 import { missingExistingFaqs, showExistingHtmlFaqs } from "@/lib/existingFaqs";
+import { sanitizeArticleHtml } from "@/lib/sanitizeArticleHtml";
 import RollerQuoteCTA from "@/components/roller/RollerQuoteCTA";
 import { isRollerGuide } from "@/lib/rollerQuoteLinks";
 
@@ -240,7 +241,7 @@ const BlogPost = () => {
               {isHtmlPost ? (
                 <div
                   className="buzzlink-content"
-                  dangerouslySetInnerHTML={{ __html: showExistingHtmlFaqs(articleContent, missingFaqs) }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(showExistingHtmlFaqs(articleContent, missingFaqs)) }}
                 />
               ) : (
               <>

@@ -80,7 +80,7 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
   const uploadFiles = async (): Promise<string[]> => {
     if (files.length === 0) return [];
     const folder = crypto.randomUUID();
-    const { uploads } = await requestGuestUploads({
+    const { uploads, ticket } = await requestGuestUploads({
       data: { bucket: "contact-plans", folder, files: files.map((f) => ({ name: f.name })) },
     });
     const done: string[] = [];
@@ -93,8 +93,8 @@ const SubmitPlansModal = ({ open, onOpenChange }: SubmitPlansModalProps) => {
       }
       done.push(u.path);
     }
-    if (done.length === 0) return [];
-    const { urls } = await signPlanUploads({ data: { folder, paths: done } });
+    if (done.length === 0 || !ticket) return [];
+    const { urls } = await signPlanUploads({ data: { folder, paths: done, ticket } });
     return urls;
   };
 

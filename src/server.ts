@@ -58,7 +58,9 @@ function canonicalRedirect(request: Request): Response | undefined {
   const proto = (request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "")).toLowerCase();
   const isProdDomain = host === "tiptopblinds.com.au" || host === "www.tiptopblinds.com.au";
 
-  let pathname = url.pathname;
+  // Collapse repeated leading slashes so "//evil.com/" can never become a
+  // protocol-relative Location header pointing at another site.
+  let pathname = url.pathname.replace(/^\/{2,}/, "/");
   if (pathname.length > 1 && pathname.endsWith("/")) {
     pathname = pathname.replace(/\/+$/, "") || "/";
   }

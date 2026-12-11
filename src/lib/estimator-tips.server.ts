@@ -85,3 +85,17 @@ Provide 3-4 personalised tips.`;
     return { tips: [] };
   }
 }
+
+// Caps paid advice calls per visitor; fails closed if the limiter is unavailable.
+export async function isTipsRateLimited(ip: string): Promise<boolean> {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data } = await supabaseAdmin.rpc("check_rate_limit", {
+      p_ip_address: ip, p_endpoint: "estimator-tips", p_max_requests: 5, p_window_seconds: 600,
+    });
+    const row = Array.isArray(data) ? data[0] : data;
+    return !!row?.is_limited;
+  } catch {
+    return true;
+  }
+}
