@@ -4,5 +4,5 @@ import { HUBS, hubHead } from "@/data/categoryHubs";
 
 export const Route = createFileRoute("/products/motorisation/")({
   head: () => hubHead("motorisation"),
-  component: () => <CategoryHubPage content={HUBS.motorisation.content} />,
+  component: () => <CategoryHubPage content={HUBS.motorisation.content} showRecentProjects />,
 });

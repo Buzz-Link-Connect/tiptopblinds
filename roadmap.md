@@ -1,10 +1,7 @@
 # Roadmap
 
 ## Current
-- Upgrade the reusable case-study template, search metadata and page sections.
-- Add three new case studies and expand the three existing project entries with the supplied copy.
-- Add project links to suburb hubs, product pages, articles, the sitemap and llms.txt.
-- Test all six case-study pages, client copy, structured data, related-project logic and mobile/desktop layouts; leave unpublished.
+- None.
 
 ## Blocked / waiting on user
 - `seo_playbook.md` is unavailable, so requested pre-publish checklists cannot be run.

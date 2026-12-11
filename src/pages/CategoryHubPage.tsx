@@ -4,6 +4,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { useWebMCP } from "use-webmcp-tool";
 import { runWebMCPTool } from "@/lib/webmcp-telemetry";
+import RecentProjects from "@/components/RecentProjects";
 
 export interface HubLink {
   to: string;
@@ -18,7 +19,7 @@ export interface CategoryHubContent {
   links: HubLink[];
 }
 
-const CategoryHubPage = ({ content }: { content: CategoryHubContent }) => {
+const CategoryHubPage = ({ content, showRecentProjects = false }: { content: CategoryHubContent; showRecentProjects?: boolean }) => {
   useWebMCP({
     name: "list_visible_products",
     description: "Read product names, descriptions and links shown on the current product range page.",
@@ -59,6 +60,8 @@ const CategoryHubPage = ({ content }: { content: CategoryHubContent }) => {
         </div>
       </div>
     </section>
+
+    {showRecentProjects && <RecentProjects productTags={["motorised-roller-blinds"]} productName="Motorised blind" />}
 
     <section className="section-padding bg-primary">
       <div className="container mx-auto px-6 lg:px-8 text-center">

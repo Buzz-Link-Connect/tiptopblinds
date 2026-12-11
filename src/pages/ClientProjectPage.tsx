@@ -292,7 +292,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
           {next && next.id !== project.id && <Button asChild variant="outline" className="h-auto max-w-full whitespace-normal py-2"><Link to={`/projects/case-studies/${next.id}`}>Next: {next.title}<ArrowRight className="ml-2 h-4 w-4" /></Link></Button>}
         </nav>
       </article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </Layout>
   );
 }

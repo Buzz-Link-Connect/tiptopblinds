@@ -36,7 +36,10 @@ export const Route = createFileRoute("/projects/case-studies/$id")({
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: [
+        { rel: "canonical", href: url },
+        { rel: "preload", href: "/fonts/Metropolis-Bold.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      ],
     };
   },
   component: Page,
