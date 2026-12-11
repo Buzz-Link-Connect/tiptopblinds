@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import Index from "@/pages/Index";
 import heroMobilePicture from "@/assets/hero-mobile.jpg?w=480;800&format=webp&quality=78&as=picture";
 
-const TITLE = "Blinds, Curtains & Shutters Melbourne | Tiptop Blinds";
+const TITLE = "Roller Blinds, Curtains & Awnings Melbourne | Tiptop Blinds";
 const DESCRIPTION =
-  "Custom roller blinds in Melbourne. Choose blockout, sunscreen or motorised blinds at factory direct prices. Book a free measure and quote. Visit our Clayton showroom.";
+  "Custom roller blinds, curtains and awnings in Melbourne at factory direct prices. Blockout, sunscreen and motorised options. Free measure and quote. Clayton showroom.";
 
 export const Route = createFileRoute("/")({
   loader: async () => {

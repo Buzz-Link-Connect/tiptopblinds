@@ -97,8 +97,8 @@ const homepageJsonLd = {
       "@type": "WebPage",
       "@id": "https://tiptopblinds.com.au/#webpage",
       "url": "https://tiptopblinds.com.au",
-      "name": "Tiptop Blinds — Premium Blinds, Curtains & Awnings Melbourne",
-      "description": "Melbourne's trusted supplier of premium blinds, curtains, shutters and awnings. Free measure and quote. Showroom in Clayton. Serving all south-east suburbs.",
+      "name": "Tiptop Blinds — Roller Blinds, Curtains & Awnings Melbourne",
+      "description": "Melbourne's trusted supplier of premium roller blinds, curtains and awnings. Free measure and quote. Showroom in Clayton. Serving all south-east suburbs.",
       "isPartOf": { "@id": "https://tiptopblinds.com.au/#website" },
       "about": { "@id": "https://tiptopblinds.com.au/#business" }
     }

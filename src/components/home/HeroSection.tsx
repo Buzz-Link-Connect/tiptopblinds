@@ -84,7 +84,7 @@ const HeroSection = () => {
           animate={{ letterSpacing: "0.2em" }}
           transition={{ duration: 1.4, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          Blinds, Curtains & Awnings
+          Roller Blinds, Curtains & Awnings
         </motion.h1>
         <motion.p
           className="text-sm md:text-base text-white/70 tracking-[0.15em] uppercase mt-4"

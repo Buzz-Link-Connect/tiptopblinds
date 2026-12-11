@@ -29,7 +29,7 @@ const ServiceAreas = () => {
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', "https://tiptopblinds.com.au/service-areas");
     
-    return () => {  document.title = "Tiptop Blinds | Premium Window Furnishings Melbourne"; };
+    return () => {  document.title = "Tiptop Blinds | Roller Blinds, Curtains & Awnings Melbourne"; };
   }, []);
 
   return (

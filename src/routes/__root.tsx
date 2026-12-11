@@ -24,9 +24,9 @@ import { syncTwitterDocument } from "@/lib/twitterMeta";
 import { syncPageSchemas } from "@/lib/schemaParity.browser";
 import { handleGhlLeadMessage } from "@/lib/trackLead";
 
-const SITE_TITLE = "Tiptop Blinds | Premium Window Furnishings Melbourne";
+const SITE_TITLE = "Tiptop Blinds | Roller Blinds, Curtains & Awnings Melbourne";
 const SITE_DESCRIPTION =
-  "Melbourne's trusted window furnishings specialist. Custom blinds, curtains, shutters & awnings. Free measure & quote. Showroom in Clayton.";
+  "Melbourne's trusted window furnishings specialist. Custom roller blinds, curtains & awnings. Free measure & quote. Showroom in Clayton.";
 const OG_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/MCH9uWd79RRsWSq12842ClA2Jsm1/social-images/social-1776068197249-external-venetians-external-collections-extensive-range-tiptop-blinds-melbourne-4.webp";
 
