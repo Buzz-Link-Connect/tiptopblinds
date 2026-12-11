@@ -36,6 +36,7 @@ test("supplied media keeps each hero first and matches every video to its poster
     ["marmont-bar-crown", 9],
     ["balwyn-north-residence", 4],
     ["malvern-retrofit-motorised-roller-blinds", 4],
+    ["brighton-6m-motorised-roller-blinds", 2],
     ["caulfield-motorised-blockout-roller-blinds-sheer-curtains", 2],
   ]);
   for (const id of sixIds) {

@@ -30,6 +30,9 @@ import mvVideo1 from "@/assets/projects/malvern-retrofit/malvern-retrofit-motori
 import mvPoster1 from "@/assets/projects/malvern-retrofit/malvern-retrofit-motorised-roller-blinds-raising-poster.webp.asset.json";
 import mvVideo2 from "@/assets/projects/malvern-retrofit/malvern-retrofit-motorised-roller-blinds-lowering.mp4.asset.json";
 import mvPoster2 from "@/assets/projects/malvern-retrofit/malvern-retrofit-motorised-roller-blinds-lowering-poster.webp.asset.json";
+import brHero from "@/assets/projects/brighton/brighton-6m-motorised-roller-blinds-living-room.webp.asset.json";
+import brVideo1 from "@/assets/projects/brighton/brighton-6m-motorised-roller-blinds-synchronised.mp4.asset.json";
+import brPoster1 from "@/assets/projects/brighton/brighton-6m-motorised-roller-blinds-synchronised-poster.webp.asset.json";
 import mvChains from "@/assets/projects/malvern-retrofit/malvern-retrofit-old-chain-controls-removed.webp.asset.json";
 
 export interface CaseStudyProduct {
@@ -131,6 +134,10 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
     { kind: "video", src: bnVideo1.url, poster: bnPoster1.url, alt: "Motorised roller blinds lowering in unison from recessed pelmets across the living room glazing, Balwyn North" },
     { kind: "video", src: bnVideo2.url, poster: bnPoster2.url, alt: "Motorised roller blinds covering high, hard-to-reach void windows in a Balwyn North architectural home" },
     { kind: "video", src: bnVideo3.url, poster: bnPoster3.url, alt: "Light-filtering roller blinds lowering from concealed recessed pelmets above the sliding doors, Balwyn North" },
+  ],
+  "brighton-6m-motorised-roller-blinds": [
+    { src: brHero.url, alt: "Double-height Brighton living room with motorised blockout roller blinds in Shaw Palm Beach Dusk installed at 6 metres across the upper glazing" },
+    { kind: "video", src: brVideo1.url, poster: brPoster1.url, alt: "Hardwired Somfy motorised roller blinds moving in unison at 6 metres high in a Brighton architectural home" },
   ],
   "malvern-retrofit-motorised-roller-blinds": [
     { src: mvHero.url, alt: "Sunscreen roller blinds retrofitted with rechargeable Acmeda motors behind striped lined curtains in an east-facing Malvern study overlooking the garden" },
