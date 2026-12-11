@@ -31,9 +31,26 @@ test("all six supplied case studies have complete reusable content", () => {
   }
 });
 
-test("only Marmont has supplied media; the other projects do not use placeholders", () => {
-  assert.ok((findCaseStudy("marmont-bar-crown")?.media?.length ?? 0) > 0);
-  for (const id of sixIds.slice(1)) assert.equal(findCaseStudy(id)?.media, undefined, id);
+test("supplied media keeps each hero first and matches every video to its poster", () => {
+  const expectedMediaCounts = new Map([
+    ["marmont-bar-crown", 9],
+    ["balwyn-north-residence", 4],
+    ["caulfield-motorised-blockout-roller-blinds-sheer-curtains", 2],
+  ]);
+  for (const id of sixIds) {
+    const media = findCaseStudy(id)?.media;
+    if (!expectedMediaCounts.has(id)) {
+      assert.equal(media, undefined, `${id} has no placeholder media`);
+      continue;
+    }
+    assert.equal(media?.length, expectedMediaCounts.get(id), id);
+    assert.notEqual(media?.[0]?.kind, "video", `${id} hero is its first image`);
+    for (const video of media?.filter((item) => item.kind === "video") ?? []) {
+      assert.ok(video.poster, `${id} video has a poster`);
+    }
+  }
+  const caulfield = findCaseStudy("caulfield-motorised-blockout-roller-blinds-sheer-curtains")?.media;
+  assert.equal(caulfield?.[1]?.poster, caulfield?.[0]?.src, "Caulfield video uses its hero as its poster");
 });
 
 test("all new entries have a publication date and existing entries retain supplied dates", () => {

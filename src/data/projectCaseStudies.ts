@@ -16,6 +16,15 @@ import mbv2 from "@/assets/projects/marmont-bar/marmont-bar-video-2.mp4.asset.js
 import mbp2 from "@/assets/projects/marmont-bar/marmont-bar-video-2-poster.webp.asset.json";
 import mbv3 from "@/assets/projects/marmont-bar/marmont-bar-video-3.mp4.asset.json";
 import mbp3 from "@/assets/projects/marmont-bar/marmont-bar-video-3-poster.webp.asset.json";
+import cfHero from "@/assets/projects/caulfield-teal-architects/caulfield-bedroom-motorised-blockout-roller-blinds-poster.webp.asset.json";
+import cfVideo from "@/assets/projects/caulfield-teal-architects/caulfield-bedroom-motorised-blockout-roller-blinds.mp4.asset.json";
+import bnHero from "@/assets/projects/balwyn-north/balwyn-north-motorised-roller-blinds-living-room.webp.asset.json";
+import bnVideo1 from "@/assets/projects/balwyn-north/balwyn-north-motorised-roller-blinds-lowering-living-room.mp4.asset.json";
+import bnPoster1 from "@/assets/projects/balwyn-north/balwyn-north-motorised-roller-blinds-lowering-living-room-poster.webp.asset.json";
+import bnVideo2 from "@/assets/projects/balwyn-north/balwyn-north-motorised-roller-blinds-high-void-windows.mp4.asset.json";
+import bnPoster2 from "@/assets/projects/balwyn-north/balwyn-north-motorised-roller-blinds-high-void-windows-poster.webp.asset.json";
+import bnVideo3 from "@/assets/projects/balwyn-north/balwyn-north-motorised-roller-blinds-recessed-pelmet.mp4.asset.json";
+import bnPoster3 from "@/assets/projects/balwyn-north/balwyn-north-motorised-roller-blinds-recessed-pelmet-poster.webp.asset.json";
 
 export interface CaseStudyProduct {
   name: string;
@@ -106,6 +115,16 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
     { kind: "video", src: mbv1.url, poster: mbp1.url, alt: "Motorised roller blinds rising at Marmont Bar, Crown Southbank" },
     { kind: "video", src: mbv2.url, poster: mbp2.url, alt: "Installing extra-high roller blinds at Marmont Bar" },
     { kind: "video", src: mbv3.url, poster: mbp3.url, alt: "Tall roller blinds being fitted above the Marmont Bar windows" },
+  ],
+  "caulfield-motorised-blockout-roller-blinds-sheer-curtains": [
+    { src: cfHero.url, alt: "Motorised blockout roller blinds lowering over the sliding doors in a Caulfield master bedroom by Teal Architects" },
+    { kind: "video", src: cfVideo.url, poster: cfHero.url, alt: "Linked motorised blockout roller blinds and Nettex Bali sheer curtains in a Caulfield master bedroom, Teal Architects renovation" },
+  ],
+  "balwyn-north-residence": [
+    { src: bnHero.url, alt: "Motorised light-filtering roller blinds in Shaw Linesque Owl lowered across floor-to-ceiling glazing in a Balwyn North living room by Karavasil Architects" },
+    { kind: "video", src: bnVideo1.url, poster: bnPoster1.url, alt: "Motorised roller blinds lowering in unison from recessed pelmets across the living room glazing, Balwyn North" },
+    { kind: "video", src: bnVideo2.url, poster: bnPoster2.url, alt: "Motorised roller blinds covering high, hard-to-reach void windows in a Balwyn North architectural home" },
+    { kind: "video", src: bnVideo3.url, poster: bnPoster3.url, alt: "Light-filtering roller blinds lowering from concealed recessed pelmets above the sliding doors, Balwyn North" },
   ],
 };
 
