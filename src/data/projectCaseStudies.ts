@@ -5,6 +5,7 @@
  * every other section is hidden when left out. Use the client's real wording — never invent prices.
  */
 import { clientProjects } from "./learningCentre";
+import mbHero from "@/assets/projects/marmont-bar/marmont-bar-crown-southbank-exterior.webp.asset.json";
 import mb0 from "@/assets/projects/marmont-bar/marmont-bar-crown-motorised-roller-blinds.webp.asset.json";
 import mb1 from "@/assets/projects/marmont-bar/marmont-bar-southbank-extra-high-roller-blinds.webp.asset.json";
 import mb2 from "@/assets/projects/marmont-bar/marmont-bar-crown-casino-window-blinds.webp.asset.json";
@@ -84,6 +85,7 @@ export const linkForProduct = (name: string) => productLinks.find(([re]) => re.t
 
 const projectMedia: Record<string, CaseStudyMedia[]> = {
   "marmont-bar-crown": [
+    { src: mbHero.url, alt: "Marmont Bar at Crown Southbank, with its signage above the bar and the Melbourne skyline reflected in the glazing" },
     { src: mb0.url, alt: "Extra-high motorised roller blinds lowered across the bar windows at Marmont Bar, Crown Southbank" },
     { src: mb1.url, alt: "Roller blinds over four-metre glazing at Marmont Bar, Southbank" },
     { src: mb2.url, alt: "Motorised roller blinds framing the Crown Casino view from Marmont Bar" },
