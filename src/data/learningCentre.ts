@@ -224,4 +224,12 @@ export const clientProjects: ClientProject[] = [
     products: ["Motorised blockout roller blinds", "Linked roller blinds", "Sheer curtains", "Custom curved curtain tracks", "Acmeda battery motors"],
     story: "For a Teal Architects renovation in Caulfield, Tiptop Blinds installed motorised blockout roller blinds in Shaw Linesque Blanco and sheer curtains in Nettex Bali Pearl across the master bedroom, living room, TV room and formal sitting room. Highlights include linked blinds on one 10-channel remote and custom-bent curtain tracks that follow a curved window.",
   },
+  {
+    id: "cremorne-office-motorised-double-roller-blinds",
+    name: "Inscape Office, Cremorne",
+    location: "Cremorne",
+    type: "Commercial",
+    products: ["Motorised double roller blinds", "Linked roller blind systems", "Motorisation"],
+    story: "Tiptop Blinds installed fully motorised double roller blinds at Inscape's new Cremorne offices. Charcoal sunscreen blinds sit in front of charcoal blockout blinds, linked across the wall-to-wall, floor-to-ceiling glazing with no chains between them, so staff can move between skyline views and room darkening at the touch of a button.",
+  },
 ];

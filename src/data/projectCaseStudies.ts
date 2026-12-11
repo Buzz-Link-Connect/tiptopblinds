@@ -39,6 +39,13 @@ import brHero from "@/assets/projects/brighton/brighton-6m-motorised-roller-blin
 import brVideo1 from "@/assets/projects/brighton/brighton-6m-motorised-roller-blinds-synchronised.mp4.asset.json";
 import brPoster1 from "@/assets/projects/brighton/brighton-6m-motorised-roller-blinds-synchronised-poster.webp.asset.json";
 import mvChains from "@/assets/projects/malvern-retrofit/malvern-retrofit-old-chain-controls-removed.webp.asset.json";
+import crHero from "@/assets/projects/cremorne-inscape/cremorne-office-sunscreen-roller-blinds-city-skyline-view.webp.asset.json";
+import crVideo from "@/assets/projects/cremorne-inscape/cremorne-office-motorised-double-roller-blinds.mp4.asset.json";
+import crPoster from "@/assets/projects/cremorne-inscape/cremorne-office-motorised-double-roller-blinds-poster.webp.asset.json";
+import crCorridor from "@/assets/projects/cremorne-inscape/cremorne-office-linked-double-roller-blinds-corridor.webp.asset.json";
+import crMeetingRoom from "@/assets/projects/cremorne-inscape/cremorne-office-blockout-roller-blinds-meeting-room.webp.asset.json";
+import crMesh from "@/assets/projects/cremorne-inscape/cremorne-office-charcoal-sunscreen-mesh-close-up.webp.asset.json";
+import crCorner from "@/assets/projects/cremorne-inscape/cremorne-office-linked-roller-blinds-corner-headbox.webp.asset.json";
 
 export interface CaseStudyProduct {
   name: string;
@@ -154,6 +161,14 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
     { kind: "video", src: mvVideo1.url, poster: mvPoster1.url, alt: "Retrofitted motorised sunscreen roller blinds rising at the touch of a button to reveal the garden view, Malvern study" },
     { kind: "video", src: mvVideo2.url, poster: mvPoster2.url, alt: "Motorised sunscreen roller blinds lowering to cut morning glare in a Malvern home office" },
     { src: mvChains.url, alt: "Chain controls removed from the existing roller blinds during the motorisation retrofit" },
+  ],
+  "cremorne-office-motorised-double-roller-blinds": [
+    { src: crHero.url, alt: "Charcoal sunscreen roller blinds framing the Melbourne skyline from Inscape's office in Cremorne" },
+    { kind: "video", src: crVideo.url, poster: crPoster.url, alt: "Motorised double roller blinds rising along the floor-to-ceiling glazing of a Cremorne office" },
+    { src: crCorridor.url, alt: "Linked charcoal sunscreen roller blinds along curved office glazing in Cremorne" },
+    { src: crMeetingRoom.url, alt: "Charcoal blockout roller blinds lowered for room darkening in a Cremorne meeting room" },
+    { src: crMesh.url, alt: "Close-up of charcoal sunscreen mesh keeping the city view visible, Cremorne office" },
+    { src: crCorner.url, alt: "Linked roller blinds with black brackets meeting at a corner of the glazing, Cremorne" },
   ],
 };
 
@@ -615,6 +630,81 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
       {
         q: "Can several motorised blinds be controlled with one remote?",
         a: "Yes. In the Caulfield master bedroom, six blinds run on Acmeda rechargeable battery motors and can be operated together or individually from a single 10-channel remote, with no hardwiring needed.",
+      },
+    ],
+  },
+  "cremorne-office-motorised-double-roller-blinds": {
+    title: "Inscape Office, Cremorne",
+    h1: "Motorised Double Roller Blinds — Inscape Office, Cremorne",
+    seoTitle: "Office Double Roller Blinds Cremorne | Tiptop Blinds",
+    seoDescription: "Motorised double roller blinds for Inscape's Cremorne office: charcoal sunscreen over blockout, linked across floor-to-ceiling glazing with city views.",
+    summary: "Tiptop Blinds installed fully motorised double roller blinds at Inscape's new Cremorne offices. Charcoal sunscreen blinds sit in front of charcoal blockout blinds, linked across the wall-to-wall, floor-to-ceiling glazing with no chains between them, so staff can move between skyline views and room darkening at the touch of a button.",
+    datePublished: "2026-12-11",
+    postcode: "3121",
+    client: "Inscape",
+    completed: "September 2026",
+    completedDate: "2026-09",
+    type: "Commercial",
+    audience: "commercial",
+    fabrics: [
+      { use: "Front layer", fabric: "Charcoal sunscreen" },
+      { use: "Back layer", fabric: "Charcoal blockout" },
+    ],
+    operation: "Motorised, both layers",
+    highlight: "Linked across wall-to-wall, floor-to-ceiling glazing",
+    productTags: ["motorised-roller-blinds", "double-roller-blinds", "sunscreen", "blockout", "linked-blinds", "commercial"],
+    relatedArticles: ["blockout-vs-sunscreen-roller-blinds", "best-curtains-large-windows-floor-to-ceiling", "are-motorised-blinds-curtains-worth-it"],
+    challenge: [
+      "Tiptop Blinds installed fully motorised double roller blinds at the new Cremorne offices of Inscape, a specialist in workplace strategy, design and commercial fit-outs. With expansive glazing and spectacular Melbourne skyline views, the workspace required flexible light control without compromising its contemporary aesthetic.",
+    ],
+    sections: [
+      {
+        title: "Double Roller Blinds for Flexible Light Control",
+        paragraphs: ["Charcoal sunscreen roller blinds were installed in front of charcoal blockout blinds, with black brackets and bottom rails complementing the black aluminium window frames. The dark sunscreen mesh preserves exceptional outward visibility while providing daytime privacy and protection from sun, heat and glare. The blockout blinds offer additional sun protection and room darkening for presentations in the meeting spaces."],
+      },
+      {
+        title: "Linked Roller Blinds for a Seamless Finish",
+        paragraphs: ["To accommodate the expansive wall-to-wall, floor-to-ceiling glazing, the roller blinds were linked to create a streamlined finish without operating chains between individual blinds."],
+      },
+      {
+        title: "Effortless Motorised Operation",
+        paragraphs: ["Both layers were fully motorised, allowing staff to adjust the blinds at the touch of a button, combining everyday convenience with a sophisticated, uncluttered commercial aesthetic."],
+      },
+    ],
+    products: [
+      { name: "Motorised Double Roller Blinds", href: "/products/blinds/double-roller-blinds", detail: "Charcoal sunscreen in front of charcoal blockout, black brackets and bottom rails" },
+      { name: "Linked Roller Blind Systems", href: "/products/blinds/roller-blinds", detail: "No operating chains between blinds" },
+      { name: "Motorisation", href: "/motorisation" },
+    ],
+    ctaTitle: "Planning a commercial fit-out?",
+    ctaText: "Contact Tiptop Blinds to discuss custom window furnishing solutions for your workspace.",
+    suitsYouIf: [
+      "Your office has floor-to-ceiling glass and views you want to keep",
+      "Meeting rooms need to go dark for presentations",
+      "You want a clean look with no chains hanging between blinds",
+    ],
+    costFactors: [
+      "Number and width of blinds, and how many are linked",
+      "One layer or two (double roller)",
+      "Motors and control options for each layer",
+      "Fabric range",
+    ],
+    faqs: [
+      {
+        q: "What is a double roller blind?",
+        a: "A double roller blind pairs two blinds on one window, usually a sunscreen at the front and a blockout behind. At Inscape's Cremorne office, charcoal sunscreen blinds sit in front of charcoal blockout blinds, so staff can choose between daytime views and full room darkening.",
+      },
+      {
+        q: "Why use a dark sunscreen fabric in an office?",
+        a: "Dark sunscreen mesh keeps outward visibility clear. In this Cremorne office, the charcoal mesh preserves the Melbourne skyline views while giving daytime privacy and protection from sun, heat and glare.",
+      },
+      {
+        q: "What are linked roller blinds?",
+        a: "Linked roller blinds connect several blinds so they operate as one run. Across the wall-to-wall, floor-to-ceiling glazing in this Cremorne office, linking created a streamlined finish without operating chains between individual blinds.",
+      },
+      {
+        q: "Can both layers of a double roller blind be motorised?",
+        a: "Yes. At Inscape's Cremorne office both the sunscreen and blockout layers were fully motorised, so staff can adjust either layer at the touch of a button.",
       },
     ],
   },

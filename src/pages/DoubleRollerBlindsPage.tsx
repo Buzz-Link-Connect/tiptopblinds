@@ -12,6 +12,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
+import RecentProjects from "@/components/RecentProjects";
 
 // Roller blind images (generic)
 import motorisedRollerBlinds from "@/assets/roller-blinds/motorised-roller-blinds.jpg";
@@ -637,6 +638,8 @@ const DoubleRollerBlindsPage = () => {
           }),
         }}
       />
+
+      <RecentProjects productTags={["double-roller-blinds"]} productName="Double roller blind" />
 
       {/* ── FINAL CTA ── */}
       <section className="section-padding bg-primary">
