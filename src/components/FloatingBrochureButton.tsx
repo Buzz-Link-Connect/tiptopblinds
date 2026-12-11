@@ -22,11 +22,11 @@ const FloatingBrochureButton = () => {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, x: 100 }}
+          initial={{ opacity: 0, x: -100 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 100 }}
+          exit={{ opacity: 0, x: -100 }}
           transition={{ type: "spring", stiffness: 260, damping: 20 }}
-          className="fixed right-4 bottom-80 z-40 flex items-center gap-2 hidden md:flex"
+          className="fixed left-4 bottom-[13.5rem] z-40 hidden md:flex flex-row-reverse items-center gap-2"
         >
           <button
             onClick={() => setIsDismissed(true)}
@@ -38,7 +38,7 @@ const FloatingBrochureButton = () => {
           <BrochureLeadCapture
             variant="premium"
             size="default"
-            className="shadow-lg hover:shadow-xl transition-shadow"
+            className="w-[240px] h-[48px] rounded-full shadow-lg hover:shadow-xl transition-shadow"
           />
         </motion.div>
       )}
