@@ -232,4 +232,12 @@ export const clientProjects: ClientProject[] = [
     products: ["Motorised double roller blinds", "Linked roller blind systems", "Motorisation"],
     story: "Tiptop Blinds installed fully motorised double roller blinds at Inscape's new Cremorne offices. Charcoal sunscreen blinds sit in front of charcoal blockout blinds, linked across the wall-to-wall, floor-to-ceiling glazing with no chains between them, so staff can move between skyline views and room darkening at the touch of a button.",
   },
+  {
+    id: "elsternwick-heritage-home-motorised-roller-blinds",
+    name: "Victorian Heritage Home, Elsternwick",
+    location: "Elsternwick",
+    type: "Residential",
+    products: ["Motorised blockout roller blinds", "Linked roller blind systems", "Hardwired motorisation"],
+    story: "In a renovated Victorian heritage home in Elsternwick, Tiptop Blinds installed hardwired motorised blockout roller blinds across a north-west-facing extension overlooking the pool. Made in Basford Brands Bond, colour Linen, with drops over 3 metres and linked across the large glazing, the blinds keep out heat and glare and disappear when raised to keep the pool view open.",
+  },
 ];

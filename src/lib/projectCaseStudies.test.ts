@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { caseStudies, findCaseStudy, linkForProduct, relatedCaseStudies } from "@/data/projectCaseStudies";
+import { clientProjects } from "@/data/learningCentre";
 
 const caseStudyIds = [
   "marmont-bar-crown",
@@ -10,10 +11,11 @@ const caseStudyIds = [
   "malvern-retrofit-motorised-roller-blinds",
   "caulfield-motorised-blockout-roller-blinds-sheer-curtains",
   "cremorne-office-motorised-double-roller-blinds",
+  "elsternwick-heritage-home-motorised-roller-blinds",
 ];
 
-test("all seven supplied case studies have complete reusable content", () => {
-  assert.equal(caseStudies.length, 7);
+test("all eight supplied case studies have complete reusable content", () => {
+  assert.equal(caseStudies.length, 8);
   for (const id of caseStudyIds) {
     const project = findCaseStudy(id);
     assert.ok(project, id);
@@ -41,6 +43,7 @@ test("supplied media keeps each hero first and matches every video to its poster
     ["ravenhall-office", 3],
     ["caulfield-motorised-blockout-roller-blinds-sheer-curtains", 2],
     ["cremorne-office-motorised-double-roller-blinds", 6],
+    ["elsternwick-heritage-home-motorised-roller-blinds", 5],
   ]);
   for (const id of caseStudyIds) {
     const media = findCaseStudy(id)?.media;
@@ -72,14 +75,27 @@ test("supplied media keeps each hero first and matches every video to its poster
   ];
   cremorneFiles.forEach((file, index) => assert.match(cremorne?.[index]?.src ?? "", new RegExp(`${file.replaceAll(".", "\\.")}$`)));
   assert.match(cremorne?.[1]?.poster ?? "", /cremorne-office-motorised-double-roller-blinds-poster\.webp$/);
+  const elsternwick = findCaseStudy("elsternwick-heritage-home-motorised-roller-blinds")?.media;
+  const elsternwickFiles = [
+    "elsternwick-motorised-blockout-roller-blinds-living-room.webp",
+    "elsternwick-motorised-roller-blinds-lowering.mp4",
+    "elsternwick-motorised-roller-blinds-raising.mp4",
+    "elsternwick-roller-blinds-dining-room-pool-view.webp",
+    "elsternwick-roller-blinds-sliding-door-garden.webp",
+  ];
+  elsternwickFiles.forEach((file, index) => assert.match(elsternwick?.[index]?.src ?? "", new RegExp(`${file.replaceAll(".", "\\.")}$`)));
+  assert.match(elsternwick?.[1]?.poster ?? "", /elsternwick-motorised-roller-blinds-lowering-poster\.webp$/);
+  assert.match(elsternwick?.[2]?.poster ?? "", /elsternwick-motorised-roller-blinds-raising-poster\.webp$/);
 });
 
 test("all new entries have a publication date and existing entries retain supplied dates", () => {
-  for (const id of caseStudyIds.slice(3)) assert.equal(findCaseStudy(id)?.datePublished, "2026-12-11");
+  for (const id of caseStudyIds.slice(3, 7)) assert.equal(findCaseStudy(id)?.datePublished, "2026-12-11");
+  assert.equal(findCaseStudy("elsternwick-heritage-home-motorised-roller-blinds")?.datePublished, "2026-12-12");
   assert.equal(findCaseStudy("balwyn-north-residence")?.completedDate, "2024-07");
   assert.equal(findCaseStudy("ravenhall-office")?.completedDate, "2025-05");
   assert.equal(findCaseStudy("caulfield-motorised-blockout-roller-blinds-sheer-curtains")?.completedDate, "2026-03");
   assert.equal(findCaseStudy("cremorne-office-motorised-double-roller-blinds")?.completedDate, "2026-09");
+  assert.equal(findCaseStudy("elsternwick-heritage-home-motorised-roller-blinds")?.completedDate, "2025-06");
 });
 
 test("audiences and local hubs drive the intended pathways", () => {
@@ -91,6 +107,7 @@ test("audiences and local hubs drive the intended pathways", () => {
   assert.equal(findCaseStudy("malvern-retrofit-motorised-roller-blinds")?.suburbHub, "/service-areas/malvern");
   assert.equal(findCaseStudy("caulfield-motorised-blockout-roller-blinds-sheer-curtains")?.suburbHub, "/service-areas/caulfield");
   assert.equal(findCaseStudy("cremorne-office-motorised-double-roller-blinds")?.suburbHub, undefined);
+  assert.equal(findCaseStudy("elsternwick-heritage-home-motorised-roller-blinds")?.suburbHub, undefined);
 });
 
 test("Cremorne retains the supplied commercial details and client copy", () => {
@@ -109,6 +126,56 @@ test("Cremorne retains the supplied commercial details and client copy", () => {
   assert.equal(project?.sections?.[0]?.paragraphs[0], "Charcoal sunscreen roller blinds were installed in front of charcoal blockout blinds, with black brackets and bottom rails complementing the black aluminium window frames. The dark sunscreen mesh preserves exceptional outward visibility while providing daytime privacy and protection from sun, heat and glare. The blockout blinds offer additional sun protection and room darkening for presentations in the meeting spaces.");
   assert.equal(project?.sections?.[1]?.paragraphs[0], "To accommodate the expansive wall-to-wall, floor-to-ceiling glazing, the roller blinds were linked to create a streamlined finish without operating chains between individual blinds.");
   assert.equal(project?.sections?.[2]?.paragraphs[0], "Both layers were fully motorised, allowing staff to adjust the blinds at the touch of a button, combining everyday convenience with a sophisticated, uncluttered commercial aesthetic.");
+});
+
+test("Elsternwick retains the supplied details and client copy without a street address", () => {
+  const id = "elsternwick-heritage-home-motorised-roller-blinds";
+  const project = findCaseStudy(id);
+  assert.equal(project?.type, "Residential");
+  assert.equal(project?.audience, "homeowner");
+  assert.equal(project?.suburb, "Elsternwick");
+  assert.equal(project?.postcode, "3185");
+  assert.equal(project?.architect, "RIK Building Design and Interiors");
+  assert.equal(project?.address, undefined);
+  assert.equal(project?.operation, "Hardwired motors");
+  assert.equal(project?.highlight, "Drops over 3 metres");
+  assert.deepEqual(project?.fabrics, [{ use: "Roller blinds", fabric: "Basford Brands Bond, colour Linen" }]);
+  assert.equal(clientProjects.find((entry) => entry.id === id)?.story, project?.summary);
+  assert.deepEqual(project?.challenge, [
+    "This beautifully renovated Victorian heritage home in Elsternwick features a contemporary north-west-facing extension with expansive glazing overlooking the swimming pool. Tiptop Blinds installed motorised blockout roller blinds to complement the modern architecture while providing essential sun protection.",
+  ]);
+  assert.deepEqual(project?.sections, [
+    {
+      title: "Blockout Roller Blinds for Sun Protection",
+      paragraphs: ["With impressive drops exceeding 3 metres, the roller blinds provide protection from heat, glare and sun damage to flooring and furnishings. Manufactured in Basford Brands' Bond fabric in the colour Linen, with fabric-wrapped bottom rails, the blinds deliver a refined, minimalist finish."],
+    },
+    {
+      title: "Linked Roller Blinds for Expansive Glazing",
+      paragraphs: ["The roller blinds were linked to accommodate the large spans of glazing, creating a streamlined appearance while preserving uninterrupted pool views when fully retracted."],
+    },
+    {
+      title: "Hardwired Motorisation for Everyday Convenience",
+      paragraphs: ["The roller blinds are hardwired, eliminating the need to recharge batteries. At the touch of a button, the homeowners can effortlessly adjust their blinds as sunlight moves across the north-west-facing extension throughout the day."],
+    },
+  ]);
+  assert.deepEqual(project?.faqs, [
+    {
+      q: "Can roller blinds be made for drops over 3 metres?",
+      a: "Yes. In this Elsternwick home, Tiptop Blinds installed motorised blockout roller blinds with drops exceeding 3 metres across the north-west-facing extension.",
+    },
+    {
+      q: "Do roller blinds protect floors and furniture from sun damage?",
+      a: "Blockout roller blinds help protect flooring and furnishings from sun damage, as well as heat and glare. That protection was a key reason for the blinds across this Elsternwick home's north-west-facing glazing.",
+    },
+    {
+      q: "Why choose hardwired motors over battery motors?",
+      a: "Hardwired motors never need their batteries recharged. The blinds in this Elsternwick home are hardwired, so the homeowners simply adjust them at the touch of a button as the sun moves across the extension through the day.",
+    },
+    {
+      q: "Can modern roller blinds suit a Victorian home?",
+      a: "Yes. In this renovated Victorian heritage home in Elsternwick, minimalist blockout roller blinds with fabric-wrapped bottom rails complement the contemporary extension designed by RIK Building Design and Interiors.",
+    },
+  ]);
 });
 
 test("related projects never include the current project and prioritise shared tags", () => {

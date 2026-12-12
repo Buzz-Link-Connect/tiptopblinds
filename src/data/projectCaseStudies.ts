@@ -46,6 +46,13 @@ import crCorridor from "@/assets/projects/cremorne-inscape/cremorne-office-linke
 import crMeetingRoom from "@/assets/projects/cremorne-inscape/cremorne-office-blockout-roller-blinds-meeting-room.webp.asset.json";
 import crMesh from "@/assets/projects/cremorne-inscape/cremorne-office-charcoal-sunscreen-mesh-close-up.webp.asset.json";
 import crCorner from "@/assets/projects/cremorne-inscape/cremorne-office-linked-roller-blinds-corner-headbox.webp.asset.json";
+import elHero from "@/assets/projects/elsternwick-heritage/elsternwick-motorised-blockout-roller-blinds-living-room.webp.asset.json";
+import elVideo1 from "@/assets/projects/elsternwick-heritage/elsternwick-motorised-roller-blinds-lowering.mp4.asset.json";
+import elPoster1 from "@/assets/projects/elsternwick-heritage/elsternwick-motorised-roller-blinds-lowering-poster.webp.asset.json";
+import elVideo2 from "@/assets/projects/elsternwick-heritage/elsternwick-motorised-roller-blinds-raising.mp4.asset.json";
+import elPoster2 from "@/assets/projects/elsternwick-heritage/elsternwick-motorised-roller-blinds-raising-poster.webp.asset.json";
+import elDining from "@/assets/projects/elsternwick-heritage/elsternwick-roller-blinds-dining-room-pool-view.webp.asset.json";
+import elSlidingDoor from "@/assets/projects/elsternwick-heritage/elsternwick-roller-blinds-sliding-door-garden.webp.asset.json";
 
 export interface CaseStudyProduct {
   name: string;
@@ -169,6 +176,13 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
     { src: crMeetingRoom.url, alt: "Charcoal blockout roller blinds lowered for room darkening in a Cremorne meeting room" },
     { src: crMesh.url, alt: "Close-up of charcoal sunscreen mesh keeping the city view visible, Cremorne office" },
     { src: crCorner.url, alt: "Linked roller blinds with black brackets meeting at a corner of the glazing, Cremorne" },
+  ],
+  "elsternwick-heritage-home-motorised-roller-blinds": [
+    { src: elHero.url, alt: "Blockout roller blinds in Basford Bond Linen raised above floor-to-ceiling glazing beside the fireplace in an Elsternwick heritage home extension" },
+    { kind: "video", src: elVideo1.url, poster: elPoster1.url, alt: "Hardwired motorised roller blinds lowering across the pool-facing glazing of an Elsternwick extension" },
+    { kind: "video", src: elVideo2.url, poster: elPoster2.url, alt: "Linked motorised roller blinds rising to reveal the pool and garden, Elsternwick" },
+    { src: elDining.url, alt: "Roller blinds lowered across corner glazing in the dining area overlooking the pool, Elsternwick" },
+    { src: elSlidingDoor.url, alt: "Roller blind with fabric-wrapped bottom rail above a sliding door to the garden, Elsternwick" },
   ],
 };
 
@@ -705,6 +719,78 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
       {
         q: "Can both layers of a double roller blind be motorised?",
         a: "Yes. At Inscape's Cremorne office both the sunscreen and blockout layers were fully motorised, so staff can adjust either layer at the touch of a button.",
+      },
+    ],
+  },
+  "elsternwick-heritage-home-motorised-roller-blinds": {
+    title: "Victorian Heritage Home, Elsternwick",
+    h1: "Motorised Blockout Roller Blinds in a Victorian Heritage Home — Elsternwick",
+    seoTitle: "Motorised Roller Blinds Elsternwick | Tiptop Blinds",
+    seoDescription: "Hardwired motorised blockout roller blinds with 3m+ drops for a Victorian home's pool-facing extension in Elsternwick, by RIK Building Design.",
+    summary: "In a renovated Victorian heritage home in Elsternwick, Tiptop Blinds installed hardwired motorised blockout roller blinds across a north-west-facing extension overlooking the pool. Made in Basford Brands Bond, colour Linen, with drops over 3 metres and linked across the large glazing, the blinds keep out heat and glare and disappear when raised to keep the pool view open.",
+    datePublished: "2026-12-12",
+    postcode: "3185",
+    architect: "RIK Building Design and Interiors",
+    completed: "June 2025",
+    completedDate: "2025-06",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [{ use: "Roller blinds", fabric: "Basford Brands Bond, colour Linen" }],
+    operation: "Hardwired motors",
+    highlight: "Drops over 3 metres",
+    productTags: ["motorised-roller-blinds", "blockout", "linked-blinds", "hardwired", "high-windows", "architect"],
+    relatedArticles: ["roller-blinds-keep-heat-out", "do-motorised-blinds-need-power-points", "best-blinds-curtains-for-sliding-doors"],
+    challenge: [
+      "This beautifully renovated Victorian heritage home in Elsternwick features a contemporary north-west-facing extension with expansive glazing overlooking the swimming pool. Tiptop Blinds installed motorised blockout roller blinds to complement the modern architecture while providing essential sun protection.",
+    ],
+    sections: [
+      {
+        title: "Blockout Roller Blinds for Sun Protection",
+        paragraphs: ["With impressive drops exceeding 3 metres, the roller blinds provide protection from heat, glare and sun damage to flooring and furnishings. Manufactured in Basford Brands' Bond fabric in the colour Linen, with fabric-wrapped bottom rails, the blinds deliver a refined, minimalist finish."],
+      },
+      {
+        title: "Linked Roller Blinds for Expansive Glazing",
+        paragraphs: ["The roller blinds were linked to accommodate the large spans of glazing, creating a streamlined appearance while preserving uninterrupted pool views when fully retracted."],
+      },
+      {
+        title: "Hardwired Motorisation for Everyday Convenience",
+        paragraphs: ["The roller blinds are hardwired, eliminating the need to recharge batteries. At the touch of a button, the homeowners can effortlessly adjust their blinds as sunlight moves across the north-west-facing extension throughout the day."],
+      },
+    ],
+    products: [
+      { name: "Motorised Blockout Roller Blinds", href: "/products/blinds/blockout-blinds", detail: "Basford Brands Bond in Linen, fabric-wrapped bottom rails, drops over 3 metres" },
+      { name: "Linked Roller Blind Systems", href: "/products/blinds/roller-blinds" },
+      { name: "Hardwired Motorisation", href: "/motorisation" },
+    ],
+    ctaTitle: "Planning a renovation or new build?",
+    ctaText: "Contact Tiptop Blinds to discuss custom window furnishings that complement your home's architecture.",
+    suitsYouIf: [
+      "Your extension faces north or west and gets strong afternoon sun",
+      "You have tall glazing with drops over 3 metres",
+      "You want blinds that disappear when raised so the view stays open",
+    ],
+    costFactors: [
+      "Drop height and width, and how many blinds are linked",
+      "Hardwired motors and the electrical work",
+      "Fabric range and finishing details like fabric-wrapped bottom rails",
+      "Number of windows",
+    ],
+    faqs: [
+      {
+        q: "Can roller blinds be made for drops over 3 metres?",
+        a: "Yes. In this Elsternwick home, Tiptop Blinds installed motorised blockout roller blinds with drops exceeding 3 metres across the north-west-facing extension.",
+      },
+      {
+        q: "Do roller blinds protect floors and furniture from sun damage?",
+        a: "Blockout roller blinds help protect flooring and furnishings from sun damage, as well as heat and glare. That protection was a key reason for the blinds across this Elsternwick home's north-west-facing glazing.",
+      },
+      {
+        q: "Why choose hardwired motors over battery motors?",
+        a: "Hardwired motors never need their batteries recharged. The blinds in this Elsternwick home are hardwired, so the homeowners simply adjust them at the touch of a button as the sun moves across the extension through the day.",
+      },
+      {
+        q: "Can modern roller blinds suit a Victorian home?",
+        a: "Yes. In this renovated Victorian heritage home in Elsternwick, minimalist blockout roller blinds with fabric-wrapped bottom rails complement the contemporary extension designed by RIK Building Design and Interiors.",
       },
     ],
   },
