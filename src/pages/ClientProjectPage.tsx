@@ -282,6 +282,9 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
               <span className="label-uppercase mb-2 block">Keep exploring</span>
               <h2 id="more-like-this-title" className="mb-6 text-2xl font-light text-foreground">More projects like this</h2>
               <ProjectCards projects={related} />
+              {project.relatedProjectLinks?.map((relatedProject) => (
+                <p key={relatedProject.href} className="mt-6"><Link to={relatedProject.href} className="text-foreground underline underline-offset-4">Explore {relatedProject.title} →</Link></p>
+              ))}
               {project.suburbHub && <p className="mt-6"><Link to={project.suburbHub} className="text-foreground underline underline-offset-4">Window furnishings in {project.suburb} →</Link></p>}
             </section>
           )}

@@ -53,6 +53,16 @@ import elVideo2 from "@/assets/projects/elsternwick-heritage/elsternwick-motoris
 import elPoster2 from "@/assets/projects/elsternwick-heritage/elsternwick-motorised-roller-blinds-raising-poster.webp.asset.json";
 import elDining from "@/assets/projects/elsternwick-heritage/elsternwick-roller-blinds-dining-room-pool-view.webp.asset.json";
 import elSlidingDoor from "@/assets/projects/elsternwick-heritage/elsternwick-roller-blinds-sliding-door-garden.webp.asset.json";
+import hawHero from "@/assets/projects/hawthorn-architectural/hawthorn-roman-blinds-roller-blinds-dining-room.webp.asset.json";
+import hawVideo1 from "@/assets/projects/hawthorn-architectural/hawthorn-motorised-roller-blinds-void-lowering.mp4.asset.json";
+import hawPoster1 from "@/assets/projects/hawthorn-architectural/hawthorn-motorised-roller-blinds-void-lowering-poster.webp.asset.json";
+import hawVideo2 from "@/assets/projects/hawthorn-architectural/hawthorn-motorised-roller-blinds-entrance-void-pan.mp4.asset.json";
+import hawPoster2 from "@/assets/projects/hawthorn-architectural/hawthorn-motorised-roller-blinds-entrance-void-pan-poster.webp.asset.json";
+import hawLivingRoom from "@/assets/projects/hawthorn-architectural/hawthorn-layered-roman-and-roller-blinds-living-room.webp.asset.json";
+import hawEntrance from "@/assets/projects/hawthorn-architectural/hawthorn-motorised-roller-blinds-entrance-void.webp.asset.json";
+import hawRomanDetail from "@/assets/projects/hawthorn-architectural/hawthorn-roman-blind-balmoral-concrete-detail.webp.asset.json";
+import hawLightFilteringDetail from "@/assets/projects/hawthorn-architectural/hawthorn-light-filtering-roller-blind-detail.webp.asset.json";
+import hawHallway from "@/assets/projects/hawthorn-architectural/hawthorn-light-filtering-roller-blinds-hallway.webp.asset.json";
 
 export interface CaseStudyProduct {
   name: string;
@@ -115,6 +125,8 @@ export interface CaseStudy {
   suburbHub?: string;
   relatedArticles?: string[];
   productTags?: string[];
+  /** Existing editorial project pages that belong beside the automatic related cards. */
+  relatedProjectLinks?: { title: string; href: string }[];
   /** Direct answer used in the visible summary and as the default search description. */
   summary?: string;
   seoTitle?: string;
@@ -183,6 +195,16 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
     { kind: "video", src: elVideo2.url, poster: elPoster2.url, alt: "Linked motorised roller blinds rising to reveal the pool and garden, Elsternwick" },
     { src: elDining.url, alt: "Roller blinds lowered across corner glazing in the dining area overlooking the pool, Elsternwick" },
     { src: elSlidingDoor.url, alt: "Roller blind with fabric-wrapped bottom rail above a sliding door to the garden, Elsternwick" },
+  ],
+  "hawthorn-roman-blinds-motorised-roller-blinds": [
+    { src: hawHero.url, alt: "Roman blinds in Textyle Balmoral Concrete layered over light-filtering roller blinds in a Hawthorn dining room by Paul Pianezze Architects" },
+    { kind: "video", src: hawVideo1.url, poster: hawPoster1.url, alt: "Hardwired motorised roller blinds lowering on the high windows of the entrance void, Hawthorn" },
+    { kind: "video", src: hawVideo2.url, poster: hawPoster2.url, alt: "Light-filtering motorised roller blinds across the double-height entrance glazing of a Hawthorn home" },
+    { src: hawLivingRoom.url, alt: "Roman blinds above light-filtering roller blinds across the living room glazing, Hawthorn" },
+    { src: hawEntrance.url, alt: "Motorised light-filtering roller blinds on the tall windows beside the front entrance of a Hawthorn home" },
+    { src: hawRomanDetail.url, alt: "Textyle Balmoral Concrete Roman blind with structured folds above a roller blind, Hawthorn" },
+    { src: hawLightFilteringDetail.url, alt: "Close-up of Textyle Balmoral Light Filtering White roller blind fabric, Hawthorn" },
+    { src: hawHallway.url, alt: "White light-filtering roller blinds on hallway windows, Hawthorn" },
   ],
 };
 
@@ -791,6 +813,77 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
       {
         q: "Can modern roller blinds suit a Victorian home?",
         a: "Yes. In this renovated Victorian heritage home in Elsternwick, minimalist blockout roller blinds with fabric-wrapped bottom rails complement the contemporary extension designed by RIK Building Design and Interiors.",
+      },
+    ],
+  },
+  "hawthorn-roman-blinds-motorised-roller-blinds": {
+    title: "Architectural Home, Hawthorn",
+    h1: "Motorised Roller Blinds & Roman Blinds — Hawthorn Architectural Home",
+    seoTitle: "Roman & Motorised Roller Blinds Hawthorn | Tiptop Blinds",
+    seoDescription: "Motorised light-filtering roller blinds layered with Textyle Balmoral Roman blinds for a Paul Pianezze Architects home in Hawthorn.",
+    summary: "For a Paul Pianezze Architects home in Hawthorn, Tiptop Blinds installed hardwired motorised roller blinds in Textyle Balmoral Light Filtering White on the high windows of the entrance void, and layered Textyle Balmoral Blockout Roman blinds in Concrete in front of roller blinds through the living, dining and meals areas.",
+    datePublished: "2026-12-13",
+    postcode: "3122",
+    architect: "Paul Pianezze Architects",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Roman blinds", fabric: "Textyle Balmoral Blockout, colour Concrete" },
+      { use: "Roller blinds", fabric: "Textyle Balmoral Light Filtering, colour White" },
+    ],
+    operation: "Hardwired motors in the entrance void",
+    highlight: "Roman blinds layered over roller blinds",
+    suburbHub: "/service-areas/hawthorn",
+    productTags: ["motorised-roller-blinds", "light-filtering", "roman-blinds", "layered", "high-windows", "hardwired", "architect"],
+    relatedArticles: ["roman-blinds-vs-roller-blinds", "curtains-and-blinds-together", "best-window-furnishings-high-ceilings-void-windows"],
+    relatedProjectLinks: [{ title: "Hawthorn East Project", href: "/projects/hawthorn-east" }],
+    challenge: [
+      "In this stunning architectural home designed by Paul Pianezze Architects, Tiptop Blinds installed a combination of motorised light filtering roller blinds and Roman blinds, providing flexible light control, privacy and sun protection while complementing the home's sophisticated interiors.",
+    ],
+    sections: [
+      {
+        title: "Motorised Roller Blinds for High Windows",
+        paragraphs: ["Hardwired motorised roller blinds in Textyle Balmoral Light Filtering White were installed in the hard-to-reach windows of the void above the front entrance. The translucent fabric gently filters natural light and provides a degree of night-time privacy, although shadows and silhouettes may still be visible. Motorisation allows effortless operation at the touch of a button."],
+      },
+      {
+        title: "Combining Roman Blinds and Roller Blinds",
+        paragraphs: ["Custom-made Roman blinds in Textyle Balmoral Blockout, colour Concrete, were installed in front of the roller blinds throughout the living, dining and meals areas. The structured horizontal folds of the Roman blinds add softness and architectural interest, beautifully complementing the home's refined interiors."],
+      },
+      {
+        title: "Layered Window Furnishings for Everyday Comfort",
+        paragraphs: ["The combination of Roman blinds and roller blinds provides greater flexibility throughout the day. The roller blinds offer daytime sun protection while the Roman blinds can remain raised, ready to be lowered when additional privacy or room darkening is required."],
+      },
+    ],
+    products: [
+      { name: "Motorised Light Filtering Roller Blinds", href: "/products/blinds/roller-blinds", detail: "Textyle Balmoral Light Filtering in White, hardwired motors in the entrance void" },
+      { name: "Roman Blinds", href: "/products/curtains/roman-blinds", detail: "Textyle Balmoral Blockout in Concrete" },
+      { name: "Motorisation", href: "/motorisation" },
+    ],
+    ctaTitle: "Planning a new build or renovation?",
+    ctaText: "Contact Tiptop Blinds to discuss layered window furnishing solutions tailored to your home.",
+    suitsYouIf: [
+      "You have high or void windows you can't reach",
+      "You want soft daytime light plus the option of more privacy at night",
+      "You like the softness of Roman blinds with the practicality of roller blinds",
+    ],
+    costFactors: [
+      "Number of windows and how many are layered",
+      "Hardwired motors for high windows",
+      "Fabric ranges for each layer",
+      "Custom-made Roman blind sizes",
+    ],
+    faqs: [
+      {
+        q: "Can Roman blinds and roller blinds be used together?",
+        a: "Yes. In this Hawthorn home, custom Roman blinds in Textyle Balmoral Blockout, colour Concrete, sit in front of roller blinds through the living, dining and meals areas. The roller blinds give daytime sun protection, while the Roman blinds stay raised until extra privacy or room darkening is needed.",
+      },
+      {
+        q: "Do light-filtering roller blinds give privacy at night?",
+        a: "They give a degree of night-time privacy, but shadows and silhouettes may still be visible. In this Hawthorn home, the Roman blinds in front of the roller blinds can be lowered when more privacy or room darkening is needed.",
+      },
+      {
+        q: "How do you cover high windows above an entrance?",
+        a: "Motorised roller blinds are a practical answer. In this Hawthorn home, hardwired motorised roller blinds were installed on the hard-to-reach windows in the void above the front entrance, so they operate at the touch of a button.",
       },
     ],
   },

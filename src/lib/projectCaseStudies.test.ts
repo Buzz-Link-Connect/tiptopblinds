@@ -12,10 +12,11 @@ const caseStudyIds = [
   "caulfield-motorised-blockout-roller-blinds-sheer-curtains",
   "cremorne-office-motorised-double-roller-blinds",
   "elsternwick-heritage-home-motorised-roller-blinds",
+  "hawthorn-roman-blinds-motorised-roller-blinds",
 ];
 
-test("all eight supplied case studies have complete reusable content", () => {
-  assert.equal(caseStudies.length, 8);
+test("all nine supplied case studies have complete reusable content", () => {
+  assert.equal(caseStudies.length, 9);
   for (const id of caseStudyIds) {
     const project = findCaseStudy(id);
     assert.ok(project, id);
@@ -44,6 +45,7 @@ test("supplied media keeps each hero first and matches every video to its poster
     ["caulfield-motorised-blockout-roller-blinds-sheer-curtains", 2],
     ["cremorne-office-motorised-double-roller-blinds", 6],
     ["elsternwick-heritage-home-motorised-roller-blinds", 5],
+    ["hawthorn-roman-blinds-motorised-roller-blinds", 8],
   ]);
   for (const id of caseStudyIds) {
     const media = findCaseStudy(id)?.media;
@@ -86,11 +88,28 @@ test("supplied media keeps each hero first and matches every video to its poster
   elsternwickFiles.forEach((file, index) => assert.match(elsternwick?.[index]?.src ?? "", new RegExp(`${file.replaceAll(".", "\\.")}$`)));
   assert.match(elsternwick?.[1]?.poster ?? "", /elsternwick-motorised-roller-blinds-lowering-poster\.webp$/);
   assert.match(elsternwick?.[2]?.poster ?? "", /elsternwick-motorised-roller-blinds-raising-poster\.webp$/);
+  const hawthorn = findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.media;
+  const hawthornFiles = [
+    "hawthorn-roman-blinds-roller-blinds-dining-room.webp",
+    "hawthorn-motorised-roller-blinds-void-lowering.mp4",
+    "hawthorn-motorised-roller-blinds-entrance-void-pan.mp4",
+    "hawthorn-layered-roman-and-roller-blinds-living-room.webp",
+    "hawthorn-motorised-roller-blinds-entrance-void.webp",
+    "hawthorn-roman-blind-balmoral-concrete-detail.webp",
+    "hawthorn-light-filtering-roller-blind-detail.webp",
+    "hawthorn-light-filtering-roller-blinds-hallway.webp",
+  ];
+  hawthornFiles.forEach((file, index) => assert.match(hawthorn?.[index]?.src ?? "", new RegExp(`${file.replaceAll(".", "\\.")}$`)));
+  assert.match(hawthorn?.[1]?.poster ?? "", /hawthorn-motorised-roller-blinds-void-lowering-poster\.webp$/);
+  assert.match(hawthorn?.[2]?.poster ?? "", /hawthorn-motorised-roller-blinds-entrance-void-pan-poster\.webp$/);
 });
 
 test("all new entries have a publication date and existing entries retain supplied dates", () => {
   for (const id of caseStudyIds.slice(3, 7)) assert.equal(findCaseStudy(id)?.datePublished, "2026-12-11");
   assert.equal(findCaseStudy("elsternwick-heritage-home-motorised-roller-blinds")?.datePublished, "2026-12-12");
+  assert.equal(findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.datePublished, "2026-12-13");
+  assert.equal(findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.completed, undefined);
+  assert.equal(findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.completedDate, undefined);
   assert.equal(findCaseStudy("balwyn-north-residence")?.completedDate, "2024-07");
   assert.equal(findCaseStudy("ravenhall-office")?.completedDate, "2025-05");
   assert.equal(findCaseStudy("caulfield-motorised-blockout-roller-blinds-sheer-curtains")?.completedDate, "2026-03");
@@ -108,6 +127,7 @@ test("audiences and local hubs drive the intended pathways", () => {
   assert.equal(findCaseStudy("caulfield-motorised-blockout-roller-blinds-sheer-curtains")?.suburbHub, "/service-areas/caulfield");
   assert.equal(findCaseStudy("cremorne-office-motorised-double-roller-blinds")?.suburbHub, undefined);
   assert.equal(findCaseStudy("elsternwick-heritage-home-motorised-roller-blinds")?.suburbHub, undefined);
+  assert.equal(findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.suburbHub, "/service-areas/hawthorn");
 });
 
 test("Cremorne retains the supplied commercial details and client copy", () => {
@@ -174,6 +194,56 @@ test("Elsternwick retains the supplied details and client copy without a street 
     {
       q: "Can modern roller blinds suit a Victorian home?",
       a: "Yes. In this renovated Victorian heritage home in Elsternwick, minimalist blockout roller blinds with fabric-wrapped bottom rails complement the contemporary extension designed by RIK Building Design and Interiors.",
+    },
+  ]);
+});
+
+test("Hawthorn retains the supplied details and exact client copy without a street address", () => {
+  const id = "hawthorn-roman-blinds-motorised-roller-blinds";
+  const project = findCaseStudy(id);
+  assert.equal(project?.type, "Residential");
+  assert.equal(project?.audience, "homeowner");
+  assert.equal(project?.suburb, "Hawthorn");
+  assert.equal(project?.postcode, "3122");
+  assert.equal(project?.architect, "Paul Pianezze Architects");
+  assert.equal(project?.address, undefined);
+  assert.equal(project?.operation, "Hardwired motors in the entrance void");
+  assert.equal(project?.highlight, "Roman blinds layered over roller blinds");
+  assert.deepEqual(project?.fabrics, [
+    { use: "Roman blinds", fabric: "Textyle Balmoral Blockout, colour Concrete" },
+    { use: "Roller blinds", fabric: "Textyle Balmoral Light Filtering, colour White" },
+  ]);
+  assert.deepEqual(project?.relatedProjectLinks, [{ title: "Hawthorn East Project", href: "/projects/hawthorn-east" }]);
+  assert.equal(clientProjects.find((entry) => entry.id === id)?.story, project?.summary);
+  assert.deepEqual(project?.challenge, [
+    "In this stunning architectural home designed by Paul Pianezze Architects, Tiptop Blinds installed a combination of motorised light filtering roller blinds and Roman blinds, providing flexible light control, privacy and sun protection while complementing the home's sophisticated interiors.",
+  ]);
+  assert.deepEqual(project?.sections, [
+    {
+      title: "Motorised Roller Blinds for High Windows",
+      paragraphs: ["Hardwired motorised roller blinds in Textyle Balmoral Light Filtering White were installed in the hard-to-reach windows of the void above the front entrance. The translucent fabric gently filters natural light and provides a degree of night-time privacy, although shadows and silhouettes may still be visible. Motorisation allows effortless operation at the touch of a button."],
+    },
+    {
+      title: "Combining Roman Blinds and Roller Blinds",
+      paragraphs: ["Custom-made Roman blinds in Textyle Balmoral Blockout, colour Concrete, were installed in front of the roller blinds throughout the living, dining and meals areas. The structured horizontal folds of the Roman blinds add softness and architectural interest, beautifully complementing the home's refined interiors."],
+    },
+    {
+      title: "Layered Window Furnishings for Everyday Comfort",
+      paragraphs: ["The combination of Roman blinds and roller blinds provides greater flexibility throughout the day. The roller blinds offer daytime sun protection while the Roman blinds can remain raised, ready to be lowered when additional privacy or room darkening is required."],
+    },
+  ]);
+  assert.deepEqual(project?.faqs, [
+    {
+      q: "Can Roman blinds and roller blinds be used together?",
+      a: "Yes. In this Hawthorn home, custom Roman blinds in Textyle Balmoral Blockout, colour Concrete, sit in front of roller blinds through the living, dining and meals areas. The roller blinds give daytime sun protection, while the Roman blinds stay raised until extra privacy or room darkening is needed.",
+    },
+    {
+      q: "Do light-filtering roller blinds give privacy at night?",
+      a: "They give a degree of night-time privacy, but shadows and silhouettes may still be visible. In this Hawthorn home, the Roman blinds in front of the roller blinds can be lowered when more privacy or room darkening is needed.",
+    },
+    {
+      q: "How do you cover high windows above an entrance?",
+      a: "Motorised roller blinds are a practical answer. In this Hawthorn home, hardwired motorised roller blinds were installed on the hard-to-reach windows in the void above the front entrance, so they operate at the touch of a button.",
     },
   ]);
 });

@@ -9,6 +9,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
+import RecentProjects from "@/components/RecentProjects";
 
 // Roman blinds images from live site
 import romanWilliamstown1 from "@/assets/roman-blinds/roman-blinds-williamstown-1.jpg";
@@ -587,6 +588,8 @@ const RomanBlindsPage = () => {
           }),
         }}
       />
+
+      <RecentProjects productTags={["roman-blinds"]} productName="Roman blind" />
 
       {/* ── FINAL CTA ── */}
       <section className="section-padding bg-primary">

@@ -240,4 +240,12 @@ export const clientProjects: ClientProject[] = [
     products: ["Motorised blockout roller blinds", "Linked roller blind systems", "Hardwired motorisation"],
     story: "In a renovated Victorian heritage home in Elsternwick, Tiptop Blinds installed hardwired motorised blockout roller blinds across a north-west-facing extension overlooking the pool. Made in Basford Brands Bond, colour Linen, with drops over 3 metres and linked across the large glazing, the blinds keep out heat and glare and disappear when raised to keep the pool view open.",
   },
+  {
+    id: "hawthorn-roman-blinds-motorised-roller-blinds",
+    name: "Architectural Home, Hawthorn",
+    location: "Hawthorn",
+    type: "Residential",
+    products: ["Motorised light filtering roller blinds", "Roman blinds", "Motorisation"],
+    story: "For a Paul Pianezze Architects home in Hawthorn, Tiptop Blinds installed hardwired motorised roller blinds in Textyle Balmoral Light Filtering White on the high windows of the entrance void, and layered Textyle Balmoral Blockout Roman blinds in Concrete in front of roller blinds through the living, dining and meals areas.",
+  },
 ];
