@@ -2,6 +2,7 @@ import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { caseStudies, findCaseStudy, linkForProduct, relatedCaseStudies } from "@/data/projectCaseStudies";
 import { clientProjects } from "@/data/learningCentre";
+import { caseStudyProductMentions } from "@/lib/productSchema";
 
 const caseStudyIds = [
   "marmont-bar-crown",
@@ -339,4 +340,21 @@ test("the two before-and-after projects recommend each other first", () => {
   const ok = findCaseStudy("oakleigh-replace-venetian-blinds-with-roller-blind")!;
   assert.equal(relatedCaseStudies(mw)[0]?.id, ok.id);
   assert.equal(relatedCaseStudies(ok)[0]?.id, mw.id);
+});
+
+test("case-study materials use Thing mentions rather than Product snippets", () => {
+  assert.deepEqual(caseStudyProductMentions([{
+    name: "Blockout Roller Blind",
+    detail: "Shaw Vibe Blockout in Pure, fitted within the window reveal",
+  }]), [{
+    "@type": "Thing",
+    name: "Blockout Roller Blind",
+    description: "Shaw Vibe Blockout in Pure, fitted within the window reveal",
+  }]);
+
+  for (const project of caseStudies) {
+    const mentions = caseStudyProductMentions(project.products);
+    assert.equal(mentions.length, project.products.length, project.id);
+    assert.ok(mentions.every((mention) => mention["@type"] === "Thing"), project.id);
+  }
 });

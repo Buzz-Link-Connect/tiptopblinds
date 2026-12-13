@@ -6,6 +6,7 @@ import RollerQuoteCTA from "@/components/roller/RollerQuoteCTA";
 import { ProjectCards } from "@/components/RecentProjects";
 import { caseStudies, caseStudySummary, relatedCaseStudies, type CaseStudy } from "@/data/projectCaseStudies";
 import { learningTopics } from "@/data/learningCentre";
+import { caseStudyProductMentions } from "@/lib/productSchema";
 
 const SITE = "https://tiptopblinds.com.au";
 const CALLBACK_URL = "https://go.tiptopblinds.co/request-a-call-back";
@@ -99,13 +100,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
           },
         },
         creator: { "@type": "LocalBusiness", name: "Tiptop Blinds", url: SITE },
-        mentions: project.products.map((p) => ({
-          "@type": "Product",
-          name: p.name,
-          ...(p.detail && { description: p.detail }),
-          ...(p.href && { url: SITE + p.href }),
-          brand: { "@type": "Brand", name: p.brand ?? "Tiptop Blinds" },
-        })),
+        mentions: caseStudyProductMentions(project.products),
         // Keep all clips on the project; the sitewide normaliser retains one top-level entity per type.
         ...(videos.length && { video: videos.map((v) => ({
           "@type": "VideoObject",

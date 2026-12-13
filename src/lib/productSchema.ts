@@ -1,5 +1,14 @@
 const SITE_ORIGIN = "https://tiptopblinds.com.au";
 
+/** Case-study materials are references, not purchasable Product snippets. */
+export function caseStudyProductMentions(products: ReadonlyArray<{ name: string; detail?: string }>) {
+  return products.map((product) => ({
+    "@type": "Thing",
+    name: product.name,
+    ...(product.detail && { description: product.detail }),
+  }));
+}
+
 /** Builds Product JSON-LD for a product page's head() scripts array. */
 export function productJsonLd(opts: {
   name: string;
