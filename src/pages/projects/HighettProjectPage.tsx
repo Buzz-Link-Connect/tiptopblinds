@@ -7,30 +7,30 @@ import { Button } from "@/components/ui/button";
 import ProjectImageCollage, { CollageImage } from "@/components/projects/ProjectImageCollage";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 
-const IMG = "/projects/13a-telford-highett";
-const HERO = `${IMG}/13a-telford-8.jpg`;
+const IMG = "/projects/highett-townhouses";
+const HERO = `${IMG}/highett-townhouses-8.jpg`;
 
 const facadeImages: CollageImage[] = [
-  { src: `${IMG}/13a-telford-7.jpg`, alt: "Highett Project façade view — Highett VIC 3190", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-9.jpg`, alt: "Sheer curtains visible from the street", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-6.jpg`, alt: "Front entry detail", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-7.jpg`, alt: "Highett Project façade view — Highett VIC 3190", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-9.jpg`, alt: "Sheer curtains visible from the street", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-6.jpg`, alt: "Front entry detail", orientation: "portrait" },
 ];
 
 const livingImages: CollageImage[] = [
-  { src: `${IMG}/13a-telford-16.jpg`, alt: "Open-plan living with S-fold sheer curtains", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-18.jpg`, alt: "Living area with black aluminium windows", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-15.jpg`, alt: "Dining area sheer curtain detail", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-12.jpg`, alt: "Kitchen with diffused natural light", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-13.jpg`, alt: "Living detail", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-10.jpg`, alt: "Joinery and curtain stack", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-17.jpg`, alt: "Living perspective", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-20.jpg`, alt: "Open-plan area overview", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-16.jpg`, alt: "Open-plan living with S-fold sheer curtains", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-18.jpg`, alt: "Living area with black aluminium windows", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-15.jpg`, alt: "Dining area sheer curtain detail", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-12.jpg`, alt: "Kitchen with diffused natural light", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-13.jpg`, alt: "Living detail", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-10.jpg`, alt: "Joinery and curtain stack", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-17.jpg`, alt: "Living perspective", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-20.jpg`, alt: "Open-plan area overview", orientation: "portrait" },
 ];
 
 const masterImages: CollageImage[] = [
-  { src: `${IMG}/13a-telford-26.jpg`, alt: "Master bedroom double curtain system", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-27.jpg`, alt: "Master suite sheer + blockout detail", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-25.jpg`, alt: "Master bedroom interior", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-26.jpg`, alt: "Master bedroom double curtain system", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-27.jpg`, alt: "Master suite sheer + blockout detail", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-25.jpg`, alt: "Master bedroom interior", orientation: "portrait" },
 ];
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (

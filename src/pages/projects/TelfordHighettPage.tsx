@@ -7,48 +7,48 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import ProjectImageCollage, { CollageImage } from "@/components/projects/ProjectImageCollage";
 
-const IMG = "/projects/13a-telford-highett";
-const HERO = `${IMG}/13a-telford-8.jpg`;
+const IMG = "/projects/highett-townhouses";
+const HERO = `${IMG}/highett-townhouses-8.jpg`;
 
 const facadeImages: CollageImage[] = [
-  { src: `${IMG}/13a-telford-7.jpg`, alt: "13a Telford façade view", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-9.jpg`, alt: "Sheer curtains visible from the street", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-6.jpg`, alt: "Front entry detail", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-7.jpg`, alt: "Highett townhouse façade view", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-9.jpg`, alt: "Sheer curtains visible from the street", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-6.jpg`, alt: "Front entry detail", orientation: "portrait" },
 ];
 
 const livingImages: CollageImage[] = [
-  { src: `${IMG}/13a-telford-16.jpg`, alt: "Open-plan living with S-fold sheer curtains", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-18.jpg`, alt: "Living area with black aluminium windows", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-15.jpg`, alt: "Dining area sheer curtain detail", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-13.jpg`, alt: "Living detail", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-10.jpg`, alt: "Joinery and curtain stack", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-12.jpg`, alt: "Kitchen with diffused natural light", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-17.jpg`, alt: "Living perspective", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-20.jpg`, alt: "Open-plan area overview", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-16.jpg`, alt: "Open-plan living with S-fold sheer curtains", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-18.jpg`, alt: "Living area with black aluminium windows", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-15.jpg`, alt: "Dining area sheer curtain detail", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-13.jpg`, alt: "Living detail", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-10.jpg`, alt: "Joinery and curtain stack", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-12.jpg`, alt: "Kitchen with diffused natural light", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-17.jpg`, alt: "Living perspective", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-20.jpg`, alt: "Open-plan area overview", orientation: "portrait" },
 ];
 
 const masterImages: CollageImage[] = [
-  { src: `${IMG}/13a-telford-26.jpg`, alt: "Master bedroom double curtain system", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-27.jpg`, alt: "Master suite sheer + blockout detail", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-25.jpg`, alt: "Master bedroom interior", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-26.jpg`, alt: "Master bedroom double curtain system", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-27.jpg`, alt: "Master suite sheer + blockout detail", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-25.jpg`, alt: "Master bedroom interior", orientation: "portrait" },
 ];
 
 const consistencyImages: CollageImage[] = [
-  { src: `${IMG}/13a-telford-30.jpg`, alt: "Bedroom with wall-to-wall sheer curtain", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-28.jpg`, alt: "Retreat space sheer curtain", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-1.jpg`, alt: "Bedroom with highlight window and sheer", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-30.jpg`, alt: "Bedroom with wall-to-wall sheer curtain", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-28.jpg`, alt: "Retreat space sheer curtain", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-1.jpg`, alt: "Bedroom with highlight window and sheer", orientation: "landscape" },
 ];
 
 const bathroomImages: CollageImage[] = [
-  { src: `${IMG}/13a-telford-5.jpg`, alt: "Bathroom finishes", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-4.jpg`, alt: "Wet area design detail", orientation: "portrait" },
-  { src: `${IMG}/13a-telford-22.jpg`, alt: "Bathroom fixtures", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-29.jpg`, alt: "Bathroom interior", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-5.jpg`, alt: "Bathroom finishes", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-4.jpg`, alt: "Wet area design detail", orientation: "portrait" },
+  { src: `${IMG}/highett-townhouses-22.jpg`, alt: "Bathroom fixtures", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-29.jpg`, alt: "Bathroom interior", orientation: "landscape" },
 ];
 
 const outdoorImages: CollageImage[] = [
-  { src: `${IMG}/13a-telford-32.jpg`, alt: "Covered alfresco area", orientation: "landscape" },
-  { src: `${IMG}/13a-telford-34.jpg`, alt: "Garden and outdoor entertaining", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-32.jpg`, alt: "Covered alfresco area", orientation: "landscape" },
+  { src: `${IMG}/highett-townhouses-34.jpg`, alt: "Garden and outdoor entertaining", orientation: "landscape" },
 ];
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (
@@ -76,8 +76,8 @@ const Body = ({ children }: { children: React.ReactNode }) => (
 );
 
 const PAGE_URL = "https://tiptopblinds.com.au/projects/residential/13a-telford-highett";
-const PAGE_TITLE = "13a Telford Highett Sheer Curtains | Tip Top Blinds";
-const PAGE_DESC = "Explore 13a Telford Highett — a boutique two-townhouse project in Highett, Melbourne, featuring S-fold sheer curtains, double curtain systems and tailored blockout solutions by Tiptop Blinds.";
+const PAGE_TITLE = "Highett Townhouses Sheer Curtains | Tip Top Blinds";
+const PAGE_DESC = "Explore Highett Townhouses — a boutique two-townhouse project in Highett, Melbourne, featuring S-fold sheer curtains, double curtain systems and tailored blockout solutions by Tiptop Blinds.";
 const PAGE_KEYWORDS = "Highett townhouse project, sheer curtains Highett, S-fold curtains Melbourne, double curtain system, blockout curtains, window furnishings Bayside, Tiptop Blinds projects, residential window treatments Melbourne";
 const HERO_FULL = `https://tiptopblinds.com.au${HERO}`;
 
@@ -102,7 +102,7 @@ const setMeta = (selector: string, attr: string, value: string) => {
 
 const telfordFaqs = [
   {
-    "question": "What window furnishings were used at 13a Telford Highett?",
+    "question": "What window furnishings were used at Highett Townhouses?",
     "answer": "The project features wall-to-wall S-fold sheer curtains throughout the living areas and bedrooms, double curtain systems (sheer plus blockout) in the master suites, and a single lined curtain solution in a bedroom with fluted glass for a clean, consistent finish."
   },
   {
@@ -118,8 +118,8 @@ const telfordFaqs = [
     "answer": "Yes. Tiptop Blinds regularly supplies and installs premium window furnishings for boutique developments, townhouses and custom homes across Melbourne's south-east and bayside suburbs including Highett, Hampton, Brighton, Sandringham and Bentleigh."
   },
   {
-    "question": "Where is 13a Telford located?",
-    "answer": "The 13a Telford project is a boutique two-townhouse development located in Highett, Victoria, in Melbourne's bayside region."
+    "question": "Where are these Highett townhouses located?",
+    "answer": "This boutique two-townhouse development is located in Highett, Victoria, in Melbourne's bayside region."
   }
 ];
 
@@ -137,7 +137,7 @@ const TelfordHighettPage = () => {
     setMeta('meta[property="og:description"]', 'content', PAGE_DESC);
     setMeta('meta[property="og:url"]', 'content', PAGE_URL);
     setMeta('meta[property="og:image"]', 'content', HERO_FULL);
-    setMeta('meta[property="og:image:alt"]', 'content', '13a Telford Highett boutique townhouse with sheer curtains');
+    setMeta('meta[property="og:image:alt"]', 'content', 'Highett Townhouses boutique townhouse with sheer curtains');
     setMeta('meta[property="og:site_name"]', 'content', 'Tiptop Blinds');
     setMeta('meta[property="og:locale"]', 'content', 'en_AU');
 
@@ -160,7 +160,7 @@ const TelfordHighettPage = () => {
       <section className="relative w-full overflow-hidden h-[60vh] md:h-[85vh]">
         <img loading="eager" fetchPriority="high" decoding="async"
           src={HERO}
-          alt="13a Telford Highett — boutique townhouse development"
+          alt="Highett Townhouses — boutique townhouse development"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -173,7 +173,7 @@ const TelfordHighettPage = () => {
             >
               <span className="label-uppercase block mb-4 text-white/80">Residential Project</span>
               <h1 className="heading-display text-white">
-                13a Telford <em className="font-serif not-italic">Highett</em>
+                Highett <em className="font-serif not-italic">Townhouses</em>
               </h1>
             </motion.div>
           </div>
@@ -338,7 +338,7 @@ const TelfordHighettPage = () => {
           {
             "@type": "Article",
             "@id": `${PAGE_URL}#article`,
-            "headline": "13a Telford Highett — Boutique Townhouse Project",
+            "headline": "Highett Townhouses — Boutique Townhouse Project",
             "description": PAGE_DESC,
             "image": [HERO_FULL],
             "datePublished": "2024-09-01",
@@ -366,13 +366,13 @@ const TelfordHighettPage = () => {
               { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tiptopblinds.com.au" },
               { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://tiptopblinds.com.au/projects" },
               { "@type": "ListItem", "position": 3, "name": "Residential", "item": "https://tiptopblinds.com.au/projects/residential" },
-              { "@type": "ListItem", "position": 4, "name": "13a Telford Highett", "item": PAGE_URL }
+              { "@type": "ListItem", "position": 4, "name": "Highett Townhouses", "item": PAGE_URL }
             ]
           },
           {
             "@type": "ImageGallery",
             "@id": `${PAGE_URL}#gallery`,
-            "name": "13a Telford Highett — Project Gallery",
+            "name": "Highett Townhouses — Project Gallery",
             "description": "Sheer curtains, double curtain systems and architectural window furnishings throughout a boutique two-townhouse development in Highett.",
             "image": [
               ...facadeImages, ...livingImages, ...masterImages,

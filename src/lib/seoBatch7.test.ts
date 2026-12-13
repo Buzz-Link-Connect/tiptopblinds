@@ -8,7 +8,7 @@ for (const path of ["/custom-blinds-melbourne", "/custom-blinds", "/custom-made-
 }
 
 test("public JPG photos are served as responsive WebP", () => {
-  const img = responsivePublicImage("/images/lightfiltering-arborstr.jpg");
-  assert.equal(img.src, "/images/lightfiltering-arborstr-1024w.webp");
+  const img = responsivePublicImage("/images/lightfiltering-melbourne.jpg");
+  assert.equal(img.src, "/images/lightfiltering-melbourne-1024w.webp");
   assert.match(img.srcSet ?? "", /640w.*1024w.*1600w/);
 });

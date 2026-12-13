@@ -37,8 +37,8 @@ const popularProducts: Record<"bayside" | "innerEast" | "southEast", PopularProd
 };
 
 const projects: Record<string, NearbyProject> = {
-  highett: { title: "Highett townhouse project", location: "Highett VIC 3190", href: "/projects/highett", image: "/projects/13a-telford-highett/13a-telford-8.jpg", description: "See how S-fold sheers and double curtains were used across two contemporary Highett townhouses." },
-  malvern: { title: "Malvern period-home project", location: "Malvern VIC", href: "/projects/malvern", image: "/projects/malvern/52A-Molesworth-118.jpg", description: "See shutters, S-fold sheers and pinch-pleat curtains fitted through a renovated Edwardian home." },
+  highett: { title: "Highett townhouse project", location: "Highett VIC 3190", href: "/projects/highett", image: "/projects/highett-townhouses/highett-townhouses-8.jpg", description: "See how S-fold sheers and double curtains were used across two contemporary Highett townhouses." },
+  malvern: { title: "Malvern period-home project", location: "Malvern VIC", href: "/projects/malvern", image: "/projects/malvern/malvern-period-home-118.jpg", description: "See shutters, S-fold sheers and pinch-pleat curtains fitted through a renovated Edwardian home." },
   kew: { title: "Kew architectural project", location: "Kew VIC", href: "/projects/kew", image: "/projects/kew/hero.jpg", description: "See motorised S-fold sheers and a six-metre void curtain in this Kew residence." },
   "mount-eliza": { title: "Mount Eliza coastal project", location: "Mount Eliza VIC", href: "/projects/mount-eliza", image: "/projects/mount-eliza/hero.jpg", description: "See layered S-fold sheers and motorised blockout blinds in a light-filled coastal home." },
   caulfield: { title: "Recent work in Caulfield North", location: "Caulfield North VIC", href: "/projects/caulfield-north", image: "/projects/caulfield-north/hero.jpg", description: "See sheers, double curtains, curved tracks and shutters fitted in a contemporary home nearby." },

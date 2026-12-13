@@ -14,35 +14,35 @@ interface Project {
 
 const residentialProjects: Project[] = [
   {
-    title: "13a Telford Highett",
-    image: "/projects/13a-telford-highett/13a-telford-8.jpg",
+    title: "Highett Townhouses",
+    image: "/projects/highett-townhouses/highett-townhouses-8.jpg",
     description: "A boutique development of two high-end, contemporary townhouses featuring premium S-fold sheer curtains, double curtain systems and refined window furnishings throughout.",
     href: "/projects/residential/13a-telford-highett",
   },
   {
     title: "Berwick Beauty",
     image: "https://tiptopblinds.com.au/wp-content/uploads/2025/05/TipTopBlinds_Berwick-7-scaled.jpg",
-    description: "The Molesworth Street residence, designed by Bojan Simic Architecture, is a contemporary ode to family luxury. Living zones and accommodations surround a central alfresco oasis, while the interior boasts light and airy spaces, including a magnificent marble kitchen.",
+    description: "The Melbourne residence, designed by Bojan Simic Architecture, is a contemporary ode to family luxury. Living zones and accommodations surround a central alfresco oasis, while the interior boasts light and airy spaces, including a magnificent marble kitchen.",
   },
   {
     title: "River View Luxury",
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2023/02/ArborSt-tiptopblinds-18-Melbourne-scaled.jpeg",
-    description: "The Arbor Street property lied on the Yarra River, with large windows capturing the riverside views, facing popular walking trails — expertly designed by Soft Loud Architects.",
+    image: "/gallery/sheer/064-melbourne.jpg",
+    description: "The Melbourne property lied on the Yarra River, with large windows capturing the riverside views, facing popular walking trails — expertly designed by Soft Loud Architects.",
   },
   {
     title: "Period Charm",
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2023/02/MelbyAve-tiptopblinds-17-Melbourne-3-scaled.jpg",
-    description: "This Melby Avenue home built by Campbell Bott was an Edwardian restoration with period charm. Architect Rifka Kinderman designed a modernised, stylish home that highlighted the beauty of its traditional design features.",
+    image: "/gallery/sheer/010-03-tiptop-insta2-v1-forapproval.jpg",
+    description: "This Melbourne home built by Campbell Bott was an Edwardian restoration with period charm. Architect Rifka Kinderman designed a modernised, stylish home that highlighted the beauty of its traditional design features.",
   },
   {
     title: "Natural Light Haven",
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2023/02/Ercildoune-tiptopblinds-004.jpeg",
-    description: "The contemporary residence located on Ercildoune St was built by Shoalhaven Constructions to use natural light as its main design feature. Large floor-to-ceiling windows were abundant, lighting the home with a soft glow that was complemented by a sleek, modern white-toned palette, designed by architect Tom Koroneos.",
+    image: "/gallery/sheer/012-melbourne-003-2.jpg",
+    description: "The contemporary Melbourne residence was built by Shoalhaven Constructions to use natural light as its main design feature. Large floor-to-ceiling windows were abundant, lighting the home with a soft glow that was complemented by a sleek, modern white-toned palette, designed by architect Tom Koroneos.",
   },
   {
     title: "Marble Masterpiece",
-    image: "https://tiptopblinds.com.au/wp-content/uploads/2023/02/Molesworth-tiptopblinds-105-scaled.jpeg",
-    description: "The Molesworth Street residence, designed by Bojan Simic Architecture, is a contemporary ode to family luxury. Living zones and accommodations surround a central alfresco oasis, while the interior boasts light and airy spaces, including a magnificent marble kitchen.",
+    image: "/gallery/sheer/046-malvern-105-2-1.jpg",
+    description: "The Melbourne residence, designed by Bojan Simic Architecture, is a contemporary ode to family luxury. Living zones and accommodations surround a central alfresco oasis, while the interior boasts light and airy spaces, including a magnificent marble kitchen.",
   },
 ];
 

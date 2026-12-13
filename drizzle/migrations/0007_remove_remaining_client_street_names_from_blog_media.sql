@@ -1,0 +1,7 @@
+UPDATE public.blog_posts
+SET
+  title = replace(replace(replace(replace(replace(title, 'telford-', 'highett-'), 'ercildoune-', 'melbourne-'), 'Telford roller blinds in a Melbourne living space', 'Melbourne roller blinds in a living space'), 'Telford Melbourne home', 'Melbourne home'), 'Telford home', 'Melbourne home'),
+  excerpt = replace(replace(replace(replace(replace(excerpt, 'telford-', 'highett-'), 'ercildoune-', 'melbourne-'), 'Telford roller blinds in a Melbourne living space', 'Melbourne roller blinds in a living space'), 'Telford Melbourne home', 'Melbourne home'), 'Telford home', 'Melbourne home'),
+  content_html = replace(replace(replace(replace(replace(content_html, 'telford-', 'highett-'), 'ercildoune-', 'melbourne-'), 'Telford roller blinds in a Melbourne living space', 'Melbourne roller blinds in a living space'), 'Telford Melbourne home', 'Melbourne home'), 'Telford home', 'Melbourne home'),
+  featured_image = replace(replace(featured_image, 'telford-', 'highett-'), 'ercildoune-', 'melbourne-')
+WHERE concat_ws(' ', coalesce(title, ''), coalesce(excerpt, ''), coalesce(content_html, ''), coalesce(featured_image, '')) ~* '(telford|molesworth|ercildoune|arbor ?st|arborstr|melby|dickens|moonya|sunderland|captain ?st|milford ?st)';

@@ -50,6 +50,13 @@
       "when": 1797199389519,
       "tag": "0006_remove_client_street_names_from_blog_media",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797203458307,
+      "tag": "0007_remove_remaining_client_street_names_from_blog_media",
+      "breakpoints": true
     }
   ]
 }

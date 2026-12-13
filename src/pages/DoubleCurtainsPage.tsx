@@ -640,7 +640,7 @@ const DoubleCurtainsPage = () => {
           <div className="w-full overflow-hidden rounded-sm">
             <img loading="lazy" decoding="async"
               src={block10b}
-              alt="Lined sheer curtains delivering a seamless finish — Telford project"
+              alt="Lined sheer curtains delivering a seamless finish — Melbourne project"
               className="w-full h-auto object-contain"
             />
           </div>

@@ -16,7 +16,7 @@ import RecentProjects from "@/components/RecentProjects";
 
 // Sheer curtain images
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
-import sfoldErcildoune from "@/assets/sheer-curtains/sfold-ercildoune.jpg";
+import sfoldMelbourne from "@/assets/sheer-curtains/sfold-melbourne.jpg";
 import linenAlbertPark from "@/assets/sheer-curtains/linen-albert-park.jpg";
 import linenBlend1 from "@/assets/sheer-curtains/linen-blend-1.jpg";
 import linenBlend2 from "@/assets/sheer-curtains/linen-blend-2.jpg";
@@ -340,7 +340,7 @@ const SheerRollerBlindsPage = () => {
 
       {/* ── BLOCK 1: SUNSCREEN ROLLER BLINDS — DAYTIME PRIVACY ── */}
       <AnimatedSection
-        imageUrl={sfoldErcildoune}
+        imageUrl={sfoldMelbourne}
         imagePosition="right"
         caption="Sunscreen Roller Blinds • Daytime Privacy & Glare Reduction"
       >

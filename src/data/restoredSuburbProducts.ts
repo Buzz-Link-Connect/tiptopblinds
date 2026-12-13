@@ -50,7 +50,7 @@ export const restoredSuburbProducts: RestoredSuburbProduct[] = [
         "Roller blinds are available with motorisation and smart-home integration, alongside chain-free and cord-free options. Ask us to show you how each control works. For several windows in one room, the way you operate the blinds is just as important as the colour of the fabric.",
       ] },
     ],
-    project: { href: "/projects/highett", name: "Highett townhouse curtains project", image: "/projects/13a-telford-highett/13a-telford-8.jpg", note: "The closest listed project location to Bentleigh is Highett. This documented townhouse project shows S-fold sheers and double curtains, not a claimed Bentleigh roller-blind installation. It is useful if you are considering a softer curtain layer as well." },
+    project: { href: "/projects/highett", name: "Highett townhouse curtains project", image: "/projects/highett-townhouses/highett-townhouses-8.jpg", note: "The closest listed project location to Bentleigh is Highett. This documented townhouse project shows S-fold sheers and double curtains, not a claimed Bentleigh roller-blind installation. It is useful if you are considering a softer curtain layer as well." },
     faqs: [
       { question: "Can I see sheer roller fabrics before choosing for my Bentleigh home?", answer: "Yes. Compare fabrics at our Clayton showroom or book a free in-home measure and quote to look at suitable samples against your own windows." },
       { question: "Can roller blinds be fitted behind curtains?", answer: "Yes, subject to the space available at the window. We check the blind, track and fabric clearance during the measure so the layers can work together." },
@@ -72,7 +72,7 @@ export const restoredSuburbProducts: RestoredSuburbProduct[] = [
         "The existing Moorabbin service profile lists our Clayton showroom approximately 7 km away. At 46–50 Buckland Street you can see working window furnishings and compare materials in person. If you prefer to start at home, the free measure and quote brings the discussion to the rooms you want to improve.",
       ] },
     ],
-    project: { href: "/projects/highett", name: "Window furnishings in Highett townhouses", image: "/projects/13a-telford-highett/13a-telford-8.jpg", note: "Highett is the closest location in our listed project collection to Moorabbin. The project features S-fold sheers and double curtains across two townhouses. It shows our curtain work nearby, without presenting it as a Moorabbin roller-blind project." },
+    project: { href: "/projects/highett", name: "Window furnishings in Highett townhouses", image: "/projects/highett-townhouses/highett-townhouses-8.jpg", note: "Highett is the closest location in our listed project collection to Moorabbin. The project features S-fold sheers and double curtains across two townhouses. It shows our curtain work nearby, without presenting it as a Moorabbin roller-blind project." },
     faqs: [
       { question: "Can you quote for just one Moorabbin room?", answer: "Yes. Book a free measure and quote for the windows you want to update. We can compare fabric, fit and operation for that room." },
       { question: "What roller blind options suit a home office?", answer: "Our range includes sheer, light-filtering and blockout fabrics. The choice depends on glare, privacy and how much daylight you want, which we can discuss at your window." },

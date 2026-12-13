@@ -527,9 +527,9 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 1: BLOCKOUT ROLLER BLINDS ── */}
       <AnimatedSection
-        imageUrl="/images/blockout-ercildoune.jpg"
+        imageUrl="/images/blockout-melbourne.jpg"
         imagePosition="right"
-        caption="Blockout Roller Blinds • Ercildoune Project"
+        caption="Blockout Roller Blinds • Melbourne Project"
         afterImageContent={
           <>
             <SpecBox
@@ -808,9 +808,9 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 7: LIGHT-FILTERING ROLLER BLINDS ── */}
       <AnimatedSection
-        imageUrl="/images/lightfiltering-arborstr.jpg"
+        imageUrl="/images/lightfiltering-melbourne.jpg"
         imagePosition="left"
-        caption="Light-Filtering Roller Blinds • Arbor Street Project"
+        caption="Light-Filtering Roller Blinds • Melbourne Project"
       >
         <span className="label-uppercase block mb-4">The Middle Ground</span>
         <h2 className="heading-section text-foreground mb-6">

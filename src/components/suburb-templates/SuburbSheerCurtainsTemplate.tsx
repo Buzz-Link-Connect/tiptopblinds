@@ -26,11 +26,11 @@ import SuburbFAQ from "@/components/SuburbFAQ";
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
 import sheerCurtainsWhite from "@/assets/sheer-curtains-white.png";
 import showroomHero from "@/assets/showroom-hero.jpg";
-import sfoldErcildoune from "@/assets/sheer-curtains/sfold-ercildoune.jpg";
+import sfoldMelbourne from "@/assets/sheer-curtains/sfold-melbourne.jpg";
 import linenAlbertPark from "@/assets/sheer-curtains/linen-albert-park.jpg";
 import linenBlend1 from "@/assets/sheer-curtains/linen-blend-1.jpg";
 import linenBlend2 from "@/assets/sheer-curtains/linen-blend-2.jpg";
-import linenLookMolesworth from "@/assets/sheer-curtains/linen-look-molesworth.jpg";
+import linenLookMelbourne from "@/assets/sheer-curtains/linen-look-melbourne.jpg";
 import doubleCurtains1 from "@/assets/sheer-curtains/double-curtains-1.jpg";
 import blockoutRoller2 from "@/assets/sheer-curtains/blockout-roller-2.jpg";
 import decorativeRods2 from "@/assets/sheer-curtains/decorative-rods-2.jpg";
@@ -626,7 +626,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
 
       {/* ── BLOCK 1: S-FOLD SHEER CURTAINS ── */}
       <AnimatedSection
-        imageUrl={sfoldErcildoune}
+        imageUrl={sfoldMelbourne}
         imagePosition="right"
         caption={`S-Fold Sheer Curtains • Near ${suburb.name}`}
       >
@@ -758,7 +758,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
 
       {/* ── BLOCK 5: LINEN-LOOK POLYESTER ── */}
       <AnimatedSection
-        imageUrl={linenLookMolesworth}
+        imageUrl={linenLookMelbourne}
         imagePosition="right"
         caption={`Linen-Look Polyester • ${suburb.region}`}
       >

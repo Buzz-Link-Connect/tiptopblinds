@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import TelfordHighettPage from "@/pages/projects/TelfordHighettPage";
 
-const TITLE = "13a Telford Highett Sheer Curtains | Tiptop Blinds";
+const TITLE = "Highett Townhouses Sheer Curtains | Tiptop Blinds";
 const DESCRIPTION =
-  "Explore 13a Telford Highett — a boutique two-townhouse project in Highett, Melbourne, featuring S-fold sheer curtains, double curtain systems and tailored blockout solutions by Tiptop Blinds.";
+  "Explore Highett Townhouses — a boutique two-townhouse project in Highett, Melbourne, featuring S-fold sheer curtains, double curtain systems and tailored blockout solutions by Tiptop Blinds.";
 
 export const Route = createFileRoute("/13a-telford-highett")({
   head: () => ({

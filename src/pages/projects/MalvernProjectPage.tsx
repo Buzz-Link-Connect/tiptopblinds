@@ -7,24 +7,24 @@ import { Button } from "@/components/ui/button";
 import ProjectImageCollage, { CollageImage } from "@/components/projects/ProjectImageCollage";
 
 const IMG = "/projects/malvern";
-const HERO = `${IMG}/52A-Molesworth-118.jpg`;
+const HERO = `${IMG}/malvern-period-home-118.jpg`;
 
 const facadeImages: CollageImage[] = [
-  { src: `${IMG}/52A-Molesworth-121.jpg`, alt: "Timber plantation shutters on Edwardian façade — Malvern VIC", orientation: "landscape" },
+  { src: `${IMG}/malvern-period-home-121.jpg`, alt: "Timber plantation shutters on Edwardian façade — Malvern VIC", orientation: "landscape" },
 ];
 
 const livingImages: CollageImage[] = [
-  { src: `${IMG}/52A-Molesworth-116.jpg`, alt: "Wall-to-wall S-fold sheer curtains in rear living extension — Malvern", orientation: "landscape" },
-  { src: `${IMG}/52A-Molesworth-117.jpg`, alt: "S-fold sheers across dining area overlooking garden — Malvern project", orientation: "landscape" },
+  { src: `${IMG}/malvern-period-home-116.jpg`, alt: "Wall-to-wall S-fold sheer curtains in rear living extension — Malvern", orientation: "landscape" },
+  { src: `${IMG}/malvern-period-home-117.jpg`, alt: "S-fold sheers across dining area overlooking garden — Malvern project", orientation: "landscape" },
 ];
 
 const sittingImages: CollageImage[] = [
-  { src: `${IMG}/52A-Molesworth-119.jpg`, alt: "Pinch-pleat sheer curtain in formal Edwardian sitting room — Malvern", orientation: "portrait" },
-  { src: `${IMG}/52A-Molesworth-118.jpg`, alt: "Period detailing with tailored sheer curtains — Malvern project", orientation: "portrait" },
+  { src: `${IMG}/malvern-period-home-119.jpg`, alt: "Pinch-pleat sheer curtain in formal Edwardian sitting room — Malvern", orientation: "portrait" },
+  { src: `${IMG}/malvern-period-home-118.jpg`, alt: "Period detailing with tailored sheer curtains — Malvern project", orientation: "portrait" },
 ];
 
 const bedroomImages: CollageImage[] = [
-  { src: `${IMG}/52A-Molesworth-120.jpg`, alt: "Pinch-pleat sheer behind bed in daughter's bedroom — Malvern project", orientation: "landscape" },
+  { src: `${IMG}/malvern-period-home-120.jpg`, alt: "Pinch-pleat sheer behind bed in daughter's bedroom — Malvern project", orientation: "landscape" },
 ];
 
 const SectionHeading = ({ children }: { children: React.ReactNode }) => (

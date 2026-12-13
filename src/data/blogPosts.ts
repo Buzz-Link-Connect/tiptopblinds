@@ -19,9 +19,9 @@ import imgAwningsHero from "@/assets/awnings/hero-awnings.jpg";
 import imgSunProtectionAwning from "@/assets/awnings/sun-protection-awning.jpg";
 import imgZipscreenAwning from "@/assets/awnings/zipscreen-awning.jpg";
 import imgSheerCurtainsHero from "@/assets/sheer-curtains/hero-banner.jpg";
-import imgSheerErcildoune from "@/assets/sheer-curtains/sfold-ercildoune.jpg";
+import imgSheerSfoldMelbourne from "@/assets/sheer-curtains/sfold-melbourne.jpg";
 import imgSheerAlbertPark from "@/assets/sheer-curtains/linen-albert-park.jpg";
-import imgSheerMolesworth from "@/assets/sheer-curtains/linen-look-molesworth.jpg";
+import imgSheerLinenMelbourne from "@/assets/sheer-curtains/linen-look-melbourne.jpg";
 import imgDoubleCurtains from "@/assets/sheer-curtains/double-curtains-1.jpg";
 import imgBlockoutCurtains from "@/assets/sheer-curtains/blockout-curtains-1.jpg";
 import imgShuttersHero from "@/assets/shutters/hero-banner.jpg";
@@ -2921,7 +2921,7 @@ Modern Melbourne homes are designed to maximise natural light, openness, and con
 
 And for good reason — they are beautiful.
 
-![Light-filled Melbourne home interior with large glazed windows](/blog/winter-warmth/ercildoune-004.jpg)
+![Light-filled Melbourne home interior with large glazed windows](/blog/winter-warmth/melbourne-004.jpg)
 
 In winter, we are fortunate to experience many crisp blue-sky days where natural sunlight streams into the home. North- and east-facing windows in particular can help naturally warm living spaces during the day, making rooms feel bright, comfortable, and inviting.
 
@@ -2982,7 +2982,7 @@ In most Melbourne homes, blockout curtains are installed ceiling-to-floor and of
 
 ## Why Blockout Curtains Work So Well in Winter
 
-![Blockout curtains in a Telford Melbourne home reducing heat loss](/blog/winter-warmth/telford-26.jpg)
+![Blockout curtains in a Melbourne home reducing heat loss](/blog/winter-warmth/highett-26.jpg)
 
 Blockout curtains are made from substantial fabric designed to reduce light, improve privacy, and help insulate the home.
 
@@ -2996,7 +2996,7 @@ Now imagine that across a typical Melbourne living room window that is 4 metres 
 
 You may have close to 30 square metres of blockout fabric creating a soft barrier between the home and the window.
 
-![Luxurious full-width blockout curtains in a Melbourne home](/blog/winter-warmth/ercildoune-021.jpg)
+![Luxurious full-width blockout curtains in a Melbourne home](/blog/winter-warmth/melbourne-021.jpg)
 
 This helps:
 
@@ -3030,7 +3030,7 @@ In this setup, the homeowner chooses a beautiful front fabric, while a separate 
 
 This option is often chosen when homeowners want a softer or more luxurious fabric while still improving winter warmth and room darkening.
 
-![Decorative drapery curtains with blockout lining in a Telford home](/blog/winter-warmth/telford-28.jpg)
+![Decorative drapery curtains with blockout lining in a Melbourne home](/blog/winter-warmth/highett-28.jpg)
 
 ![Soft luxurious drapery with hidden blockout lining](/blog/winter-warmth/liberty-7.jpg)
 
@@ -3808,7 +3808,7 @@ Your window treatments play a major role in defining the look and feel of your i
 
 Sheer curtains are lightweight, semi-transparent fabric panels that soften the natural light entering a room while providing daytime privacy. Blockout roller blinds are solid fabric blinds that completely block out light and provide full privacy when lowered. When used together, sheer curtains and blockout roller blinds create a layered window treatment that is both stylish and highly functional.
 
-![Layered roller blinds and sheer curtains in a contemporary living room](/blog/blog-roller-sheer-dickens-32.jpg)
+![Layered roller blinds and sheer curtains in a contemporary living room](/blog/blog-roller-sheer-melbourne-32.jpg)
 
 ## Why This Combination is the Designer's Choice
 
@@ -3822,11 +3822,11 @@ It provides very precise control over how much light enters your space, making i
 
 @[youtube-short](MAfb0S1yFE4)
 
-![Layered roller blinds and sheer curtains – Dickens Street project](/blog/blog-roller-sheer-dickens-146.jpg)
+![Layered roller blinds and sheer curtains – Melbourne project](/blog/blog-roller-sheer-melbourne-146.jpg)
 
-![Sheer curtains paired with blockout roller blinds – Dickens Street](/blog/blog-roller-sheer-dickens-78.jpg)
+![Sheer curtains paired with blockout roller blinds – Melbourne project](/blog/blog-roller-sheer-melbourne-78.jpg)
 
-![Designer window treatment combination – Dickens Street](/blog/blog-roller-sheer-dickens-169.jpg)
+![Designer window treatment combination – Melbourne project](/blog/blog-roller-sheer-melbourne-169.jpg)
 
 ### Superior Insulation and Energy Efficiency
 
@@ -3844,7 +3844,7 @@ This combination is not trend-based but rather a practical and durable choice fo
 
 ## Mastering the Look: A Guide to Selection and Style
 
-![Layered sheer curtains and roller blinds at 13a Telford project](/blog/blog-rs2-telford-1.jpg)
+![Layered sheer curtains and roller blinds at a Highett townhouse project](/blog/blog-rs2-highett-1.jpg)
 
 The perfect combination needs some planning and attention to detail. Here are some tips to make sure your window treatment looks nicely put together and classy:
 
@@ -4341,7 +4341,7 @@ Visit our Tiptop Blinds Clayton showroom for inspiration and expert guidance.
     updatedAt: "2026-11-23",
     category: "Design Inspiration",
     tags: ["window trends", "2026 trends", "curtains", "sheer curtains", "roller blinds", "shutters"],
-    image: imgSheerMolesworth,
+    image: imgSheerLinenMelbourne,
     readTime: 10,
   },
   {
@@ -4489,7 +4489,7 @@ Design inspiration comes from the natural tones of the Australian landscape, Mel
 
 ## Real-Life Applications: Stories of Transformation
 
-The contemporary residence on Ercildoune Street features large floor-to-ceiling windows that bathe the interior in luminescent glow. Tiptop Blinds were chosen to dress these expansive windows, with motorisation enabling modulating light and privacy at the touch of a button.
+The contemporary Melbourne residence features large floor-to-ceiling windows that bathe the interior in luminescent glow. Tiptop Blinds were chosen to dress these expansive windows, with motorisation enabling modulating light and privacy at the touch of a button.
 
 Recessed pelmets throughout the home enable curtain tracks and headers to be hidden from view. In the bedrooms, curtains cascade to pool delicately on the floor. Shutters adorn the staircase window, blocking unsightly views while inviting light in.
 
@@ -4504,7 +4504,7 @@ Our design experts provide personalised consultations to guide you towards the p
     updatedAt: "2024-05-10",
     category: "Design Inspiration",
     tags: ["light control", "interior design", "window treatments", "melbourne"],
-    image: imgSheerErcildoune,
+    image: imgSheerSfoldMelbourne,
     readTime: 5,
   },
   {

@@ -21,12 +21,12 @@ import linenSheers from "@/assets/linen-sheers.jpeg";
 import linenBlendSheers from "@/assets/linen-blend-sheers.jpg";
 
 // New block images
-import sfoldErcildoune from "@/assets/sheer-curtains/sfold-ercildoune.jpg";
+import sfoldMelbourne from "@/assets/sheer-curtains/sfold-melbourne.jpg";
 import linenAlbertPark from "@/assets/sheer-curtains/linen-albert-park.jpg";
 import linenImg2735 from "@/assets/sheer-curtains/linen-img2735.jpg";
 import linenBlend1 from "@/assets/sheer-curtains/linen-blend-1.jpg";
 import linenBlend2 from "@/assets/sheer-curtains/linen-blend-2.jpg";
-import linenLookMolesworth from "@/assets/sheer-curtains/linen-look-molesworth.jpg";
+import linenLookMelbourne from "@/assets/sheer-curtains/linen-look-melbourne.jpg";
 import headingSfold from "@/assets/sheer-curtains/heading-sfold.jpg";
 import headingPencil from "@/assets/sheer-curtains/heading-pencil.jpg";
 import hemLiberty from "@/assets/sheer-curtains/hem-liberty.jpg";
@@ -556,9 +556,9 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 1: S-FOLD SHEER CURTAINS ── */}
       <AnimatedSection
-        imageUrl={sfoldErcildoune}
+        imageUrl={sfoldMelbourne}
         imagePosition="right"
-        caption="S-Fold Sheer Curtains • Ercildoune Project"
+        caption="S-Fold Sheer Curtains • Melbourne Project"
       >
         <span className="label-uppercase block mb-4">Most Popular Style</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -825,9 +825,9 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 7: HEADING STYLES ── */}
       <AnimatedSection
-        imageUrl="/images/curtain-heading-ercildoune.jpg"
+        imageUrl="/images/curtain-heading-melbourne.jpg"
         imagePosition="right"
-        caption="Heading Styles • Ercildoune Project"
+        caption="Heading Styles • Melbourne Project"
       >
         <span className="label-uppercase block mb-4">Beyond S-Fold</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -1190,7 +1190,7 @@ const SheerCurtainsPage = () => {
         image2={voidCurtains2}
         imagePosition="left"
         className="bg-secondary"
-        caption="Void Curtains • Arbor Street & Berwick"
+        caption="Void Curtains • Berwick Project"
       >
         <span className="label-uppercase block mb-4">Double-Height Spaces</span>
         <h2 className="heading-section text-foreground mb-6">
@@ -1340,7 +1340,7 @@ const SheerCurtainsPage = () => {
 
       {/* ── BLOCK 24: RECESSED PELMETS VS CEILING MOUNT ── */}
       <AnimatedSection
-        imageUrl="/images/recessed-pelmets-ercildoune.jpg"
+        imageUrl="/images/recessed-pelmets-melbourne.jpg"
         imagePosition="left"
       >
         <span className="label-uppercase block mb-4">Installation Guide</span>

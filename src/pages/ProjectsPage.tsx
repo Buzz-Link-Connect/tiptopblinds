@@ -26,7 +26,7 @@ const projects: ProjectCard[] = [
     location: "Highett VIC 3190",
     description:
       "A boutique development of two high-end, contemporary townhouses in Highett VIC 3190 — featuring wall-to-wall S-fold sheers, double curtain master suites, and a cohesive design language throughout.",
-    image: "/projects/13a-telford-highett/13a-telford-8.jpg",
+    image: "/projects/highett-townhouses/highett-townhouses-8.jpg",
     alt: "Highett VIC 3190 — boutique townhouse development by Tiptop Blinds",
     href: "/projects/highett",
   },
@@ -36,7 +36,7 @@ const projects: ProjectCard[] = [
     location: "Malvern VIC",
     description:
       "A grand double-fronted Edwardian home where heritage charm meets considered renovation — timber plantation shutters, S-fold sheers, and tailored pinch-pleat curtains throughout.",
-    image: "/projects/malvern/52A-Molesworth-118.jpg",
+    image: "/projects/malvern/malvern-period-home-118.jpg",
     alt: "Malvern VIC — Edwardian home renovation by Tiptop Blinds",
     href: "/projects/malvern",
   },

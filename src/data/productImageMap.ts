@@ -17,7 +17,7 @@ import blockoutBerwick from "@/assets/roller-blinds/blockout-roller-blinds-berwi
 
 // Sheer curtains
 import heroBannerSheers from "@/assets/sheer-curtains/hero-banner.jpg";
-import sfoldErcildoune from "@/assets/sheer-curtains/sfold-ercildoune.jpg";
+import sfoldMelbourne from "@/assets/sheer-curtains/sfold-melbourne.jpg";
 import linenAlbertPark from "@/assets/sheer-curtains/linen-albert-park.jpg";
 import linenBlend1 from "@/assets/sheer-curtains/linen-blend-1.jpg";
 import headingSfold from "@/assets/sheer-curtains/heading-sfold.jpg";
@@ -127,11 +127,11 @@ const productImageMap: Record<string, ProductImageSet> = {
   },
   "sheer-curtains": {
     hero: heroBannerSheers,
-    section1: sfoldErcildoune,
+    section1: sfoldMelbourne,
     section2: linenAlbertPark,
     section3: doubleCurtains1,
     showroom: showroomHero,
-    caption1: "S-Fold Sheer Curtains • Ercildoune Project",
+    caption1: "S-Fold Sheer Curtains • Melbourne Project",
     caption2: "Linen Sheers • Albert Park Home",
   },
   "blockout-curtains": {
@@ -144,7 +144,7 @@ const productImageMap: Record<string, ProductImageSet> = {
   },
   "s-fold-curtains": {
     hero: headingSfold,
-    section1: sfoldErcildoune,
+    section1: sfoldMelbourne,
     section2: recessedPelmet1,
     showroom: showroomHero,
     caption1: "S-Fold Curtains • Modern Heading Style",
@@ -168,7 +168,7 @@ const productImageMap: Record<string, ProductImageSet> = {
   },
   "motorised-curtains": {
     hero: heroBannerSheers,
-    section1: sfoldErcildoune,
+    section1: sfoldMelbourne,
     section2: voidCurtains1,
     showroom: showroomHero,
     caption1: "Motorised Curtains • Smart Home",
