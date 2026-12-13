@@ -63,6 +63,8 @@ import hawEntrance from "@/assets/projects/hawthorn-architectural/hawthorn-motor
 import hawRomanDetail from "@/assets/projects/hawthorn-architectural/hawthorn-roman-blind-balmoral-concrete-detail.webp.asset.json";
 import hawLightFilteringDetail from "@/assets/projects/hawthorn-architectural/hawthorn-light-filtering-roller-blind-detail.webp.asset.json";
 import hawHallway from "@/assets/projects/hawthorn-architectural/hawthorn-light-filtering-roller-blinds-hallway.webp.asset.json";
+import mwHero from "@/assets/projects/mount-waverley/mount-waverley-blockout-roller-blind-after.webp.asset.json";
+import mwBefore from "@/assets/projects/mount-waverley/mount-waverley-vertical-blinds-before.webp.asset.json";
 
 export interface CaseStudyProduct {
   name: string;
@@ -119,6 +121,7 @@ export interface CaseStudy {
   result?: string;
   testimonial?: { quote: string; name: string };
   media?: CaseStudyMedia[];
+  beforeAfter?: { before: { src: string; alt: string }; after: { src: string; alt: string } };
   suitsYouIf?: string[];
   costFactors?: string[];
   faqs?: { q: string; a: string }[];
@@ -205,6 +208,9 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
     { src: hawRomanDetail.url, alt: "Textyle Balmoral Concrete Roman blind with structured folds above a roller blind, Hawthorn" },
     { src: hawLightFilteringDetail.url, alt: "Close-up of Textyle Balmoral Light Filtering White roller blind fabric, Hawthorn" },
     { src: hawHallway.url, alt: "White light-filtering roller blinds on hallway windows, Hawthorn" },
+  ],
+  "mount-waverley-replace-vertical-blinds-with-roller-blind": [
+    { src: mwHero.url, alt: "Shaw Vibe Blockout roller blind in Ice lowered across a doorway in a Mount Waverley home" },
   ],
 };
 
@@ -884,6 +890,72 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
       {
         q: "How do you cover high windows above an entrance?",
         a: "Motorised roller blinds are a practical answer. In this Hawthorn home, hardwired motorised roller blinds were installed on the hard-to-reach windows in the void above the front entrance, so they operate at the touch of a button.",
+      },
+    ],
+  },
+  "mount-waverley-replace-vertical-blinds-with-roller-blind": {
+    title: "Vertical Blinds to Roller Blind, Mount Waverley",
+    h1: "Before & After: Replacing Vertical Blinds with a Roller Blind — Mount Waverley",
+    seoTitle: "Replacing Vertical Blinds, Mount Waverley | Tiptop Blinds",
+    seoDescription: "Before and after: dated vertical blinds replaced with one custom Shaw Vibe Blockout roller blind across a Mount Waverley doorway. A simple, affordable upgrade.",
+    summary: "In a Mount Waverley home, Tiptop Blinds replaced dated vertical blinds with a single custom-made blockout roller blind spanning the whole doorway. Made in Shaw Vibe Blockout, colour Ice, and chain-operated, it gives sun protection, room darkening and night-time privacy with a clean, minimalist look.",
+    datePublished: "2026-12-13",
+    postcode: "3149",
+    completed: "August 2026",
+    completedDate: "2026-08",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [{ use: "Roller blind", fabric: "Shaw Vibe Blockout, colour Ice" }],
+    operation: "Chain operated",
+    highlight: "One blind across the whole doorway",
+    suburbHub: "/service-areas/mount-waverley",
+    productTags: ["blockout", "replacement", "chain-operated", "before-after"],
+    relatedArticles: ["roller-blinds-cost-melbourne", "blinds-vs-curtains-melbourne", "best-blinds-curtains-for-sliding-doors"],
+    beforeAfter: {
+      before: { src: mwBefore.url, alt: "Old vertical blinds across a doorway in a Mount Waverley home before replacement" },
+      after: { src: mwHero.url, alt: "Shaw Vibe Blockout roller blind in Ice lowered across a doorway in a Mount Waverley home" },
+    },
+    challenge: [
+      "This residential project demonstrates how simply updating existing window furnishings can transform the look and feel of a room.",
+    ],
+    sections: [
+      {
+        title: "From Vertical Blinds to Contemporary Roller Blinds",
+        paragraphs: ["Tiptop Blinds replaced the existing vertical blinds with a single, custom-made blockout roller blind spanning the entire doorway. The new roller blind creates a clean, minimalist finish without the visual clutter of individual vertical slats."],
+      },
+      {
+        title: "A Simple and Affordable Upgrade",
+        paragraphs: ["Manufactured in Shaw Vibe Blockout, colour Ice, the roller blind complements the neutral interiors while providing sun protection, room darkening and night-time privacy. Chain operation makes this a practical and affordable window furnishing solution."],
+      },
+    ],
+    products: [
+      { name: "Blockout Roller Blind", href: "/products/blinds/blockout-blinds", detail: "Shaw Vibe Blockout in Ice, chain operated, one blind across the doorway" },
+    ],
+    ctaTitle: "Looking to replace your dated window furnishings?",
+    ctaText: "Contact Tiptop Blinds to discover how custom-made roller blinds can transform your home.",
+    suitsYouIf: [
+      "You have tired vertical blinds you'd like to replace",
+      "You want a cleaner look on a doorway or sliding door",
+      "You want sun protection and privacy on a sensible budget",
+    ],
+    costFactors: [
+      "Size of the window or doorway",
+      "Fabric range",
+      "Chain or motorised operation",
+      "Number of blinds",
+    ],
+    faqs: [
+      {
+        q: "Should I replace vertical blinds with roller blinds?",
+        a: "Replacing vertical blinds with a roller blind gives a cleaner, more minimalist look without the visual clutter of individual slats. In this Mount Waverley home, a single custom-made blockout roller blind now spans the entire doorway.",
+      },
+      {
+        q: "Can one roller blind cover a whole doorway?",
+        a: "Yes. In this Mount Waverley project, Tiptop Blinds made a single blockout roller blind to span the entire doorway, replacing the old vertical blinds.",
+      },
+      {
+        q: "Are chain-operated roller blinds a good budget option?",
+        a: "Chain operation makes a roller blind a practical and affordable choice. The Shaw Vibe Blockout blind in this Mount Waverley home is chain-operated and still provides sun protection, room darkening and night-time privacy.",
       },
     ],
   },

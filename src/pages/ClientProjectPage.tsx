@@ -174,6 +174,19 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
             <p className="text-lg text-foreground">{summary}</p>
           </aside>
 
+          {project.beforeAfter && (
+            <Section label="The transformation" title="Before & after">
+              <div className="grid gap-6 md:grid-cols-2">
+                {([ ["Before", project.beforeAfter.before], ["After", project.beforeAfter.after] ] as const).map(([label, image]) => (
+                  <figure key={label}>
+                    <span className="label-uppercase mb-3 block">{label}</span>
+                    <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-sm object-cover" />
+                  </figure>
+                ))}
+              </div>
+            </Section>
+          )}
+
           {project.challenge && <Section label="The brief" title="What they needed">{project.challenge.map((text) => <p key={text} className="text-body">{text}</p>)}</Section>}
           {project.solution && <Section label="Our solution" title="What we did">{project.solution.map((text) => <p key={text} className="text-body">{text}</p>)}</Section>}
           {project.story && <Section label="The project" title="What they needed and what we did">{project.story.map((text) => <p key={text} className="text-body">{text}</p>)}</Section>}

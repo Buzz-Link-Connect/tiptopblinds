@@ -13,10 +13,11 @@ const caseStudyIds = [
   "cremorne-office-motorised-double-roller-blinds",
   "elsternwick-heritage-home-motorised-roller-blinds",
   "hawthorn-roman-blinds-motorised-roller-blinds",
+  "mount-waverley-replace-vertical-blinds-with-roller-blind",
 ];
 
-test("all nine supplied case studies have complete reusable content", () => {
-  assert.equal(caseStudies.length, 9);
+test("all ten supplied case studies have complete reusable content", () => {
+  assert.equal(caseStudies.length, 10);
   for (const id of caseStudyIds) {
     const project = findCaseStudy(id);
     assert.ok(project, id);
@@ -30,7 +31,7 @@ test("all nine supplied case studies have complete reusable content", () => {
     assert.ok(project.costFactors && project.costFactors.length >= 3, `${id} cost factors`);
     assert.ok(project.faqs && project.faqs.length >= 3, `${id} FAQs`);
     assert.ok((project.challenge ?? []).join("").length > 50, `${id} brief`);
-    assert.ok((project.sections ?? []).length >= 3, `${id} sections`);
+    assert.ok((project.sections ?? []).length >= (id === "mount-waverley-replace-vertical-blinds-with-roller-blind" ? 2 : 3), `${id} sections`);
     assert.equal(project.price, undefined, `${id} has no invented price`);
   }
 });
@@ -46,6 +47,7 @@ test("supplied media keeps each hero first and matches every video to its poster
     ["cremorne-office-motorised-double-roller-blinds", 6],
     ["elsternwick-heritage-home-motorised-roller-blinds", 5],
     ["hawthorn-roman-blinds-motorised-roller-blinds", 8],
+    ["mount-waverley-replace-vertical-blinds-with-roller-blind", 1],
   ]);
   for (const id of caseStudyIds) {
     const media = findCaseStudy(id)?.media;
@@ -108,6 +110,7 @@ test("all new entries have a publication date and existing entries retain suppli
   for (const id of caseStudyIds.slice(3, 7)) assert.equal(findCaseStudy(id)?.datePublished, "2026-12-11");
   assert.equal(findCaseStudy("elsternwick-heritage-home-motorised-roller-blinds")?.datePublished, "2026-12-12");
   assert.equal(findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.datePublished, "2026-12-13");
+  assert.equal(findCaseStudy("mount-waverley-replace-vertical-blinds-with-roller-blind")?.datePublished, "2026-12-13");
   assert.equal(findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.completed, undefined);
   assert.equal(findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.completedDate, undefined);
   assert.equal(findCaseStudy("balwyn-north-residence")?.completedDate, "2024-07");
@@ -128,6 +131,7 @@ test("audiences and local hubs drive the intended pathways", () => {
   assert.equal(findCaseStudy("cremorne-office-motorised-double-roller-blinds")?.suburbHub, undefined);
   assert.equal(findCaseStudy("elsternwick-heritage-home-motorised-roller-blinds")?.suburbHub, undefined);
   assert.equal(findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.suburbHub, "/service-areas/hawthorn");
+  assert.equal(findCaseStudy("mount-waverley-replace-vertical-blinds-with-roller-blind")?.suburbHub, "/service-areas/mount-waverley");
 });
 
 test("Cremorne retains the supplied commercial details and client copy", () => {
@@ -244,6 +248,50 @@ test("Hawthorn retains the supplied details and exact client copy without a stre
     {
       q: "How do you cover high windows above an entrance?",
       a: "Motorised roller blinds are a practical answer. In this Hawthorn home, hardwired motorised roller blinds were installed on the hard-to-reach windows in the void above the front entrance, so they operate at the touch of a button.",
+    },
+  ]);
+});
+
+test("Mount Waverley retains the exact client copy and reuses its after photo in the comparison", () => {
+  const id = "mount-waverley-replace-vertical-blinds-with-roller-blind";
+  const project = findCaseStudy(id);
+  assert.equal(project?.type, "Residential");
+  assert.equal(project?.audience, "homeowner");
+  assert.equal(project?.suburb, "Mount Waverley");
+  assert.equal(project?.postcode, "3149");
+  assert.equal(project?.completed, "August 2026");
+  assert.equal(project?.completedDate, "2026-08");
+  assert.equal(project?.operation, "Chain operated");
+  assert.equal(project?.highlight, "One blind across the whole doorway");
+  assert.deepEqual(project?.fabrics, [{ use: "Roller blind", fabric: "Shaw Vibe Blockout, colour Ice" }]);
+  assert.equal(clientProjects.find((entry) => entry.id === id)?.story, project?.summary);
+  assert.equal(project?.beforeAfter?.after.src, project?.media?.[0]?.src);
+  assert.match(project?.beforeAfter?.before.src ?? "", /mount-waverley-vertical-blinds-before\.webp$/);
+  assert.deepEqual(project?.challenge, [
+    "This residential project demonstrates how simply updating existing window furnishings can transform the look and feel of a room.",
+  ]);
+  assert.deepEqual(project?.sections, [
+    {
+      title: "From Vertical Blinds to Contemporary Roller Blinds",
+      paragraphs: ["Tiptop Blinds replaced the existing vertical blinds with a single, custom-made blockout roller blind spanning the entire doorway. The new roller blind creates a clean, minimalist finish without the visual clutter of individual vertical slats."],
+    },
+    {
+      title: "A Simple and Affordable Upgrade",
+      paragraphs: ["Manufactured in Shaw Vibe Blockout, colour Ice, the roller blind complements the neutral interiors while providing sun protection, room darkening and night-time privacy. Chain operation makes this a practical and affordable window furnishing solution."],
+    },
+  ]);
+  assert.deepEqual(project?.faqs, [
+    {
+      q: "Should I replace vertical blinds with roller blinds?",
+      a: "Replacing vertical blinds with a roller blind gives a cleaner, more minimalist look without the visual clutter of individual slats. In this Mount Waverley home, a single custom-made blockout roller blind now spans the entire doorway.",
+    },
+    {
+      q: "Can one roller blind cover a whole doorway?",
+      a: "Yes. In this Mount Waverley project, Tiptop Blinds made a single blockout roller blind to span the entire doorway, replacing the old vertical blinds.",
+    },
+    {
+      q: "Are chain-operated roller blinds a good budget option?",
+      a: "Chain operation makes a roller blind a practical and affordable choice. The Shaw Vibe Blockout blind in this Mount Waverley home is chain-operated and still provides sun protection, room darkening and night-time privacy.",
     },
   ]);
 });

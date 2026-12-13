@@ -13,7 +13,7 @@ import RecentProjects from "@/components/RecentProjects";
 
 // Roman blinds images from live site
 import romanWilliamstown1 from "@/assets/roman-blinds/roman-blinds-williamstown-1.jpg";
-import romanWellington from "@/assets/roman-blinds/roman-blinds-wellington.jpg";
+import romanHawthorn from "@/assets/roman-blinds/hawthorn-roman-blinds.jpg";
 import romanWilliamstown2 from "@/assets/roman-blinds/roman-blinds-williamstown-2.jpg";
 import choosingFabric from "@/assets/roman-blinds/choosing-fabric.jpg";
 // Keep some sheer curtain images for secondary/supplementary sections
@@ -396,7 +396,7 @@ const RomanBlindsPage = () => {
               </Button>
             </div>
             <div className="relative overflow-hidden rounded-sm aspect-[3/4]">
-              <img loading="lazy" decoding="async" src={romanWellington} alt="Motorised Roman blinds" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={romanHawthorn} alt="Motorised Roman blinds" className="w-full h-full object-cover" />
               <div className="flex items-center justify-center gap-8 absolute bottom-0 left-0 right-0 bg-primary/80 backdrop-blur-xs p-6 text-primary-foreground/80">
                 <div className="text-center">
                   <p className="text-3xl font-serif font-medium text-accent">15,000+</p>

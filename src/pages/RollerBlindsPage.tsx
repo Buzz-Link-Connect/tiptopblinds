@@ -31,6 +31,7 @@ import lightFilteringRollerBlinds from "@/assets/roller-blinds/light-filtering-r
 import showroomRollerBlinds from "@/assets/roller-blinds/showroom-roller-blinds.jpg";
 import doubleRollerBlinds from "@/assets/roller-blinds/double-roller-blinds-new.jpg";
 import duoComboSheers from "@/assets/roller-blinds/duo-combo-sheers.jpg";
+import elsternwickBlockoutRollerBlind from "@/assets/roller-blinds/elsternwick-blockout-roller-blind.webp.asset.json";
 
 // Fallback images for large files that couldn't be downloaded
 import heroBannerFallback from "@/assets/roller-blinds/hero-banner-new.jpg?responsive";
@@ -572,10 +573,10 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 2: SUNSCREEN ROLLER BLINDS ── */}
       <AnimatedSection
-        imageUrl="/images/sunscreen-wellington.jpg"
+        imageUrl="/images/sunscreen-hawthorn.jpg"
         imagePosition="left"
         className="bg-secondary"
-        caption="Sunscreen Roller Blinds • Wellington Project"
+        caption="Sunscreen Roller Blinds • Hawthorn Project"
         afterImageContent={
           <>
             <SpecBox
@@ -739,9 +740,9 @@ const RollerBlindsPage = () => {
 
       {/* ── BLOCK 5: DESIGNER BLOCKOUT FABRICS ── */}
       <AnimatedSection
-        imageUrl="/images/blockout-regentstreet.jpg"
+        imageUrl={elsternwickBlockoutRollerBlind.url}
         imagePosition="left"
-        caption="Blockout Roller Blinds • Regent Street Project"
+        caption="Blockout Roller Blinds • Elsternwick Project"
         afterImageContent={
           <>
             <SpecBox

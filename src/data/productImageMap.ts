@@ -51,7 +51,7 @@ import venetianQualityBlinds from "@/assets/venetian-blinds/venetian-blinds-qual
 
 // Roman blinds
 import romanWilliamstown1 from "@/assets/roman-blinds/roman-blinds-williamstown-1.jpg";
-import romanWellington from "@/assets/roman-blinds/roman-blinds-wellington.jpg";
+import romanHawthorn from "@/assets/roman-blinds/hawthorn-roman-blinds.jpg";
 import romanWilliamstown2 from "@/assets/roman-blinds/roman-blinds-williamstown-2.jpg";
 
 // Other assets
@@ -103,11 +103,11 @@ const productImageMap: Record<string, ProductImageSet> = {
   "roman-blinds": {
     hero: romanWilliamstown1,
     section1: romanWilliamstown1,
-    section2: romanWellington,
+    section2: romanHawthorn,
     section3: romanWilliamstown2,
     showroom: showroomHero,
     caption1: "Roman Blinds • Williamstown Residence",
-    caption2: "Roman Blinds • Wellington Project",
+    caption2: "Roman Blinds • Hawthorn Project",
   },
   "honeycomb-blinds": {
     hero: blindsLiving,

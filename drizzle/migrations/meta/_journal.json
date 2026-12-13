@@ -43,6 +43,13 @@
       "when": 1796962089716,
       "tag": "0005_restrict_has_role_lookups",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797199389519,
+      "tag": "0006_remove_client_street_names_from_blog_media",
+      "breakpoints": true
     }
   ]
 }

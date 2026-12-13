@@ -1213,7 +1213,7 @@ const SheerCurtainsPage = () => {
       {/* ── BLOCK 19: BLOCKOUT CURTAINS ── */}
       <DualImageSection
         image1="/images/blockout-liberty.jpg"
-        image2="/images/blockout-wellington.jpg"
+        image2="/images/blockout-hawthorn.jpg"
         imagePosition="right"
       >
         <span className="label-uppercase block mb-4">Full Privacy & Darkness</span>
@@ -1238,7 +1238,7 @@ const SheerCurtainsPage = () => {
       <AnimatedSection
         imageUrl={curvedTrack2}
         imagePosition="left"
-        caption="Curved & Bent Tracks • Wellington"
+        caption="Curved & Bent Tracks • Hawthorn"
         className="bg-background"
         imageClassName="object-top"
         imageBackground

@@ -18,7 +18,7 @@ import doubleRoller4 from "@/assets/double-roller-blinds/quality-blinds-melbourn
 import doubleRoller5 from "@/assets/double-roller-blinds/quality-products-melbourne.jpg";
 import romanBlinds1 from "@/assets/roman-blinds/hero-roman-blinds.jpg";
 import romanBlinds2 from "@/assets/roman-blinds/choosing-fabric.jpg";
-import romanBlinds3 from "@/assets/roman-blinds/roman-blinds-wellington.jpg";
+import romanBlinds3 from "@/assets/roman-blinds/hawthorn-roman-blinds.jpg";
 import romanBlinds4 from "@/assets/roman-blinds/roman-blinds-williamstown-1.jpg";
 import romanBlinds5 from "@/assets/roman-blinds/roman-blinds-williamstown-2.jpg";
 import venetian1 from "@/assets/venetian-blinds/venetian-blinds-quality-blinds.jpg";
@@ -156,7 +156,7 @@ export const galleryImages: GalleryImage[] = [
   { src: doubleRoller5, alt: "Premium double roller blinds installation", category: "Blinds" },
   { src: romanBlinds1, alt: "Roman blinds in Melbourne living room", category: "Blinds" },
   { src: romanBlinds2, alt: "Roman blinds fabric selection", category: "Blinds" },
-  { src: romanBlinds3, alt: "Roman blinds at Wellington residence", category: "Blinds" },
+  { src: romanBlinds3, alt: "Roman blinds in a Hawthorn home", category: "Blinds" },
   { src: romanBlinds4, alt: "Roman blinds at Williamstown home", category: "Blinds" },
   { src: romanBlinds5, alt: "Roman blinds Williamstown bedroom", category: "Blinds" },
   { src: venetian1, alt: "Venetian blinds quality install Melbourne", category: "Blinds" },
@@ -254,7 +254,7 @@ export const galleryImages: GalleryImage[] = [
   { src: "/gallery/sheer/057-52a-molesworth-118-1.jpg", alt: "Soft white s-fold sheer curtains in a elegant hallway window, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
   { src: "/gallery/sheer/058-52a-molesworth-119-1.jpg", alt: "Flowing linen-look sheer drapes in a light-filled study, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
   { src: "/gallery/sheer/059-52a-molesworth-120-1.jpg", alt: "Translucent white sheers diffusing daylight in a spacious sitting room, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
-  { src: "/gallery/sheer/060-595-wellington-009-edit.jpg", alt: "Floor-length sheer curtains framing the view in a contemporary bedroom, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
+  { src: "/gallery/sheer/hawthorn-sheer-curtains.jpg", alt: "Floor-length sheer curtains framing the view in a contemporary bedroom, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
   { src: "/gallery/sheer/061-5captainst-50-copy.jpg", alt: "Layered sheer curtains for gentle light control in a floor-to-ceiling living room window, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
   { src: "/gallery/sheer/062-5-captain-283.jpg", alt: "Tailored s-fold sheers on a ceiling track in a sunlit lounge bay window, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
   { src: "/gallery/sheer/063-9b-milfordst-153.jpg", alt: "Airy voile sheer curtains in a master bedroom feature window, Melbourne home", category: "Curtains" , subcategory: "Sheer" },

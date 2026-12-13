@@ -2935,7 +2935,7 @@ Without the right window furnishings, warmth generated inside the home escapes t
 
 > This is one of the biggest reasons Melbourne homes can feel cold in winter, even when heating is on.
 
-![Wall-to-wall blockout curtains in a modern Melbourne living area](/blog/winter-warmth/wellington-004.jpg)
+![Wall-to-wall blockout curtains in a modern Melbourne living area](/blog/winter-warmth/hawthorn-blockout-curtains.jpg)
 
 ## Why Windows Lose So Much Heat in Winter
 
@@ -3098,13 +3098,13 @@ Many Melbourne homeowners therefore pair sheer curtains or sunscreen blinds with
 
 ## Are Roman Blinds Good for Winter?
 
-![Roman blinds with blockout lining in a Wellington Melbourne home](/blog/winter-warmth/wellington-012.jpg)
+![Roman blinds with blockout lining in a Hawthorn home](/blog/winter-warmth/hawthorn-roman-blinds.jpg)
 
 [Roman blinds](/products/curtains/roman-blinds) are a great option for winter, particularly when made with a blockout lining. Unlike sunscreen fabrics, Roman blinds are made from soft drapery fabrics that fold neatly when raised and sit close to the window when lowered, helping create a barrier between the room and the cold glass. Their fabric construction and optional blockout lining can help improve warmth, reduce heat loss, and make bedrooms, studies, and living spaces feel noticeably cosier during Melbourne winters.
 
 ## Are Plantation Shutters Good for Winter?
 
-![Plantation shutters on a window in a Regent Street Melbourne home](/blog/winter-warmth/regent-11.jpg)
+![Plantation shutters on a window in an Elsternwick home](/blog/winter-warmth/elsternwick-plantation-shutters.jpg)
 
 [Plantation shutters](/products/shutters) do create a barrier between the room and the window and can help improve comfort.
 
@@ -3120,7 +3120,7 @@ In some homes, shutters are also paired with blockout curtains installed in fron
 
 ## Do Blockout Roller Blinds Keep a House Warm?
 
-![Blockout roller blind in a Regent Street Melbourne home](/blog/winter-warmth/regent-9.jpg)
+![Blockout roller blind in an Elsternwick home](/blog/winter-warmth/elsternwick-blockout-roller-blind.jpg)
 
 Blockout [roller blinds](/products/blinds/roller-blinds) are another strong option for winter comfort.
 

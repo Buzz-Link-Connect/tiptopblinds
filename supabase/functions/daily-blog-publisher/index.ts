@@ -25,7 +25,7 @@ const IMG_POOL: { keys: string[]; images: ImgRef[] }[] = [
   {
     keys: ["blockout", "blackout", "winter", "warm", "thermal", "insulat", "double curtain"],
     images: [
-      { src: `${W}/wellington-004.jpg`, alt: "Wall-to-wall blockout curtains in a modern Melbourne living area" },
+      { src: `${W}/hawthorn-blockout-curtains.jpg`, alt: "Wall-to-wall blockout curtains in a modern Melbourne living area" },
       { src: `${W}/berwick-16.jpg`, alt: "Berwick home with blockout curtains creating an insulating barrier" },
       { src: `${W}/mounteliza-24.jpg`, alt: "Floor-to-ceiling blockout curtains in a Melbourne home" },
       { src: `${W}/ercildoune-021.jpg`, alt: "Luxurious full-width blockout curtains in a Melbourne home" },
@@ -54,7 +54,7 @@ const IMG_POOL: { keys: string[]; images: ImgRef[] }[] = [
   {
     keys: ["roman blind", "roman"],
     images: [
-      { src: `${W}/wellington-012.jpg`, alt: "Roman blinds with blockout lining in a Wellington Melbourne home" },
+      { src: `${W}/hawthorn-roman-blinds.jpg`, alt: "Roman blinds with blockout lining in a Hawthorn home" },
       { src: `${W}/telford-28.jpg`, alt: "Decorative drapery with blockout lining in a Telford home" },
       { src: "/blog/curtain-images/09-roman-blinds-guide.jpg", alt: "Roman blinds guide for Melbourne homes" },
       { src: "/blog/curtain-images/10-soft-vs-classic-roman.jpg", alt: "Soft versus classic Roman blinds compared" },
@@ -65,9 +65,9 @@ const IMG_POOL: { keys: string[]; images: ImgRef[] }[] = [
   {
     keys: ["shutter", "plantation"],
     images: [
-      { src: `${W}/regent-11.jpg`, alt: "Plantation shutters on a window in a Regent Street Melbourne home" },
+      { src: `${W}/elsternwick-plantation-shutters.jpg`, alt: "Plantation shutters on a window in an Elsternwick home" },
       { src: `${W}/liberty-52.jpg`, alt: "Plantation shutters paired with curtains" },
-      { src: `${W}/regent-9.jpg`, alt: "Blockout roller blind in a Regent Street Melbourne home" },
+      { src: `${W}/elsternwick-blockout-roller-blind.jpg`, alt: "Blockout roller blind in an Elsternwick home" },
       { src: `${W}/ercildoune-004.jpg`, alt: "Light-filled Melbourne home interior with large glazed windows" },
     ],
   },
@@ -83,7 +83,7 @@ const IMG_POOL: { keys: string[]; images: ImgRef[] }[] = [
       { src: "/blog/blog-rs2-berwick-29.jpg", alt: "Modern roller blinds in a Berwick living space" },
       { src: "/blog/blog-rs2-stkilda-9.jpg", alt: "Roller blinds in a St Kilda East Melbourne home" },
       { src: "/blog/roller-blinds-sheer-curtains-mount-eliza.jpg", alt: "Roller blinds with sheer curtains in a Mount Eliza home" },
-      { src: `${W}/regent-9.jpg`, alt: "Blockout roller blind in a Regent Street Melbourne home" },
+      { src: `${W}/elsternwick-blockout-roller-blind.jpg`, alt: "Blockout roller blind in an Elsternwick home" },
     ],
   },
 ];
@@ -91,7 +91,7 @@ const IMG_POOL: { keys: string[]; images: ImgRef[] }[] = [
 const FALLBACK_IMAGES: ImgRef[] = [
   { src: `${W}/hero.jpg`, alt: "Tip Top Blinds Melbourne window furnishings" },
   { src: `${W}/ercildoune-004.jpg`, alt: "Light-filled Melbourne home interior" },
-  { src: `${W}/wellington-004.jpg`, alt: "Modern Melbourne living area with premium window furnishings" },
+  { src: `${W}/hawthorn-blockout-curtains.jpg`, alt: "Modern Melbourne living area with premium window furnishings" },
   { src: `${W}/mounteliza-5.jpg`, alt: "Sheer curtains in a Mount Eliza Melbourne home" },
 ];
 

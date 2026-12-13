@@ -185,6 +185,14 @@ export const clientProjects: ClientProject[] = [
     story: "Tiptop Blinds installed hardwired Somfy motorised blockout roller blinds at a height of 6 metres in a Brighton architectural home. Made in Shaw Palm Beach Blockout, colour Dusk, with black brackets and bottom rails, the blinds are synchronised to rise and lower in unison, with Molex cabling coordinated during construction.",
   },
   {
+    id: "mount-waverley-replace-vertical-blinds-with-roller-blind",
+    name: "Vertical Blinds to Roller Blind, Mount Waverley",
+    location: "Mount Waverley",
+    type: "Residential",
+    products: ["Blockout roller blind"],
+    story: "In a Mount Waverley home, Tiptop Blinds replaced dated vertical blinds with a single custom-made blockout roller blind spanning the whole doorway. Made in Shaw Vibe Blockout, colour Ice, and chain-operated, it gives sun protection, room darkening and night-time privacy with a clean, minimalist look.",
+  },
+  {
     id: "marmont-bar-crown",
     name: "Marmont Bar, Crown Melbourne",
     location: "Southbank",
