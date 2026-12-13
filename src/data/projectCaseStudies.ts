@@ -64,6 +64,8 @@ import hawRomanDetail from "@/assets/projects/hawthorn-architectural/hawthorn-ro
 import hawLightFilteringDetail from "@/assets/projects/hawthorn-architectural/hawthorn-light-filtering-roller-blind-detail.webp.asset.json";
 import hawHallway from "@/assets/projects/hawthorn-architectural/hawthorn-light-filtering-roller-blinds-hallway.webp.asset.json";
 import mwHero from "@/assets/projects/mount-waverley/mount-waverley-blockout-roller-blind-after.webp.asset.json";
+import okHero from "@/assets/projects/oakleigh/oakleigh-blockout-roller-blind-bedroom-after.webp.asset.json";
+import okBefore from "@/assets/projects/oakleigh/oakleigh-venetian-blinds-before.webp.asset.json";
 import mwBefore from "@/assets/projects/mount-waverley/mount-waverley-vertical-blinds-before.webp.asset.json";
 
 export interface CaseStudyProduct {
@@ -211,6 +213,9 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
   ],
   "mount-waverley-replace-vertical-blinds-with-roller-blind": [
     { src: mwHero.url, alt: "Shaw Vibe Blockout roller blind in Ice lowered across a doorway in a Mount Waverley home" },
+  ],
+  "oakleigh-replace-venetian-blinds-with-roller-blind": [
+    { src: okHero.url, alt: "Shaw Vibe Blockout roller blind in Pure fitted inside the window reveal of an Oakleigh bedroom" },
   ],
 };
 
@@ -958,7 +963,70 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
         a: "Chain operation makes a roller blind a practical and affordable choice. The Shaw Vibe Blockout blind in this Mount Waverley home is chain-operated and still provides sun protection, room darkening and night-time privacy.",
       },
     ],
+  },  "oakleigh-replace-venetian-blinds-with-roller-blind": {
+    title: "Venetian Blinds to Roller Blind, Oakleigh",
+    h1: "Before & After: Replacing Venetian Blinds with a Roller Blind — Oakleigh",
+    seoTitle: "Replacing Venetian Blinds, Oakleigh | Tiptop Blinds",
+    seoDescription: "Before and after: dated aluminium Venetian blinds replaced with a custom Shaw Vibe Blockout roller blind in an Oakleigh bedroom for better room darkening.",
+    summary: "In an Oakleigh bedroom, Tiptop Blinds replaced dated aluminium Venetian blinds with a single custom-made blockout roller blind fitted neatly inside the window reveal. Made in Shaw Vibe Blockout, colour Pure, it improves room darkening and night-time privacy with a clean, minimalist look.",
+    datePublished: "2026-12-13",
+    postcode: "3166",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [{ use: "Roller blind", fabric: "Shaw Vibe Blockout, colour Pure" }],
+    highlight: "Fitted inside the window reveal",
+    suburbHub: "/service-areas/oakleigh",
+    productTags: ["blockout", "replacement", "bedroom", "before-after"],
+    relatedArticles: ["best-window-covering-cold-bedroom", "blockout-vs-blackout-difference", "roller-blinds-cost-melbourne"],
+    beforeAfter: {
+      before: { src: okBefore.url, alt: "Old aluminium Venetian blinds on an Oakleigh bedroom window before replacement" },
+      after: { src: okHero.url, alt: "Shaw Vibe Blockout roller blind in Pure fitted inside the window reveal of an Oakleigh bedroom" },
+    },
+    challenge: [
+      "This residential project demonstrates how replacing dated window furnishings can instantly refresh a bedroom while improving light control and privacy.",
+    ],
+    sections: [
+      {
+        title: "From Venetian Blinds to Contemporary Roller Blinds",
+        paragraphs: ["Tiptop Blinds replaced the existing aluminium Venetian blinds with a single, custom-made blockout roller blind. Installed neatly within the window reveal, the new blind creates a clean, minimalist finish without the visual clutter of horizontal slats."],
+      },
+      {
+        title: "Improved Room Darkening and Privacy",
+        paragraphs: ["Manufactured in Shaw Vibe Blockout, colour Pure, the roller blind complements the neutral interiors while providing improved room darkening and night-time privacy, making it an ideal and affordable upgrade for a bedroom."],
+      },
+    ],
+    products: [
+      { name: "Blockout Roller Blind", href: "/products/blinds/blockout-blinds", detail: "Shaw Vibe Blockout in Pure, fitted within the window reveal" },
+    ],
+    ctaTitle: "Looking to update your existing window furnishings?",
+    ctaText: "Contact Tiptop Blinds for custom-made roller blinds tailored to your home.",
+    suitsYouIf: [
+      "You have dated Venetian blinds you'd like to replace",
+      "You want a darker bedroom at night",
+      "You want a simple, affordable upgrade",
+    ],
+    costFactors: [
+      "Window size",
+      "Fabric range",
+      "Chain or motorised operation",
+      "Number of windows",
+    ],
+    faqs: [
+      {
+        q: "Should I replace Venetian blinds with a roller blind?",
+        a: "A roller blind gives a cleaner, more minimalist finish without the visual clutter of horizontal slats. In this Oakleigh bedroom, a single custom-made blockout roller blind replaced the old aluminium Venetian blinds.",
+      },
+      {
+        q: "Are blockout roller blinds good for bedrooms?",
+        a: "Yes. The Shaw Vibe Blockout roller blind in this Oakleigh bedroom provides improved room darkening and night-time privacy, making it an ideal and affordable upgrade for a bedroom.",
+      },
+      {
+        q: "What does fitted within the window reveal mean?",
+        a: "A reveal-fitted blind sits inside the window recess rather than on the wall around it. In this Oakleigh home, the roller blind was installed neatly within the window reveal for a clean, minimalist finish.",
+      },
+    ],
   },
+
 };
 
 export const caseStudies: CaseStudy[] = clientProjects.map((p) => {

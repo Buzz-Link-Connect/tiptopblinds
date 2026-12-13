@@ -193,6 +193,14 @@ export const clientProjects: ClientProject[] = [
     story: "In a Mount Waverley home, Tiptop Blinds replaced dated vertical blinds with a single custom-made blockout roller blind spanning the whole doorway. Made in Shaw Vibe Blockout, colour Ice, and chain-operated, it gives sun protection, room darkening and night-time privacy with a clean, minimalist look.",
   },
   {
+    id: "oakleigh-replace-venetian-blinds-with-roller-blind",
+    name: "Venetian Blinds to Roller Blind, Oakleigh",
+    location: "Oakleigh",
+    type: "Residential",
+    products: ["Blockout roller blind"],
+    story: "In an Oakleigh bedroom, Tiptop Blinds replaced dated aluminium Venetian blinds with a single custom-made blockout roller blind fitted neatly inside the window reveal. Made in Shaw Vibe Blockout, colour Pure, it improves room darkening and night-time privacy with a clean, minimalist look.",
+  },
+  {
     id: "marmont-bar-crown",
     name: "Marmont Bar, Crown Melbourne",
     location: "Southbank",

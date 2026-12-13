@@ -14,10 +14,11 @@ const caseStudyIds = [
   "elsternwick-heritage-home-motorised-roller-blinds",
   "hawthorn-roman-blinds-motorised-roller-blinds",
   "mount-waverley-replace-vertical-blinds-with-roller-blind",
+  "oakleigh-replace-venetian-blinds-with-roller-blind",
 ];
 
-test("all ten supplied case studies have complete reusable content", () => {
-  assert.equal(caseStudies.length, 10);
+test("all eleven supplied case studies have complete reusable content", () => {
+  assert.equal(caseStudies.length, 11);
   for (const id of caseStudyIds) {
     const project = findCaseStudy(id);
     assert.ok(project, id);
@@ -31,7 +32,7 @@ test("all ten supplied case studies have complete reusable content", () => {
     assert.ok(project.costFactors && project.costFactors.length >= 3, `${id} cost factors`);
     assert.ok(project.faqs && project.faqs.length >= 3, `${id} FAQs`);
     assert.ok((project.challenge ?? []).join("").length > 50, `${id} brief`);
-    assert.ok((project.sections ?? []).length >= (id === "mount-waverley-replace-vertical-blinds-with-roller-blind" ? 2 : 3), `${id} sections`);
+    assert.ok((project.sections ?? []).length >= (["mount-waverley-replace-vertical-blinds-with-roller-blind", "oakleigh-replace-venetian-blinds-with-roller-blind"].includes(id) ? 2 : 3), `${id} sections`);
     assert.equal(project.price, undefined, `${id} has no invented price`);
   }
 });
@@ -48,6 +49,7 @@ test("supplied media keeps each hero first and matches every video to its poster
     ["elsternwick-heritage-home-motorised-roller-blinds", 5],
     ["hawthorn-roman-blinds-motorised-roller-blinds", 8],
     ["mount-waverley-replace-vertical-blinds-with-roller-blind", 1],
+    ["oakleigh-replace-venetian-blinds-with-roller-blind", 1],
   ]);
   for (const id of caseStudyIds) {
     const media = findCaseStudy(id)?.media;
@@ -319,4 +321,22 @@ test("Marmont keeps the supplied customer and does not invent a price", () => {
   assert.equal(project?.completed, "December 2024");
   assert.equal(project?.completedDate, "2024-12");
   assert.equal(project?.price, undefined);
+});
+
+test("Oakleigh keeps the supplied client copy, before-and-after images and invents no dates", () => {
+  const project = findCaseStudy("oakleigh-replace-venetian-blinds-with-roller-blind");
+  assert.equal(project?.sections?.map((s) => s.title).join("|"), "From Venetian Blinds to Contemporary Roller Blinds|Improved Room Darkening and Privacy");
+  assert.equal(project?.challenge?.[0], "This residential project demonstrates how replacing dated window furnishings can instantly refresh a bedroom while improving light control and privacy.");
+  assert.equal(project?.completed, undefined);
+  assert.equal(project?.operation, undefined);
+  assert.equal(project?.suburbHub, "/service-areas/oakleigh");
+  assert.match(project?.beforeAfter?.before.src ?? "", /oakleigh-venetian-blinds-before\.webp$/);
+  assert.equal(project?.beforeAfter?.after.src, project?.media?.[0]?.src);
+});
+
+test("the two before-and-after projects recommend each other first", () => {
+  const mw = findCaseStudy("mount-waverley-replace-vertical-blinds-with-roller-blind")!;
+  const ok = findCaseStudy("oakleigh-replace-venetian-blinds-with-roller-blind")!;
+  assert.equal(relatedCaseStudies(mw)[0]?.id, ok.id);
+  assert.equal(relatedCaseStudies(ok)[0]?.id, mw.id);
 });
