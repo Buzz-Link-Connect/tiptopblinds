@@ -12,12 +12,13 @@ import CTASection from "@/components/home/CTASection";
 import MelbourneSEOSection from "@/components/MelbourneSEOSection";
 
 import { ExitIntentPopup } from "@/components/LazyPopups";
+import { SHOWROOM_OPENING_HOURS_SPECIFICATION } from "@/data/showroomHours";
 
 const homepageJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LocalBusiness",
+      "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
       "@id": "https://tiptopblinds.com.au/#business",
       "name": "Tiptop Blinds",
       "description": "Premium blinds, curtains, shutters and awnings supplier and installer in Melbourne's south-east. Family-owned since 1956, with free measure and quote.",
@@ -48,25 +49,7 @@ const homepageJsonLd = {
         "geoRadius": "30000"
       },
       "priceRange": "$$",
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"],
-          "opens": "08:30",
-          "closes": "17:00"
-        }, {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "Friday",
-          "opens": "08:30",
-          "closes": "15:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "Sunday",
-          "opens": "09:30",
-          "closes": "12:30"
-        }
-      ],
+      "openingHoursSpecification": SHOWROOM_OPENING_HOURS_SPECIFICATION,
       "sameAs": [
         "https://www.facebook.com/tiptopblinds",
         "https://www.instagram.com/tiptopblinds",

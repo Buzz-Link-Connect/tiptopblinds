@@ -1,6 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { SHOWROOM_HOURS } from "@/data/showroomHours";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -165,6 +166,14 @@ const Footer = () => {
                 </div>
               </li>
             </ul>
+            <div className="mt-5 text-xs text-primary-foreground/70">
+              <p className="mb-2 font-medium text-primary-foreground">Opening hours</p>
+              <div className="space-y-1">
+                {SHOWROOM_HOURS.map((hours) => (
+                  <p key={hours.label}>{hours.shortLabel}: {hours.display}</p>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 

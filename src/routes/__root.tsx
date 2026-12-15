@@ -23,6 +23,7 @@ import appCss from "../styles.css?url";
 import { syncTwitterDocument } from "@/lib/twitterMeta";
 import { syncPageSchemas } from "@/lib/schemaParity.browser";
 import { handleGhlLeadMessage } from "@/lib/trackLead";
+import { SHOWROOM_OPENING_HOURS_SPECIFICATION } from "@/data/showroomHours";
 
 const SITE_TITLE = "Tiptop Blinds | Roller Blinds, Curtains & Awnings Melbourne";
 const SITE_DESCRIPTION =
@@ -32,7 +33,7 @@ const OG_IMAGE =
 
 const LOCAL_BUSINESS_JSONLD = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
   name: "Tiptop Blinds",
   description:
     "Premium window furnishings for Melbourne homes. Quality blinds, curtains, shutters and awnings with free measure and quote.",
@@ -47,6 +48,7 @@ const LOCAL_BUSINESS_JSONLD = JSON.stringify({
     postalCode: "3168",
     addressCountry: "AU",
   },
+  openingHoursSpecification: SHOWROOM_OPENING_HOURS_SPECIFICATION,
   areaServed: "Melbourne",
   priceRange: "$$",
   sameAs: ["https://www.facebook.com/tiptopblinds", "https://www.instagram.com/tiptopblinds", "https://share.google/nThiDm4lLxlinNIVT"],

@@ -17,6 +17,7 @@ import { getSuburbGeo, SHOWROOM_GEO } from "@/data/suburbCoordinates";
 import { getSuburbHubContent } from "@/data/suburbHubContent";
 import { restoredSuburbProducts } from "@/data/restoredSuburbProducts";
 import RecentProjects from "@/components/RecentProjects";
+import { SHOWROOM_OPENING_HOURS_SPECIFICATION } from "@/data/showroomHours";
 
 const SuburbPage = () => {
   const { suburb: suburbSlug } = useParams();
@@ -55,10 +56,7 @@ const SuburbPage = () => {
           "priceRange": "$$",
           "currenciesAccepted": "AUD",
           "paymentAccepted": "Cash, Credit Card, EFT",
-           "openingHoursSpecification": [
-             { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "08:30", "closes": "17:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "15:00" },
-             { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "12:30" },
-           ],
+           "openingHoursSpecification": SHOWROOM_OPENING_HOURS_SPECIFICATION,
           "sameAs": [
             "https://www.facebook.com/tiptopblinds",
             "https://www.instagram.com/tiptopblinds",

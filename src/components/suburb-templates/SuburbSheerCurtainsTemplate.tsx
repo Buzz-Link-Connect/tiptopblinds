@@ -21,6 +21,7 @@ import NearbySuburbsBlock from "@/components/NearbySuburbsBlock";
 import { SUBURB_PRODUCT_REDIRECTS } from "@/lib/legacyRedirects";
 import SuburbBreadcrumb from "@/components/SuburbBreadcrumb";
 import SuburbFAQ from "@/components/SuburbFAQ";
+import { SHOWROOM_OPENING_HOURS_SPECIFICATION } from "@/data/showroomHours";
 
 // Images — same as SheerCurtainsPage
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
@@ -441,10 +442,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
           "priceRange": "$$",
           "currenciesAccepted": "AUD",
           "paymentAccepted": "Cash, Credit Card, EFT",
-          "openingHoursSpecification": [
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "08:30", "closes": "17:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "15:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "12:30" },
-          ],
+          "openingHoursSpecification": SHOWROOM_OPENING_HOURS_SPECIFICATION,
           "sameAs": [
             "https://www.facebook.com/tiptopblinds",
             "https://www.instagram.com/tiptopblinds",
@@ -470,10 +468,7 @@ const SuburbSheerCurtainsTemplate = ({ suburb }: SuburbSheerCurtainsTemplateProp
             { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": suburbGeo.latitude, "longitude": suburbGeo.longitude }, "geoRadius": suburbGeo.radiusMeters },
           ],
           "priceRange": "$$",
-          "openingHoursSpecification": [
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "08:30", "closes": "17:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "15:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "12:30" },
-          ],
+          "openingHoursSpecification": SHOWROOM_OPENING_HOURS_SPECIFICATION,
           "makesOffer": [
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `S-Fold Sheer Curtains in ${suburb.name}` } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": `Linen Sheer Curtains in ${suburb.name}` } },

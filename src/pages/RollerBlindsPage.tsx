@@ -20,6 +20,8 @@ import SummerHeatSection from "@/components/roller/SummerHeatSection";
 import RollerProjectsSection from "@/components/roller/RollerProjectsSection";
 import { ROLLER_DESCRIPTION } from "@/lib/rollerSeo";
 import RecentProjects from "@/components/RecentProjects";
+import MotorisedRollerBlindsOffer from "@/components/MotorisedRollerBlindsOffer";
+import { SHOWROOM_HOURS, SHOWROOM_HOURS_INLINE, SHOWROOM_OPENING_HOURS_SPECIFICATION } from "@/data/showroomHours";
 
 // Images successfully downloaded
 import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds-new.jpg";
@@ -396,7 +398,8 @@ const rollerBlindsJsonLd = {
         "postalCode": "3168",
         "addressCountry": "AU"
       },
-      "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name }))
+      "areaServed": MELBOURNE_SUBURBS.map((name) => ({ "@type": "City", name })),
+      "openingHoursSpecification": SHOWROOM_OPENING_HOURS_SPECIFICATION
     }
   ]
 };
@@ -507,6 +510,7 @@ const RollerBlindsPage = () => {
         </motion.div>
       </section>
 
+      <MotorisedRollerBlindsOffer variant="banner" />
       <RollerQuoteSection />
       <SummerHeatSection />
       <RollerProjectsSection />
@@ -843,6 +847,15 @@ const RollerBlindsPage = () => {
           <p className="text-lg text-primary-foreground/80 mb-8">
             The showroom's roller blind display showcases the latest collection of blockout, sunscreen, and light-filtering fabrics, all finished with our flagship fabric-wrapped base rail. Visitors can explore thousands of fabrics, experiencing textures, colours, and transparency levels firsthand to find the perfect blinds for any interior.
           </p>
+          <div className="mb-8 flex items-start gap-3 text-sm text-primary-foreground/80">
+            <Clock className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+            <div>
+              <p className="mb-2 font-medium text-primary-foreground">Showroom hours</p>
+              {SHOWROOM_HOURS.map((hours) => (
+                <p key={hours.label}>{hours.label}: {hours.display}</p>
+              ))}
+            </div>
+          </div>
           <div className="flex flex-wrap gap-4">
             <Button variant="brass" size="lg" onClick={openCalendly}>
                 <MapPin className="w-5 h-5 mr-2" />
@@ -1126,7 +1139,7 @@ const RollerBlindsPage = () => {
             { feature: "Warranty", tiptop: "5 years on fabric & mechanism", generic: "1–2 years typical" },
             { feature: "Lead time", tiptop: "2–4 weeks", generic: "4–8 weeks" },
             { feature: "Pricing model", tiptop: "Factory-direct, transparent", generic: "Retail markup" },
-            { feature: "Showroom", tiptop: "Clayton showroom open 7 days", generic: "By appointment only" },
+            { feature: "Showroom", tiptop: "Clayton showroom open 6 days", generic: "By appointment only" },
           ],
         }}
         faqs={[
@@ -1135,7 +1148,7 @@ const RollerBlindsPage = () => {
           { question: "How long do roller blinds take to install in Melbourne?", answer: "From the free in-home measure to install is usually 2–4 weeks. Because we manufacture in our Clayton factory rather than importing, we can rush settlement jobs in under 10 working days when needed." },
           { question: "Do you service my Melbourne suburb?", answer: "Yes — we service all of metropolitan Melbourne and the Mornington Peninsula, including Brighton, Toorak, Kew, Camberwell, Glen Waverley, Doncaster, Berwick, Werribee, Point Cook, Mentone, and Frankston. Free in-home measure across the entire metro area." },
           { question: "Can roller blinds be motorised?", answer: "Yes. We install Somfy hardwired and rechargeable battery motors that work with smartphone apps, Alexa, and Google Home. Battery motors avoid the need for an electrician and recharge once every 6–12 months depending on use." },
-          { question: "Where can I see roller blinds before buying?", answer: "Visit our Clayton showroom at 46–50 Buckland Street — open Monday–Thursday 8:30am–5pm, Friday 8:30am–3pm and Sunday 9:30am–12:30pm. You can touch every fabric, see motorisation demos, and get instant pricing." },
+          { question: "Where can I see roller blinds before buying?", answer: `Visit our Clayton showroom at 46–50 Buckland Street — ${SHOWROOM_HOURS_INLINE}. You can touch every fabric, see motorisation demos, and get instant pricing.` },
         ]}
       />
       <SuburbLinksSection productSlug="roller-blinds" productName="Roller Blinds" />

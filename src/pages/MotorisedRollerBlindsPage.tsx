@@ -10,6 +10,7 @@ import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
+import MotorisedRollerBlindsOffer from "@/components/MotorisedRollerBlindsOffer";
 
 // Images
 import heroConvenience from "@/assets/motorised-blinds/hero-convenience.jpg";
@@ -264,6 +265,8 @@ const MotorisedRollerBlindsPage = () => {
           </motion.div>
         </motion.div>
       </section>
+
+      <MotorisedRollerBlindsOffer variant="banner" />
 
       {/* ── BLOCK 1: CONVENIENCE OF MOTORISATION ── */}
       <AnimatedSection

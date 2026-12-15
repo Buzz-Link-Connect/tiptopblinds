@@ -7,6 +7,8 @@ import { ProjectCards } from "@/components/RecentProjects";
 import { caseStudies, caseStudySummary, relatedCaseStudies, type CaseStudy } from "@/data/projectCaseStudies";
 import { learningTopics } from "@/data/learningCentre";
 import { caseStudyProductMentions } from "@/lib/productSchema";
+import MotorisedRollerBlindsOffer from "@/components/MotorisedRollerBlindsOffer";
+import { hasMotorisedRollerBlindsTag } from "@/data/motorisedRollerBlindsOffer";
 
 const SITE = "https://tiptopblinds.com.au";
 const CALLBACK_URL = "https://go.tiptopblinds.co/request-a-call-back";
@@ -262,6 +264,10 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
                 ))}
               </div>
             </Section>
+          )}
+
+          {hasMotorisedRollerBlindsTag(project.productTags) && (
+            <MotorisedRollerBlindsOffer variant="callout" />
           )}
 
           <section className="border-t border-border py-10" aria-labelledby="project-cta-title">
