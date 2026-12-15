@@ -54,11 +54,6 @@ const WEBHOOK_CONFIG: Record<
     leadSource: "Roller Blinds Quote (website)",
     method: "api",
   },
-  contact_quote: {
-    envVar: "GHL_WEBHOOK_URL",
-    tags: ["Contact Us", "Website Lead"],
-    leadSource: "B-008-CUF. Contact Us Form (on the website)",
-  },
   // Fallback for legacy requests without formType
   default: {
     envVar: "GHL_WEBHOOK_URL",
@@ -92,7 +87,6 @@ export const LeadSchema = z.object({
       "callback",
       "plans_upload",
       "roller_quote",
-      "contact_quote",
       "default",
     ])
     .optional(),

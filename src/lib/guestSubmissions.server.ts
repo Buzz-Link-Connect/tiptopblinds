@@ -1,6 +1,5 @@
 import type { z } from "zod";
 import type { BrochureLeadSchema, EstimatorSubmissionSchema, UploadRequestSchema, SignPlansSchema } from "./guestSubmissions.schemas";
-import { contactPhotoError } from "./contactQuote";
 
 async function admin() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -88,15 +87,6 @@ export async function createGuestUploads(input: z.infer<typeof UploadRequestSche
   const db = await admin();
   const uploads: { path: string; token: string }[] = [];
   for (const f of input.files) {
-    if (input.uploadType === "contact-photo") {
-      if (f.size === undefined) throw new Error("The photo size could not be verified.");
-      const photoError = contactPhotoError({
-        name: f.name,
-        size: f.size,
-        ...(f.type !== undefined ? { type: f.type } : {}),
-      });
-      if (photoError) throw new Error(photoError);
-    }
     const ext = (f.name.split(".").pop() || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8);
     if (!ALLOWED_EXT[input.bucket]?.includes(ext)) throw new Error("That file type is not supported.");
     const path = `${input.folder}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
