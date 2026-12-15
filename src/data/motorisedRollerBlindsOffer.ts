@@ -9,10 +9,10 @@ export interface MotorisedRollerBlindsOfferConfig {
 }
 
 export const MOTORISED_ROLLER_BLINDS_OFFER: MotorisedRollerBlindsOfferConfig = {
-  enabled: false,
+  enabled: true,
   headline: "Up to 40% off motorised roller blinds",
-  subline: "Book a free in-home measure and quote. Conditions apply — ask us for details.",
-  endDate: null,
+  subline: "Book a free in-home measure and quote. Offer ends 31 December 2026. Conditions apply — ask us for details.",
+  endDate: "2026-12-31",
   ctaLabel: "Book a free measure & quote",
   ctaHref: "/contact",
 };
