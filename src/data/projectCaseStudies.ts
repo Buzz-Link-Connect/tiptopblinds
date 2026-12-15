@@ -67,6 +67,20 @@ import mwHero from "@/assets/projects/mount-waverley/mount-waverley-blockout-rol
 import okHero from "@/assets/projects/oakleigh/oakleigh-blockout-roller-blind-bedroom-after.webp.asset.json";
 import okBefore from "@/assets/projects/oakleigh/oakleigh-venetian-blinds-before.webp.asset.json";
 import mwBefore from "@/assets/projects/mount-waverley/mount-waverley-vertical-blinds-before.webp.asset.json";
+import cnbHero from "@/assets/projects/caulfield-north-architectural-new-build-roller-blinds/caulfield-north-new-build-sheer-curtains-curved-glass.webp.asset.json";
+import cnbChain from "@/assets/projects/caulfield-north-architectural-new-build-roller-blinds/caulfield-north-double-roller-blind-cream-chain-detail.webp.asset.json";
+import cnbVideo1 from "@/assets/projects/caulfield-north-architectural-new-build-roller-blinds/caulfield-north-motorised-roller-blinds-video-1.mp4.asset.json";
+import cnbPoster1 from "@/assets/projects/caulfield-north-architectural-new-build-roller-blinds/caulfield-north-motorised-roller-blinds-video-1-poster.webp.asset.json";
+import cnbVideo2 from "@/assets/projects/caulfield-north-architectural-new-build-roller-blinds/caulfield-north-motorised-roller-blinds-video-2.mp4.asset.json";
+import cnbPoster2 from "@/assets/projects/caulfield-north-architectural-new-build-roller-blinds/caulfield-north-motorised-roller-blinds-video-2-poster.webp.asset.json";
+import bayHero from "@/assets/projects/bay-window-blockout-roller-blinds/bay-window-blockout-roller-blinds-lowered.webp.asset.json";
+import bayRaised from "@/assets/projects/bay-window-blockout-roller-blinds/bay-window-roller-blinds-raised.webp.asset.json";
+import giHero from "@/assets/projects/glen-iris-early-learning-centre-blockout-roller-blinds/glen-iris-early-learning-centre-blockout-roller-blinds.webp.asset.json";
+import giFrames from "@/assets/projects/glen-iris-early-learning-centre-blockout-roller-blinds/glen-iris-childcare-roller-blinds-black-frames.webp.asset.json";
+import cnkHero from "@/assets/projects/caulfield-north-black-motorised-blockout-roller-blinds/caulfield-north-black-roller-blinds-dining-room.webp.asset.json";
+import cnkMarble from "@/assets/projects/caulfield-north-black-motorised-blockout-roller-blinds/caulfield-north-black-blockout-roller-blind-marble.webp.asset.json";
+import cdhHero from "@/assets/projects/caulfield-double-height-entry-motorised-roller-blind/caulfield-double-height-entry-motorised-roller-blind.webp.asset.json";
+import gwHero from "@/assets/projects/glen-waverley-investment-property-motorised-blockout-roller-blinds/glen-waverley-investment-property-motorised-roller-blinds-kitchen.webp.asset.json";
 
 export interface CaseStudyProduct {
   name: string;
@@ -243,6 +257,30 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
   ],
   "oakleigh-replace-venetian-blinds-with-roller-blind": [
     { src: okHero.url, alt: "Shaw Vibe Blockout roller blind in Pure fitted inside the window reveal of an Oakleigh bedroom" },
+  ],
+  "caulfield-north-architectural-new-build-roller-blinds": [
+    { src: cnbHero.url, alt: "Sheer curtains following the curved glazing beside the pool in a Caulfield North new build by Teal Architects" },
+    { src: cnbChain.url, alt: "Cream chain and bracket on a double roller blind, matched to the window frame, Caulfield North" },
+    { kind: "video", src: cnbVideo1.url, poster: cnbPoster1.url, alt: "Double roller blinds with blockout in front and sunscreen behind in a Caulfield North new build" },
+    { kind: "video", src: cnbVideo2.url, poster: cnbPoster2.url, alt: "Double roller blinds above a built-in desk in a Caulfield North architectural home" },
+  ],
+  "bay-window-blockout-roller-blinds": [
+    { src: bayHero.url, alt: "Shaw Vibe Blockout roller blinds in Cloud lowered across a five-panel bay window" },
+    { src: bayRaised.url, alt: "Bay window with the five blockout roller blinds raised, showing the traditional window frames" },
+  ],
+  "glen-iris-early-learning-centre-blockout-roller-blinds": [
+    { src: giHero.url, alt: "Dark Shaw Vibe Blockout roller blinds in Orient across the windows of a Glen Iris early learning centre" },
+    { src: giFrames.url, alt: "Blockout roller blinds above black-framed windows in a Glen Iris early learning classroom" },
+  ],
+  "caulfield-north-black-motorised-blockout-roller-blinds": [
+    { src: cnkHero.url, alt: "Black Texstyle Cascata Corvo motorised roller blinds above floor-to-ceiling glazing in a Caulfield North dining room" },
+    { src: cnkMarble.url, alt: "Black blockout roller blind beside black marble and bronze-framed cabinetry, Caulfield North" },
+  ],
+  "caulfield-double-height-entry-motorised-roller-blind": [
+    { src: cdhHero.url, alt: "Tiptop Blinds installer on a ladder beneath a Shaw Linesque Blanco motorised roller blind above a double-height front entry, Caulfield" },
+  ],
+  "glen-waverley-investment-property-motorised-blockout-roller-blinds": [
+    { src: gwHero.url, alt: "Shaw Vibe Ice motorised blockout roller blinds on the kitchen windows of a Glen Waverley investment property" },
   ],
 };
 
@@ -642,6 +680,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
     operation: "Acmeda rechargeable battery motors, 10-channel remote",
     highlight: "Custom curved curtain tracks",
+    relatedProjectLinks: [{ title: "Architectural New Build, Caulfield North", href: "/projects/case-studies/caulfield-north-architectural-new-build-roller-blinds" }],
     suburbHub: "/service-areas/caulfield",
     productTags: ["motorised-roller-blinds", "blockout", "sheer-curtains", "linked-blinds", "curved-track", "architect"],
     relatedArticles: ["curtains-and-blinds-together", "best-blinds-curtains-for-sliding-doors", "blockout-vs-sunscreen-roller-blinds"],
@@ -1065,6 +1104,235 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
         q: "What does fitted within the window reveal mean?",
         a: "A reveal-fitted blind sits inside the window recess rather than on the wall around it. In this Oakleigh home, the roller blind was installed neatly within the window reveal for a clean, minimalist finish.",
       },
+    ],
+  },
+  "caulfield-north-architectural-new-build-roller-blinds": {
+    showcase: "featured",
+    productCategories: ["roller-blinds", "curtains"],
+    title: "Architectural New Build, Caulfield North",
+    h1: "Custom Roller Blinds for an Architectural New Build — Caulfield North",
+    seoTitle: "Custom Roller Blinds, Caulfield North | Tiptop Blinds",
+    seoDescription: "Double roller blinds, motorised roller blinds and sheer curtains for a Teal Architects new build in Caulfield North, planned from the construction stage.",
+    summary: "In a new Caulfield North home designed by Teal Architects, Tiptop Blinds supplied and installed chain-operated double roller blinds in the bedrooms and motorised roller blinds behind sheer curtains in the sitting room and family meals area. The fabrics are Shaw Linesque Almond blockout, Gracetech White sunscreen and Warwick Burano Eggshell sheers, with Molex cables installed during construction.",
+    datePublished: "2026-12-16",
+    postcode: "3161",
+    architect: "Teal Architects",
+    completed: "April 2026",
+    completedDate: "2026-04",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Blockout roller blinds", fabric: "Shaw Linesque, colour Almond" },
+      { use: "Sunscreen roller blinds", fabric: "Gracetech, colour White" },
+      { use: "Sheer curtains", fabric: "Warwick Burano, colour Eggshell" },
+    ],
+    operation: "Chain-operated double roller blinds in bedrooms; motorised roller blinds behind sheers",
+    highlight: "Molex cabling planned from the construction stage",
+    productTags: ["double-roller", "motorised", "sheer-curtains", "new-build", "architect"],
+    relatedArticles: ["double-roller-blinds", "curtains-and-blinds-together", "do-motorised-blinds-need-power-points"],
+    relatedProjectLinks: [{"title": "Teal Architects Renovation, Caulfield", "href": "/projects/case-studies/caulfield-motorised-blockout-roller-blinds-sheer-curtains"}],
+    challenge: ["In this exceptional new home designed by Teal Architects, Tiptop Blinds supplied and installed all the window furnishings and outdoor shade solutions, with every detail carefully considered to complement the home's remarkable architecture."],
+    sections: [
+      { title: "Double Roller Blinds with Refined Finishing Details", paragraphs: ["Chain-operated double roller blinds were installed throughout the bedrooms, with blockout blinds in front for room darkening and night-time privacy, and sunscreen blinds behind for daytime privacy and light filtering. Cream-coloured brackets and chains complement the window frames, while fabric-wrapped bottom rails provide an elevated, tailored finish."] },
+      { title: "Combining Motorised Roller Blinds and Sheer Curtains", paragraphs: ["In the front sitting room, sheer curtains in Warwick Burano Eggshell follow the beautifully curved wall from a recessed pelmet, with discreet motorised roller blinds behind them for comfortable movie watching and privacy from neighbouring properties. Motorised roller blinds behind the sheers in the family meals area provide effortless protection from direct sunlight and glare reflected off the swimming pool."] },
+      { title: "Collaboration from the Construction Stage", paragraphs: ["Tiptop Blinds worked closely with the architect, builder and client throughout construction, ensuring all Molex cables were installed at the correct stage and in the precise locations required for seamless motorisation and a perfect fit."] },
+    ],
+    products: [
+      { name: "Double Roller Blinds", href: "/products/blinds/double-roller-blinds", detail: "Blockout in front and sunscreen behind, chain operated, cream brackets and chains, fabric-wrapped bottom rails" },
+      { name: "Motorised Roller Blinds", href: "/motorisation", detail: "Behind sheer curtains in the sitting room and family meals area" },
+      { name: "Sheer Curtains", href: "/products/curtains/sheer-curtains", detail: "Warwick Burano in Eggshell, from a recessed pelmet following a curved wall" },
+    ],
+    ctaTitle: "Planning an architectural new build or renovation?",
+    ctaText: "Contact Tiptop Blinds to discuss integrating custom window furnishings into your home from the design stage.",
+    suitsYouIf: ["You're building a new home with an architect", "You want bedrooms with both daytime privacy and room darkening", "You'd like sheer curtains with roller blinds hidden behind them"],
+    costFactors: ["Number of rooms and windows", "Chain or motorised operation", "Fabric choices and finishing details like fabric-wrapped bottom rails", "Custom work such as sheer curtains that follow a curved wall"],
+    faqs: [
+      { q: "What are double roller blinds?", a: "Double roller blinds pair two blinds on one window. In the bedrooms of this Caulfield North home, blockout blinds sit in front for room darkening and night-time privacy, with sunscreen blinds behind for daytime privacy and light filtering." },
+      { q: "Can motorised roller blinds sit behind sheer curtains?", a: "Yes. In this Caulfield North home, discreet motorised roller blinds sit behind the sheer curtains in the front sitting room and the family meals area, giving privacy and protection from direct sunlight and glare." },
+      { q: "When should motorised blinds be planned in a new build?", a: "During construction. On this Caulfield North project, Tiptop Blinds worked closely with the architect, builder and client so all Molex cables were installed at the correct stage and in the precise locations required." },
+    ],
+  },
+  "bay-window-blockout-roller-blinds": {
+    showcase: "recent",
+    productCategories: ["roller-blinds"],
+    title: "Blockout Roller Blinds for a Bay Window",
+    h1: "Custom Blockout Roller Blinds for a Bay Window",
+    seoTitle: "Blockout Roller Blinds for a Bay Window | Tiptop Blinds",
+    seoDescription: "Five chain-operated Shaw Vibe Blockout roller blinds in Cloud, measured to follow a bay window for room darkening and night-time privacy.",
+    summary: "For a bay window in a Melbourne home, Tiptop Blinds manufactured and installed five individual chain-operated blockout roller blinds, precisely measured to follow the contours of the bay. Made in Shaw Vibe Blockout, colour Cloud, they provide room darkening and night-time privacy, with flexible light control across all five windows.",
+    datePublished: "2026-12-16",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Roller blinds", fabric: "Shaw Vibe Blockout, colour Cloud" },
+    ],
+    operation: "Chain operated (individual)",
+    highlight: "Five blinds following the bay",
+    productTags: ["blockout", "bay-window", "chain-operated"],
+    relatedArticles: ["how-to-measure-windows-for-blinds-curtains", "traditional-window-furnishings-period-homes", "blockout-vs-blackout-difference"],
+    challenge: ["Bay windows require careful measuring and installation to accommodate their unique angles and window configurations."],
+    sections: [
+      { title: "Precision Measuring and Installation", paragraphs: ["Tiptop Blinds manufactured and installed five individual roller blinds, precisely measured to follow the contours of the bay window, minimising gaps and maximising coverage."] },
+      { title: "Practical Light and Privacy Control", paragraphs: ["Manufactured in Shaw Vibe Blockout, colour Cloud, the blinds complement the home's traditional architecture while providing room darkening and night-time privacy. Individual chain operation allows flexible light control across all five windows."] },
+    ],
+    products: [
+      { name: "Blockout Roller Blinds", href: "/products/blinds/blockout-blinds", detail: "Five chain-operated blinds measured to the contours of the bay window" },
+    ],
+    ctaText: "Contact Tiptop Blinds for custom-made roller blinds tailored to your windows.",
+    suitsYouIf: ["You have a bay window with several angled panes", "You want room darkening and night-time privacy", "You'd like to adjust each window on its own"],
+    costFactors: ["Number of blinds in the bay", "Window sizes", "Fabric range", "Chain or motorised operation"],
+    faqs: [
+      { q: "Can roller blinds be fitted to a bay window?", a: "Yes. For this bay window, Tiptop Blinds manufactured and installed five individual roller blinds, precisely measured to follow the contours of the bay, minimising gaps and maximising coverage." },
+      { q: "Why do bay windows need careful measuring?", a: "Bay windows have unique angles and window configurations, so they require careful measuring and installation. Here, each of the five blinds was precisely measured to follow the contours of the bay." },
+      { q: "Can each blind in a bay window be operated separately?", a: "Yes. Each of these five blinds has its own chain, which allows flexible light control across all five windows." },
+    ],
+  },
+  "glen-iris-early-learning-centre-blockout-roller-blinds": {
+    showcase: "recent",
+    productCategories: ["roller-blinds"],
+    title: "Early Learning Centre, Glen Iris",
+    h1: "Blockout Roller Blinds for an Early Learning Centre — Glen Iris",
+    seoTitle: "Early Learning Centre Blinds, Glen Iris | Tiptop Blinds",
+    seoDescription: "Custom blockout roller blinds in Shaw Vibe Orient for a Glen Iris early learning centre, giving protection from sun, heat and glare.",
+    summary: "Tiptop Blinds manufactured and installed custom-made blockout roller blinds for an early learning centre in Glen Iris. Made in Shaw Vibe Blockout, colour Orient, the dark blinds complement the black window frames and let educators adjust natural light through the day for learning, play and rest.",
+    datePublished: "2026-12-16",
+    postcode: "3146",
+    completed: "January 2026",
+    completedDate: "2026-01",
+    type: "Commercial",
+    audience: "commercial",
+    fabrics: [
+      { use: "Roller blinds", fabric: "Shaw Vibe Blockout, colour Orient" },
+    ],
+    highlight: "Dark blinds matched to black window frames",
+    productTags: ["blockout", "commercial", "childcare"],
+    relatedArticles: ["roller-blinds-keep-heat-out", "top-materials-for-roller-blinds-that-last-through-daily-wear", "blockout-vs-sunscreen-roller-blinds"],
+    challenge: ["Tiptop Blinds manufactured and installed custom-made blockout roller blinds for this early learning centre in Glen Iris, providing a practical window furnishing solution suited to a busy educational environment."],
+    sections: [
+      { title: "Light Control for Learning and Rest", paragraphs: ["The blockout roller blinds provide effective protection from sun, heat and glare, allowing educators to adjust natural light levels throughout the day and create a comfortable environment for learning, play and rest."] },
+      { title: "Practical and Contemporary Finishes", paragraphs: ["Manufactured in Shaw Vibe Blockout, colour Orient, the dark roller blinds complement the black window frames, creating a clean, cohesive finish. The durable, easy-to-maintain fabric is a practical choice for a busy early learning environment."] },
+    ],
+    products: [
+      { name: "Blockout Roller Blinds", href: "/products/blinds/blockout-blinds", detail: "Custom made for a busy educational environment" },
+    ],
+    ctaText: "Contact Tiptop Blinds for custom window furnishing solutions for schools, early learning centres and commercial spaces.",
+    suitsYouIf: ["You run a school, early learning centre or commercial space", "You need to manage sun, heat and glare through the day", "You want a durable, easy-to-maintain fabric"],
+    costFactors: ["Number of windows", "Window sizes", "Fabric range", "Chain or motorised operation"],
+    faqs: [
+      { q: "Are roller blinds a practical choice for an early learning centre?", a: "In this Glen Iris early learning centre, custom-made blockout roller blinds provide a practical window furnishing solution suited to a busy educational environment. The fabric is durable and easy to maintain." },
+      { q: "How do blockout roller blinds help in a learning space?", a: "They provide effective protection from sun, heat and glare. In this Glen Iris centre, educators can adjust natural light levels throughout the day to create a comfortable environment for learning, play and rest." },
+      { q: "What colour blinds suit black window frames?", a: "In this Glen Iris project, dark roller blinds in Shaw Vibe Blockout, colour Orient, complement the black window frames and create a clean, cohesive finish." },
+    ],
+  },
+  "caulfield-north-black-motorised-blockout-roller-blinds": {
+    showcase: "featured",
+    productCategories: ["roller-blinds"],
+    title: "Black Motorised Blockout Roller Blinds, Caulfield North",
+    h1: "Black Motorised Blockout Roller Blinds — Caulfield North",
+    seoTitle: "Black Motorised Blinds, Caulfield North | Tiptop Blinds",
+    seoDescription: "Black Texstyle Cascata Corvo blockout roller blinds with hardwired Acmeda motors and recessed pelmets in a Caulfield North architectural home.",
+    summary: "In an architectural home in Caulfield North, Tiptop Blinds installed black motorised blockout roller blinds in Texstyle Cascata, colour Corvo, chosen to work with the home's Phillip Jeffries wallpaper. Powered by hardwired Acmeda motors, the blinds retract into recessed pelmets, leaving the windows and garden views clear when not in use.",
+    datePublished: "2026-12-16",
+    postcode: "3161",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Roller blinds", fabric: "Texstyle Cascata, colour Corvo" },
+    ],
+    operation: "Hardwired Acmeda motors, recessed pelmets",
+    highlight: "Matched to Phillip Jeffries wallpaper",
+    productTags: ["blockout", "motorised", "hardwired", "recessed-pelmet", "architect"],
+    relatedArticles: ["are-motorised-blinds-curtains-worth-it", "do-motorised-blinds-need-power-points", "roller-blinds-vs-blockout-curtains-light-blocking"],
+    sections: [
+      { title: "The Brief", paragraphs: ["This stunning architectural home features luxurious Phillip Jeffries wallpaper, striking black marble, bronze-framed cabinetry, sculptural pendant lighting and beautiful contemporary furniture. The window furnishings needed to complement these carefully selected finishes without competing with them."] },
+      { title: "A Perfect Colour Match", paragraphs: ["We selected Texstyle Cascata in Corvo, a deep black blockout fabric with a subtle vertical weave. The colour and texture work beautifully with the Phillip Jeffries wallpaper, allowing the blinds to blend into the dark, sophisticated interiors when lowered."] },
+      { title: "Motorised Blinds with Concealed Hardware", paragraphs: ["Powered by hardwired Acmeda motors, the roller blinds retract neatly into recessed pelmets, leaving the expansive windows unobstructed and the garden views uninterrupted when not in use."] },
+      { title: "Privacy, Room Darkening and Sun Protection", paragraphs: ["At the touch of a button, the homeowners can enjoy nighttime privacy, room darkening and protection from direct sunlight, helping protect the home's beautiful furnishings and interior finishes."] },
+      { title: "The Result", paragraphs: ["A perfect example of why roller blinds are such a great choice for architectural homes. Discreet when not needed, functional when lowered and beautifully matched to the interior."] },
+    ],
+    products: [
+      { name: "Motorised Blockout Roller Blinds", href: "/products/blinds/blockout-blinds", brand: "Acmeda", detail: "Texstyle Cascata in Corvo, hardwired Acmeda motors, recessed pelmets" },
+    ],
+    suitsYouIf: ["You have a dark or richly finished interior", "You want blinds that are discreet when they're not needed", "You want privacy and room darkening at the touch of a button"],
+    costFactors: ["Number and size of windows", "Fabric range", "Hardwired or battery motors", "Recessed pelmets"],
+    faqs: [
+      { q: "Do black roller blinds suit a dark interior?", a: "In this Caulfield North home, Texstyle Cascata in Corvo, a deep black blockout fabric with a subtle vertical weave, works with the Phillip Jeffries wallpaper so the blinds blend into the dark interiors when lowered." },
+      { q: "Can roller blinds be hidden when they're raised?", a: "Yes. In this Caulfield North home, the roller blinds retract neatly into recessed pelmets, leaving the expansive windows unobstructed and the garden views uninterrupted when not in use." },
+      { q: "What do motorised blockout roller blinds provide?", a: "At the touch of a button, the homeowners in this Caulfield North home can enjoy night-time privacy, room darkening and protection from direct sunlight, which helps protect the furnishings and interior finishes." },
+    ],
+  },
+  "caulfield-double-height-entry-motorised-roller-blind": {
+    showcase: "featured",
+    productCategories: ["roller-blinds"],
+    title: "Double-Height Entry Motorised Roller Blind, Caulfield",
+    h1: "Motorised Roller Blind for a Double-Height Entry — Caulfield",
+    seoTitle: "Double-Height Entry Roller Blind, Caulfield | Tiptop Blinds",
+    seoDescription: "A hardwired motorised roller blind in Shaw Linesque Blanco for the high window above a Caulfield front door, with wiring arranged after the build.",
+    summary: "In an architectural home in Caulfield, Tiptop Blinds installed a hardwired motorised roller blind on the large window above the front door of the double-height entry. No provision for motorisation had been made during construction, so our electrician arranged the wiring after the build. The fabric is Shaw Linesque, colour Blanco.",
+    datePublished: "2026-12-16",
+    postcode: "3162",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Roller blind", fabric: "Shaw Linesque, colour Blanco" },
+    ],
+    operation: "Hardwired motor, retrofitted after the build",
+    highlight: "Wiring arranged after construction",
+    suburbHub: "/service-areas/caulfield",
+    productTags: ["motorised", "hardwired", "high-window", "retrofit", "architect"],
+    relatedArticles: ["best-window-furnishings-high-ceilings-void-windows", "do-motorised-blinds-need-power-points", "are-motorised-blinds-curtains-worth-it"],
+    sections: [
+      { title: "The Brief", paragraphs: ["When building this beautiful architectural home, the owners hadn't anticipated needing a blind on the large window above their front door. However, neighbouring residents raised privacy concerns about being overlooked from the first-floor corridor. The homeowners were happy to accommodate their request."] },
+      { title: "Retrofitting Hardwired Motorisation", paragraphs: ["Given the height of the window, a hardwired motorised roller blind was the most practical solution. As no provision for motorisation had been made during construction, our electrician arranged the wiring after the build was completed."] },
+      { title: "Complementing the Architecture", paragraphs: ["Shaw Linesque in Blanco, with its soft white colour and subtle linen-look texture, was selected to blend with the surrounding walls without detracting from the stunning double-height entrance, sculptural pendant lights and timber finishes."] },
+      { title: "A Challenging Installation", paragraphs: ["Installing a roller blind at this height requires specialist equipment, precise measuring and experienced installers. Our team took care of the entire process, including the electrical work."] },
+      { title: "The Result", paragraphs: ["A discreet window covering that provides privacy for the neighbours and additional protection from the sun, easily operated at the touch of a button."] },
+    ],
+    products: [
+      { name: "Motorised Roller Blind", href: "/motorisation", detail: "Hardwired, with retrofitted wiring, on the high window above the front door" },
+    ],
+    suitsYouIf: ["You have a high window that's hard to reach", "Your home is already built with no wiring for motorised blinds", "You or your neighbours need more privacy"],
+    costFactors: ["Height and size of the window", "Electrical work when wiring is added after the build", "Specialist equipment for installing at height", "Fabric range"],
+    faqs: [
+      { q: "Can a motorised blind be hardwired after a home is built?", a: "Yes. In this Caulfield home no provision for motorisation had been made during construction, so our electrician arranged the wiring after the build was completed." },
+      { q: "What is the most practical blind for a very high window?", a: "Given the height of the window above this Caulfield front door, a hardwired motorised roller blind was the most practical solution. It is easily operated at the touch of a button." },
+      { q: "What does it take to install a roller blind at height?", a: "Installing a roller blind at this height requires specialist equipment, precise measuring and experienced installers. In Caulfield, our team took care of the entire process, including the electrical work." },
+    ],
+  },
+  "glen-waverley-investment-property-motorised-blockout-roller-blinds": {
+    showcase: "recent",
+    productCategories: ["roller-blinds"],
+    title: "Investment Property Motorised Blinds, Glen Waverley",
+    h1: "Motorised Blockout Roller Blinds for an Investment Property — Glen Waverley",
+    seoTitle: "Motorised Blinds for a Rental, Glen Waverley | Tiptop Blinds",
+    seoDescription: "Motorised blockout roller blinds in Shaw Vibe Ice for a Glen Waverley investment property — chain-free light and privacy control for tenants.",
+    summary: "For an investment property in Glen Waverley, Tiptop Blinds installed motorised blockout roller blinds in Shaw Vibe Ice in two bedrooms, one bathroom, two kitchen windows and across the sliding door leading to the balcony. The property owner chose motorisation to eliminate chains and associated child safety concerns.",
+    datePublished: "2026-12-16",
+    postcode: "3150",
+    client: "Residential property investor",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Roller blinds", fabric: "Shaw Vibe, colour Ice" },
+    ],
+    operation: "Motorised (no chains)",
+    highlight: "Chain-free for rental properties",
+    suburbHub: "/service-areas/glen-waverley",
+    productTags: ["blockout", "motorised", "rental", "investment-property"],
+    relatedArticles: ["are-motorised-blinds-curtains-worth-it", "roller-blinds-cost-melbourne", "blockout-vs-blackout-difference"],
+    sections: [
+      { title: "Meeting Rental Requirements", paragraphs: ["For this investment property in Glen Waverley, Tiptop Blinds installed motorised blockout roller blinds in two bedrooms, one bathroom, two kitchen windows and across the sliding door leading to the balcony. With Victorian rental regulations requiring window coverings that provide privacy and block light in bedrooms and living areas, the property owner opted for motorisation to eliminate chains and associated child safety concerns."] },
+      { title: "Hassle-Free for Landlord and Tenants", paragraphs: ["A practical, hassle-free solution for both landlord and tenants, the blinds in Shaw Vibe Ice complement the contemporary interiors while providing effortless light and privacy control at the touch of a button."] },
+    ],
+    products: [
+      { name: "Motorised Blockout Roller Blinds", href: "/products/blinds/blockout-blinds", detail: "Two bedrooms, one bathroom, two kitchen windows and the balcony sliding door" },
+    ],
+    suitsYouIf: ["You own an investment or rental property", "You'd rather have blinds with no chains", "You want simple light and privacy control for tenants"],
+    costFactors: ["Number of windows and doors", "Window sizes", "Fabric range", "Motorised operation"],
+    faqs: [
+      { q: "Why choose motorised blinds for an investment property?", a: "In this Glen Waverley investment property, the owner opted for motorisation to eliminate chains and associated child safety concerns. It is a practical, hassle-free solution for both landlord and tenants." },
+      { q: "Which rooms were fitted with blinds?", a: "Tiptop Blinds installed motorised blockout roller blinds in two bedrooms, one bathroom, two kitchen windows and across the sliding door leading to the balcony." },
+      { q: "What fabric was used for these blinds?", a: "The blinds are made in Shaw Vibe, colour Ice, which complements the contemporary interiors while providing light and privacy control at the touch of a button." },
     ],
   },
 

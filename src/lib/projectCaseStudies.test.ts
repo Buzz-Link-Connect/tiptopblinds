@@ -24,10 +24,19 @@ const caseStudyIds = [
   "hawthorn-roman-blinds-motorised-roller-blinds",
   "mount-waverley-replace-vertical-blinds-with-roller-blind",
   "oakleigh-replace-venetian-blinds-with-roller-blind",
+  "caulfield-north-architectural-new-build-roller-blinds",
+  "bay-window-blockout-roller-blinds",
+  "glen-iris-early-learning-centre-blockout-roller-blinds",
+  "caulfield-north-black-motorised-blockout-roller-blinds",
+  "caulfield-double-height-entry-motorised-roller-blind",
+  "glen-waverley-investment-property-motorised-blockout-roller-blinds",
 ];
+const twoSectionIds = ["mount-waverley-replace-vertical-blinds-with-roller-blind", "oakleigh-replace-venetian-blinds-with-roller-blind", "bay-window-blockout-roller-blinds", "glen-iris-early-learning-centre-blockout-roller-blinds", "glen-waverley-investment-property-motorised-blockout-roller-blinds"];
+/** The client supplied these as headed sections only, with no separate introduction. */
+const sectionsOnlyIds = ["caulfield-north-black-motorised-blockout-roller-blinds", "caulfield-double-height-entry-motorised-roller-blind", "glen-waverley-investment-property-motorised-blockout-roller-blinds"];
 
-test("all eleven supplied case studies have complete reusable content", () => {
-  assert.equal(caseStudies.length, 11);
+test("all seventeen supplied case studies have complete reusable content", () => {
+  assert.equal(caseStudies.length, 17);
   for (const id of caseStudyIds) {
     const project = findCaseStudy(id);
     assert.ok(project, id);
@@ -40,8 +49,9 @@ test("all eleven supplied case studies have complete reusable content", () => {
     assert.ok(project.suitsYouIf && project.suitsYouIf.length >= 3, `${id} suitability`);
     assert.ok(project.costFactors && project.costFactors.length >= 3, `${id} cost factors`);
     assert.ok(project.faqs && project.faqs.length >= 3, `${id} FAQs`);
-    assert.ok((project.challenge ?? []).join("").length > 50, `${id} brief`);
-    assert.ok((project.sections ?? []).length >= (["mount-waverley-replace-vertical-blinds-with-roller-blind", "oakleigh-replace-venetian-blinds-with-roller-blind"].includes(id) ? 2 : 3), `${id} sections`);
+    if (sectionsOnlyIds.includes(id)) assert.equal(project.challenge, undefined, `${id} has no invented brief`);
+    else assert.ok((project.challenge ?? []).join("").length > 50, `${id} brief`);
+    assert.ok((project.sections ?? []).length >= (twoSectionIds.includes(id) ? 2 : 3), `${id} sections`);
     assert.equal(project.price, undefined, `${id} has no invented price`);
   }
 });
@@ -59,6 +69,12 @@ test("supplied media keeps each hero first and matches every video to its poster
     ["hawthorn-roman-blinds-motorised-roller-blinds", 8],
     ["mount-waverley-replace-vertical-blinds-with-roller-blind", 1],
     ["oakleigh-replace-venetian-blinds-with-roller-blind", 1],
+    ["caulfield-north-architectural-new-build-roller-blinds", 4],
+    ["bay-window-blockout-roller-blinds", 2],
+    ["glen-iris-early-learning-centre-blockout-roller-blinds", 2],
+    ["caulfield-north-black-motorised-blockout-roller-blinds", 2],
+    ["caulfield-double-height-entry-motorised-roller-blind", 1],
+    ["glen-waverley-investment-property-motorised-blockout-roller-blinds", 1],
   ]);
   for (const id of caseStudyIds) {
     const media = findCaseStudy(id)?.media;
@@ -361,11 +377,17 @@ test("showcase defaults to recent and every supplied case study has its requeste
     "cremorne-office-motorised-double-roller-blinds",
     "elsternwick-heritage-home-motorised-roller-blinds",
     "hawthorn-roman-blinds-motorised-roller-blinds",
+    "caulfield-north-architectural-new-build-roller-blinds",
+    "caulfield-north-black-motorised-blockout-roller-blinds",
+    "caulfield-double-height-entry-motorised-roller-blind",
   ];
   const recent = [
     "malvern-retrofit-motorised-roller-blinds",
     "mount-waverley-replace-vertical-blinds-with-roller-blind",
     "oakleigh-replace-venetian-blinds-with-roller-blind",
+    "bay-window-blockout-roller-blinds",
+    "glen-iris-early-learning-centre-blockout-roller-blinds",
+    "glen-waverley-investment-property-motorised-blockout-roller-blinds",
   ];
   assert.deepEqual(new Set(caseStudies.filter((project) => caseStudyShowcase(project) === "featured").map((project) => project.id)), new Set(featured));
   assert.deepEqual(new Set(caseStudies.filter((project) => caseStudyShowcase(project) === "recent").map((project) => project.id)), new Set(recent));
@@ -403,4 +425,52 @@ test("case-study materials use Thing mentions rather than Product snippets", () 
     assert.equal(mentions.length, project.products.length, project.id);
     assert.ok(mentions.every((mention) => mention["@type"] === "Thing"), project.id);
   }
+});
+
+const december2026Ids = caseStudyIds.slice(11);
+
+test("the six December 2026 case studies keep search copy within limits and invent no prices, dates or addresses", () => {
+  assert.equal(december2026Ids.length, 6);
+  for (const id of december2026Ids) {
+    const project = findCaseStudy(id)!;
+    assert.equal(project.datePublished, "2026-12-16", id);
+    assert.ok(project.seoTitle && project.seoTitle.length <= 60 && project.seoTitle.endsWith("| Tiptop Blinds"), `${id} title`);
+    assert.ok(project.seoDescription && project.seoDescription.length <= 155, `${id} description`);
+    assert.equal(project.suitsYouIf?.length, 3, id);
+    assert.equal(project.costFactors?.length, 4, id);
+    assert.equal(project.faqs?.length, 3, id);
+    assert.equal(project.address, undefined, id);
+    assert.equal(project.price, undefined, id);
+    assert.equal(clientProjects.find((entry) => entry.id === id)?.story, project.summary, id);
+    assert.ok(project.products.every((product) => product.href), `${id} product links`);
+  }
+  const bay = findCaseStudy("bay-window-blockout-roller-blinds");
+  assert.equal(bay?.suburb, "Melbourne");
+  assert.equal(bay?.postcode, undefined);
+  assert.equal(bay?.suburbHub, undefined);
+  assert.equal(findCaseStudy("caulfield-north-architectural-new-build-roller-blinds")?.suburbHub, undefined);
+  assert.equal(findCaseStudy("glen-iris-early-learning-centre-blockout-roller-blinds")?.suburbHub, undefined);
+  assert.equal(findCaseStudy("caulfield-double-height-entry-motorised-roller-blind")?.suburbHub, "/service-areas/caulfield");
+  assert.equal(findCaseStudy("glen-waverley-investment-property-motorised-blockout-roller-blinds")?.suburbHub, "/service-areas/glen-waverley");
+  assert.equal(findCaseStudy("caulfield-north-architectural-new-build-roller-blinds")?.completedDate, "2026-04");
+  assert.equal(findCaseStudy("glen-iris-early-learning-centre-blockout-roller-blinds")?.completedDate, "2026-01");
+  for (const id of ["bay-window-blockout-roller-blinds", "caulfield-north-black-motorised-blockout-roller-blinds", "caulfield-double-height-entry-motorised-roller-blind", "glen-waverley-investment-property-motorised-blockout-roller-blinds"]) assert.equal(findCaseStudy(id)?.completed, undefined, id);
+});
+
+test("the December 2026 case studies keep the client's section headings in order", () => {
+  const titles = (id: string) => findCaseStudy(id)?.sections?.map((section) => section.title);
+  assert.deepEqual(titles("caulfield-north-architectural-new-build-roller-blinds"), ["Double Roller Blinds with Refined Finishing Details", "Combining Motorised Roller Blinds and Sheer Curtains", "Collaboration from the Construction Stage"]);
+  assert.deepEqual(titles("bay-window-blockout-roller-blinds"), ["Precision Measuring and Installation", "Practical Light and Privacy Control"]);
+  assert.deepEqual(titles("glen-iris-early-learning-centre-blockout-roller-blinds"), ["Light Control for Learning and Rest", "Practical and Contemporary Finishes"]);
+  assert.deepEqual(titles("caulfield-north-black-motorised-blockout-roller-blinds"), ["The Brief", "A Perfect Colour Match", "Motorised Blinds with Concealed Hardware", "Privacy, Room Darkening and Sun Protection", "The Result"]);
+  assert.deepEqual(titles("caulfield-double-height-entry-motorised-roller-blind"), ["The Brief", "Retrofitting Hardwired Motorisation", "Complementing the Architecture", "A Challenging Installation", "The Result"]);
+  assert.deepEqual(titles("glen-waverley-investment-property-motorised-blockout-roller-blinds"), ["Meeting Rental Requirements", "Hassle-Free for Landlord and Tenants"]);
+  assert.equal(findCaseStudy("glen-iris-early-learning-centre-blockout-roller-blinds")?.sections?.[1]?.paragraphs[0], "Manufactured in Shaw Vibe Blockout, colour Orient, the dark roller blinds complement the black window frames, creating a clean, cohesive finish. The durable, easy-to-maintain fabric is a practical choice for a busy early learning environment.");
+  assert.equal(findCaseStudy("glen-waverley-investment-property-motorised-blockout-roller-blinds")?.sections?.[1]?.paragraphs[0], "A practical, hassle-free solution for both landlord and tenants, the blinds in Shaw Vibe Ice complement the contemporary interiors while providing effortless light and privacy control at the touch of a button.");
+});
+
+test("the two Teal Architects homes link to each other", () => {
+  const renovation = "caulfield-motorised-blockout-roller-blinds-sheer-curtains";
+  assert.deepEqual(findCaseStudy("caulfield-north-architectural-new-build-roller-blinds")?.relatedProjectLinks, [{ title: "Teal Architects Renovation, Caulfield", href: `/projects/case-studies/${renovation}` }]);
+  assert.deepEqual(findCaseStudy(renovation)?.relatedProjectLinks, [{ title: "Architectural New Build, Caulfield North", href: "/projects/case-studies/caulfield-north-architectural-new-build-roller-blinds" }]);
 });

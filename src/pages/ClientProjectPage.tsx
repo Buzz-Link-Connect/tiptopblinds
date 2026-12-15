@@ -36,7 +36,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
   const isTrade = audience === "trade";
   const locationLine = project.address
     ? `${project.address}, ${project.suburb} VIC${project.postcode ? ` ${project.postcode}` : ""}`
-    : `${project.suburb}, Melbourne VIC${project.postcode ? ` ${project.postcode}` : ""}`;
+    : `${project.suburb === "Melbourne" ? "Melbourne" : `${project.suburb}, Melbourne`} VIC${project.postcode ? ` ${project.postcode}` : ""}`;
   const collaboration = [project.architect, project.builder].filter(Boolean).join(" · ");
   const facts = [
     { label: "Suburb", values: [`${project.suburb}, VIC`] },
