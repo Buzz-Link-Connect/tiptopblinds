@@ -87,6 +87,8 @@ export interface CaseStudySection {
   paragraphs: string[];
 }
 
+export type ProductCategory = "roller-blinds" | "curtains" | "plantation-shutters" | "roman-blinds" | "awnings" | "zipscreens" | "roof-systems";
+
 export interface CaseStudy {
   id: string;
   title: string;
@@ -117,6 +119,10 @@ export interface CaseStudy {
   /** Full write-up when it isn't split into needs / solution. */
   story?: string[];
   products: CaseStudyProduct[];
+  /** Listing placement; projects without this field belong in Recent Installations. */
+  showcase?: "featured" | "recent";
+  /** Explicit filter categories; otherwise derived from the supplied product names. */
+  productCategories?: ProductCategory[];
   /** e.g. "$4,800 installed" — only when the client or office supplied it. */
   price?: string;
   priceNote?: string;
@@ -148,6 +154,27 @@ const productLinks: [RegExp, string][] = [
   [/roller/i, "/products/blinds/roller-blinds"],
 ];
 export const linkForProduct = (name: string) => productLinks.find(([re]) => re.test(name))?.[1];
+
+const productCategoryMatchers: readonly { category: ProductCategory; pattern: RegExp }[] = [
+  { category: "roller-blinds", pattern: /roller/i },
+  { category: "curtains", pattern: /curtain|sheer|drape/i },
+  { category: "roman-blinds", pattern: /roman/i },
+  { category: "plantation-shutters", pattern: /shutter/i },
+  { category: "awnings", pattern: /awning/i },
+  { category: "zipscreens", pattern: /zipscreen/i },
+];
+
+export const deriveProductCategories = (productNames: string[]): ProductCategory[] =>
+  productCategoryMatchers
+    .filter(({ pattern }) => productNames.some((name) => pattern.test(name)))
+    .map(({ category }) => category);
+
+export const caseStudyProductCategories = (
+  project: Pick<CaseStudy, "products" | "productCategories">,
+): ProductCategory[] => project.productCategories ?? deriveProductCategories(project.products.map((product) => product.name));
+
+export const caseStudyShowcase = (project: Pick<CaseStudy, "showcase">): "featured" | "recent" =>
+  project.showcase ?? "recent";
 
 const projectMedia: Record<string, CaseStudyMedia[]> = {
   "marmont-bar-crown": [
@@ -222,6 +249,7 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
 /** Full client-supplied details that extend the short Learning Centre entries. */
 const projectOverrides: Record<string, Partial<CaseStudy>> = {
   "marmont-bar-crown": {
+    showcase: "featured",
     h1: "Motorised Roller Blinds at Marmont Bar, Crown Melbourne",
     audience: "commercial",
     address: "Marmont, Crown Melbourne",
@@ -306,6 +334,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ctaText: "Contact the Tiptop Blinds team to discuss a custom window furnishing solution for your next project. Book a free measure and quote, or visit our Clayton showroom to see our products working.",
   },
   "balwyn-north-residence": {
+    showcase: "featured",
     title: "Balwyn North Residence",
     h1: "Motorised Roller Blinds in Recessed Pelmets — Balwyn North",
     seoTitle: "Motorised Roller Blinds Balwyn North | Tiptop Blinds",
@@ -377,6 +406,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
   },
   "ravenhall-office": {
+    showcase: "featured",
     title: "Commercial Office, Ravenhall",
     h1: "Motorised Sunscreen Roller Blinds for a Ravenhall Office",
     seoTitle: "Office Sunscreen Roller Blinds | Ravenhall | Tiptop Blinds",
@@ -448,6 +478,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
   },
   "brighton-6m-motorised-roller-blinds": {
+    showcase: "featured",
     title: "Architectural Home, Brighton",
     h1: "Motorised Roller Blinds at 6 Metres — Brighton Architectural Home",
     seoTitle: "6m Motorised Roller Blinds | Brighton | Tiptop Blinds",
@@ -523,6 +554,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
   },
   "malvern-retrofit-motorised-roller-blinds": {
+    showcase: "recent",
     title: "Retrofitted Motorised Roller Blinds, Malvern",
     h1: "Retrofitting Motorised Roller Blinds — Malvern",
     seoTitle: "Retrofit Motorised Roller Blinds | Malvern | Tiptop Blinds",
@@ -590,6 +622,8 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
   },
   "caulfield-motorised-blockout-roller-blinds-sheer-curtains": {
+    showcase: "featured",
+    productCategories: ["roller-blinds", "curtains"],
     title: "Teal Architects Renovation, Caulfield",
     h1: "Motorised Blockout Roller Blinds & Sheer Curtains — Caulfield Renovation",
     seoTitle: "Motorised Blockout Roller Blinds Caulfield | Tiptop Blinds",
@@ -681,6 +715,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
   },
   "cremorne-office-motorised-double-roller-blinds": {
+    showcase: "featured",
     title: "Inscape Office, Cremorne",
     h1: "Motorised Double Roller Blinds — Inscape Office, Cremorne",
     seoTitle: "Office Double Roller Blinds Cremorne | Tiptop Blinds",
@@ -756,6 +791,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
   },
   "elsternwick-heritage-home-motorised-roller-blinds": {
+    showcase: "featured",
     title: "Victorian Heritage Home, Elsternwick",
     h1: "Motorised Blockout Roller Blinds in a Victorian Heritage Home — Elsternwick",
     seoTitle: "Motorised Roller Blinds Elsternwick | Tiptop Blinds",
@@ -828,6 +864,8 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
   },
   "hawthorn-roman-blinds-motorised-roller-blinds": {
+    showcase: "featured",
+    productCategories: ["roman-blinds", "roller-blinds"],
     title: "Architectural Home, Hawthorn",
     h1: "Motorised Roller Blinds & Roman Blinds — Hawthorn Architectural Home",
     seoTitle: "Roman & Motorised Roller Blinds Hawthorn | Tiptop Blinds",
@@ -899,6 +937,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
   },
   "mount-waverley-replace-vertical-blinds-with-roller-blind": {
+    showcase: "recent",
     title: "Vertical Blinds to Roller Blind, Mount Waverley",
     h1: "Before & After: Replacing Vertical Blinds with a Roller Blind — Mount Waverley",
     seoTitle: "Replacing Vertical Blinds, Mount Waverley | Tiptop Blinds",
@@ -963,7 +1002,9 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
         a: "Chain operation makes a roller blind a practical and affordable choice. The Shaw Vibe Blockout blind in this Mount Waverley home is chain-operated and still provides sun protection, room darkening and night-time privacy.",
       },
     ],
-  },  "oakleigh-replace-venetian-blinds-with-roller-blind": {
+  },
+  "oakleigh-replace-venetian-blinds-with-roller-blind": {
+    showcase: "recent",
     title: "Venetian Blinds to Roller Blind, Oakleigh",
     h1: "Before & After: Replacing Venetian Blinds with a Roller Blind — Oakleigh",
     seoTitle: "Replacing Venetian Blinds, Oakleigh | Tiptop Blinds",

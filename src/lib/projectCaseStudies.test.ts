@@ -1,6 +1,14 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
-import { caseStudies, findCaseStudy, linkForProduct, relatedCaseStudies } from "@/data/projectCaseStudies";
+import {
+  caseStudies,
+  caseStudyProductCategories,
+  caseStudyShowcase,
+  deriveProductCategories,
+  findCaseStudy,
+  linkForProduct,
+  relatedCaseStudies,
+} from "@/data/projectCaseStudies";
 import { clientProjects } from "@/data/learningCentre";
 import { caseStudyProductMentions } from "@/lib/productSchema";
 
@@ -340,6 +348,44 @@ test("the two before-and-after projects recommend each other first", () => {
   const ok = findCaseStudy("oakleigh-replace-venetian-blinds-with-roller-blind")!;
   assert.equal(relatedCaseStudies(mw)[0]?.id, ok.id);
   assert.equal(relatedCaseStudies(ok)[0]?.id, mw.id);
+});
+
+test("showcase defaults to recent and every supplied case study has its requested placement", () => {
+  assert.equal(caseStudyShowcase({}), "recent");
+  const featured = [
+    "marmont-bar-crown",
+    "balwyn-north-residence",
+    "ravenhall-office",
+    "brighton-6m-motorised-roller-blinds",
+    "caulfield-motorised-blockout-roller-blinds-sheer-curtains",
+    "cremorne-office-motorised-double-roller-blinds",
+    "elsternwick-heritage-home-motorised-roller-blinds",
+    "hawthorn-roman-blinds-motorised-roller-blinds",
+  ];
+  const recent = [
+    "malvern-retrofit-motorised-roller-blinds",
+    "mount-waverley-replace-vertical-blinds-with-roller-blind",
+    "oakleigh-replace-venetian-blinds-with-roller-blind",
+  ];
+  assert.deepEqual(new Set(caseStudies.filter((project) => caseStudyShowcase(project) === "featured").map((project) => project.id)), new Set(featured));
+  assert.deepEqual(new Set(caseStudies.filter((project) => caseStudyShowcase(project) === "recent").map((project) => project.id)), new Set(recent));
+});
+
+test("product categories derive from product names and explicit categories take precedence", () => {
+  assert.deepEqual(deriveProductCategories([
+    "Motorised Roller Blinds",
+    "Sheer Curtains",
+    "Roman Blinds",
+    "Plantation Shutters",
+    "Folding Arm Awning",
+    "Alfresco Zipscreens",
+    "Somfy Motorisation",
+  ]), ["roller-blinds", "curtains", "roman-blinds", "plantation-shutters", "awnings", "zipscreens"]);
+  assert.deepEqual(caseStudyProductCategories({
+    products: [{ name: "Blockout Roller Blind" }, { name: "S-fold Sheers" }],
+  }), ["roller-blinds", "curtains"]);
+  assert.deepEqual(findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.productCategories, ["roman-blinds", "roller-blinds"]);
+  assert.deepEqual(findCaseStudy("caulfield-motorised-blockout-roller-blinds-sheer-curtains")?.productCategories, ["roller-blinds", "curtains"]);
 });
 
 test("case-study materials use Thing mentions rather than Product snippets", () => {

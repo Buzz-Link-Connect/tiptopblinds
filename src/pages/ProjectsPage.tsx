@@ -1,12 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { commercialProjects } from "@/data/commercialProjects";
-import { caseStudies } from "@/data/projectCaseStudies";
-import { Link } from "@/lib/router-compat";
-import { motion } from "framer-motion";
+import {
+  caseStudies,
+  caseStudyProductCategories,
+  caseStudyShowcase,
+  deriveProductCategories,
+  type ProductCategory,
+} from "@/data/projectCaseStudies";
+import { Link, useSearchParams } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import LazyImage from "@/components/LazyImage";
 
 interface ProjectCard {
   kind?: "Residential" | "Commercial";
@@ -17,9 +21,11 @@ interface ProjectCard {
   image: string;
   alt: string;
   href: string;
+  showcase: "featured" | "recent";
+  productCategories: ProductCategory[];
 }
 
-const projects: ProjectCard[] = [
+const projects: Omit<ProjectCard, "showcase" | "productCategories">[] = [
   {
     slug: "highett",
     name: "Highett VIC 3190",
@@ -102,32 +108,159 @@ const projects: ProjectCard[] = [
   },
 ];
 
-type Filter = "All" | "Residential" | "Commercial";
+const PRODUCT_FILTERS: readonly { value: ProductCategory; label: string }[] = [
+  { value: "roller-blinds", label: "Roller Blinds" },
+  { value: "curtains", label: "Curtains" },
+  { value: "plantation-shutters", label: "Plantation Shutters" },
+  { value: "roman-blinds", label: "Roman Blinds" },
+  { value: "awnings", label: "Awnings" },
+  { value: "zipscreens", label: "Zipscreens" },
+  { value: "roof-systems", label: "Roof Systems" },
+];
+
+type ProductFilter = ProductCategory | "all";
+
+const isProductCategory = (value: string | null): value is ProductCategory =>
+  PRODUCT_FILTERS.some((category) => category.value === value);
 
 const allProjects: ProjectCard[] = [
-  ...projects.map((p) => ({ ...p, kind: "Residential" as const })),
+  ...projects.map((p) => ({
+    ...p,
+    kind: "Residential" as const,
+    showcase: "featured" as const,
+    productCategories: deriveProductCategories([p.name, p.description]),
+  })),
   ...caseStudies.map((p) => {
     const text = (p.story ?? p.challenge ?? p.solution ?? []).join(" ");
     const photo = p.media?.find((m) => m.kind !== "video");
     return {
       kind: (p.type === "Residential" ? "Residential" : "Commercial") as ProjectCard["kind"],
-      slug: p.id, name: p.title, location: p.suburb,
+      slug: p.id,
+      name: p.title,
+      location: p.suburb,
       description: text.length > 220 ? text.slice(0, 220).replace(/\s+\S*$/, "") + "…" : text,
-      image: photo?.src ?? "", alt: photo?.alt ?? "", href: `/projects/case-studies/${p.id}`,
+      image: photo?.src ?? "",
+      alt: photo?.alt ?? "",
+      href: `/projects/case-studies/${p.id}`,
+      showcase: caseStudyShowcase(p),
+      productCategories: caseStudyProductCategories(p),
     };
   }),
   ...commercialProjects.map((p) => ({
-    kind: "Commercial" as const, slug: p.slug, name: p.title, location: "Melbourne VIC",
+    kind: "Commercial" as const,
+    slug: p.slug,
+    name: p.title,
+    location: "Melbourne VIC",
     description: p.listingDescription.length > 220 ? p.listingDescription.slice(0, 220).replace(/\s+\S*$/, "") + "…" : p.listingDescription,
-    image: p.images[p.heroIndex] ?? p.images[0], alt: `${p.title} — commercial window furnishings by Tiptop Blinds`,
+    image: p.images[p.heroIndex] ?? p.images[0] ?? "",
+    alt: `${p.title} — commercial window furnishings by Tiptop Blinds`,
     href: `/projects/commercial/${p.slug}`,
+    showcase: "featured" as const,
+    productCategories: deriveProductCategories([p.title, p.listingDescription, ...p.paragraphs]),
   })),
 ];
 
 export const PROJECTS_DESC = "Real Melbourne homes and businesses fitted with roller blinds, curtains, sheers and shutters by Tiptop Blinds. See the rooms, the products and why we chose them.";
 
+const categoryLabel = (category: ProductCategory) =>
+  PRODUCT_FILTERS.find((filter) => filter.value === category)?.label ?? category;
+
+function ProjectCardView({ project, compact = false }: { project: ProjectCard; compact?: boolean }) {
+  return (
+    <article className="group h-full">
+      <Link to={project.href} className="flex h-full flex-col">
+        <div className={`${compact ? "aspect-[4/3]" : "aspect-[13/10]"} overflow-hidden rounded-sm bg-secondary`}>
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={project.alt}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+          ) : (
+            <div className="flex h-full w-full flex-col justify-end p-6 bg-primary text-primary-foreground">
+              <span className="label-uppercase text-primary-foreground/70 mb-2">{project.location}</span>
+              <span className={compact ? "text-lg font-light" : "text-2xl font-light"}>{project.name}</span>
+            </div>
+          )}
+        </div>
+        <div className={`flex flex-1 flex-col ${compact ? "pt-3" : "pt-5"}`}>
+          <span className={`label-uppercase block mb-2 text-muted-foreground ${compact ? "text-[10px]" : ""}`}>
+            {compact ? project.location : `${project.kind} · ${project.location}`}
+          </span>
+          <h3 className={`${compact ? "text-base md:text-lg mb-2" : "text-xl md:text-2xl mb-3"} font-light text-foreground tracking-tight`}>
+            {project.name}
+          </h3>
+          {project.productCategories.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mb-4" aria-label="Products used">
+              {project.productCategories.map((category) => (
+                <span key={category} className="rounded-sm border border-border bg-secondary/50 px-2 py-1 text-[10px] leading-tight text-muted-foreground">
+                  {categoryLabel(category)}
+                </span>
+              ))}
+            </div>
+          )}
+          {!compact && (
+            <>
+              <p className="text-body text-muted-foreground mb-5 line-clamp-3">{project.description}</p>
+              <span className="mt-auto inline-flex items-center text-sm font-medium text-foreground">
+                View project <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+              </span>
+            </>
+          )}
+        </div>
+      </Link>
+    </article>
+  );
+}
+
+function ProjectSection({ id, title, projects, compact = false }: {
+  id: string;
+  title: string;
+  projects: ProjectCard[];
+  compact?: boolean;
+}) {
+  return (
+    <section id={id} className={`section-padding ${compact ? "bg-secondary/30" : ""}`} aria-labelledby={`${id}-heading`}>
+      <div className="container mx-auto px-6 lg:px-8">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <h2 id={`${id}-heading`} className="heading-section text-foreground">{title}</h2>
+          <span className="shrink-0 text-sm text-muted-foreground">{projects.length} {projects.length === 1 ? "project" : "projects"}</span>
+        </div>
+        {projects.length > 0 ? (
+          <div className={compact
+            ? "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-8 md:gap-6"
+            : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"}>
+            {projects.map((project) => <ProjectCardView key={project.href} project={project} compact={compact} />)}
+          </div>
+        ) : (
+          <p className="text-body text-muted-foreground" role="status">No projects yet for this product</p>
+        )}
+      </div>
+    </section>
+  );
+}
+
 const ProjectsPage = () => {
-  const [filter, setFilter] = useState<Filter>("All");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedProduct = searchParams.get("product");
+  const filter: ProductFilter = isProductCategory(requestedProduct) ? requestedProduct : "all";
+  const availableCategories = PRODUCT_FILTERS.filter(({ value }) =>
+    allProjects.some((project) => project.productCategories.includes(value)),
+  );
+  const matchesFilter = (project: ProjectCard) => filter === "all" || project.productCategories.includes(filter);
+  const featuredProjects = allProjects.filter((project) => project.showcase === "featured" && matchesFilter(project));
+  const recentProjects = allProjects.filter((project) => project.showcase === "recent" && matchesFilter(project));
+
+  const selectFilter = (nextFilter: ProductFilter) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (nextFilter === "all") next.delete("product");
+      else next.set("product", nextFilter);
+      return next;
+    }, { replace: true });
+  };
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc)
@@ -169,49 +302,38 @@ const ProjectsPage = () => {
         </div>
       </section>
 
-      {/* Project Grid */}
-      <section className="section-padding" aria-labelledby="all-projects">
-        <div className="container mx-auto px-6 lg:px-8">
-          <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <h2 id="all-projects" className="heading-section text-foreground">All projects <span className="text-muted-foreground font-light">({allProjects.length})</span></h2>
-            <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
-              {(["All", "Residential", "Commercial"] as Filter[]).map((f) => (
-                <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}
-                  className={`rounded-sm border px-5 py-2.5 text-sm transition-colors ${filter === f ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground hover:border-foreground"}`}>
-                  {f}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {allProjects.map((project) => (
-              <article key={project.href} className={`group ${filter !== "All" && project.kind !== filter ? "hidden" : ""}`}>
-                <Link to={project.href} className="flex h-full flex-col">
-                  <div className="aspect-[13/10] overflow-hidden rounded-sm bg-secondary">
-                    {project.image ? (
-                      <img src={project.image} alt={project.alt} loading="lazy" decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
-                    ) : (
-                      <div className="flex h-full w-full flex-col justify-end p-6 bg-primary text-primary-foreground">
-                        <span className="label-uppercase text-primary-foreground/70 mb-2">{project.location}</span>
-                        <span className="text-2xl font-light">{project.name}</span>
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col pt-5">
-                    <span className="label-uppercase block mb-2 text-muted-foreground">{project.kind} · {project.location}</span>
-                    <h3 className="text-xl md:text-2xl font-light text-foreground mb-3 tracking-tight">{project.name}</h3>
-                    <p className="text-body text-muted-foreground mb-5 line-clamp-3">{project.description}</p>
-                    <span className="mt-auto inline-flex items-center text-sm font-medium text-foreground">
-                      View project <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
-              </article>
+      {/* Shared product filter */}
+      <section className="border-y border-border bg-background" aria-label="Project filters">
+        <div className="container mx-auto px-6 lg:px-8 py-6">
+          <span className="label-uppercase block mb-4 text-muted-foreground">Filter by product</span>
+          <div role="group" aria-label="Filter projects by product" className="flex gap-2 overflow-x-auto pb-2 md:flex-wrap md:overflow-visible">
+            <button
+              type="button"
+              aria-pressed={filter === "all"}
+              aria-controls="featured-projects recent-installations"
+              onClick={() => selectFilter("all")}
+              className={`shrink-0 whitespace-nowrap rounded-sm border px-5 py-2.5 text-sm transition-colors ${filter === "all" ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground hover:border-foreground"}`}
+            >
+              All
+            </button>
+            {availableCategories.map(({ value, label }) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={filter === value}
+                aria-controls="featured-projects recent-installations"
+                onClick={() => selectFilter(value)}
+                className={`shrink-0 whitespace-nowrap rounded-sm border px-5 py-2.5 text-sm transition-colors ${filter === value ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground hover:border-foreground"}`}
+              >
+                {label}
+              </button>
             ))}
           </div>
         </div>
       </section>
+
+      <ProjectSection id="featured-projects" title="Featured Projects" projects={featuredProjects} />
+      <ProjectSection id="recent-installations" title="Recent Installations" projects={recentProjects} compact />
 
       {/* CTA */}
       <section className="section-padding bg-primary">
