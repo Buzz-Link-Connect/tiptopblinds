@@ -46,7 +46,12 @@ const BUCKETS = ["estimator-photos", "contact-plans"] as const;
 export const UploadRequestSchema = z.object({
   bucket: z.enum(BUCKETS),
   folder: z.string().uuid(),
-  files: z.array(z.object({ name: s(200).min(1) })).min(1).max(10),
+  uploadType: z.literal("contact-photo").optional(),
+  files: z.array(z.object({
+    name: s(200).min(1),
+    size: z.number().int().positive().max(20 * 1024 * 1024).optional(),
+    type: s(100).optional(),
+  })).min(1).max(10),
 });
 export const SignPlansSchema = z.object({
   folder: z.string().uuid(),
