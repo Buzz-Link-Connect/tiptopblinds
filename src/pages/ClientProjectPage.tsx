@@ -4,7 +4,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import RollerQuoteCTA from "@/components/roller/RollerQuoteCTA";
 import { ProjectCards } from "@/components/RecentProjects";
-import { caseStudies, caseStudySummary, relatedCaseStudies, type CaseStudy } from "@/data/projectCaseStudies";
+import { caseStudies, caseStudyProductCategories, caseStudySummary, relatedCaseStudies, type CaseStudy } from "@/data/projectCaseStudies";
 import { learningTopics } from "@/data/learningCentre";
 import { caseStudyProductMentions } from "@/lib/productSchema";
 import MotorisedRollerBlindsOffer from "@/components/MotorisedRollerBlindsOffer";
@@ -34,6 +34,8 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
   const videos = project.media?.filter((m) => m.kind === "video") ?? [];
   const audience = project.audience ?? "homeowner";
   const isTrade = audience === "trade";
+  // The roller quote form only suits projects that include roller blinds.
+  const includesRollerBlinds = caseStudyProductCategories(project).includes("roller-blinds");
   const locationLine = project.address
     ? `${project.address}, ${project.suburb} VIC${project.postcode ? ` ${project.postcode}` : ""}`
     : `${project.suburb === "Melbourne" ? "Melbourne" : `${project.suburb}, Melbourne`} VIC${project.postcode ? ` ${project.postcode}` : ""}`;
@@ -282,6 +284,8 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
             <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               {isTrade ? (
                 <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal sm:w-auto"><Link to="/contact">Talk to us about your project</Link></Button>
+              ) : !includesRollerBlinds ? (
+                <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal sm:w-auto"><Link to="/contact">Book a Free Measure & Quote</Link></Button>
               ) : (
                 <RollerQuoteCTA label="Book a Free Measure & Quote" className="mt-0 w-full border-0 pt-0 sm:w-auto" buttonClassName="w-full sm:w-auto" />
               )}

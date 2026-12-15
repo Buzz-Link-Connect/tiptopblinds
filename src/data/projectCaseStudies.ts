@@ -81,6 +81,36 @@ import cnkHero from "@/assets/projects/caulfield-north-black-motorised-blockout-
 import cnkMarble from "@/assets/projects/caulfield-north-black-motorised-blockout-roller-blinds/caulfield-north-black-blockout-roller-blind-marble.webp.asset.json";
 import cdhHero from "@/assets/projects/caulfield-double-height-entry-motorised-roller-blind/caulfield-double-height-entry-motorised-roller-blind.webp.asset.json";
 import gwHero from "@/assets/projects/glen-waverley-investment-property-motorised-blockout-roller-blinds/glen-waverley-investment-property-motorised-roller-blinds-kitchen.webp.asset.json";
+import somM1 from "@/assets/projects/somerton-two-storey-velvet-curtain-qanstruct/somerton-two-storey-velvet-curtain-staircase.webp.asset.json";
+import somM2 from "@/assets/projects/somerton-two-storey-velvet-curtain-qanstruct/somerton-velvet-curtain-heavy-duty-track.webp.asset.json";
+import somM3 from "@/assets/projects/somerton-two-storey-velvet-curtain-qanstruct/somerton-velvet-curtain-video.mp4.asset.json";
+import somM3Poster from "@/assets/projects/somerton-two-storey-velvet-curtain-qanstruct/somerton-velvet-curtain-video-poster.webp.asset.json";
+import donM1 from "@/assets/projects/doncaster-motorised-wavefold-sheer-curtains-thomas-archer/doncaster-wavefold-sheer-curtains-living-room.webp.asset.json";
+import donM2 from "@/assets/projects/doncaster-motorised-wavefold-sheer-curtains-thomas-archer/doncaster-double-height-motorised-sheer-curtains-void.webp.asset.json";
+import donM3 from "@/assets/projects/doncaster-motorised-wavefold-sheer-curtains-thomas-archer/doncaster-zepel-allusion-rattan-sheer-curtains.webp.asset.json";
+import donM4 from "@/assets/projects/doncaster-motorised-wavefold-sheer-curtains-thomas-archer/doncaster-staircase-void-sheer-curtains.webp.asset.json";
+import pmM1 from "@/assets/projects/port-melbourne-double-curtains-velvet-voile/port-melbourne-bedroom-double-curtains.webp.asset.json";
+import pmM2 from "@/assets/projects/port-melbourne-double-curtains-velvet-voile/port-melbourne-apartment-velvet-drapes-living-room.webp.asset.json";
+import pmM3 from "@/assets/projects/port-melbourne-double-curtains-velvet-voile/port-melbourne-velvet-curtains-closed-room-darkening.webp.asset.json";
+import pmM4 from "@/assets/projects/port-melbourne-double-curtains-velvet-voile/port-melbourne-double-curtains-velvet-black-voile.webp.asset.json";
+import ashM1 from "@/assets/projects/ashwood-motorised-linen-curtains-blockout-roller-blinds/ashwood-motorised-linen-sheer-curtains-dining.webp.asset.json";
+import morM1 from "@/assets/projects/mordialloc-chiki-chan-black-timber-plantation-shutters/mordialloc-chiki-chan-black-timber-plantation-shutters-interior.webp.asset.json";
+import morM2 from "@/assets/projects/mordialloc-chiki-chan-black-timber-plantation-shutters/mordialloc-chiki-chan-shutters-street-view.webp.asset.json";
+import morM3 from "@/assets/projects/mordialloc-chiki-chan-black-timber-plantation-shutters/mordialloc-black-plantation-shutters-restaurant-windows.webp.asset.json";
+import eskM1 from "@/assets/projects/east-st-kilda-white-plantation-shutters-shaped-windows/east-st-kilda-white-timber-plantation-shutters-shaped-window.webp.asset.json";
+import praM1 from "@/assets/projects/prahran-cromwell-black-white-shopfront-awnings/prahran-cromwell-black-white-shopfront-awnings.webp.asset.json";
+import praM2 from "@/assets/projects/prahran-cromwell-black-white-shopfront-awnings/prahran-cromwell-showroom-awnings-street.webp.asset.json";
+import praM3 from "@/assets/projects/prahran-cromwell-black-white-shopfront-awnings/prahran-striped-shopfront-awnings-underside.webp.asset.json";
+import omcM1 from "@/assets/projects/oakleigh-mig-collection-striped-shopfront-awning/oakleigh-mig-collection-striped-shopfront-awning.webp.asset.json";
+import omcM2 from "@/assets/projects/oakleigh-mig-collection-striped-shopfront-awning/oakleigh-shopfront-awning-angel-mural.webp.asset.json";
+import kooM1 from "@/assets/projects/kooyong-kumo-motorised-folding-arm-awning/kooyong-motorised-folding-arm-awning-6m.webp.asset.json";
+import kooM2 from "@/assets/projects/kooyong-kumo-motorised-folding-arm-awning/kooyong-kumo-folding-arm-awning-docril-stripe.webp.asset.json";
+import kooM3 from "@/assets/projects/kooyong-kumo-motorised-folding-arm-awning/kooyong-folding-arm-awning-video.mp4.asset.json";
+import kooM3Poster from "@/assets/projects/kooyong-kumo-motorised-folding-arm-awning/kooyong-folding-arm-awning-video-poster.webp.asset.json";
+import bewM1 from "@/assets/projects/brighton-east-motorised-wire-guided-awnings/brighton-east-motorised-wire-guided-awnings.webp.asset.json";
+import bewM2 from "@/assets/projects/brighton-east-motorised-wire-guided-awnings/brighton-east-wire-guided-awnings-remote.webp.asset.json";
+import bewM3 from "@/assets/projects/brighton-east-motorised-wire-guided-awnings/brighton-east-wire-guided-awnings-video.mp4.asset.json";
+import bewM3Poster from "@/assets/projects/brighton-east-motorised-wire-guided-awnings/brighton-east-wire-guided-awnings-video-poster.webp.asset.json";
 
 export interface CaseStudyProduct {
   name: string;
@@ -161,6 +191,13 @@ export interface CaseStudy {
 }
 
 const productLinks: [RegExp, string][] = [
+  [/folding arm/i, "/products/awnings/folding-arm-awnings"],
+  // Shopfront, fixed and wire guided awnings have no page of their own yet.
+  [/awning/i, "/products/awnings"],
+  [/shutter/i, "/products/shutters"],
+  [/double curtain/i, "/products/curtains/double-curtains"],
+  [/sheer curtain/i, "/products/curtains/sheer-curtains"],
+  [/curtain|drape/i, "/products/curtains"],
   [/sunscreen|mesh/i, "/products/blinds/sheer-roller-blinds"],
   [/blockout/i, "/products/blinds/blockout-blinds"],
   [/double roller/i, "/products/blinds/double-roller-blinds"],
@@ -281,6 +318,53 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
   ],
   "glen-waverley-investment-property-motorised-blockout-roller-blinds": [
     { src: gwHero.url, alt: "Shaw Vibe Ice motorised blockout roller blinds on the kitchen windows of a Glen Waverley investment property" },
+  ],
+  "somerton-two-storey-velvet-curtain-qanstruct": [
+    { src: somM1.url, alt: "InStyle Atelier Velvet curtain in Dreamy hanging two storeys behind a white staircase, Somerton" },
+    { src: somM2.url, alt: "Velvet curtain with a 6m drop falling behind the underside of a white staircase, Somerton" },
+    { kind: "video", src: somM3.url, poster: somM3Poster.url, alt: "Two-storey velvet curtain cascading behind the staircase in a Qanstruct facility, Somerton" },
+  ],
+  "doncaster-motorised-wavefold-sheer-curtains-thomas-archer": [
+    { src: donM1.url, alt: "Zepel Allusion Rattan wavefold sheer curtains filtering sunlight across living room glazing in a new Thomas Archer home, Doncaster" },
+    { src: donM2.url, alt: "Double-height motorised sheer curtains in the staircase void beside sculptural pendant lights, Doncaster" },
+    { src: donM3.url, alt: "Floor-to-ceiling wavefold sheers across tall windows in a Doncaster staircase void" },
+    { src: donM4.url, alt: "Wavefold sheer curtains meeting the floor beneath high windows, Doncaster" },
+  ],
+  "port-melbourne-double-curtains-velvet-voile": [
+    { src: pmM1.url, alt: "Burgundy James Dunlop Château Foxglove velvet drapes framing black voile sheers in a Port Melbourne apartment bedroom" },
+    { src: pmM2.url, alt: "Velvet drapes open around black voile sheers on the balcony doors of a Port Melbourne apartment" },
+    { src: pmM3.url, alt: "Centre-opening velvet curtains closed for full room darkening, Port Melbourne" },
+    { src: pmM4.url, alt: "Black voile sheer keeping the city view visible between velvet drapes, Port Melbourne" },
+  ],
+  "ashwood-motorised-linen-curtains-blockout-roller-blinds": [
+    { src: ashM1.url, alt: "Nettex Hampton linen sheer curtains on ceiling-mounted motorised tracks across dining room glazing, Ashwood" },
+  ],
+  "mordialloc-chiki-chan-black-timber-plantation-shutters": [
+    { src: morM1.url, alt: "Black timber plantation shutters along the red textured walls of Chiki Chan restaurant, Mordialloc" },
+    { src: morM2.url, alt: "Red interior light glowing through black plantation shutters at Chiki Chan, Mordialloc, at dusk" },
+    { src: morM3.url, alt: "Tall black timber plantation shutters fitted to narrow restaurant windows beneath red neon, Chiki Chan" },
+  ],
+  "east-st-kilda-white-plantation-shutters-shaped-windows": [
+    { src: eskM1.url, alt: "White timber plantation shutters in a tall angled feature window on a grey contemporary façade, East St Kilda" },
+  ],
+  "prahran-cromwell-black-white-shopfront-awnings": [
+    { src: praM1.url, alt: "Black and white striped shopfront awnings beside the Cromwell signage on a charcoal façade, Prahran" },
+    { src: praM2.url, alt: "Striped awnings shading the Cromwell showroom windows, Prahran" },
+    { src: praM3.url, alt: "Looking up at the striped shopfront awnings on the Cromwell building, Prahran" },
+  ],
+  "oakleigh-mig-collection-striped-shopfront-awning": [
+    { src: omcM1.url, alt: "Docril black and white striped shopfront awning beneath a monochrome angel mural at The Mig Collection, Oakleigh" },
+    { src: omcM2.url, alt: "Striped shopfront awning and angel mural above a classic red car, Oakleigh" },
+  ],
+  "kooyong-kumo-motorised-folding-arm-awning": [
+    { src: kooM1.url, alt: "6m KUMO folding arm awning in black and white Docril stripe extended over a Kooyong garden terrace" },
+    { src: kooM2.url, alt: "KUMO cassette folding arm awning extended above white bi-fold doors, Kooyong" },
+    { kind: "video", src: kooM3.url, poster: kooM3Poster.url, alt: "KUMO folding arm awning in black and white Docril stripe over the lawn of a Kooyong home" },
+  ],
+  "brighton-east-motorised-wire-guided-awnings": [
+    { src: bewM1.url, alt: "Outlook Monument mesh wire guided awnings lowered across an alfresco area, Brighton East" },
+    { src: bewM2.url, alt: "Remote control for the motorised wire guided awnings at a Brighton East home" },
+    { kind: "video", src: bewM3.url, poster: bewM3Poster.url, alt: "Motorised wire guided awnings lowered across the alfresco area of a Brighton East home" },
   ],
 };
 
@@ -445,6 +529,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
   },
   "ravenhall-office": {
     showcase: "featured",
+    relatedProjectLinks: [{ title: "Two-Storey Velvet Curtain, Somerton", href: "/projects/case-studies/somerton-two-storey-velvet-curtain-qanstruct" }],
     title: "Commercial Office, Ravenhall",
     h1: "Motorised Sunscreen Roller Blinds for a Ravenhall Office",
     seoTitle: "Office Sunscreen Roller Blinds | Ravenhall | Tiptop Blinds",
@@ -1044,6 +1129,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
   },
   "oakleigh-replace-venetian-blinds-with-roller-blind": {
     showcase: "recent",
+    relatedProjectLinks: [{ title: "Striped Shopfront Awning, Oakleigh", href: "/projects/case-studies/oakleigh-mig-collection-striped-shopfront-awning" }],
     title: "Venetian Blinds to Roller Blind, Oakleigh",
     h1: "Before & After: Replacing Venetian Blinds with a Roller Blind — Oakleigh",
     seoTitle: "Replacing Venetian Blinds, Oakleigh | Tiptop Blinds",
@@ -1128,7 +1214,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
     operation: "Chain-operated double roller blinds in bedrooms; motorised roller blinds behind sheers",
     highlight: "Molex cabling planned from the construction stage",
-    productTags: ["double-roller", "motorised", "sheer-curtains", "new-build", "architect"],
+    productTags: ["double-roller", "motorised", "motorised-roller-blinds", "sheer-curtains", "new-build", "architect"],
     relatedArticles: ["double-roller-blinds", "curtains-and-blinds-together", "do-motorised-blinds-need-power-points"],
     relatedProjectLinks: [{"title": "Teal Architects Renovation, Caulfield", "href": "/projects/case-studies/caulfield-motorised-blockout-roller-blinds-sheer-curtains"}],
     challenge: ["In this exceptional new home designed by Teal Architects, Tiptop Blinds supplied and installed all the window furnishings and outdoor shade solutions, with every detail carefully considered to complement the home's remarkable architecture."],
@@ -1241,7 +1327,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
     operation: "Hardwired Acmeda motors, recessed pelmets",
     highlight: "Matched to Phillip Jeffries wallpaper",
-    productTags: ["blockout", "motorised", "hardwired", "recessed-pelmet", "architect"],
+    productTags: ["blockout", "motorised", "motorised-roller-blinds", "hardwired", "recessed-pelmet", "architect"],
     relatedArticles: ["are-motorised-blinds-curtains-worth-it", "do-motorised-blinds-need-power-points", "roller-blinds-vs-blockout-curtains-light-blocking"],
     sections: [
       { title: "The Brief", paragraphs: ["This stunning architectural home features luxurious Phillip Jeffries wallpaper, striking black marble, bronze-framed cabinetry, sculptural pendant lighting and beautiful contemporary furniture. The window furnishings needed to complement these carefully selected finishes without competing with them."] },
@@ -1279,7 +1365,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     operation: "Hardwired motor, retrofitted after the build",
     highlight: "Wiring arranged after construction",
     suburbHub: "/service-areas/caulfield",
-    productTags: ["motorised", "hardwired", "high-window", "retrofit", "architect"],
+    productTags: ["motorised", "motorised-roller-blinds", "hardwired", "high-window", "retrofit", "architect"],
     relatedArticles: ["best-window-furnishings-high-ceilings-void-windows", "do-motorised-blinds-need-power-points", "are-motorised-blinds-curtains-worth-it"],
     sections: [
       { title: "The Brief", paragraphs: ["When building this beautiful architectural home, the owners hadn't anticipated needing a blind on the large window above their front door. However, neighbouring residents raised privacy concerns about being overlooked from the first-floor corridor. The homeowners were happy to accommodate their request."] },
@@ -1318,7 +1404,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     operation: "Motorised (no chains)",
     highlight: "Chain-free for rental properties",
     suburbHub: "/service-areas/glen-waverley",
-    productTags: ["blockout", "motorised", "rental", "investment-property"],
+    productTags: ["blockout", "motorised", "motorised-roller-blinds", "rental", "investment-property"],
     relatedArticles: ["are-motorised-blinds-curtains-worth-it", "roller-blinds-cost-melbourne", "blockout-vs-blackout-difference"],
     sections: [
       { title: "Meeting Rental Requirements", paragraphs: ["For this investment property in Glen Waverley, Tiptop Blinds installed motorised blockout roller blinds in two bedrooms, one bathroom, two kitchen windows and across the sliding door leading to the balcony. With Victorian rental regulations requiring window coverings that provide privacy and block light in bedrooms and living areas, the property owner opted for motorisation to eliminate chains and associated child safety concerns."] },
@@ -1335,7 +1421,355 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
       { q: "What fabric was used for these blinds?", a: "The blinds are made in Shaw Vibe, colour Ice, which complements the contemporary interiors while providing light and privacy control at the touch of a button." },
     ],
   },
-
+  "somerton-two-storey-velvet-curtain-qanstruct": {
+    showcase: "recent",
+    productCategories: ["curtains"],
+    title: "Two-Storey Velvet Curtain, Somerton",
+    h1: "Cascading Two-Storey Velvet Curtain — Somerton",
+    seoTitle: "Two-Storey Velvet Curtain, Somerton | Tiptop Blinds",
+    seoDescription: "A 4.5m wide, 6m drop wavefold velvet curtain in InStyle Atelier Velvet Dreamy, installed behind a staircase for Qanstruct in Somerton.",
+    summary: "Working with Qanstruct on an industrial and logistics facility in Somerton, Tiptop Blinds installed a two-storey wavefold velvet curtain behind the staircase. Made in InStyle Atelier Velvet, colour Dreamy, it measures 4.5m wide with a 6m drop and hangs on a specialised heavy-duty track to carry the weight of the velvet.",
+    datePublished: "2026-12-16",
+    postcode: "3062",
+    client: "Qanstruct",
+    completed: "December 2026",
+    completedDate: "2026-12",
+    type: "Commercial",
+    audience: "commercial",
+    fabrics: [
+      { use: "Curtain", fabric: "InStyle Atelier Velvet, colour Dreamy" },
+    ],
+    highlight: "4.5m wide × 6m drop",
+    productTags: ["velvet", "wavefold", "commercial", "double-height"],
+    relatedArticles: ["best-window-furnishings-high-ceilings-void-windows", "best-curtains-large-windows-floor-to-ceiling"],
+    relatedProjectLinks: [{ title: "Commercial Office, Ravenhall", href: "/projects/case-studies/ravenhall-office" }],
+    sections: [
+      { title: "A Statement Curtain Behind the Staircase", paragraphs: ["Working with Qanstruct on a premium 6,230sqm industrial and logistics facility within the Melbourne Intermodal & Industrial Exchange (MIIX) Estate, Tiptop Blinds installed a spectacular two-storey velvet curtain cascading behind the staircase. Beautifully soft and luxurious, InStyle Atelier Velvet brings three-dimensional fluidity, texture and warmth to the contemporary commercial interior."] },
+      { title: "Engineered for the Weight of Velvet", paragraphs: ["Measuring an impressive 4.5m wide with a 6m drop, the curtain was installed on a specialised heavy-duty track to accommodate the substantial weight of the velvet, creating a striking architectural feature."] },
+    ],
+    products: [
+      { name: "Wavefold Velvet Curtain", href: "/products/curtains", detail: "4.5m wide with a 6m drop, on a specialised heavy-duty track" },
+    ],
+    suitsYouIf: ["You have a double-height wall or void in a commercial space", "You want to add texture and warmth to a contemporary interior", "You'd like a curtain that works as an architectural feature"],
+    costFactors: ["Width and drop of the curtain", "Fabric choice and its weight", "Track type, such as a heavy-duty track", "Installation height"],
+    faqs: [
+      { q: "How big is this velvet curtain?", a: "This Somerton curtain measures 4.5m wide with a 6m drop, cascading two storeys behind the staircase." },
+      { q: "What track does a heavy velvet curtain need?", a: "This curtain was installed on a specialised heavy-duty track to accommodate the substantial weight of the velvet." },
+      { q: "Why use velvet in a commercial interior?", a: "In this Somerton facility, InStyle Atelier Velvet brings three-dimensional fluidity, texture and warmth to the contemporary commercial interior." },
+    ],
+  },
+  "doncaster-motorised-wavefold-sheer-curtains-thomas-archer": {
+    showcase: "recent",
+    productCategories: ["curtains", "roller-blinds"],
+    title: "Motorised Wavefold Sheers, Doncaster",
+    h1: "Motorised Wavefold Sheer Curtains — Doncaster",
+    seoTitle: "Motorised Wavefold Sheers, Doncaster | Tiptop Blinds",
+    seoDescription: "Double-height motorised wavefold sheer curtains in Zepel Allusion Rattan, plus blockout roller blinds, in a new Thomas Archer home in Doncaster.",
+    summary: "In a new Thomas Archer home in Doncaster, Tiptop Blinds installed double-height motorised wavefold sheer curtains in Zepel Allusion, colour Rattan, in the staircase void. In the bedrooms, blockout roller blinds in Shaw Palm Beach Blockout, colour Lyric, provide light control and night-time privacy.",
+    datePublished: "2026-12-16",
+    postcode: "3108",
+    builder: "Thomas Archer Homes",
+    completed: "December 2026",
+    completedDate: "2026-12",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Curtains", fabric: "Zepel Allusion, colour Rattan" },
+      { use: "Roller blinds", fabric: "Shaw Palm Beach Blockout, colour Lyric" },
+    ],
+    productTags: ["sheer-curtains", "motorised", "wavefold", "double-height", "blockout", "new-build"],
+    relatedArticles: ["best-window-furnishings-high-ceilings-void-windows", "are-motorised-blinds-curtains-worth-it", "best-curtains-large-windows-floor-to-ceiling"],
+    sections: [
+      { title: "Statement Sheer Curtains", paragraphs: ["Installed in a stunning new Thomas Archer home, these double-height wavefold sheer curtains accentuate the architectural scale of the staircase void. The beautiful texture and warm, natural tones of Zepel Allusion in Rattan soften the contemporary architecture, gently filtering natural light while complementing the sculptural pendant lighting. The curtains are motorised for effortless operation, particularly practical given the height of the installation."] },
+      { title: "Practical Bedroom Blockout Solutions", paragraphs: ["In the bedrooms, blockout roller blinds in Shaw Palm Beach Lyric provide excellent light control and nighttime privacy, creating a comfortable environment for sleep. The neutral fabric complements the home's interior palette, while the streamlined roller blind design maintains a clean, contemporary aesthetic."] },
+    ],
+    products: [
+      { name: "Motorised Wavefold Sheer Curtains", href: "/products/curtains/sheer-curtains", detail: "Double-height, in the staircase void" },
+      { name: "Blockout Roller Blinds", href: "/products/blinds/blockout-blinds", detail: "In the bedrooms" },
+    ],
+    suitsYouIf: ["You have a double-height void or tall windows", "You want to soften a contemporary home and filter natural light", "You want bedrooms with light control and night-time privacy"],
+    costFactors: ["Height and width of the windows", "Motorised or hand-drawn curtains", "Fabric choices", "Number of bedrooms fitted with roller blinds"],
+    faqs: [
+      { q: "Why motorise double-height curtains?", a: "The curtains are motorised for effortless operation, which is particularly practical given the height of the installation in this Doncaster staircase void." },
+      { q: "What fabric are the sheer curtains made from?", a: "Zepel Allusion in Rattan. Its texture and warm, natural tones soften the contemporary architecture and gently filter natural light." },
+      { q: "What was used in the bedrooms?", a: "Blockout roller blinds in Shaw Palm Beach Lyric, which provide excellent light control and night-time privacy for a comfortable environment for sleep." },
+    ],
+  },
+  "port-melbourne-double-curtains-velvet-voile": {
+    showcase: "recent",
+    productCategories: ["curtains"],
+    title: "Velvet & Voile Double Curtains, Port Melbourne",
+    h1: "Double Curtains in Velvet and Black Voile — Port Melbourne",
+    seoTitle: "Velvet Double Curtains, Port Melbourne | Tiptop Blinds",
+    seoDescription: "Double curtains in a Port Melbourne apartment: black voile sheers for daytime privacy and lined James Dunlop Château Foxglove velvet drapes.",
+    summary: "In a Port Melbourne apartment, Tiptop Blinds installed double curtains throughout, with black voile sheers closest to the windows and lined velvet drapes in James Dunlop Château, colour Foxglove. The sheers give daytime privacy while keeping the city views visible, and the centre-opening drapes provide full room darkening at night.",
+    datePublished: "2026-12-16",
+    postcode: "3207",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Sheer", fabric: "Black Voile" },
+      { use: "Drape", fabric: "James Dunlop Château, colour Foxglove" },
+    ],
+    productTags: ["double-curtains", "velvet", "sheer-curtains", "apartment", "room-darkening"],
+    relatedArticles: ["blinds-vs-curtains-melbourne", "best-curtains-large-windows-floor-to-ceiling", "how-to-measure-windows-for-blinds-curtains"],
+    sections: [
+      { title: "Sheers for Daytime Privacy", paragraphs: ["In this Port Melbourne apartment, Tiptop Blinds installed double curtains throughout, combining black voile sheers closest to the windows with luxurious lined velvet drapes in James Dunlop Château – Foxglove. The black voile curtains provide daytime privacy while maintaining visibility of the city views."] },
+      { title: "Velvet Drapes for a Rich, Moody Night-Time Feel", paragraphs: ["The deep burgundy velvet drapes are centre-opening, creating a beautifully symmetrical frame around the windows during the day and providing full room darkening and a rich, moody atmosphere at night."] },
+    ],
+    products: [
+      { name: "Double Curtains", href: "/products/curtains/double-curtains", detail: "Black voile sheers with lined, centre-opening velvet drapes" },
+    ],
+    suitsYouIf: ["You live in an apartment with city views", "You want daytime privacy without losing the view", "You want full room darkening at night"],
+    costFactors: ["Number and size of windows", "Sheer and drape fabric choices", "Lining for the drapes", "Track and opening style"],
+    faqs: [
+      { q: "What are double curtains?", a: "Double curtains pair two layers on one window. In this Port Melbourne apartment, black voile sheers sit closest to the windows, combined with lined velvet drapes in James Dunlop Château – Foxglove." },
+      { q: "Do black sheer curtains block the view?", a: "In this Port Melbourne apartment, the black voile curtains provide daytime privacy while maintaining visibility of the city views." },
+      { q: "Do velvet drapes darken a room?", a: "Yes. The lined, centre-opening velvet drapes in this apartment provide full room darkening and a rich, moody atmosphere at night." },
+    ],
+  },
+  "ashwood-motorised-linen-curtains-blockout-roller-blinds": {
+    showcase: "recent",
+    productCategories: ["curtains", "roller-blinds"],
+    title: "Motorised Linen Curtains, Ashwood",
+    h1: "Motorised Linen Curtains & Blockout Roller Blinds — Ashwood",
+    seoTitle: "Motorised Linen Curtains, Ashwood | Tiptop Blinds",
+    seoDescription: "Nettex Hampton linen sheer curtains on motorised tracks, curved double curtains and cassette blockout roller blinds in a new Ashwood townhouse.",
+    summary: "For a new townhouse in Ashwood, Tiptop Blinds installed Nettex Hampton 100% linen sheer curtains throughout on ceiling-mounted motorised tracks. The master bedroom has motorised double curtains on curved tracks with a blockout lining, and the children's bedrooms have manual cassette roller blinds in Shaw Linesque, colour Dove.",
+    datePublished: "2026-12-16",
+    postcode: "3147",
+    suburbHub: "/service-areas/ashwood",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Curtains", fabric: "Nettex Hampton, 100% linen" },
+      { use: "Roller blinds", fabric: "Shaw Linesque, colour Dove" },
+    ],
+    productTags: ["sheer-curtains", "linen", "motorised", "double-curtains", "cassette", "townhouse"],
+    relatedArticles: ["are-motorised-blinds-curtains-worth-it", "best-curtains-large-windows-floor-to-ceiling", "curtains-and-blinds-together"],
+    sections: [
+      { title: "Linen Sheers Throughout", paragraphs: ["For this beautiful new townhouse in Ashwood, Tiptop Blinds installed Nettex Hampton 100% linen sheer curtains throughout, on ceiling-mounted motorised curtain tracks. The natural linen fabric softens the contemporary interiors, creating a light and airy atmosphere while providing daytime privacy."] },
+      { title: "Blockout for the Children's Rooms", paragraphs: ["In the children's bedrooms, manual cassette roller blinds in Shaw Linesque – Dove provide blockout and enhanced room darkening for a restful night's sleep."] },
+      { title: "Curved Double Curtains in the Master Bedroom", paragraphs: ["The master bedroom features motorised double curtains on curved tracks that follow the corner window, with a blockout lining behind the linen sheers for nighttime privacy, room darkening and effortless operation."] },
+    ],
+    products: [
+      { name: "Motorised Sheer Curtains", href: "/products/curtains/sheer-curtains", detail: "Ceiling-mounted motorised tracks" },
+      { name: "Motorised Double Curtains", href: "/products/curtains/double-curtains", detail: "Curved tracks and a blockout lining in the master bedroom" },
+      { name: "Cassette Roller Blinds", href: "/products/blinds/roller-blinds", detail: "Manual, in the children's bedrooms" },
+    ],
+    suitsYouIf: ["You want soft linen sheers through a new townhouse", "You have a corner window that needs a curved track", "You want darker bedrooms for children"],
+    costFactors: ["Number of windows and rooms", "Motorised or hand-drawn tracks", "Curved tracks and blockout lining", "Fabric choices"],
+    faqs: [
+      { q: "Can curtain tracks follow a corner window?", a: "Yes. In the master bedroom of this Ashwood townhouse, motorised double curtains run on curved tracks that follow the corner window." },
+      { q: "What gives the master bedroom room darkening?", a: "A blockout lining sits behind the linen sheers, giving night-time privacy and room darkening, with effortless motorised operation." },
+      { q: "What was installed in the children's bedrooms?", a: "Manual cassette roller blinds in Shaw Linesque – Dove, which provide blockout and enhanced room darkening for a restful night's sleep." },
+    ],
+  },
+  "mordialloc-chiki-chan-black-timber-plantation-shutters": {
+    showcase: "recent",
+    productCategories: ["plantation-shutters"],
+    title: "Black Plantation Shutters, Chiki Chan Mordialloc",
+    h1: "Black Timber Plantation Shutters — Chiki Chan, Mordialloc",
+    seoTitle: "Black Plantation Shutters, Mordialloc | Tiptop Blinds",
+    seoDescription: "Black timber plantation shutters at Chiki Chan, an Asian fusion restaurant in Mordialloc, giving light and privacy control day and night.",
+    summary: "Tiptop Blinds installed black timber plantation shutters throughout Chiki Chan, a contemporary Asian fusion restaurant in the heart of Mordialloc. The adjustable blades let staff control natural light and glare during the day and create a more intimate dining atmosphere at night.",
+    datePublished: "2026-12-16",
+    postcode: "3195",
+    client: "Chiki Chan",
+    completed: "November 2024",
+    completedDate: "2024-11",
+    suburbHub: "/service-areas/mordialloc",
+    type: "Hospitality",
+    audience: "commercial",
+    highlight: "Red neon glow through black shutters",
+    productTags: ["plantation-shutters", "timber", "hospitality", "restaurant"],
+    relatedArticles: ["plantation-shutters-vs-curtains"],
+    sections: [
+      { title: "The Brief", paragraphs: ["With its striking red neon lighting, exposed black ceiling beams and textured walls, Chiki Chan has an interior full of personality. The window furnishings needed to complement the restaurant's design while providing light and privacy control."] },
+      { title: "Black Timber Plantation Shutters", paragraphs: ["The black timber shutters work beautifully with the restaurant's dark window frames, furniture and industrial-style interiors. A great example of how window furnishings can become part of the overall interior design."] },
+      { title: "Setting the Mood", paragraphs: ["The adjustable shutter blades allow staff to control natural light and glare during the day and create a more intimate dining atmosphere at night. From the street, the red interior lighting filtering through the black shutters looks spectacular."] },
+      { title: "The Result", paragraphs: ["A practical window furnishing that looks just as good from the outside as it does from within. Stylish, timeless and perfectly suited to this space."] },
+    ],
+    products: [
+      { name: "Black Timber Plantation Shutters", href: "/products/shutters", detail: "Installed throughout the restaurant" },
+    ],
+    suitsYouIf: ["You run a restaurant, café or bar", "You want window furnishings that are part of the interior design", "You need to adjust light and glare through the day"],
+    costFactors: ["Number of windows", "Window sizes and shapes", "Timber and colour", "How the shutters are fitted"],
+    faqs: [
+      { q: "Do plantation shutters work in a restaurant?", a: "At Chiki Chan in Mordialloc, the adjustable shutter blades allow staff to control natural light and glare during the day and create a more intimate dining atmosphere at night." },
+      { q: "Do black shutters suit dark window frames?", a: "Yes. At Chiki Chan, the black timber shutters work beautifully with the restaurant's dark window frames, furniture and industrial-style interiors." },
+      { q: "How do the shutters look from the street?", a: "From the street, the red interior lighting filtering through the black shutters looks spectacular. The shutters look just as good from the outside as they do from within." },
+    ],
+  },
+  "east-st-kilda-white-plantation-shutters-shaped-windows": {
+    showcase: "recent",
+    productCategories: ["plantation-shutters"],
+    title: "Shutters for Shaped Windows, East St Kilda",
+    h1: "White Timber Plantation Shutters for Shaped Windows — East St Kilda",
+    seoTitle: "Shutters for Shaped Windows, East St Kilda | Tiptop Blinds",
+    seoDescription: "White timber plantation shutters for a sidelight and a tall angled feature window in East St Kilda, with one shutter shaped to the roofline.",
+    summary: "For a contemporary home in East St Kilda, Tiptop Blinds installed white timber plantation shutters on the narrow sidelight window beside the front door and in the tall, angled feature window on the façade. The upper shutter in the feature window was custom-shaped to follow the angle of the roofline.",
+    datePublished: "2026-12-16",
+    postcode: "3183",
+    type: "Residential",
+    audience: "homeowner",
+    highlight: "Custom-shaped to the roofline",
+    productTags: ["plantation-shutters", "timber", "shaped-window", "sidelight"],
+    relatedArticles: ["plantation-shutters-vs-curtains"],
+    sections: [
+      { title: "The Brief", paragraphs: ["This contemporary home features a narrow sidelight window beside the front door and a striking tall, angled window on the façade. Both required a window covering that would provide privacy without compromising the architectural design."] },
+      { title: "Privacy at the Front Door", paragraphs: ["A custom-made white timber plantation shutter was installed on the sidelight window, allowing the homeowners to adjust the blades for privacy while still enjoying natural light. Plantation shutters are particularly well suited to narrow windows where other window furnishings can look bulky or out of place."] },
+      { title: "Custom Shutters for Shaped Windows", paragraphs: ["Two white timber plantation shutters were installed in the tall feature window on the façade, with the upper shutter custom-shaped to follow the angle of the roofline. Unlike standard roller blinds or curtains, plantation shutters can be manufactured to suit unusual window shapes, providing adjustable privacy and light control across the entire window."] },
+      { title: "The Result", paragraphs: ["The white shutter blades create a beautiful contrast against the charcoal window frames and contemporary grey façade, adding architectural interest and street appeal while providing practical everyday privacy."] },
+    ],
+    products: [
+      { name: "White Timber Plantation Shutters", href: "/products/shutters", detail: "A sidelight window, and two shutters in a tall angled feature window with the upper one custom-shaped to the roofline" },
+    ],
+    suitsYouIf: ["You have an angled or unusually shaped window", "You have a narrow sidelight beside your front door", "You want privacy without losing natural light"],
+    costFactors: ["Number of shutters", "Window sizes", "Custom shapes, such as an angled top", "Timber and colour"],
+    faqs: [
+      { q: "Can plantation shutters be made for shaped windows?", a: "Yes. Unlike standard roller blinds or curtains, plantation shutters can be manufactured to suit unusual window shapes. In this East St Kilda home, the upper shutter was custom-shaped to follow the angle of the roofline." },
+      { q: "Are plantation shutters suitable for a sidelight window?", a: "Yes. Plantation shutters are particularly well suited to narrow windows where other window furnishings can look bulky or out of place. Here, the blades can be adjusted for privacy while still letting in natural light." },
+      { q: "What colour shutters suit charcoal window frames?", a: "In this East St Kilda home, the white shutter blades create a beautiful contrast against the charcoal window frames and contemporary grey façade." },
+    ],
+  },
+  "prahran-cromwell-black-white-shopfront-awnings": {
+    showcase: "recent",
+    productCategories: ["awnings"],
+    title: "Striped Shopfront Awnings, Cromwell Prahran",
+    h1: "Black and White Shopfront Awnings — Cromwell, Prahran",
+    seoTitle: "Striped Shopfront Awnings, Prahran | Tiptop Blinds",
+    seoDescription: "Classic black and white striped shopfront awnings for the Cromwell Australia showroom in Prahran, shading the large display windows.",
+    summary: "Tiptop Blinds installed classic black and white striped shopfront awnings at Cromwell Australia, a long-established wholesale furniture, lighting and homewares showroom in Prahran catering to the interior design industry. A series of custom-made awnings side by side shades the large display windows along the building's frontage.",
+    datePublished: "2026-12-16",
+    postcode: "3181",
+    client: "Cromwell Australia",
+    type: "Commercial",
+    audience: "commercial",
+    highlight: "Black and white stripes on a charcoal façade",
+    productTags: ["shopfront-awning", "commercial", "retail", "striped"],
+    relatedArticles: ["outdoor-blinds-vs-awnings"],
+    sections: [
+      { title: "The Brief", paragraphs: ["The awnings needed to provide shade and protection for the showroom windows while complementing Cromwell's sophisticated branding and charcoal building façade."] },
+      { title: "Timeless Black and White Stripes", paragraphs: ["The bold black and white striped fabric gives the shopfront a boutique feel. A series of custom-made awnings installed side by side creates a consistent look along the building's frontage."] },
+      { title: "Style Meets Functionality", paragraphs: ["Beyond their visual appeal, the awnings provide shade for the large display windows, helping reduce glare, heat and direct sunlight on the furniture and homewares inside."] },
+      { title: "The Result", paragraphs: ["A striking shopfront with real street appeal. The classic striped awnings work beautifully against the dark façade and distinctive Cromwell signage."] },
+    ],
+    products: [
+      { name: "Fixed Shopfront Awnings", href: "/products/awnings", detail: "A series of custom-made awnings installed side by side" },
+    ],
+    suitsYouIf: ["You have a shopfront or showroom with large display windows", "You want shade that suits your branding", "You want to cut glare, heat and direct sunlight on your stock"],
+    costFactors: ["Number of awnings", "Width of each window", "Fabric choice", "Installation on the building façade"],
+    faqs: [
+      { q: "Why add awnings to a shopfront?", a: "At Cromwell in Prahran, the awnings provide shade for the large display windows, helping reduce glare, heat and direct sunlight on the furniture and homewares inside." },
+      { q: "Can several awnings be installed along one shopfront?", a: "Yes. At Cromwell, a series of custom-made awnings installed side by side creates a consistent look along the building's frontage." },
+      { q: "Do striped awnings suit a dark building?", a: "At Cromwell, the classic black and white striped awnings work beautifully against the dark façade and distinctive signage." },
+    ],
+  },
+  "oakleigh-mig-collection-striped-shopfront-awning": {
+    showcase: "recent",
+    productCategories: ["awnings"],
+    title: "Striped Shopfront Awning, Oakleigh",
+    h1: "Black & White Striped Shopfront Awning — Oakleigh",
+    seoTitle: "Striped Shopfront Awning, Oakleigh | Tiptop Blinds",
+    seoDescription: "A shopfront awning in Docril black and white stripe for The Mig Collection in Oakleigh, giving shade beneath a monochrome angel mural.",
+    summary: "Tiptop Blinds installed a shopfront awning for The Mig Collection in Oakleigh in the classic Docril black-and-white striped fabric. It complements the monochromatic angel mural above while providing shade and protecting merchandise from direct sunlight.",
+    datePublished: "2026-12-16",
+    postcode: "3166",
+    client: "The Mig Collection",
+    suburbHub: "/service-areas/oakleigh",
+    type: "Commercial",
+    audience: "commercial",
+    fabrics: [
+      { use: "Awning", fabric: "Docril, Black & White Stripe" },
+    ],
+    productTags: ["shopfront-awning", "commercial", "retail", "striped", "docril"],
+    relatedArticles: ["outdoor-blinds-vs-awnings"],
+    relatedProjectLinks: [{ title: "Venetian Blinds to Roller Blind, Oakleigh", href: "/projects/case-studies/oakleigh-replace-venetian-blinds-with-roller-blind" }],
+    sections: [
+      { title: "A Distinctive Retail Façade", paragraphs: ["Tiptop Blinds installed this striking shopfront awning for The Mig Collection in Oakleigh, featuring the classic Docril black-and-white striped fabric. The awning beautifully complements the spectacular monochromatic angel mural above, creating a distinctive and eye-catching retail façade while providing shade, protecting merchandise from direct sunlight and enhancing the boutique's street appeal."] },
+    ],
+    products: [
+      { name: "Shopfront Awning", href: "/products/awnings", detail: "Docril black-and-white striped fabric" },
+    ],
+    suitsYouIf: ["You have a boutique or retail shopfront", "You want to protect merchandise from direct sunlight", "You want more street appeal"],
+    costFactors: ["Width of the shopfront", "Fabric choice", "Awning style", "Installation on the façade"],
+    faqs: [
+      { q: "What fabric is this awning made from?", a: "The awning for The Mig Collection in Oakleigh features the classic Docril black-and-white striped fabric." },
+      { q: "What does a shopfront awning do for a shop?", a: "For The Mig Collection in Oakleigh, the awning provides shade, protects merchandise from direct sunlight and enhances the boutique's street appeal." },
+      { q: "Does the awning suit the mural above it?", a: "Yes. The black-and-white stripe complements the monochromatic angel mural above, creating a distinctive and eye-catching retail façade." },
+    ],
+  },
+  "kooyong-kumo-motorised-folding-arm-awning": {
+    showcase: "recent",
+    productCategories: ["awnings"],
+    title: "KUMO Folding Arm Awning, Kooyong",
+    h1: "KUMO Motorised Folding Arm Awning — Kooyong",
+    seoTitle: "KUMO Folding Arm Awning, Kooyong | Tiptop Blinds",
+    seoDescription: "A 6m wide motorised KUMO full cassette folding arm awning with a 3.5m projection in Ricky Richards Docril stripe at a Kooyong home.",
+    summary: "At a home in Kooyong, Tiptop Blinds installed a motorised KUMO retractable folding arm awning in the black-and-white stripe Docril fabric by Ricky Richards. It measures 6m wide with a 3.5m projection, and its full cassette protects the fabric and operating mechanism when retracted.",
+    datePublished: "2026-12-16",
+    postcode: "3144",
+    completed: "November 2026",
+    completedDate: "2026-11",
+    operation: "Motorised",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Awning", fabric: "Ricky Richards Docril, Black & White Stripe" },
+    ],
+    highlight: "6m wide × 3.5m projection",
+    productTags: ["folding-arm-awning", "motorised", "cassette", "docril", "outdoor"],
+    relatedArticles: ["folding-arm-awnings-pricing-melbourne", "motorised-outdoor-blinds-awnings-worth-it", "outdoor-blinds-vs-awnings"],
+    sections: [
+      { title: "A Stylish, Shaded Outdoor Room", paragraphs: ["Installed at a beautiful home in Kooyong, this KUMO retractable folding arm awning features the timeless black-and-white stripe Docril fabric by Ricky Richards. Measuring 6m wide with a generous 3.5m projection, the awning transforms the outdoor area into a stylish, shaded extension of the home's living space."] },
+      { title: "Full Cassette Protection", paragraphs: ["The KUMO is a full cassette awning featuring a sleek, rounded aluminium casing that provides maximum protection for the fabric and operating mechanism when retracted. Motorised for convenience, this retractable open arm awning offers a versatile alternative to a permanent or retractable roof system, providing shade without the need for supporting posts."] },
+    ],
+    products: [
+      { name: "KUMO Motorised Folding Arm Awning", href: "/products/awnings/folding-arm-awnings", detail: "Full cassette with a rounded aluminium casing" },
+    ],
+    suitsYouIf: ["You want shade over an outdoor area without supporting posts", "You'd like an awning that retracts when you don't need it", "You want motorised operation"],
+    costFactors: ["Width and projection", "Cassette type", "Motorised operation", "Fabric choice"],
+    faqs: [
+      { q: "How big is this folding arm awning?", a: "This Kooyong awning measures 6m wide with a generous 3.5m projection." },
+      { q: "What is a full cassette awning?", a: "The KUMO is a full cassette awning. Its sleek, rounded aluminium casing provides maximum protection for the fabric and operating mechanism when the awning is retracted." },
+      { q: "Does a folding arm awning need posts?", a: "No. This retractable open arm awning provides shade without the need for supporting posts, making it a versatile alternative to a permanent or retractable roof system." },
+    ],
+  },
+  "brighton-east-motorised-wire-guided-awnings": {
+    showcase: "recent",
+    productCategories: ["awnings"],
+    title: "Motorised Wire Guided Awnings, Brighton East",
+    h1: "Motorised Wire Guided Awnings — Brighton East",
+    seoTitle: "Motorised Wire Guided Awnings, Brighton East | Tiptop Blinds",
+    seoDescription: "Motorised wire guided mesh awnings in Outlook Monument for a Brighton East alfresco, running on fine stainless steel wires with no side channels.",
+    summary: "For an architectural home in Brighton East, Tiptop Blinds installed motorised wire guided mesh awnings in Outlook Monument fabric with 95% sun block and 5% openness. The awnings travel along fine stainless steel wires rather than side channels and retract into aluminium cassettes when not in use.",
+    datePublished: "2026-12-16",
+    postcode: "3187",
+    operation: "Motorised",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [
+      { use: "Awnings", fabric: "Outlook 95% Mesh, colour Monument (95% sun block, 5% openness)" },
+    ],
+    highlight: "No side channels — fine stainless steel wires",
+    productTags: ["wire-guided-awning", "motorised", "outdoor", "alfresco", "mesh"],
+    relatedArticles: ["outdoor-blinds-western-sun-heat", "motorised-outdoor-blinds-awnings-worth-it", "outdoor-blinds-vs-awnings"],
+    sections: [
+      { title: "Minimal Hardware, Maximum Shade", paragraphs: ["For this beautiful architectural home in Brighton East, Tiptop Blinds installed motorised wire guided mesh awnings in Outlook Monument fabric with 95% sun block and 5% openness. The awnings travel along fine, discreet stainless steel wires, eliminating the need for bulky side channels and retracting neatly into aluminium cassettes when not in use."] },
+      { title: "An Alternative to Zipscreens", paragraphs: ["An ideal alternative to Zipscreen awnings where a minimalist, open-air aesthetic is preferred, wire guided awnings are particularly effective for north- and west-facing alfresco areas, protecting against afternoon heat and glare and creating a more comfortable space for outdoor dining and entertaining."] },
+    ],
+    products: [
+      { name: "Motorised Wire Guided Awnings", href: "/products/awnings", detail: "Stainless steel guide wires and aluminium cassettes" },
+    ],
+    suitsYouIf: ["You want shade for a north- or west-facing alfresco area", "You prefer a minimalist, open-air look", "You'd rather not have side channels"],
+    costFactors: ["Number and size of awnings", "Motorised operation", "Fabric choice", "Cassette and guide wire hardware"],
+    faqs: [
+      { q: "What are wire guided awnings?", a: "Wire guided awnings travel along fine, discreet stainless steel wires, eliminating the need for bulky side channels. In this Brighton East home they retract neatly into aluminium cassettes when not in use." },
+      { q: "How do wire guided awnings compare with Zipscreens?", a: "Wire guided awnings are an ideal alternative to Zipscreen awnings where a minimalist, open-air aesthetic is preferred." },
+      { q: "Where do wire guided awnings work best?", a: "They are particularly effective for north- and west-facing alfresco areas, protecting against afternoon heat and glare and creating a more comfortable space for outdoor dining and entertaining." },
+    ],
+  },
 };
 
 export const caseStudies: CaseStudy[] = clientProjects.map((p) => {

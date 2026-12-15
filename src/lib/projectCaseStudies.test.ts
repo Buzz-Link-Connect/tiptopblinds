@@ -9,8 +9,9 @@ import {
   linkForProduct,
   relatedCaseStudies,
 } from "@/data/projectCaseStudies";
-import { clientProjects } from "@/data/learningCentre";
+import { clientProjects, learningTopics } from "@/data/learningCentre";
 import { caseStudyProductMentions } from "@/lib/productSchema";
+import { hasMotorisedRollerBlindsTag } from "@/data/motorisedRollerBlindsOffer";
 
 const caseStudyIds = [
   "marmont-bar-crown",
@@ -31,12 +32,25 @@ const caseStudyIds = [
   "caulfield-double-height-entry-motorised-roller-blind",
   "glen-waverley-investment-property-motorised-blockout-roller-blinds",
 ];
+/** Curtain, shutter and awning case studies added on 16 December 2026. */
+const furnishingIds = [
+  "somerton-two-storey-velvet-curtain-qanstruct",
+  "doncaster-motorised-wavefold-sheer-curtains-thomas-archer",
+  "port-melbourne-double-curtains-velvet-voile",
+  "ashwood-motorised-linen-curtains-blockout-roller-blinds",
+  "mordialloc-chiki-chan-black-timber-plantation-shutters",
+  "east-st-kilda-white-plantation-shutters-shaped-windows",
+  "prahran-cromwell-black-white-shopfront-awnings",
+  "oakleigh-mig-collection-striped-shopfront-awning",
+  "kooyong-kumo-motorised-folding-arm-awning",
+  "brighton-east-motorised-wire-guided-awnings",
+];
 const twoSectionIds = ["mount-waverley-replace-vertical-blinds-with-roller-blind", "oakleigh-replace-venetian-blinds-with-roller-blind", "bay-window-blockout-roller-blinds", "glen-iris-early-learning-centre-blockout-roller-blinds", "glen-waverley-investment-property-motorised-blockout-roller-blinds"];
 /** The client supplied these as headed sections only, with no separate introduction. */
 const sectionsOnlyIds = ["caulfield-north-black-motorised-blockout-roller-blinds", "caulfield-double-height-entry-motorised-roller-blind", "glen-waverley-investment-property-motorised-blockout-roller-blinds"];
 
-test("all seventeen supplied case studies have complete reusable content", () => {
-  assert.equal(caseStudies.length, 17);
+test("the first seventeen supplied case studies have complete reusable content", () => {
+  assert.equal(caseStudies.length, 27);
   for (const id of caseStudyIds) {
     const project = findCaseStudy(id);
     assert.ok(project, id);
@@ -328,7 +342,10 @@ test("related projects never include the current project and prioritise shared t
     const related = relatedCaseStudies(project);
     assert.equal(related.length, 3);
     assert.ok(related.every((candidate) => candidate.id !== project.id));
-    assert.ok(related.every((candidate) => candidate.productTags?.some((tag) => project.productTags?.includes(tag))));
+    // Shared tags come first; suburb and type fill the gaps for product types with few projects.
+    const sharesTag = (candidate: (typeof caseStudies)[number]) => candidate.productTags?.some((tag) => project.productTags?.includes(tag)) ?? false;
+    const available = caseStudies.filter((candidate) => candidate.id !== project.id && sharesTag(candidate)).length;
+    assert.equal(related.filter(sharesTag).length, Math.min(3, available), project.id);
   }
 });
 
@@ -388,6 +405,7 @@ test("showcase defaults to recent and every supplied case study has its requeste
     "bay-window-blockout-roller-blinds",
     "glen-iris-early-learning-centre-blockout-roller-blinds",
     "glen-waverley-investment-property-motorised-blockout-roller-blinds",
+    ...furnishingIds,
   ];
   assert.deepEqual(new Set(caseStudies.filter((project) => caseStudyShowcase(project) === "featured").map((project) => project.id)), new Set(featured));
   assert.deepEqual(new Set(caseStudies.filter((project) => caseStudyShowcase(project) === "recent").map((project) => project.id)), new Set(recent));
@@ -428,6 +446,116 @@ test("case-study materials use Thing mentions rather than Product snippets", () 
 });
 
 const december2026Ids = caseStudyIds.slice(11);
+
+test("the offer callout tag is on the four new motorised roller blind pages only", () => {
+  for (const id of [
+    "caulfield-north-architectural-new-build-roller-blinds",
+    "caulfield-north-black-motorised-blockout-roller-blinds",
+    "caulfield-double-height-entry-motorised-roller-blind",
+    "glen-waverley-investment-property-motorised-blockout-roller-blinds",
+  ]) {
+    const tags = findCaseStudy(id)?.productTags;
+    assert.equal(hasMotorisedRollerBlindsTag(tags), true, id);
+    assert.ok(tags?.includes("motorised"), `${id} keeps motorised`);
+  }
+  for (const id of furnishingIds) assert.equal(hasMotorisedRollerBlindsTag(findCaseStudy(id)?.productTags), false, id);
+});
+
+test("curtain, shutter and awning products link to their existing pages", () => {
+  assert.equal(linkForProduct("Wavefold Velvet Curtain"), "/products/curtains");
+  assert.equal(linkForProduct("Motorised Wavefold Sheer Curtains"), "/products/curtains/sheer-curtains");
+  assert.equal(linkForProduct("Motorised Double Curtains"), "/products/curtains/double-curtains");
+  assert.equal(linkForProduct("White Timber Plantation Shutters"), "/products/shutters");
+  assert.equal(linkForProduct("Fixed Shopfront Awnings"), "/products/awnings");
+  assert.equal(linkForProduct("KUMO Motorised Folding Arm Awning"), "/products/awnings/folding-arm-awnings");
+  assert.equal(linkForProduct("Motorised Wire Guided Awnings"), "/products/awnings");
+  assert.equal(linkForProduct("Motorised blockout roller blinds"), "/products/blinds/blockout-blinds");
+  for (const id of furnishingIds) {
+    for (const product of findCaseStudy(id)?.products ?? []) {
+      if (/curtain|shutter|awning/i.test(product.name)) assert.equal(product.href, linkForProduct(product.name), `${id} ${product.name}`);
+    }
+  }
+});
+
+test("the ten curtain, shutter and awning case studies keep supplied facts and invent no prices or addresses", () => {
+  assert.equal(furnishingIds.length, 10);
+  const categories: Record<string, string[]> = {
+    "somerton-two-storey-velvet-curtain-qanstruct": ["curtains"],
+    "doncaster-motorised-wavefold-sheer-curtains-thomas-archer": ["curtains", "roller-blinds"],
+    "port-melbourne-double-curtains-velvet-voile": ["curtains"],
+    "ashwood-motorised-linen-curtains-blockout-roller-blinds": ["curtains", "roller-blinds"],
+    "mordialloc-chiki-chan-black-timber-plantation-shutters": ["plantation-shutters"],
+    "east-st-kilda-white-plantation-shutters-shaped-windows": ["plantation-shutters"],
+    "prahran-cromwell-black-white-shopfront-awnings": ["awnings"],
+    "oakleigh-mig-collection-striped-shopfront-awning": ["awnings"],
+    "kooyong-kumo-motorised-folding-arm-awning": ["awnings"],
+    "brighton-east-motorised-wire-guided-awnings": ["awnings"],
+  };
+  const hubs: Record<string, string> = {
+    "ashwood-motorised-linen-curtains-blockout-roller-blinds": "/service-areas/ashwood",
+    "mordialloc-chiki-chan-black-timber-plantation-shutters": "/service-areas/mordialloc",
+    "oakleigh-mig-collection-striped-shopfront-awning": "/service-areas/oakleigh",
+  };
+  const mediaCounts = [3, 4, 4, 1, 3, 1, 3, 2, 3, 3];
+  const learningSlugs = new Set(learningTopics.flatMap((topic) => topic.articles.map((article) => article.slug)));
+  furnishingIds.forEach((id, index) => {
+    const project = findCaseStudy(id)!;
+    assert.ok(project, id);
+    assert.equal(caseStudyShowcase(project), "recent", id);
+    assert.deepEqual(caseStudyProductCategories(project), categories[id], id);
+    assert.equal(project.datePublished, "2026-12-16", id);
+    assert.ok(project.h1 && project.h1.length > 0, id);
+    assert.ok(project.seoTitle && project.seoTitle.length <= 60 && project.seoTitle.endsWith("| Tiptop Blinds"), `${id} title`);
+    assert.ok(project.seoDescription && project.seoDescription.length <= 155, `${id} description`);
+    assert.equal(project.suitsYouIf?.length, 3, id);
+    assert.equal(project.costFactors?.length, 4, id);
+    assert.equal(project.faqs?.length, 3, id);
+    assert.equal(project.address, undefined, id);
+    assert.equal(project.price, undefined, id);
+    assert.equal(project.challenge, undefined, `${id} has no invented brief`);
+    assert.equal(project.suburbHub, hubs[id], `${id} suburb page`);
+    assert.equal(clientProjects.find((entry) => entry.id === id)?.story, project.summary, id);
+    assert.ok(project.products.every((product) => product.href), `${id} product links`);
+    assert.ok(project.relatedArticles && project.relatedArticles.length > 0, `${id} articles`);
+    // The page only shows guides listed in the Learning Centre.
+    for (const slug of project.relatedArticles) assert.ok(learningSlugs.has(slug), `${id} guide ${slug}`);
+    assert.equal(project.media?.length, mediaCounts[index], `${id} media`);
+    assert.notEqual(project.media?.[0]?.kind, "video", `${id} hero is an image`);
+    for (const video of project.media?.filter((item) => item.kind === "video") ?? []) assert.ok(video.poster, `${id} poster`);
+    // Businesses are named by suburb only: no street numbers in any published copy.
+    assert.doesNotMatch(JSON.stringify(project), /\b\d{1,4}[A-Za-z]? [A-Z][a-z]+ (Street|St|Road|Rd|Avenue|Ave|Drive|Lane|Parade|Highway)\b/, `${id} street address`);
+  });
+  assert.equal(findCaseStudy("mordialloc-chiki-chan-black-timber-plantation-shutters")?.type, "Hospitality");
+  assert.equal(findCaseStudy("mordialloc-chiki-chan-black-timber-plantation-shutters")?.completedDate, "2024-11");
+  assert.equal(findCaseStudy("kooyong-kumo-motorised-folding-arm-awning")?.completedDate, "2026-11");
+  assert.equal(findCaseStudy("somerton-two-storey-velvet-curtain-qanstruct")?.completedDate, "2026-12");
+  assert.equal(findCaseStudy("doncaster-motorised-wavefold-sheer-curtains-thomas-archer")?.builder, "Thomas Archer Homes");
+  for (const id of ["port-melbourne-double-curtains-velvet-voile", "ashwood-motorised-linen-curtains-blockout-roller-blinds", "east-st-kilda-white-plantation-shutters-shaped-windows", "prahran-cromwell-black-white-shopfront-awnings", "oakleigh-mig-collection-striped-shopfront-awning", "brighton-east-motorised-wire-guided-awnings"]) assert.equal(findCaseStudy(id)?.completed, undefined, id);
+});
+
+test("the ten new case studies keep the client's section headings and wording", () => {
+  const titles = (id: string) => findCaseStudy(id)?.sections?.map((section) => section.title);
+  assert.deepEqual(titles("somerton-two-storey-velvet-curtain-qanstruct"), ["A Statement Curtain Behind the Staircase", "Engineered for the Weight of Velvet"]);
+  assert.deepEqual(titles("doncaster-motorised-wavefold-sheer-curtains-thomas-archer"), ["Statement Sheer Curtains", "Practical Bedroom Blockout Solutions"]);
+  assert.deepEqual(titles("port-melbourne-double-curtains-velvet-voile"), ["Sheers for Daytime Privacy", "Velvet Drapes for a Rich, Moody Night-Time Feel"]);
+  assert.deepEqual(titles("ashwood-motorised-linen-curtains-blockout-roller-blinds"), ["Linen Sheers Throughout", "Blockout for the Children's Rooms", "Curved Double Curtains in the Master Bedroom"]);
+  assert.deepEqual(titles("mordialloc-chiki-chan-black-timber-plantation-shutters"), ["The Brief", "Black Timber Plantation Shutters", "Setting the Mood", "The Result"]);
+  assert.deepEqual(titles("east-st-kilda-white-plantation-shutters-shaped-windows"), ["The Brief", "Privacy at the Front Door", "Custom Shutters for Shaped Windows", "The Result"]);
+  assert.deepEqual(titles("prahran-cromwell-black-white-shopfront-awnings"), ["The Brief", "Timeless Black and White Stripes", "Style Meets Functionality", "The Result"]);
+  assert.deepEqual(titles("oakleigh-mig-collection-striped-shopfront-awning"), ["A Distinctive Retail Façade"]);
+  assert.deepEqual(titles("kooyong-kumo-motorised-folding-arm-awning"), ["A Stylish, Shaded Outdoor Room", "Full Cassette Protection"]);
+  assert.deepEqual(titles("brighton-east-motorised-wire-guided-awnings"), ["Minimal Hardware, Maximum Shade", "An Alternative to Zipscreens"]);
+  assert.equal(findCaseStudy("somerton-two-storey-velvet-curtain-qanstruct")?.sections?.[1]?.paragraphs[0], "Measuring an impressive 4.5m wide with a 6m drop, the curtain was installed on a specialised heavy-duty track to accommodate the substantial weight of the velvet, creating a striking architectural feature.");
+  assert.equal(findCaseStudy("prahran-cromwell-black-white-shopfront-awnings")?.sections?.[3]?.paragraphs[0], "A striking shopfront with real street appeal. The classic striped awnings work beautifully against the dark façade and distinctive Cromwell signage.");
+});
+
+test("the Qanstruct and Oakleigh projects link to each other", () => {
+  const href = (id: string) => `/projects/case-studies/${id}`;
+  assert.deepEqual(findCaseStudy("ravenhall-office")?.relatedProjectLinks, [{ title: "Two-Storey Velvet Curtain, Somerton", href: href("somerton-two-storey-velvet-curtain-qanstruct") }]);
+  assert.deepEqual(findCaseStudy("somerton-two-storey-velvet-curtain-qanstruct")?.relatedProjectLinks, [{ title: "Commercial Office, Ravenhall", href: href("ravenhall-office") }]);
+  assert.deepEqual(findCaseStudy("oakleigh-replace-venetian-blinds-with-roller-blind")?.relatedProjectLinks, [{ title: "Striped Shopfront Awning, Oakleigh", href: href("oakleigh-mig-collection-striped-shopfront-awning") }]);
+  assert.deepEqual(findCaseStudy("oakleigh-mig-collection-striped-shopfront-awning")?.relatedProjectLinks, [{ title: "Venetian Blinds to Roller Blind, Oakleigh", href: href("oakleigh-replace-venetian-blinds-with-roller-blind") }]);
+});
 
 test("the six December 2026 case studies keep search copy within limits and invent no prices, dates or addresses", () => {
   assert.equal(december2026Ids.length, 6);
