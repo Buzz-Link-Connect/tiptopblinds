@@ -5,6 +5,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { serviceRegions } from "@/data/serviceAreas";
 import BrochureLeadCapture from "@/components/BrochureLeadCapture";
+import { rollerProjectSuburbs } from "@/data/rollerProjects";
 
 const ServiceAreas = () => {
   const areaGroups = [
@@ -173,6 +174,25 @@ const ServiceAreas = () => {
                   ))}
                 </div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Roller blind projects by suburb */}
+      <section className="section-padding" aria-labelledby="roller-suburbs-heading">
+        <div className="container mx-auto px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <span className="label-uppercase block mb-4">Roller Blinds</span>
+            <h2 id="roller-suburbs-heading" className="heading-section text-foreground">Roller Blind Projects by Suburb</h2>
+            <p className="text-body max-w-2xl mx-auto mt-4">Suburbs where you can see roller blinds we have made and installed.</p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            {rollerProjectSuburbs.map((suburb) => (
+              <Link key={suburb.path} to={suburb.path} className="group p-4 bg-background rounded-sm border border-border">
+                <h3 className="font-medium text-foreground group-hover:text-accent transition-colors text-sm">Roller Blinds {suburb.name}</h3>
+                <p className="text-xs text-muted-foreground mt-1">{suburb.projects.length === 1 ? "1 project" : `${suburb.projects.length} projects`}</p>
+              </Link>
             ))}
           </div>
         </div>

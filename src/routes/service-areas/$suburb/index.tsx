@@ -1,5 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import SuburbPage from "@/pages/SuburbPage";
+import RollerSuburbPage from "@/pages/RollerSuburbPage";
+import { getRollerSuburbPage } from "@/data/rollerProjects";
 import { getAllSuburbs, getSuburbBySlug } from "@/data/serviceAreas";
 import { SHOWROOM_SCHEMA } from "@/data/showroomSeo";
 
@@ -15,9 +17,22 @@ const DESCRIPTION_TEMPLATES: Array<(name: string) => string> = [
 export const Route = createFileRoute("/service-areas/$suburb/")({
   // Unknown suburbs must return a real HTTP 404.
   beforeLoad: ({ params }) => {
-    if (!getSuburbBySlug(params.suburb)) throw notFound();
+    if (!getSuburbBySlug(params.suburb) && !getRollerSuburbPage(params.suburb)) throw notFound();
   },
   head: ({ params }) => {
+    const rollerPage = getRollerSuburbPage(params.suburb);
+    if (rollerPage) {
+      return {
+        meta: [
+          { title: rollerPage.title },
+          { name: "description", content: rollerPage.description },
+          { property: "og:title", content: rollerPage.title },
+          { property: "og:description", content: rollerPage.description },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary_large_image" },
+        ],
+      };
+    }
     const suburb = getSuburbBySlug(params.suburb);
     if (!suburb) {
       return {
@@ -52,5 +67,12 @@ export const Route = createFileRoute("/service-areas/$suburb/")({
       } : {}),
     };
   },
-  component: SuburbPage,
+  component: SuburbRoute,
 });
+
+// Suburbs known only through roller blind case studies use the roller-focused page.
+function SuburbRoute() {
+  const { suburb } = Route.useParams();
+  const rollerPage = getRollerSuburbPage(suburb);
+  return rollerPage ? <RollerSuburbPage page={rollerPage} /> : <SuburbPage />;
+}

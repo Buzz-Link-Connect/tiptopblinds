@@ -11,6 +11,7 @@ import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
 import MotorisedRollerBlindsOffer from "@/components/MotorisedRollerBlindsOffer";
+import RollerTypeProjects from "@/components/roller/RollerTypeProjects";
 
 // Images
 import heroConvenience from "@/assets/motorised-blinds/hero-convenience.jpg";
@@ -518,6 +519,8 @@ const MotorisedRollerBlindsPage = () => {
           </Accordion>
         </div>
       </AnimatedSection>
+
+      <RollerTypeProjects types={["motorised"]} typeLabel="motorised roller blind" pagePath="/products/motorisation/motorised-roller-blinds" />
 
       {/* ── FINAL CTA ── */}
       <AnimatedSection>

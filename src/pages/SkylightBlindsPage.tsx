@@ -10,6 +10,7 @@ import { useRef, useEffect } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import { SKYLIGHT_TITLE, SKYLIGHT_DESCRIPTION } from "@/lib/skylightSeo";
+import RollerTypeProjects from "@/components/roller/RollerTypeProjects";
 
 // Images
 import skylightBlindsNew from "@/assets/showroom/skylight-blinds-new.png";
@@ -681,6 +682,8 @@ const SkylightBlindsPage = () => {
           </p>
         </div>
       </section>
+
+      <RollerTypeProjects pagePath="/products/blinds/skylight-blinds" />
 
       {/* ── FINAL CTA ── */}
       <section className="bg-primary text-primary-foreground py-20">

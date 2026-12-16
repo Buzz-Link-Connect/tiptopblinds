@@ -11,7 +11,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
-import RecentProjects from "@/components/RecentProjects";
+import RollerTypeProjects from "@/components/roller/RollerTypeProjects";
 
 // Reuse roller blind images for blockout content
 import blockoutRollerBlinds from "@/assets/roller-blinds/blockout-roller-blinds.jpg";
@@ -771,7 +771,7 @@ const BlockoutBlindsPage = () => {
         }}
       />
 
-      <RecentProjects productTags={["blockout"]} productName="Blockout blind" />
+      <RollerTypeProjects types={["blockout"]} typeLabel="blockout roller blind" pagePath="/products/blinds/blockout-blinds" />
 
       {/* ── FINAL CTA ── */}
       <section className="section-padding bg-primary">

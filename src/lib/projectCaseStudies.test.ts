@@ -166,12 +166,12 @@ test("audiences and local hubs drive the intended pathways", () => {
   assert.equal(findCaseStudy("marmont-bar-crown")?.audience, "commercial");
   assert.equal(findCaseStudy("balwyn-north-residence")?.audience, "trade");
   assert.equal(findCaseStudy("ravenhall-office")?.audience, "commercial");
-  assert.equal(findCaseStudy("balwyn-north-residence")?.suburbHub, "/service-areas/balwyn");
+  assert.equal(findCaseStudy("balwyn-north-residence")?.suburbHub, "/service-areas/balwyn-north");
   assert.equal(findCaseStudy("brighton-6m-motorised-roller-blinds")?.suburbHub, "/service-areas/brighton");
   assert.equal(findCaseStudy("malvern-retrofit-motorised-roller-blinds")?.suburbHub, "/service-areas/malvern");
   assert.equal(findCaseStudy("caulfield-motorised-blockout-roller-blinds-sheer-curtains")?.suburbHub, "/service-areas/caulfield");
-  assert.equal(findCaseStudy("cremorne-office-motorised-double-roller-blinds")?.suburbHub, undefined);
-  assert.equal(findCaseStudy("elsternwick-heritage-home-motorised-roller-blinds")?.suburbHub, undefined);
+  assert.equal(findCaseStudy("cremorne-office-motorised-double-roller-blinds")?.suburbHub, "/service-areas/cremorne");
+  assert.equal(findCaseStudy("elsternwick-heritage-home-motorised-roller-blinds")?.suburbHub, "/service-areas/elsternwick");
   assert.equal(findCaseStudy("hawthorn-roman-blinds-motorised-roller-blinds")?.suburbHub, "/service-areas/hawthorn");
   assert.equal(findCaseStudy("mount-waverley-replace-vertical-blinds-with-roller-blind")?.suburbHub, "/service-areas/mount-waverley");
 });
@@ -580,8 +580,8 @@ test("the six December 2026 case studies keep search copy within limits and inve
   assert.equal(bay?.suburb, "Melbourne");
   assert.equal(bay?.postcode, undefined);
   assert.equal(bay?.suburbHub, undefined);
-  assert.equal(findCaseStudy("caulfield-north-architectural-new-build-roller-blinds")?.suburbHub, undefined);
-  assert.equal(findCaseStudy("glen-iris-early-learning-centre-blockout-roller-blinds")?.suburbHub, undefined);
+  assert.equal(findCaseStudy("caulfield-north-architectural-new-build-roller-blinds")?.suburbHub, "/service-areas/caulfield-north");
+  assert.equal(findCaseStudy("glen-iris-early-learning-centre-blockout-roller-blinds")?.suburbHub, "/service-areas/glen-iris");
   assert.equal(findCaseStudy("caulfield-double-height-entry-motorised-roller-blind")?.suburbHub, "/service-areas/caulfield");
   assert.equal(findCaseStudy("glen-waverley-investment-property-motorised-blockout-roller-blinds")?.suburbHub, "/service-areas/glen-waverley");
   assert.equal(findCaseStudy("caulfield-north-architectural-new-build-roller-blinds")?.completedDate, "2026-04");

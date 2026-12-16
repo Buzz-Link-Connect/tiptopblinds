@@ -408,6 +408,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     fabrics: [{ use: "Roller blinds", fabric: "Textyle Jersey Light Filtering, colour Organic" }],
     operation: "Somfy motors",
     highlight: "Window heights over 4 metres",
+    suburbHub: "/service-areas/southbank",
     productTags: ["motorised-roller-blinds", "light-filtering", "high-windows", "commercial"],
     relatedArticles: ["best-window-furnishings-high-ceilings-void-windows", "are-motorised-blinds-curtains-worth-it", "roller-blinds-cost-melbourne"],
     suitsYouIf: [
@@ -497,7 +498,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     fabrics: [{ use: "Roller blinds", fabric: "Shaw Linesque Light Filtering, colour Owl" }],
     operation: "Motorised",
     highlight: "Concealed in recessed pelmets",
-    suburbHub: "/service-areas/balwyn",
+    suburbHub: "/service-areas/balwyn-north",
     productTags: ["motorised-roller-blinds", "light-filtering", "recessed-pelmets", "architect"],
     relatedArticles: ["are-motorised-blinds-curtains-worth-it", "do-motorised-blinds-need-power-points", "best-window-furnishings-high-ceilings-void-windows"],
     challenge: [
@@ -570,6 +571,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     fabrics: [{ use: "Roller blinds", fabric: "Textyle Vivid Shade sunscreen, colour Charcoal" }],
     operation: "Motorised, hardwired where needed",
     highlight: "Blinds installed above a staircase",
+    suburbHub: "/service-areas/ravenhall",
     productTags: ["motorised-roller-blinds", "sunscreen", "commercial", "hardwired"],
     relatedArticles: ["blockout-vs-sunscreen-roller-blinds", "roller-blinds-keep-heat-out", "do-motorised-blinds-need-power-points"],
     challenge: [
@@ -793,7 +795,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     highlight: "Custom curved curtain tracks",
     relatedProjectLinks: [{ title: "Architectural New Build, Caulfield North", href: "/projects/case-studies/caulfield-north-architectural-new-build-roller-blinds" }],
     suburbHub: "/service-areas/caulfield",
-    productTags: ["motorised-roller-blinds", "blockout", "sheer-curtains", "linked-blinds", "curved-track", "architect"],
+    productTags: ["motorised-roller-blinds", "blockout", "battery", "sheer-curtains", "linked-blinds", "curved-track", "architect"],
     relatedArticles: ["curtains-and-blinds-together", "best-blinds-curtains-for-sliding-doors", "blockout-vs-sunscreen-roller-blinds"],
     challenge: [
       "As part of this stunning Caulfield renovation by Teal Architects, Tiptop Blinds installed motorised blockout roller blinds and sheer curtains in the master bedroom, balancing privacy, light control and the home's refined architectural detailing.",
@@ -884,6 +886,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
     operation: "Motorised, both layers",
     highlight: "Linked across wall-to-wall, floor-to-ceiling glazing",
+    suburbHub: "/service-areas/cremorne",
     productTags: ["motorised-roller-blinds", "double-roller-blinds", "sunscreen", "blockout", "linked-blinds", "commercial"],
     relatedArticles: ["blockout-vs-sunscreen-roller-blinds", "best-curtains-large-windows-floor-to-ceiling", "are-motorised-blinds-curtains-worth-it"],
     challenge: [
@@ -957,6 +960,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     fabrics: [{ use: "Roller blinds", fabric: "Basford Brands Bond, colour Linen" }],
     operation: "Hardwired motors",
     highlight: "Drops over 3 metres",
+    suburbHub: "/service-areas/elsternwick",
     productTags: ["motorised-roller-blinds", "blockout", "linked-blinds", "hardwired", "high-windows", "architect"],
     relatedArticles: ["roller-blinds-keep-heat-out", "do-motorised-blinds-need-power-points", "best-blinds-curtains-for-sliding-doors"],
     challenge: [
@@ -1240,7 +1244,8 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
     operation: "Chain-operated double roller blinds in bedrooms; motorised roller blinds behind sheers",
     highlight: "Molex cabling planned from the construction stage",
-    productTags: ["double-roller", "motorised", "motorised-roller-blinds", "sheer-curtains", "new-build", "architect"],
+    suburbHub: "/service-areas/caulfield-north",
+    productTags: ["double-roller-blinds", "blockout", "sunscreen", "chain-operated", "motorised", "motorised-roller-blinds", "sheer-curtains", "new-build", "architect"],
     relatedArticles: ["double-roller-blinds", "curtains-and-blinds-together", "do-motorised-blinds-need-power-points"],
     relatedProjectLinks: [{"title": "Teal Architects Renovation, Caulfield", "href": "/projects/case-studies/caulfield-motorised-blockout-roller-blinds-sheer-curtains"}],
     challenge: ["In this exceptional new home designed by Teal Architects, Tiptop Blinds supplied and installed all the window furnishings and outdoor shade solutions, with every detail carefully considered to complement the home's remarkable architecture."],
@@ -1317,6 +1322,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
       { use: "Roller blinds", fabric: "Shaw Vibe Blockout, colour Orient" },
     ],
     highlight: "Dark blinds matched to black window frames",
+    suburbHub: "/service-areas/glen-iris",
     productTags: ["blockout", "commercial", "childcare"],
     relatedArticles: ["roller-blinds-keep-heat-out", "top-materials-for-roller-blinds-that-last-through-daily-wear", "blockout-vs-sunscreen-roller-blinds"],
     challenge: ["Tiptop Blinds manufactured and installed custom-made blockout roller blinds for this early learning centre in Glen Iris, providing a practical window furnishing solution suited to a busy educational environment."],
@@ -1353,7 +1359,8 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     ],
     operation: "Hardwired Acmeda motors, recessed pelmets",
     highlight: "Matched to Phillip Jeffries wallpaper",
-    productTags: ["blockout", "motorised", "motorised-roller-blinds", "hardwired", "recessed-pelmet", "architect"],
+    suburbHub: "/service-areas/caulfield-north",
+    productTags: ["blockout", "motorised", "motorised-roller-blinds", "hardwired", "recessed-pelmets", "architect"],
     relatedArticles: ["are-motorised-blinds-curtains-worth-it", "do-motorised-blinds-need-power-points", "roller-blinds-vs-blockout-curtains-light-blocking"],
     sections: [
       { title: "The Brief", paragraphs: ["This stunning architectural home features luxurious Phillip Jeffries wallpaper, striking black marble, bronze-framed cabinetry, sculptural pendant lighting and beautiful contemporary furniture. The window furnishings needed to complement these carefully selected finishes without competing with them."] },
@@ -1391,7 +1398,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     operation: "Hardwired motor, retrofitted after the build",
     highlight: "Wiring arranged after construction",
     suburbHub: "/service-areas/caulfield",
-    productTags: ["motorised", "motorised-roller-blinds", "hardwired", "high-window", "retrofit", "architect"],
+    productTags: ["motorised", "motorised-roller-blinds", "hardwired", "high-windows", "retrofit", "architect"],
     relatedArticles: ["best-window-furnishings-high-ceilings-void-windows", "do-motorised-blinds-need-power-points", "are-motorised-blinds-curtains-worth-it"],
     sections: [
       { title: "The Brief", paragraphs: ["When building this beautiful architectural home, the owners hadn't anticipated needing a blind on the large window above their front door. However, neighbouring residents raised privacy concerns about being overlooked from the first-floor corridor. The homeowners were happy to accommodate their request."] },

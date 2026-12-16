@@ -7,6 +7,8 @@ import { ProjectCards } from "@/components/RecentProjects";
 import { caseStudies, caseStudyProductCategories, caseStudySummary, relatedCaseStudies, type CaseStudy } from "@/data/projectCaseStudies";
 import { learningTopics } from "@/data/learningCentre";
 import { caseStudyProductMentions } from "@/lib/productSchema";
+import { caseStudyService } from "@/lib/caseStudyService";
+import { getRollerSuburbPage } from "@/data/rollerProjects";
 import MotorisedRollerBlindsOffer from "@/components/MotorisedRollerBlindsOffer";
 import { hasMotorisedRollerBlindsTag } from "@/data/motorisedRollerBlindsOffer";
 
@@ -125,6 +127,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
           { "@type": "ListItem", position: 4, name: project.title, item: url },
         ],
       },
+      caseStudyService(project),
       ...(project.faqs?.length ? [{
         "@type": "FAQPage",
         "@id": `${url}#faqs`,
@@ -303,7 +306,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
               {project.relatedProjectLinks?.map((relatedProject) => (
                 <p key={relatedProject.href} className="mt-6"><Link to={relatedProject.href} className="text-foreground underline underline-offset-4">Explore {relatedProject.title} →</Link></p>
               ))}
-              {project.suburbHub && <p className="mt-6"><Link to={project.suburbHub} className="text-foreground underline underline-offset-4">Window furnishings in {project.suburb} →</Link></p>}
+              {project.suburbHub && <p className="mt-6"><Link to={project.suburbHub} className="text-foreground underline underline-offset-4">{getRollerSuburbPage(project.suburbHub.split("/").pop() ?? "") ? "Roller blinds" : "Window furnishings"} in {project.suburb} →</Link></p>}
             </section>
           )}
         </div>

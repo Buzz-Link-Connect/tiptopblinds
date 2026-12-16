@@ -26,3 +26,4 @@
 - Share skylight search metadata through a browser-safe module used by route heads and legacy effects; this prevents snippets changing after hydration.
 - Project case studies use one template (`src/pages/ClientProjectPage.tsx`) fed by `src/data/projectCaseStudies.ts`; optional sections (brief, solution, price, media, testimonial) hide when absent so new projects need data only, never invented copy or prices.
 - Case-study pages show the roller quote button only when the project includes roller blinds (others go to `/contact`), and `relatedArticles` must be Learning Centre slugs; other slugs are silently dropped.
+- Roller blind projects by type and suburb derive from case-study tags in `src/data/rollerProjects.ts`; product pages use `RollerTypeProjects` and `/service-areas/$suburb` serves the roller page only for catalogued suburbs with a real project and no general hub, so pages never outrun the evidence.

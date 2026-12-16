@@ -12,7 +12,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import TestimonialCard from "@/components/TestimonialCard";
 import { getFeaturedTestimonials } from "@/data/testimonials";
 import { MotorisedBlindsOfferPopup } from "@/components/LazyPopups";
-import RecentProjects from "@/components/RecentProjects";
+import RollerTypeProjects from "@/components/roller/RollerTypeProjects";
 
 // Sheer curtain images
 import heroBanner from "@/assets/sheer-curtains/hero-banner.jpg";
@@ -733,7 +733,7 @@ const SheerRollerBlindsPage = () => {
         }}
       />
 
-      <RecentProjects productTags={["sunscreen"]} productName="Sunscreen roller blind" />
+      <RollerTypeProjects types={["sunscreen", "light-filtering"]} typeLabel="sunscreen and light-filtering roller blind" pagePath="/products/blinds/sheer-roller-blinds" />
 
       {/* ── FINAL CTA ── */}
       <section className="section-padding bg-primary">

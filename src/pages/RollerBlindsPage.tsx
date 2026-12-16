@@ -19,7 +19,7 @@ import RollerQuoteSection from "@/components/roller/RollerQuoteSection";
 import SummerHeatSection from "@/components/roller/SummerHeatSection";
 import RollerProjectsSection from "@/components/roller/RollerProjectsSection";
 import { ROLLER_DESCRIPTION } from "@/lib/rollerSeo";
-import RecentProjects from "@/components/RecentProjects";
+import RollerTypeProjects from "@/components/roller/RollerTypeProjects";
 import MotorisedRollerBlindsOffer from "@/components/MotorisedRollerBlindsOffer";
 import { SHOWROOM_HOURS, SHOWROOM_HOURS_INLINE, SHOWROOM_OPENING_HOURS_SPECIFICATION } from "@/data/showroomHours";
 
@@ -1082,7 +1082,7 @@ const RollerBlindsPage = () => {
         </div>
       </section>
 
-      <RecentProjects productTags={["motorised-roller-blinds"]} productName="Roller blind" />
+      <RollerTypeProjects pagePath="/products/blinds/roller-blinds" heading="Roller blind case studies across Melbourne" />
 
       {/* ── FINAL CTA ── */}
       <div className="container mx-auto px-6 lg:px-8 pb-8"><p className="text-body"><Link to="/blog/best-blinds-for-kitchen-splashback-windows-melbourne" className="underline">Best Blinds for Kitchen Splashback Windows in Melbourne</Link></p></div>
