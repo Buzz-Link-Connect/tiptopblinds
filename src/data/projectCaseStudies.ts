@@ -145,6 +145,17 @@ export interface CaseStudySection {
 
 export type ProductCategory = "roller-blinds" | "curtains" | "plantation-shutters" | "roman-blinds" | "awnings" | "zipscreens" | "roof-systems";
 
+/** Display names, in the order the Projects filter shows them. */
+export const PRODUCT_CATEGORY_LABELS: Record<ProductCategory, string> = {
+  "roller-blinds": "Roller Blinds",
+  curtains: "Curtains",
+  "plantation-shutters": "Plantation Shutters",
+  "roman-blinds": "Roman Blinds",
+  awnings: "Awnings",
+  zipscreens: "Zipscreens",
+  "roof-systems": "Roof Systems",
+};
+
 export interface CaseStudy {
   id: string;
   title: string;

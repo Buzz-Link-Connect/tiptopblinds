@@ -5,12 +5,15 @@ import {
   caseStudyProductCategories,
   caseStudyShowcase,
   deriveProductCategories,
+  PRODUCT_CATEGORY_LABELS,
   type ProductCategory,
 } from "@/data/projectCaseStudies";
 import { Link, useSearchParams } from "@/lib/router-compat";
 import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import ProjectImageCard from "@/components/projects/ProjectImageCard";
+import { projectImage } from "@/lib/projectImage";
 
 interface ProjectCard {
   kind?: "Residential" | "Commercial";
@@ -108,15 +111,8 @@ const projects: Omit<ProjectCard, "showcase" | "productCategories">[] = [
   },
 ];
 
-const PRODUCT_FILTERS: readonly { value: ProductCategory; label: string }[] = [
-  { value: "roller-blinds", label: "Roller Blinds" },
-  { value: "curtains", label: "Curtains" },
-  { value: "plantation-shutters", label: "Plantation Shutters" },
-  { value: "roman-blinds", label: "Roman Blinds" },
-  { value: "awnings", label: "Awnings" },
-  { value: "zipscreens", label: "Zipscreens" },
-  { value: "roof-systems", label: "Roof Systems" },
-];
+const PRODUCT_FILTERS = (Object.keys(PRODUCT_CATEGORY_LABELS) as ProductCategory[])
+  .map((value) => ({ value, label: PRODUCT_CATEGORY_LABELS[value] }));
 
 type ProductFilter = ProductCategory | "all";
 
@@ -162,81 +158,78 @@ const allProjects: ProjectCard[] = [
 
 export const PROJECTS_DESC = "Real Melbourne homes and businesses fitted with roller blinds, curtains, sheers and shutters by Tiptop Blinds. See the rooms, the products and why we chose them.";
 
-const categoryLabel = (category: ProductCategory) =>
-  PRODUCT_FILTERS.find((filter) => filter.value === category)?.label ?? category;
+const sectionCount = (count: number) => `${count} ${count === 1 ? "project" : "projects"}`;
 
-function ProjectCardView({ project, compact = false }: { project: ProjectCard; compact?: boolean }) {
+function SectionHeading({ id, title, count }: { id: string; title: string; count: number }) {
   return (
-    <article className="group h-full">
-      <Link to={project.href} className="flex h-full flex-col">
-        <div className={`${compact ? "aspect-[4/3]" : "aspect-[13/10]"} overflow-hidden rounded-sm bg-secondary`}>
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={project.alt}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col justify-end p-6 bg-primary text-primary-foreground">
-              <span className="label-uppercase text-primary-foreground/70 mb-2">{project.location}</span>
-              <span className={compact ? "text-lg font-light" : "text-2xl font-light"}>{project.name}</span>
-            </div>
-          )}
-        </div>
-        <div className={`flex flex-1 flex-col ${compact ? "pt-3" : "pt-5"}`}>
-          <span className={`label-uppercase block mb-2 text-muted-foreground ${compact ? "text-[10px]" : ""}`}>
-            {compact ? project.location : `${project.kind} · ${project.location}`}
-          </span>
-          <h3 className={`${compact ? "text-base md:text-lg mb-2" : "text-xl md:text-2xl mb-3"} font-light text-foreground tracking-tight`}>
-            {project.name}
-          </h3>
-          {project.productCategories.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mb-4" aria-label="Products used">
-              {project.productCategories.map((category) => (
-                <span key={category} className="rounded-sm border border-border bg-secondary/50 px-2 py-1 text-[10px] leading-tight text-muted-foreground">
-                  {categoryLabel(category)}
-                </span>
-              ))}
-            </div>
-          )}
-          {!compact && (
-            <>
-              <p className="text-body text-muted-foreground mb-5 line-clamp-3">{project.description}</p>
-              <span className="mt-auto inline-flex items-center text-sm font-medium text-foreground">
-                View project <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-              </span>
-            </>
-          )}
-        </div>
-      </Link>
-    </article>
+    <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-border pb-3 md:mb-6">
+      <h2 id={id} className="text-xs font-medium uppercase tracking-[0.2em] text-foreground">{title}</h2>
+      <span className="shrink-0 text-xs text-muted-foreground">{sectionCount(count)}</span>
+    </div>
   );
 }
 
-function ProjectSection({ id, title, projects, compact = false }: {
-  id: string;
-  title: string;
-  projects: ProjectCard[];
-  compact?: boolean;
-}) {
+const EMPTY = <p className="text-body text-muted-foreground" role="status">No projects yet for this product</p>;
+
+const toCard = (project: ProjectCard) => ({
+  href: project.href,
+  title: project.name,
+  // Whole-home projects are named after their suburb, so show the project type instead of repeating it.
+  location: project.location === project.name ? (project.kind ?? project.location) : project.location,
+  image: project.image,
+  alt: project.alt,
+  chips: project.productCategories.map((category) => PRODUCT_CATEGORY_LABELS[category]),
+});
+
+/** One wide lead card, then tall image cards two across. */
+function FeaturedProjects({ projects }: { projects: ProjectCard[] }) {
+  const [lead, ...rest] = projects;
   return (
-    <section id={id} className={`section-padding ${compact ? "bg-secondary/30" : ""}`} aria-labelledby={`${id}-heading`}>
+    <section id="featured-projects" className="pb-16 md:pb-24" aria-labelledby="featured-projects-heading">
       <div className="container mx-auto px-6 lg:px-8">
-        <div className="mb-8 flex items-end justify-between gap-4">
-          <h2 id={`${id}-heading`} className="heading-section text-foreground">{title}</h2>
-          <span className="shrink-0 text-sm text-muted-foreground">{projects.length} {projects.length === 1 ? "project" : "projects"}</span>
-        </div>
-        {projects.length > 0 ? (
-          <div className={compact
-            ? "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-8 md:gap-6"
-            : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"}>
-            {projects.map((project) => <ProjectCardView key={project.href} project={project} compact={compact} />)}
+        <SectionHeading id="featured-projects-heading" title="Featured Projects" count={projects.length} />
+        {lead ? (
+          <div className="grid gap-4 sm:grid-cols-2 md:gap-6">
+            <div className="sm:col-span-2">
+              <ProjectImageCard project={toCard(lead)} shape="lead" priority />
+            </div>
+            {rest.map((project) => <ProjectImageCard key={project.href} project={toCard(project)} />)}
           </div>
-        ) : (
-          <p className="text-body text-muted-foreground" role="status">No projects yet for this product</p>
-        )}
+        ) : EMPTY}
+      </div>
+    </section>
+  );
+}
+
+/** Tighter grid: a 4:3 photo with the title and suburb beneath it. */
+function RecentInstallations({ projects }: { projects: ProjectCard[] }) {
+  return (
+    <section id="recent-installations" className="bg-secondary/30 py-16 md:py-24" aria-labelledby="recent-installations-heading">
+      <div className="container mx-auto px-6 lg:px-8">
+        <SectionHeading id="recent-installations-heading" title="Recent Installations" count={projects.length} />
+        {projects.length > 0 ? (
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => (
+              <article key={project.href} className="min-w-0">
+                <Link to={project.href} className="group block">
+                  <div className="aspect-[4/3] overflow-hidden rounded-sm bg-secondary">
+                    {project.image && (
+                      <img
+                        {...projectImage(project.image, "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw")}
+                        alt={project.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none"
+                      />
+                    )}
+                  </div>
+                  <span className="mt-4 block text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground">{project.location}</span>
+                  <h3 className="mt-1.5 text-base font-normal leading-snug text-foreground underline-offset-4 group-hover:underline">{project.name}</h3>
+                </Link>
+              </article>
+            ))}
+          </div>
+        ) : EMPTY}
       </div>
     </section>
   );
@@ -280,39 +273,21 @@ const ProjectsPage = () => {
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-secondary">
-        <div className="container mx-auto px-6 lg:px-8 text-center">
-          <span className="label-uppercase block mb-4">Our Portfolio</span>
-          <h1 className="heading-display text-foreground mb-6">Our Projects</h1>
-          <p className="text-body-lg max-w-2xl mx-auto text-muted-foreground">
-            Explore real Melbourne homes fitted with made-to-measure curtains, blinds and shutters. These projects show how our Clayton team handles period rooms, new builds, tall voids, coastal light and whole-home installations.
-          </p>
-        </div>
-      </section>
-
-      <section className="section-padding bg-secondary">
-        <div className="container mx-auto px-6 lg:px-8 max-w-4xl">
-          <h2 className="heading-section text-foreground mb-6">Window Furnishings Planned Around the Home</h2>
-          <div className="space-y-5 text-body">
-            <p>Every home asks something different of its window furnishings. A bedroom may need reliable blockout, while a living room may need soft daylight and privacy. Large glass doors need a treatment that opens easily. High windows and voids may be safer and simpler with motorisation. Period homes can need careful fitting around existing frames, cornices and decorative details.</p>
-            <p>Our project work covers new homes, renovations, townhouses and established Melbourne residences. We can work through one important room or plan a consistent finish across the whole home. The examples below include sheer and blockout curtains, roller blinds, plantation shutters, curved tracks and motorised systems. Each project page explains the products used and the practical reason behind the choice.</p>
-            <p>The process starts with a free measure and quote. We look at the windows, how each room is used, the direction of the light and the finish you want. You can also visit our Clayton showroom to compare fabrics, colours, tracks and working displays before making a decision. Products are then made to measure in our Clayton factory and fitted by our installation team.</p>
+      {/* Compact header: the work starts straight away */}
+      <section className="pt-40 md:pt-44 lg:pt-56" aria-labelledby="projects-title">
+        <div className="container mx-auto px-6 lg:px-8">
+          <span className="label-uppercase mb-2 block">Our work</span>
+          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between md:gap-10">
+            <h1 id="projects-title" className="text-4xl font-semibold leading-none tracking-tight text-foreground md:text-5xl">Projects</h1>
+            <p className="text-body max-w-xl md:pb-1 md:text-right">Real Melbourne homes and businesses, fitted by our Clayton team.</p>
           </div>
-        </div>
-      </section>
-
-      {/* Shared product filter */}
-      <section className="border-y border-border bg-background" aria-label="Project filters">
-        <div className="container mx-auto px-6 lg:px-8 py-6">
-          <span className="label-uppercase block mb-4 text-muted-foreground">Filter by product</span>
-          <div role="group" aria-label="Filter projects by product" className="flex gap-2 overflow-x-auto pb-2 md:flex-wrap md:overflow-visible">
+          <div role="group" aria-label="Filter projects by product" className="-mx-6 mt-6 flex gap-2 overflow-x-auto px-6 pb-6 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-8">
             <button
               type="button"
               aria-pressed={filter === "all"}
               aria-controls="featured-projects recent-installations"
               onClick={() => selectFilter("all")}
-              className={`shrink-0 whitespace-nowrap rounded-sm border px-5 py-2.5 text-sm transition-colors ${filter === "all" ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground hover:border-foreground"}`}
+              className={`shrink-0 whitespace-nowrap rounded-sm border px-4 py-2 text-sm transition-colors ${filter === "all" ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground hover:border-foreground"}`}
             >
               All
             </button>
@@ -323,7 +298,7 @@ const ProjectsPage = () => {
                 aria-pressed={filter === value}
                 aria-controls="featured-projects recent-installations"
                 onClick={() => selectFilter(value)}
-                className={`shrink-0 whitespace-nowrap rounded-sm border px-5 py-2.5 text-sm transition-colors ${filter === value ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground hover:border-foreground"}`}
+                className={`shrink-0 whitespace-nowrap rounded-sm border px-4 py-2 text-sm transition-colors ${filter === value ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground hover:border-foreground"}`}
               >
                 {label}
               </button>
@@ -332,8 +307,21 @@ const ProjectsPage = () => {
         </div>
       </section>
 
-      <ProjectSection id="featured-projects" title="Featured Projects" projects={featuredProjects} />
-      <ProjectSection id="recent-installations" title="Recent Installations" projects={recentProjects} compact />
+      <FeaturedProjects projects={featuredProjects} />
+      <RecentInstallations projects={recentProjects} />
+
+      {/* Planning notes, kept below the work */}
+      <section className="py-16 md:py-24" aria-labelledby="projects-planning-heading">
+        <div className="container mx-auto grid gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:px-8">
+          <h2 id="projects-planning-heading" className="text-2xl font-light leading-snug tracking-tight text-foreground md:text-3xl">Window Furnishings Planned Around the Home</h2>
+          <div className="text-sm leading-relaxed text-muted-foreground md:columns-2 md:gap-10 [&>p]:mb-5 [&>p]:break-inside-avoid">
+            <p>Explore real Melbourne homes fitted with made-to-measure curtains, blinds and shutters. These projects show how our Clayton team handles period rooms, new builds, tall voids, coastal light and whole-home installations.</p>
+            <p>Every home asks something different of its window furnishings. A bedroom may need reliable blockout, while a living room may need soft daylight and privacy. Large glass doors need a treatment that opens easily. High windows and voids may be safer and simpler with motorisation. Period homes can need careful fitting around existing frames, cornices and decorative details.</p>
+            <p>Our project work covers new homes, renovations, townhouses and established Melbourne residences. We can work through one important room or plan a consistent finish across the whole home. The examples above include sheer and blockout curtains, roller blinds, plantation shutters, curved tracks and motorised systems. Each project page explains the products used and the practical reason behind the choice.</p>
+            <p>The process starts with a free measure and quote. We look at the windows, how each room is used, the direction of the light and the finish you want. You can also visit our Clayton showroom to compare fabrics, colours, tracks and working displays before making a decision. Products are then made to measure in our Clayton factory and fitted by our installation team.</p>
+          </div>
+        </div>
+      </section>
 
       {/* CTA */}
       <section className="section-padding bg-primary">

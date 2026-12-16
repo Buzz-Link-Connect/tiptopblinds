@@ -1,6 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { findCaseStudy, caseStudySummary } from "@/data/projectCaseStudies";
 import ClientProjectPage from "@/pages/ClientProjectPage";
+import EditorialProjectPage from "@/pages/EditorialProjectPage";
+import { usesEditorialDesign } from "@/data/caseStudyDesign";
+import { useSearchParams } from "@/lib/router-compat";
 
 const SITE = "https://tiptopblinds.com.au";
 const base = `${SITE}/projects/case-studies/`;
@@ -48,5 +51,9 @@ export const Route = createFileRoute("/projects/case-studies/$id")({
 });
 
 function Page() {
-  return <ClientProjectPage project={Route.useLoaderData()} />;
+  const project = Route.useLoaderData();
+  // "?design=editorial" previews the new design on any case study without switching it on.
+  const [search] = useSearchParams();
+  const editorial = usesEditorialDesign(project.id) || search.get("design") === "editorial";
+  return editorial ? <EditorialProjectPage project={project} /> : <ClientProjectPage project={project} />;
 }

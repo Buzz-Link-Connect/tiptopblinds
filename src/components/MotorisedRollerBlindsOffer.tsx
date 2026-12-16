@@ -7,7 +7,8 @@ import {
 } from "@/data/motorisedRollerBlindsOffer";
 
 interface MotorisedRollerBlindsOfferProps {
-  variant: "banner" | "callout";
+  /** "note" is the discreet in-page line used by the editorial case-study design. */
+  variant: "banner" | "callout" | "note";
 }
 
 export default function MotorisedRollerBlindsOffer({ variant }: MotorisedRollerBlindsOfferProps) {
@@ -15,6 +16,20 @@ export default function MotorisedRollerBlindsOffer({ variant }: MotorisedRollerB
 
   const offer = MOTORISED_ROLLER_BLINDS_OFFER;
   const isBanner = variant === "banner";
+
+  if (variant === "note") {
+    return (
+      <aside aria-label="Motorised roller blinds offer" className="border-y border-border py-5 text-center">
+        <p className="text-sm text-muted-foreground">
+          <span className="font-medium text-foreground">{offer.headline}.</span>{" "}
+          {offer.subline}{" "}
+          <Link to={offer.ctaHref} className="whitespace-nowrap text-foreground underline underline-offset-4">
+            {offer.ctaLabel} <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      </aside>
+    );
+  }
 
   return (
     <aside
