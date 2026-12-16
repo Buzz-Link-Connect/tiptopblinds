@@ -8,6 +8,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   ...CONSOLIDATED_URLS,
   "/about-us": "/about",
   "/products/outdoor/motorised-outdoor-blinds": "/products/motorisation/motorised-outdoor-blinds",
+  "/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer": "/projects/case-studies/highett-motorised-wavefold-sheer-curtains-thomas-archer",
   "/discover-stunning-roller-blinds-styles-for-melbourne-homes": "/products/blinds/roller-blinds",
   "/should-window-coverings-match": "/blog",
   "/thank-you": "/",

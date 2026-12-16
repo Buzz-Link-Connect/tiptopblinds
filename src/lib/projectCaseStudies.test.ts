@@ -12,6 +12,7 @@ import {
 import { clientProjects, learningTopics } from "@/data/learningCentre";
 import { caseStudyProductMentions } from "@/lib/productSchema";
 import { hasMotorisedRollerBlindsTag } from "@/data/motorisedRollerBlindsOffer";
+import { resolveServerRedirect } from "@/lib/legacyRedirects";
 
 const caseStudyIds = [
   "marmont-bar-crown",
@@ -35,7 +36,7 @@ const caseStudyIds = [
 /** Curtain, shutter and awning case studies added on 16 December 2026. */
 const furnishingIds = [
   "somerton-two-storey-velvet-curtain-qanstruct",
-  "doncaster-motorised-wavefold-sheer-curtains-thomas-archer",
+  "highett-motorised-wavefold-sheer-curtains-thomas-archer",
   "port-melbourne-double-curtains-velvet-voile",
   "ashwood-motorised-linen-curtains-blockout-roller-blinds",
   "mordialloc-chiki-chan-black-timber-plantation-shutters",
@@ -50,7 +51,7 @@ const twoSectionIds = ["mount-waverley-replace-vertical-blinds-with-roller-blind
 const sectionsOnlyIds = ["caulfield-north-black-motorised-blockout-roller-blinds", "caulfield-double-height-entry-motorised-roller-blind", "glen-waverley-investment-property-motorised-blockout-roller-blinds"];
 
 test("the first seventeen supplied case studies have complete reusable content", () => {
-  assert.equal(caseStudies.length, 27);
+  assert.equal(caseStudies.length, 29);
   for (const id of caseStudyIds) {
     const project = findCaseStudy(id);
     assert.ok(project, id);
@@ -397,6 +398,7 @@ test("showcase defaults to recent and every supplied case study has its requeste
     "caulfield-north-architectural-new-build-roller-blinds",
     "caulfield-north-black-motorised-blockout-roller-blinds",
     "caulfield-double-height-entry-motorised-roller-blind",
+    "glen-iris-retractable-louvre-roof-thomas-archer",
   ];
   const recent = [
     "malvern-retrofit-motorised-roller-blinds",
@@ -406,6 +408,7 @@ test("showcase defaults to recent and every supplied case study has its requeste
     "glen-iris-early-learning-centre-blockout-roller-blinds",
     "glen-waverley-investment-property-motorised-blockout-roller-blinds",
     ...furnishingIds,
+    "glenroy-auto-canvas-awnings",
   ];
   assert.deepEqual(new Set(caseStudies.filter((project) => caseStudyShowcase(project) === "featured").map((project) => project.id)), new Set(featured));
   assert.deepEqual(new Set(caseStudies.filter((project) => caseStudyShowcase(project) === "recent").map((project) => project.id)), new Set(recent));
@@ -458,7 +461,7 @@ test("the offer callout tag is on the four new motorised roller blind pages only
     assert.equal(hasMotorisedRollerBlindsTag(tags), true, id);
     assert.ok(tags?.includes("motorised"), `${id} keeps motorised`);
   }
-  for (const id of furnishingIds) assert.equal(hasMotorisedRollerBlindsTag(findCaseStudy(id)?.productTags), false, id);
+  for (const id of [...furnishingIds, "glen-iris-retractable-louvre-roof-thomas-archer", "glenroy-auto-canvas-awnings"]) assert.equal(hasMotorisedRollerBlindsTag(findCaseStudy(id)?.productTags), false, id);
 });
 
 test("curtain, shutter and awning products link to their existing pages", () => {
@@ -481,7 +484,7 @@ test("the ten curtain, shutter and awning case studies keep supplied facts and i
   assert.equal(furnishingIds.length, 10);
   const categories: Record<string, string[]> = {
     "somerton-two-storey-velvet-curtain-qanstruct": ["curtains"],
-    "doncaster-motorised-wavefold-sheer-curtains-thomas-archer": ["curtains", "roller-blinds"],
+    "highett-motorised-wavefold-sheer-curtains-thomas-archer": ["curtains", "roller-blinds"],
     "port-melbourne-double-curtains-velvet-voile": ["curtains"],
     "ashwood-motorised-linen-curtains-blockout-roller-blinds": ["curtains", "roller-blinds"],
     "mordialloc-chiki-chan-black-timber-plantation-shutters": ["plantation-shutters"],
@@ -492,6 +495,7 @@ test("the ten curtain, shutter and awning case studies keep supplied facts and i
     "brighton-east-motorised-wire-guided-awnings": ["awnings"],
   };
   const hubs: Record<string, string> = {
+    "highett-motorised-wavefold-sheer-curtains-thomas-archer": "/service-areas/highett",
     "ashwood-motorised-linen-curtains-blockout-roller-blinds": "/service-areas/ashwood",
     "mordialloc-chiki-chan-black-timber-plantation-shutters": "/service-areas/mordialloc",
     "oakleigh-mig-collection-striped-shopfront-awning": "/service-areas/oakleigh",
@@ -529,14 +533,14 @@ test("the ten curtain, shutter and awning case studies keep supplied facts and i
   assert.equal(findCaseStudy("mordialloc-chiki-chan-black-timber-plantation-shutters")?.completedDate, "2024-11");
   assert.equal(findCaseStudy("kooyong-kumo-motorised-folding-arm-awning")?.completedDate, "2026-11");
   assert.equal(findCaseStudy("somerton-two-storey-velvet-curtain-qanstruct")?.completedDate, "2026-12");
-  assert.equal(findCaseStudy("doncaster-motorised-wavefold-sheer-curtains-thomas-archer")?.builder, "Thomas Archer Homes");
+  assert.equal(findCaseStudy("highett-motorised-wavefold-sheer-curtains-thomas-archer")?.builder, "Thomas Archer Homes");
   for (const id of ["port-melbourne-double-curtains-velvet-voile", "ashwood-motorised-linen-curtains-blockout-roller-blinds", "east-st-kilda-white-plantation-shutters-shaped-windows", "prahran-cromwell-black-white-shopfront-awnings", "oakleigh-mig-collection-striped-shopfront-awning", "brighton-east-motorised-wire-guided-awnings"]) assert.equal(findCaseStudy(id)?.completed, undefined, id);
 });
 
 test("the ten new case studies keep the client's section headings and wording", () => {
   const titles = (id: string) => findCaseStudy(id)?.sections?.map((section) => section.title);
   assert.deepEqual(titles("somerton-two-storey-velvet-curtain-qanstruct"), ["A Statement Curtain Behind the Staircase", "Engineered for the Weight of Velvet"]);
-  assert.deepEqual(titles("doncaster-motorised-wavefold-sheer-curtains-thomas-archer"), ["Statement Sheer Curtains", "Practical Bedroom Blockout Solutions"]);
+  assert.deepEqual(titles("highett-motorised-wavefold-sheer-curtains-thomas-archer"), ["Statement Sheer Curtains", "Practical Bedroom Blockout Solutions"]);
   assert.deepEqual(titles("port-melbourne-double-curtains-velvet-voile"), ["Sheers for Daytime Privacy", "Velvet Drapes for a Rich, Moody Night-Time Feel"]);
   assert.deepEqual(titles("ashwood-motorised-linen-curtains-blockout-roller-blinds"), ["Linen Sheers Throughout", "Blockout for the Children's Rooms", "Curved Double Curtains in the Master Bedroom"]);
   assert.deepEqual(titles("mordialloc-chiki-chan-black-timber-plantation-shutters"), ["The Brief", "Black Timber Plantation Shutters", "Setting the Mood", "The Result"]);
@@ -601,4 +605,75 @@ test("the two Teal Architects homes link to each other", () => {
   const renovation = "caulfield-motorised-blockout-roller-blinds-sheer-curtains";
   assert.deepEqual(findCaseStudy("caulfield-north-architectural-new-build-roller-blinds")?.relatedProjectLinks, [{ title: "Teal Architects Renovation, Caulfield", href: `/projects/case-studies/${renovation}` }]);
   assert.deepEqual(findCaseStudy(renovation)?.relatedProjectLinks, [{ title: "Architectural New Build, Caulfield North", href: "/projects/case-studies/caulfield-north-architectural-new-build-roller-blinds" }]);
+});
+
+test("the Thomas Archer project is corrected to Highett and its old URL permanently redirects", () => {
+  const oldId = "doncaster-motorised-wavefold-sheer-curtains-thomas-archer";
+  const id = "highett-motorised-wavefold-sheer-curtains-thomas-archer";
+  const oldPath = `/projects/case-studies/${oldId}`;
+  const newPath = `/projects/case-studies/${id}`;
+  const project = findCaseStudy(id);
+  assert.equal(resolveServerRedirect(oldPath), newPath);
+  assert.equal(resolveServerRedirect(newPath), undefined);
+  assert.equal(findCaseStudy(oldId), undefined);
+  assert.equal(project?.suburb, "Highett");
+  assert.equal(project?.postcode, "3190");
+  assert.equal(project?.title, "Motorised Wavefold Sheers, Highett");
+  assert.equal(project?.h1, "Motorised Wavefold Sheer Curtains — Highett");
+  assert.equal(project?.suburbHub, "/service-areas/highett");
+  assert.doesNotMatch(JSON.stringify(project), /doncaster/i);
+  assert.equal(project?.media?.length, 4);
+  assert.ok(project.media.every((item) => item.src.includes("/highett-") && item.alt.includes("Highett")));
+});
+
+test("the Glen Iris louvre roof and Glenroy canvas awnings keep the supplied facts", () => {
+  const ids = ["glen-iris-retractable-louvre-roof-thomas-archer", "glenroy-auto-canvas-awnings"];
+  const mediaCounts = [8, 2];
+  const learningSlugs = new Set(learningTopics.flatMap((topic) => topic.articles.map((article) => article.slug)));
+  ids.forEach((id, index) => {
+    const project = findCaseStudy(id)!;
+    assert.equal(project.datePublished, "2026-12-16", id);
+    assert.ok(project.seoTitle && project.seoTitle.length <= 60 && project.seoTitle.endsWith("| Tiptop Blinds"), `${id} title`);
+    assert.ok(project.seoDescription && project.seoDescription.length <= 155, `${id} description`);
+    assert.equal(project.suitsYouIf?.length, 3, id);
+    assert.equal(project.costFactors?.length, 4, id);
+    assert.equal(project.faqs?.length, 3, id);
+    assert.equal(project.address, undefined, id);
+    assert.equal(project.price, undefined, id);
+    assert.equal(project.challenge, undefined, `${id} has no invented brief`);
+    assert.equal(project.suburbHub, undefined, `${id} has no service-area page`);
+    assert.equal(clientProjects.find((entry) => entry.id === id)?.story, project.summary, id);
+    assert.equal(project.media?.length, mediaCounts[index], `${id} media`);
+    assert.notEqual(project.media?.[0]?.kind, "video", `${id} hero is an image`);
+    for (const video of project.media?.filter((item) => item.kind === "video") ?? []) assert.ok(video.poster, `${id} poster`);
+    assert.ok(project.products.every((product) => product.href), `${id} product links`);
+    for (const slug of project.relatedArticles ?? []) assert.ok(learningSlugs.has(slug), `${id} guide ${slug}`);
+    assert.doesNotMatch(JSON.stringify(project), /\b\d{1,4}[A-Za-z]? [A-Z][a-z]+ (Street|St|Road|Rd|Avenue|Ave|Drive|Lane|Parade|Highway)\b/, `${id} street address`);
+  });
+  const roof = findCaseStudy(ids[0]!)!;
+  assert.equal(caseStudyShowcase(roof), "featured");
+  assert.deepEqual(caseStudyProductCategories(roof), ["roof-systems"]);
+  assert.equal(roof.builder, "Thomas Archer Homes");
+  assert.equal(roof.completed, "December 2025");
+  assert.equal(roof.completedDate, "2025-12");
+  assert.equal(roof.highlight, "Approx. 6.5m × 5m");
+  assert.equal(roof.products[0]?.href, "/products/outdoor/external-roof-systems");
+  assert.deepEqual(roof.sections?.map((section) => section.title), ["A North-Facing Outdoor Room", "Sun, Shade or Shelter at the Touch of a Button"]);
+  assert.equal(roof.sections?.[0]?.paragraphs[0], "Overlooking stunning parklands, this north-facing outdoor entertaining area features Tiptop Blinds' most luxurious custom-made louvre roof system. The motorised louvres not only tilt and turn but retract to expose two-thirds of the roof to the open sky, allowing sunshine and natural light to flood the home.");
+  const awnings = findCaseStudy(ids[1]!)!;
+  assert.equal(caseStudyShowcase(awnings), "recent");
+  assert.deepEqual(caseStudyProductCategories(awnings), ["awnings"]);
+  assert.deepEqual(awnings.fabrics, [{ use: "Awnings", fabric: "Somerton Canvas – Marino Paperbark" }]);
+  assert.equal(awnings.operation, "Manual (spring-loaded, self-locking arms)");
+  assert.equal(awnings.products[0]?.name, "2 × Auto Canvas Awnings");
+  assert.equal(awnings.products[0]?.href, "/products/awnings");
+  assert.equal(awnings.completed, undefined);
+  assert.deepEqual(awnings.sections?.map((section) => section.title), ["Complementing a Traditional Façade", "Simple, Effective Sun Protection"]);
+});
+
+test("the two Thomas Archer projects link to each other", () => {
+  const roof = "glen-iris-retractable-louvre-roof-thomas-archer";
+  const sheers = "highett-motorised-wavefold-sheer-curtains-thomas-archer";
+  assert.deepEqual(findCaseStudy(roof)?.relatedProjectLinks, [{ title: "Motorised Wavefold Sheers, Highett", href: `/projects/case-studies/${sheers}` }]);
+  assert.deepEqual(findCaseStudy(sheers)?.relatedProjectLinks, [{ title: "Retractable Louvre Roof, Glen Iris", href: `/projects/case-studies/${roof}` }]);
 });

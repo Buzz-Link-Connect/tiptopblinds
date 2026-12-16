@@ -85,10 +85,10 @@ import somM1 from "@/assets/projects/somerton-two-storey-velvet-curtain-qanstruc
 import somM2 from "@/assets/projects/somerton-two-storey-velvet-curtain-qanstruct/somerton-velvet-curtain-heavy-duty-track.webp.asset.json";
 import somM3 from "@/assets/projects/somerton-two-storey-velvet-curtain-qanstruct/somerton-velvet-curtain-video.mp4.asset.json";
 import somM3Poster from "@/assets/projects/somerton-two-storey-velvet-curtain-qanstruct/somerton-velvet-curtain-video-poster.webp.asset.json";
-import donM1 from "@/assets/projects/doncaster-motorised-wavefold-sheer-curtains-thomas-archer/doncaster-wavefold-sheer-curtains-living-room.webp.asset.json";
-import donM2 from "@/assets/projects/doncaster-motorised-wavefold-sheer-curtains-thomas-archer/doncaster-double-height-motorised-sheer-curtains-void.webp.asset.json";
-import donM3 from "@/assets/projects/doncaster-motorised-wavefold-sheer-curtains-thomas-archer/doncaster-zepel-allusion-rattan-sheer-curtains.webp.asset.json";
-import donM4 from "@/assets/projects/doncaster-motorised-wavefold-sheer-curtains-thomas-archer/doncaster-staircase-void-sheer-curtains.webp.asset.json";
+import higM1 from "@/assets/projects/highett-motorised-wavefold-sheer-curtains-thomas-archer/highett-wavefold-sheer-curtains-living-room.webp.asset.json";
+import higM2 from "@/assets/projects/highett-motorised-wavefold-sheer-curtains-thomas-archer/highett-double-height-motorised-sheer-curtains-void.webp.asset.json";
+import higM3 from "@/assets/projects/highett-motorised-wavefold-sheer-curtains-thomas-archer/highett-zepel-allusion-rattan-sheer-curtains.webp.asset.json";
+import higM4 from "@/assets/projects/highett-motorised-wavefold-sheer-curtains-thomas-archer/highett-staircase-void-sheer-curtains.webp.asset.json";
 import pmM1 from "@/assets/projects/port-melbourne-double-curtains-velvet-voile/port-melbourne-bedroom-double-curtains.webp.asset.json";
 import pmM2 from "@/assets/projects/port-melbourne-double-curtains-velvet-voile/port-melbourne-apartment-velvet-drapes-living-room.webp.asset.json";
 import pmM3 from "@/assets/projects/port-melbourne-double-curtains-velvet-voile/port-melbourne-velvet-curtains-closed-room-darkening.webp.asset.json";
@@ -111,6 +111,18 @@ import bewM1 from "@/assets/projects/brighton-east-motorised-wire-guided-awnings
 import bewM2 from "@/assets/projects/brighton-east-motorised-wire-guided-awnings/brighton-east-wire-guided-awnings-remote.webp.asset.json";
 import bewM3 from "@/assets/projects/brighton-east-motorised-wire-guided-awnings/brighton-east-wire-guided-awnings-video.mp4.asset.json";
 import bewM3Poster from "@/assets/projects/brighton-east-motorised-wire-guided-awnings/brighton-east-wire-guided-awnings-video-poster.webp.asset.json";
+import girM1 from "@/assets/projects/glen-iris-retractable-louvre-roof-thomas-archer/glen-iris-retractable-louvre-roof-alfresco.webp.asset.json";
+import girM2 from "@/assets/projects/glen-iris-retractable-louvre-roof-thomas-archer/glen-iris-louvre-roof-open-dining.webp.asset.json";
+import girM3 from "@/assets/projects/glen-iris-retractable-louvre-roof-thomas-archer/glen-iris-louvre-roof-closed-parkland-view.webp.asset.json";
+import girM4 from "@/assets/projects/glen-iris-retractable-louvre-roof-thomas-archer/glen-iris-louvre-roof-new-thomas-archer-home.webp.asset.json";
+import girM5 from "@/assets/projects/glen-iris-retractable-louvre-roof-thomas-archer/glen-iris-louvre-roof-retracted-sky.webp.asset.json";
+import girM6 from "@/assets/projects/glen-iris-retractable-louvre-roof-thomas-archer/glen-iris-retractable-roof-louvres-open.webp.asset.json";
+import girV1 from "@/assets/projects/glen-iris-retractable-louvre-roof-thomas-archer/glen-iris-louvre-roof-video-1.mp4.asset.json";
+import girP1 from "@/assets/projects/glen-iris-retractable-louvre-roof-thomas-archer/glen-iris-louvre-roof-video-1-poster.webp.asset.json";
+import girV3 from "@/assets/projects/glen-iris-retractable-louvre-roof-thomas-archer/glen-iris-louvre-roof-video-3.mp4.asset.json";
+import girP3 from "@/assets/projects/glen-iris-retractable-louvre-roof-thomas-archer/glen-iris-louvre-roof-video-3-poster.webp.asset.json";
+import glrM1 from "@/assets/projects/glenroy-auto-canvas-awnings/glenroy-auto-canvas-awning-weatherboard-verandah.webp.asset.json";
+import glrM2 from "@/assets/projects/glenroy-auto-canvas-awnings/glenroy-two-auto-canvas-awnings-front-windows.webp.asset.json";
 
 export interface CaseStudyProduct {
   name: string;
@@ -324,11 +336,11 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
     { src: somM2.url, alt: "Velvet curtain with a 6m drop falling behind the underside of a white staircase, Somerton" },
     { kind: "video", src: somM3.url, poster: somM3Poster.url, alt: "Two-storey velvet curtain cascading behind the staircase in a Qanstruct facility, Somerton" },
   ],
-  "doncaster-motorised-wavefold-sheer-curtains-thomas-archer": [
-    { src: donM1.url, alt: "Zepel Allusion Rattan wavefold sheer curtains filtering sunlight across living room glazing in a new Thomas Archer home, Doncaster" },
-    { src: donM2.url, alt: "Double-height motorised sheer curtains in the staircase void beside sculptural pendant lights, Doncaster" },
-    { src: donM3.url, alt: "Floor-to-ceiling wavefold sheers across tall windows in a Doncaster staircase void" },
-    { src: donM4.url, alt: "Wavefold sheer curtains meeting the floor beneath high windows, Doncaster" },
+  "highett-motorised-wavefold-sheer-curtains-thomas-archer": [
+    { src: higM1.url, alt: "Zepel Allusion Rattan wavefold sheer curtains filtering sunlight across living room glazing in a new Thomas Archer home, Highett" },
+    { src: higM2.url, alt: "Double-height motorised sheer curtains in the staircase void beside sculptural pendant lights, Highett" },
+    { src: higM3.url, alt: "Floor-to-ceiling wavefold sheers across tall windows in a Highett staircase void" },
+    { src: higM4.url, alt: "Wavefold sheer curtains meeting the floor beneath high windows, Highett" },
   ],
   "port-melbourne-double-curtains-velvet-voile": [
     { src: pmM1.url, alt: "Burgundy James Dunlop Château Foxglove velvet drapes framing black voile sheers in a Port Melbourne apartment bedroom" },
@@ -365,6 +377,20 @@ const projectMedia: Record<string, CaseStudyMedia[]> = {
     { src: bewM1.url, alt: "Outlook Monument mesh wire guided awnings lowered across an alfresco area, Brighton East" },
     { src: bewM2.url, alt: "Remote control for the motorised wire guided awnings at a Brighton East home" },
     { kind: "video", src: bewM3.url, poster: bewM3Poster.url, alt: "Motorised wire guided awnings lowered across the alfresco area of a Brighton East home" },
+  ],
+  "glen-iris-retractable-louvre-roof-thomas-archer": [
+    { src: girM1.url, alt: "White retractable aluminium louvre roof over a north-facing alfresco beside the pool, Glen Iris" },
+    { src: girM2.url, alt: "Louvres tilted open above an outdoor dining table and pool, Glen Iris" },
+    { src: girM3.url, alt: "Closed louvre roof framing jacaranda and parkland views, Glen Iris" },
+    { src: girM4.url, alt: "Louvre roof beside the rear of a new Thomas Archer home, Glen Iris" },
+    { src: girM5.url, alt: "Louvre roof partly retracted to open the alfresco to the sky, Glen Iris" },
+    { src: girM6.url, alt: "Retracted louvres stacked to one side under blue sky, Glen Iris" },
+    { kind: "video", src: girV1.url, poster: girP1.url, alt: "White louvres retracting above the Glen Iris alfresco" },
+    { kind: "video", src: girV3.url, poster: girP3.url, alt: "Glen Iris louvre roof retracting to open the alfresco to the sky" },
+  ],
+  "glenroy-auto-canvas-awnings": [
+    { src: glrM1.url, alt: "Striped Somerton Canvas auto awning lowered over a front window behind a timber verandah balustrade, Glenroy" },
+    { src: glrM2.url, alt: "Two auto canvas awnings across the front windows of a weatherboard home, Glenroy" },
   ],
 };
 
@@ -1458,16 +1484,18 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
       { q: "Why use velvet in a commercial interior?", a: "In this Somerton facility, InStyle Atelier Velvet brings three-dimensional fluidity, texture and warmth to the contemporary commercial interior." },
     ],
   },
-  "doncaster-motorised-wavefold-sheer-curtains-thomas-archer": {
+  "highett-motorised-wavefold-sheer-curtains-thomas-archer": {
     showcase: "recent",
     productCategories: ["curtains", "roller-blinds"],
-    title: "Motorised Wavefold Sheers, Doncaster",
-    h1: "Motorised Wavefold Sheer Curtains — Doncaster",
-    seoTitle: "Motorised Wavefold Sheers, Doncaster | Tiptop Blinds",
-    seoDescription: "Double-height motorised wavefold sheer curtains in Zepel Allusion Rattan, plus blockout roller blinds, in a new Thomas Archer home in Doncaster.",
-    summary: "In a new Thomas Archer home in Doncaster, Tiptop Blinds installed double-height motorised wavefold sheer curtains in Zepel Allusion, colour Rattan, in the staircase void. In the bedrooms, blockout roller blinds in Shaw Palm Beach Blockout, colour Lyric, provide light control and night-time privacy.",
+    title: "Motorised Wavefold Sheers, Highett",
+    h1: "Motorised Wavefold Sheer Curtains — Highett",
+    seoTitle: "Motorised Wavefold Sheers, Highett | Tiptop Blinds",
+    seoDescription: "Double-height motorised wavefold sheer curtains in Zepel Allusion Rattan, plus blockout roller blinds, in a new Thomas Archer home in Highett.",
+    summary: "In a new Thomas Archer home in Highett, Tiptop Blinds installed double-height motorised wavefold sheer curtains in Zepel Allusion, colour Rattan, in the staircase void. In the bedrooms, blockout roller blinds in Shaw Palm Beach Blockout, colour Lyric, provide light control and night-time privacy.",
     datePublished: "2026-12-16",
-    postcode: "3108",
+    postcode: "3190",
+    suburbHub: "/service-areas/highett",
+    relatedProjectLinks: [{ title: "Retractable Louvre Roof, Glen Iris", href: "/projects/case-studies/glen-iris-retractable-louvre-roof-thomas-archer" }],
     builder: "Thomas Archer Homes",
     completed: "December 2026",
     completedDate: "2026-12",
@@ -1490,9 +1518,44 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     suitsYouIf: ["You have a double-height void or tall windows", "You want to soften a contemporary home and filter natural light", "You want bedrooms with light control and night-time privacy"],
     costFactors: ["Height and width of the windows", "Motorised or hand-drawn curtains", "Fabric choices", "Number of bedrooms fitted with roller blinds"],
     faqs: [
-      { q: "Why motorise double-height curtains?", a: "The curtains are motorised for effortless operation, which is particularly practical given the height of the installation in this Doncaster staircase void." },
+      { q: "Why motorise double-height curtains?", a: "The curtains are motorised for effortless operation, which is particularly practical given the height of the installation in this Highett staircase void." },
       { q: "What fabric are the sheer curtains made from?", a: "Zepel Allusion in Rattan. Its texture and warm, natural tones soften the contemporary architecture and gently filter natural light." },
       { q: "What was used in the bedrooms?", a: "Blockout roller blinds in Shaw Palm Beach Lyric, which provide excellent light control and night-time privacy for a comfortable environment for sleep." },
+    ],
+  },
+  "glen-iris-retractable-louvre-roof-thomas-archer": {
+    showcase: "featured",
+    productCategories: ["roof-systems"],
+    title: "Retractable Louvre Roof, Glen Iris",
+    h1: "Fully Retractable Louvre Roof — Glen Iris",
+    seoTitle: "Retractable Louvre Roof, Glen Iris | Tiptop Blinds",
+    seoDescription: "A white motorised aluminium louvre roof at a Thomas Archer home in Glen Iris, tilting and retracting to open two-thirds of the roof to the sky.",
+    summary: "At a new Thomas Archer home in Glen Iris, Tiptop Blinds installed a white, fully retractable aluminium louvre roof over a north-facing outdoor entertaining area overlooking parklands. The motorised louvres tilt, turn and retract to expose two-thirds of the roof to the open sky.",
+    datePublished: "2026-12-16",
+    postcode: "3146",
+    builder: "Thomas Archer Homes",
+    completed: "December 2025",
+    completedDate: "2025-12",
+    type: "Residential",
+    audience: "homeowner",
+    operation: "Motorised; louvres tilt, turn and retract",
+    highlight: "Approx. 6.5m × 5m",
+    productTags: ["louvre-roof", "retractable-roof", "motorised", "outdoor", "new-build"],
+    relatedArticles: ["outdoor-blinds-wind-rain-melbourne", "motorised-outdoor-blinds-awnings-worth-it"],
+    relatedProjectLinks: [{ title: "Motorised Wavefold Sheers, Highett", href: "/projects/case-studies/highett-motorised-wavefold-sheer-curtains-thomas-archer" }],
+    sections: [
+      { title: "A North-Facing Outdoor Room", paragraphs: ["Overlooking stunning parklands, this north-facing outdoor entertaining area features Tiptop Blinds' most luxurious custom-made louvre roof system. The motorised louvres not only tilt and turn but retract to expose two-thirds of the roof to the open sky, allowing sunshine and natural light to flood the home."] },
+      { title: "Sun, Shade or Shelter at the Touch of a Button", paragraphs: ["At the touch of a button, the homeowners can enjoy outdoor dining under the sun, adjustable shade or complete overhead coverage and rain protection. The ultimate in luxury and outdoor living."] },
+    ],
+    products: [
+      { name: "Fully Retractable Aluminium Louvre Roof – White", href: "/products/outdoor/external-roof-systems", detail: "Motorised; louvres tilt, turn and retract" },
+    ],
+    suitsYouIf: ["You have a north-facing outdoor entertaining area", "You want sun, adjustable shade or overhead rain protection", "You want to open the roof to the sky at the touch of a button"],
+    costFactors: ["Roof width and depth", "Motorised louvre operation", "Aluminium roof system and finish", "Installation at the home"],
+    faqs: [
+      { q: "How much of this louvre roof opens?", a: "The motorised louvres tilt, turn and retract to expose two-thirds of the roof to the open sky, allowing sunshine and natural light to flood the Glen Iris home." },
+      { q: "What can the homeowners control at the touch of a button?", a: "They can enjoy outdoor dining under the sun, adjustable shade or complete overhead coverage and rain protection." },
+      { q: "How large is the Glen Iris louvre roof?", a: "The fully retractable white aluminium louvre roof is approximately 6.5m × 5m." },
     ],
   },
   "port-melbourne-double-curtains-velvet-voile": {
@@ -1768,6 +1831,38 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
       { q: "What are wire guided awnings?", a: "Wire guided awnings travel along fine, discreet stainless steel wires, eliminating the need for bulky side channels. In this Brighton East home they retract neatly into aluminium cassettes when not in use." },
       { q: "How do wire guided awnings compare with Zipscreens?", a: "Wire guided awnings are an ideal alternative to Zipscreen awnings where a minimalist, open-air aesthetic is preferred." },
       { q: "Where do wire guided awnings work best?", a: "They are particularly effective for north- and west-facing alfresco areas, protecting against afternoon heat and glare and creating a more comfortable space for outdoor dining and entertaining." },
+    ],
+  },
+  "glenroy-auto-canvas-awnings": {
+    showcase: "recent",
+    productCategories: ["awnings"],
+    title: "Auto Canvas Awnings, Glenroy",
+    h1: "Traditional Auto Canvas Awnings — Glenroy",
+    seoTitle: "Auto Canvas Awnings, Glenroy | Tiptop Blinds",
+    seoDescription: "Two striped Somerton Canvas auto awnings in Marino Paperbark for a Glenroy weatherboard home, with manual spring-loaded, self-locking arms.",
+    summary: "Tiptop Blinds installed two manual auto canvas awnings across the front windows of a weatherboard home in Glenroy. Made in Somerton Canvas, colour Marino Paperbark, the striped awnings use spring-loaded, self-locking arms and block direct sunlight before it reaches the glass.",
+    datePublished: "2026-12-16",
+    postcode: "3046",
+    type: "Residential",
+    audience: "homeowner",
+    fabrics: [{ use: "Awnings", fabric: "Somerton Canvas – Marino Paperbark" }],
+    operation: "Manual (spring-loaded, self-locking arms)",
+    highlight: "Sun blocked before it reaches the glass",
+    productTags: ["auto-awning", "canvas", "window-awning", "manual", "heritage"],
+    relatedArticles: ["outdoor-blinds-western-sun-heat", "outdoor-blinds-vs-awnings"],
+    sections: [
+      { title: "Complementing a Traditional Façade", paragraphs: ["We installed two traditional auto canvas awnings across the front windows of this charming weatherboard home in Glenroy. The striped canvas complements the traditional façade, decorative verandah and timber balustrade."] },
+      { title: "Simple, Effective Sun Protection", paragraphs: ["These awnings provide excellent sun protection by blocking direct sunlight before it reaches the glass, reducing heat transfer and keeping the home cooler during summer. Manually operated using spring-loaded mechanisms and self-locking arms, the awnings can easily be adjusted to the desired height or fully retracted during the cooler months to allow natural sunlight into the home."] },
+    ],
+    products: [
+      { name: "2 × Auto Canvas Awnings", href: "/products/awnings", detail: "Somerton Canvas – Marino Paperbark" },
+    ],
+    suitsYouIf: ["You want awnings that complement a traditional façade", "Your front windows need protection from direct sunlight", "You want manual awnings you can adjust or fully retract"],
+    costFactors: ["Number of awnings", "Window sizes", "Canvas choice", "Spring-loaded, self-locking arm hardware"],
+    faqs: [
+      { q: "What canvas was used for the Glenroy awnings?", a: "The two striped auto awnings use Somerton Canvas in Marino Paperbark, complementing the weatherboard home's traditional façade, decorative verandah and timber balustrade." },
+      { q: "How do these auto canvas awnings operate?", a: "They are manually operated using spring-loaded mechanisms and self-locking arms, so they can be adjusted to the desired height or fully retracted during the cooler months." },
+      { q: "How do the awnings help keep the home cooler?", a: "They block direct sunlight before it reaches the glass, reducing heat transfer and keeping the Glenroy home cooler during summer." },
     ],
   },
 };

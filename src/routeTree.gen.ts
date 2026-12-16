@@ -214,6 +214,7 @@ import { Route as ProductsOutdoorExternalVenetiansRouteImport } from './routes/p
 import { Route as ProductsOutdoorMotorisedOutdoorBlindsRouteImport } from './routes/products/outdoor/motorised-outdoor-blinds'
 import { Route as ProductsOutdoorZipscreensRouteImport } from './routes/products/outdoor/zipscreens'
 import { Route as ProjectsCaseStudiesIdRouteImport } from './routes/projects/case-studies.$id'
+import { Route as ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRouteImport } from './routes/projects/case-studies.doncaster-motorised-wavefold-sheer-curtains-thomas-archer'
 import { Route as ProjectsCommercialSlugRouteImport } from './routes/projects/commercial_.$slug'
 import { Route as ProjectsResidentialIndexRouteImport } from './routes/projects/residential/index'
 import { Route as ProjectsResidential13aTelfordHighettRouteImport } from './routes/projects/residential/13a-telford-highett'
@@ -1315,6 +1316,14 @@ const ProjectsCaseStudiesIdRoute = ProjectsCaseStudiesIdRouteImport.update({
   path: '/projects/case-studies/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRoute =
+  ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRouteImport.update(
+    {
+      id: '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer',
+      path: '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const ProjectsCommercialSlugRoute = ProjectsCommercialSlugRouteImport.update({
   id: '/projects/commercial_/$slug',
   path: '/projects/commercial/$slug',
@@ -1556,6 +1565,7 @@ export interface FileRoutesByFullPath {
   '/products/outdoor/motorised-outdoor-blinds': typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   '/products/outdoor/zipscreens': typeof ProductsOutdoorZipscreensRoute
   '/projects/case-studies/$id': typeof ProjectsCaseStudiesIdRoute
+  '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer': typeof ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRoute
   '/projects/commercial/$slug': typeof ProjectsCommercialSlugRoute
   '/projects/residential/13a-telford-highett': typeof ProjectsResidential13aTelfordHighettRoute
   '/service-areas/$suburb/$product': typeof ServiceAreasSuburbProductRoute
@@ -1770,6 +1780,7 @@ export interface FileRoutesByTo {
   '/products/outdoor/motorised-outdoor-blinds': typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   '/products/outdoor/zipscreens': typeof ProductsOutdoorZipscreensRoute
   '/projects/case-studies/$id': typeof ProjectsCaseStudiesIdRoute
+  '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer': typeof ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRoute
   '/projects/commercial/$slug': typeof ProjectsCommercialSlugRoute
   '/projects/residential/13a-telford-highett': typeof ProjectsResidential13aTelfordHighettRoute
   '/service-areas/$suburb/$product': typeof ServiceAreasSuburbProductRoute
@@ -1985,6 +1996,7 @@ export interface FileRoutesById {
   '/products/outdoor/motorised-outdoor-blinds': typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   '/products/outdoor/zipscreens': typeof ProductsOutdoorZipscreensRoute
   '/projects/case-studies/$id': typeof ProjectsCaseStudiesIdRoute
+  '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer': typeof ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRoute
   '/projects/commercial_/$slug': typeof ProjectsCommercialSlugRoute
   '/projects/residential/13a-telford-highett': typeof ProjectsResidential13aTelfordHighettRoute
   '/service-areas/$suburb/$product': typeof ServiceAreasSuburbProductRoute
@@ -2201,6 +2213,7 @@ export interface FileRouteTypes {
     | '/products/outdoor/motorised-outdoor-blinds'
     | '/products/outdoor/zipscreens'
     | '/projects/case-studies/$id'
+    | '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer'
     | '/projects/commercial/$slug'
     | '/projects/residential/13a-telford-highett'
     | '/service-areas/$suburb/$product'
@@ -2415,6 +2428,7 @@ export interface FileRouteTypes {
     | '/products/outdoor/motorised-outdoor-blinds'
     | '/products/outdoor/zipscreens'
     | '/projects/case-studies/$id'
+    | '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer'
     | '/projects/commercial/$slug'
     | '/projects/residential/13a-telford-highett'
     | '/service-areas/$suburb/$product'
@@ -2629,6 +2643,7 @@ export interface FileRouteTypes {
     | '/products/outdoor/motorised-outdoor-blinds'
     | '/products/outdoor/zipscreens'
     | '/projects/case-studies/$id'
+    | '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer'
     | '/projects/commercial_/$slug'
     | '/projects/residential/13a-telford-highett'
     | '/service-areas/$suburb/$product'
@@ -2844,6 +2859,7 @@ export interface RootRouteChildren {
   ProductsOutdoorMotorisedOutdoorBlindsRoute: typeof ProductsOutdoorMotorisedOutdoorBlindsRoute
   ProductsOutdoorZipscreensRoute: typeof ProductsOutdoorZipscreensRoute
   ProjectsCaseStudiesIdRoute: typeof ProjectsCaseStudiesIdRoute
+  ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRoute: typeof ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRoute
   ProjectsCommercialSlugRoute: typeof ProjectsCommercialSlugRoute
   ProjectsResidential13aTelfordHighettRoute: typeof ProjectsResidential13aTelfordHighettRoute
   ServiceAreasSuburbProductRoute: typeof ServiceAreasSuburbProductRoute
@@ -4296,6 +4312,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsCaseStudiesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer': {
+      id: '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer'
+      path: '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer'
+      fullPath: '/projects/case-studies/doncaster-motorised-wavefold-sheer-curtains-thomas-archer'
+      preLoaderRoute: typeof ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/commercial_/$slug': {
       id: '/projects/commercial_/$slug'
       path: '/projects/commercial/$slug'
@@ -4575,6 +4598,8 @@ const rootRouteChildren: RootRouteChildren = {
     ProductsOutdoorMotorisedOutdoorBlindsRoute,
   ProductsOutdoorZipscreensRoute: ProductsOutdoorZipscreensRoute,
   ProjectsCaseStudiesIdRoute: ProjectsCaseStudiesIdRoute,
+  ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRoute:
+    ProjectsCaseStudiesDoncasterMotorisedWavefoldSheerCurtainsThomasArcherRoute,
   ProjectsCommercialSlugRoute: ProjectsCommercialSlugRoute,
   ProjectsResidential13aTelfordHighettRoute:
     ProjectsResidential13aTelfordHighettRoute,

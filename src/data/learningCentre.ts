@@ -321,12 +321,20 @@ export const clientProjects: ClientProject[] = [
     story: "Working with Qanstruct on an industrial and logistics facility in Somerton, Tiptop Blinds installed a two-storey wavefold velvet curtain behind the staircase. Made in InStyle Atelier Velvet, colour Dreamy, it measures 4.5m wide with a 6m drop and hangs on a specialised heavy-duty track to carry the weight of the velvet.",
   },
   {
-    id: "doncaster-motorised-wavefold-sheer-curtains-thomas-archer",
-    name: "Motorised Wavefold Sheers, Doncaster",
-    location: "Doncaster",
+    id: "highett-motorised-wavefold-sheer-curtains-thomas-archer",
+    name: "Motorised Wavefold Sheers, Highett",
+    location: "Highett",
     type: "Residential",
     products: ["Motorised wavefold sheer curtains", "Blockout roller blinds"],
-    story: "In a new Thomas Archer home in Doncaster, Tiptop Blinds installed double-height motorised wavefold sheer curtains in Zepel Allusion, colour Rattan, in the staircase void. In the bedrooms, blockout roller blinds in Shaw Palm Beach Blockout, colour Lyric, provide light control and night-time privacy.",
+    story: "In a new Thomas Archer home in Highett, Tiptop Blinds installed double-height motorised wavefold sheer curtains in Zepel Allusion, colour Rattan, in the staircase void. In the bedrooms, blockout roller blinds in Shaw Palm Beach Blockout, colour Lyric, provide light control and night-time privacy.",
+  },
+  {
+    id: "glen-iris-retractable-louvre-roof-thomas-archer",
+    name: "Retractable Louvre Roof, Glen Iris",
+    location: "Glen Iris · Thomas Archer Homes",
+    type: "Residential",
+    products: ["Fully Retractable Aluminium Louvre Roof – White"],
+    story: "At a new Thomas Archer home in Glen Iris, Tiptop Blinds installed a white, fully retractable aluminium louvre roof over a north-facing outdoor entertaining area overlooking parklands. The motorised louvres tilt, turn and retract to expose two-thirds of the roof to the open sky.",
   },
   {
     id: "port-melbourne-double-curtains-velvet-voile",
@@ -391,5 +399,13 @@ export const clientProjects: ClientProject[] = [
     type: "Residential",
     products: ["Motorised wire guided awnings"],
     story: "For an architectural home in Brighton East, Tiptop Blinds installed motorised wire guided mesh awnings in Outlook Monument fabric with 95% sun block and 5% openness. The awnings travel along fine stainless steel wires rather than side channels and retract into aluminium cassettes when not in use.",
+  },
+  {
+    id: "glenroy-auto-canvas-awnings",
+    name: "Auto Canvas Awnings, Glenroy",
+    location: "Glenroy",
+    type: "Residential",
+    products: ["2 × Auto Canvas Awnings"],
+    story: "Tiptop Blinds installed two manual auto canvas awnings across the front windows of a weatherboard home in Glenroy. Made in Somerton Canvas, colour Marino Paperbark, the striped awnings use spring-loaded, self-locking arms and block direct sunlight before it reaches the glass.",
   },
 ];
