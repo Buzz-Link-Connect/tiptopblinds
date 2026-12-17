@@ -320,6 +320,7 @@ export const galleryImages: GalleryImage[] = [
   { src: "/gallery/sheer/123-tiptopblinds-8-1.jpg", alt: "Translucent white sheers diffusing daylight in a master bedroom feature window, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
   { src: "/gallery/sheer/124-tiptopblinds-9-1.jpg", alt: "Floor-length sheer curtains framing the view in a open-plan dining area, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
   { src: "/gallery/sheer/125-tiptopblinds-berwick-2.jpg", alt: "Layered sheer curtains for gentle light control in a north-facing family room, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
+  { src: "/gallery/sheer/126-tiptopblinds-mounteliza-46.jpg", alt: "Tailored s-fold sheers on a ceiling track in a modern kitchen window, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
   { src: "/gallery/sheer/127-walter-17.jpg", alt: "Airy voile sheer curtains in a elegant hallway window, Melbourne home", category: "Curtains" , subcategory: "Sheer" },
   { src: doubleCurtain1, alt: "Double curtains Melbourne hero", category: "Curtains" , subcategory: "Double" },
   { src: doubleCurtain2, alt: "Contemporary double curtains", category: "Curtains" , subcategory: "Double" },

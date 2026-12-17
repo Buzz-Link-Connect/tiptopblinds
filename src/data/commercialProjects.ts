@@ -21,6 +21,7 @@ import photo5_1 from "@/assets/projects/commercial/eynesbury-primary-school/Eyne
 import photo5_2 from "@/assets/projects/commercial/eynesbury-primary-school/Eynesbury-PSELC-Window-Furnishings-By-Tiptop-Blinds-Melbourne-7.webp.asset.json";
 import photo5_3 from "@/assets/projects/commercial/eynesbury-primary-school/Eynesbury-PSELC-Window-Furnishings-By-Tiptop-Blinds-Melbourne-8.webp.asset.json";
 import photo5_4 from "@/assets/projects/commercial/eynesbury-primary-school/Eynesbury-PSELC-Window-Furnishings-By-Tiptop-Blinds-Melbourne-9.webp.asset.json";
+import photo5_5 from "@/assets/projects/commercial/eynesbury-primary-school/Eynesbury-PSELC-Window-Furnishings-By-Tiptop-Blinds-Melbourne.webp.asset.json";
 import photo5_6 from "@/assets/projects/commercial/eynesbury-primary-school/EynesburyPSELC08.webp.asset.json";
 import photo6_0 from "@/assets/projects/commercial/parkdale-yacht-club/Parkdale-Yacht-Club-Layup.webp.asset.json";
 import photo6_1 from "@/assets/projects/commercial/parkdale-yacht-club/parkdale-yacht-club-tip-top-blinds-melbourne-1-.webp.asset.json";
@@ -196,7 +197,7 @@ export const commercialProjects = [
   "description": "This primary school was a new development under the Victorian government’s funding of 11 new schools.",
   "heroIndex": 3,
   "listingDescription": "The 50,000 metre-squared property required window furnishings for its many buildings, rooms, and spaces. Tiptop Blinds provided contemporary, stylish solutions for modern functionality in the large-scale building.",
-  "images": [photo5_0.url, photo5_1.url, photo5_2.url, photo5_3.url, photo5_4.url, photo5_6.url]
+  "images": [photo5_0.url, photo5_1.url, photo5_2.url, photo5_3.url, photo5_4.url, photo5_5.url, photo5_6.url]
 },
 {
   "slug": "parkdale-yacht-club",

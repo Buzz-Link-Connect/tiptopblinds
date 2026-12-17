@@ -71,7 +71,7 @@ export const CASE_STUDY_MEDIA_SIZES: Record<string, readonly [number, number]> =
   "marmont-bar-crown-southbank-signage.webp": [1080, 940],
   "marmont-bar-motorised-blinds-floor-to-ceiling.webp": [1080, 1920],
   "marmont-bar-roller-blind-installation.webp": [1080, 1920],
-  "marmont-bar-southbank-extra-high-blinds.webp": [1080, 1920],
+  "marmont-bar-southbank-extra-high-roller-blinds.webp": [1080, 1920],
   "marmont-bar-video-1-poster.webp": [720, 1280],
   "marmont-bar-video-2-poster.webp": [720, 1280],
   "marmont-bar-video-3-poster.webp": [720, 1280],
