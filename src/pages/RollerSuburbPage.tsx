@@ -16,7 +16,7 @@ export default function RollerSuburbPage({ page }: { page: RollerSuburb }) {
   const pageUrl = `${SITE}${page.path}`;
   const businessId = `${SITE}/#business`;
   const otherSuburbs = rollerProjectSuburbs.filter((suburb) => suburb.path !== page.path);
-  const city = { "@type": "City", name: page.name, ...(page.postcode ? { postalCode: page.postcode } : {}), addressRegion: "VIC", addressCountry: "AU" };
+  const city = { "@type": "City", name: page.name, address: { "@type": "PostalAddress", addressLocality: page.name, ...(page.postcode ? { postalCode: page.postcode } : {}), addressRegion: "VIC", addressCountry: "AU" } };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [

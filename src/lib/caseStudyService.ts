@@ -33,9 +33,13 @@ export function caseStudyService(project: CaseStudy) {
     areaServed: {
       "@type": "City",
       name: project.suburb,
-      ...(project.postcode ? { postalCode: project.postcode } : {}),
-      addressRegion: "VIC",
-      addressCountry: "AU",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: project.suburb,
+        ...(project.postcode ? { postalCode: project.postcode } : {}),
+        addressRegion: "VIC",
+        addressCountry: "AU",
+      },
     },
   };
 }

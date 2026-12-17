@@ -103,7 +103,7 @@ test("each case study's Service entity names the product type and the suburb", (
   assert.equal(service["@type"], "Service");
   assert.equal(service.name, "Roller Blinds in Caulfield North");
   assert.ok(service.serviceType.includes("Roller Blinds") && service.serviceType.includes("Motorised Blockout Roller Blinds"));
-  assert.deepEqual(service.areaServed, { "@type": "City", name: "Caulfield North", postalCode: "3161", addressRegion: "VIC", addressCountry: "AU" });
+  assert.deepEqual(service.areaServed, { "@type": "City", name: "Caulfield North", address: { "@type": "PostalAddress", addressLocality: "Caulfield North", postalCode: "3161", addressRegion: "VIC", addressCountry: "AU" } });
   for (const project of caseStudies) {
     const entity = caseStudyService(project);
     assert.equal(entity.areaServed.name, project.suburb, project.id);

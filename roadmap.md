@@ -1,7 +1,6 @@
 # Roadmap
 
 ## Current
-- None.
 
 ## Blocked / waiting on user
 - `seo_playbook.md` is unavailable, so requested pre-publish checklists cannot be run.
