@@ -29,7 +29,7 @@ export function caseStudyService(project: CaseStudy) {
     serviceType: [...new Set([...categories, ...productNames])],
     description: project.summary ?? `${productNames.join(", ")} supplied and installed by Tiptop Blinds in ${project.suburb}.`,
     url,
-    provider: { "@type": "LocalBusiness", "@id": `${SITE}/#business`, name: "Tiptop Blinds" },
+    provider: { "@id": `${SITE}/#business` },
     areaServed: {
       "@type": "City",
       name: project.suburb,

@@ -262,7 +262,7 @@ export const clientProjects: ClientProject[] = [
     location: "Hawthorn",
     type: "Residential",
     products: ["Motorised light filtering roller blinds", "Roman blinds", "Motorisation"],
-    story: "For a Paul Pianezze Architects home in Hawthorn, Tiptop Blinds installed hardwired motorised roller blinds in Textyle Balmoral Light Filtering White on the high windows of the entrance void, and layered Textyle Balmoral Blockout Roman blinds in Concrete in front of roller blinds through the living, dining and meals areas.",
+    story: "For a Paul Pianezze Architects home in Hawthorn, Tiptop Blinds installed hardwired motorised roller blinds in Textyle Balmoral Light Filtering White on the high windows of the entrance void. Through the living, dining and meals areas, Textyle Balmoral Blockout Roman blinds in Concrete are layered in front of roller blinds.",
   },
   {
     id: "caulfield-north-architectural-new-build-roller-blinds",

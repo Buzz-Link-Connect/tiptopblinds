@@ -1,12 +1,9 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { findCaseStudy, caseStudySummary } from "@/data/projectCaseStudies";
+import { findCaseStudy } from "@/data/projectCaseStudies";
 import ClientProjectPage from "@/pages/ClientProjectPage";
 import EditorialProjectPage from "@/pages/EditorialProjectPage";
 import { usesEditorialDesign } from "@/data/caseStudyDesign";
-import { useSearchParams } from "@/lib/router-compat";
-
-const SITE = "https://tiptopblinds.com.au";
-const base = `${SITE}/projects/case-studies/`;
+import { caseStudySeo } from "@/lib/caseStudySchema";
 
 export const Route = createFileRoute("/projects/case-studies/$id")({
   loader: ({ params }) => {
@@ -16,12 +13,7 @@ export const Route = createFileRoute("/projects/case-studies/$id")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Project | Tiptop Blinds" }, { name: "robots", content: "noindex" }] };
-    const title = loaderData.seoTitle ?? `${loaderData.title} | ${loaderData.suburb} Project | Tiptop Blinds`;
-    const full = caseStudySummary(loaderData);
-    const description = loaderData.seoDescription ?? (full.length > 158 ? full.slice(0, 155).replace(/\s+\S*$/, "") + "…" : full);
-    const url = base + loaderData.id;
-    const firstImage = loaderData.media?.find((item) => item.kind !== "video");
-    const image = firstImage ? (firstImage.src.startsWith("http") ? firstImage.src : SITE + firstImage.src) : undefined;
+    const { title, description, url, shareImage } = caseStudySeo(loaderData);
     return {
       meta: [
         { title },
@@ -30,17 +22,21 @@ export const Route = createFileRoute("/projects/case-studies/$id")({
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
-        ...(firstImage && image ? [
-          { property: "og:image", content: image },
-          { property: "og:image:alt", content: firstImage.alt },
-          { name: "twitter:image", content: image },
+        { property: "og:locale", content: "en_AU" },
+        ...(shareImage ? [
+          { property: "og:image", content: shareImage.url },
+          { property: "og:image:width", content: String(shareImage.width) },
+          { property: "og:image:height", content: String(shareImage.height) },
+          { property: "og:image:alt", content: shareImage.alt },
+          { name: "twitter:image", content: shareImage.url },
+          { name: "twitter:image:alt", content: shareImage.alt },
         ] : []),
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
       ],
+      // The canonical link comes from the root layout, which always points at this path without a query string.
       links: [
-        { rel: "canonical", href: url },
         { rel: "preload", href: "/fonts/Metropolis-Bold.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       ],
     };
@@ -52,8 +48,5 @@ export const Route = createFileRoute("/projects/case-studies/$id")({
 
 function Page() {
   const project = Route.useLoaderData();
-  // "?design=editorial" previews the new design on any case study without switching it on.
-  const [search] = useSearchParams();
-  const editorial = usesEditorialDesign(project.id) || search.get("design") === "editorial";
-  return editorial ? <EditorialProjectPage project={project} /> : <ClientProjectPage project={project} />;
+  return usesEditorialDesign(project.id) ? <EditorialProjectPage project={project} /> : <ClientProjectPage project={project} />;
 }

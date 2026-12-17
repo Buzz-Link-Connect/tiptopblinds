@@ -7,6 +7,7 @@ import { ProjectCards } from "@/components/RecentProjects";
 import { caseStudies, caseStudyProductCategories, caseStudySummary, relatedCaseStudies, type CaseStudy } from "@/data/projectCaseStudies";
 import { learningTopics } from "@/data/learningCentre";
 import { caseStudySchema, caseStudyLocationLine } from "@/lib/caseStudySchema";
+import { caseStudyPriceGuide } from "@/lib/caseStudyGuides";
 import { getRollerSuburbPage } from "@/data/rollerProjects";
 import MotorisedRollerBlindsOffer from "@/components/MotorisedRollerBlindsOffer";
 import { hasMotorisedRollerBlindsTag } from "@/data/motorisedRollerBlindsOffer";
@@ -34,6 +35,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
   // The roller quote form only suits projects that include roller blinds.
   const includesRollerBlinds = caseStudyProductCategories(project).includes("roller-blinds");
   const locationLine = caseStudyLocationLine(project);
+  const priceGuide = caseStudyPriceGuide(project);
   const collaboration = [project.architect, project.builder].filter(Boolean).join(" · ");
   const facts = [
     { label: "Suburb", values: [`${project.suburb}, VIC`] },
@@ -166,7 +168,7 @@ export default function ClientProjectPage({ project }: { project: CaseStudy }) {
             <Section label="Honest pricing" title="What affects the cost of a project like this?">
               <ul className="list-disc space-y-2 pl-5 text-body">{project.costFactors.map((item) => <li key={item}>{item}</li>)}</ul>
               <p className="text-body">Every project is measured and quoted individually — there's no obligation and the measure is free.</p>
-              <p><Link to="/blog/roller-blinds-cost-melbourne" className="text-foreground underline underline-offset-4">Read our roller blind price guide →</Link></p>
+              {priceGuide && <p><Link to={priceGuide.href} className="text-foreground underline underline-offset-4">{priceGuide.label} →</Link></p>}
             </Section>
           ) : null}
 

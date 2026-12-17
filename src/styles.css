@@ -125,6 +125,13 @@
 }
 
 /* Replicate the v3 container config: centered, 2rem padding, capped at 1400px */
+/* Dark fade behind white text laid over a photo. Everything below the top 7rem is at
+   least 66% black, so white text keeps a contrast above 4.5:1 on any photo.
+   Pair it with pt-28 (or more) so the text starts where the fade is already dark. */
+@utility photo-scrim {
+  background-image: linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.66) calc(100% - 7rem), rgb(0 0 0 / 0.32) calc(100% - 3.5rem), transparent);
+}
+
 @utility container {
   width: 100%;
   margin-inline: auto;

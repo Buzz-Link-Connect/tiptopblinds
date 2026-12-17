@@ -4,7 +4,8 @@
  * sections stay hidden when their field is empty. Never invent copy or prices.
  */
 import { clientProjects } from "./learningCentre";
-import mbHero from "@/assets/projects/marmont-bar/marmont-bar-crown-southbank-exterior.webp.asset.json";
+// Cropped to the signage and skyline so nobody at the bar is identifiable.
+import mbHero from "@/assets/projects/marmont-bar/marmont-bar-crown-southbank-signage.webp.asset.json";
 import mb0 from "@/assets/projects/marmont-bar/marmont-bar-crown-motorised-roller-blinds.webp.asset.json";
 import mb1 from "@/assets/projects/marmont-bar/marmont-bar-southbank-extra-high-roller-blinds.webp.asset.json";
 import mb2 from "@/assets/projects/marmont-bar/marmont-bar-crown-casino-window-blinds.webp.asset.json";
@@ -447,7 +448,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
         a: "Motorised blinds let staff adjust every blind at the touch of a button as the light changes. At Marmont, Somfy motors make it easy to move from daytime dining to evening service without anyone reaching for tall windows.",
       },
     ],
-    summary: "Marmont Bar at Crown Melbourne in Southbank has custom motorised roller blinds by Tiptop Blinds, with Textyle Jersey Light Filtering fabric, Somfy motors and commercial-grade parts for window drops over 4 metres.",
+    summary: "Marmont Bar at Crown Melbourne in Southbank has custom motorised roller blinds by Tiptop Blinds. They use Textyle Jersey Light Filtering fabric, Somfy motors and commercial-grade parts for window drops over 4 metres.",
     seoTitle: "Marmont Bar Roller Blinds | Crown Melbourne | Tiptop Blinds",
     seoDescription: "Custom motorised roller blinds at Marmont Bar, Crown Melbourne. Textyle light-filtering fabric, Somfy motors and solutions for windows over 4 metres high.",
     challenge: [
@@ -1035,7 +1036,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     h1: "Motorised Roller Blinds & Roman Blinds — Hawthorn Architectural Home",
     seoTitle: "Roman & Motorised Roller Blinds Hawthorn | Tiptop Blinds",
     seoDescription: "Motorised light-filtering roller blinds layered with Textyle Balmoral Roman blinds for a Paul Pianezze Architects home in Hawthorn.",
-    summary: "For a Paul Pianezze Architects home in Hawthorn, Tiptop Blinds installed hardwired motorised roller blinds in Textyle Balmoral Light Filtering White on the high windows of the entrance void, and layered Textyle Balmoral Blockout Roman blinds in Concrete in front of roller blinds through the living, dining and meals areas.",
+    summary: "For a Paul Pianezze Architects home in Hawthorn, Tiptop Blinds installed hardwired motorised roller blinds in Textyle Balmoral Light Filtering White on the high windows of the entrance void. Through the living, dining and meals areas, Textyle Balmoral Blockout Roman blinds in Concrete are layered in front of roller blinds.",
     datePublished: "2026-12-13",
     postcode: "3122",
     architect: "Paul Pianezze Architects",
@@ -1106,7 +1107,7 @@ const projectOverrides: Record<string, Partial<CaseStudy>> = {
     title: "Vertical Blinds to Roller Blind, Mount Waverley",
     h1: "Before & After: Replacing Vertical Blinds with a Roller Blind — Mount Waverley",
     seoTitle: "Replacing Vertical Blinds, Mount Waverley | Tiptop Blinds",
-    seoDescription: "Before and after: dated vertical blinds replaced with one custom Shaw Vibe Blockout roller blind across a Mount Waverley doorway. A simple, affordable upgrade.",
+    seoDescription: "Before and after: dated vertical blinds replaced with one custom Shaw Vibe Blockout roller blind across a Mount Waverley doorway.",
     summary: "In a Mount Waverley home, Tiptop Blinds replaced dated vertical blinds with a single custom-made blockout roller blind spanning the whole doorway. Made in Shaw Vibe Blockout, colour Ice, and chain-operated, it gives sun protection, room darkening and night-time privacy with a clean, minimalist look.",
     datePublished: "2026-12-13",
     postcode: "3149",

@@ -65,8 +65,8 @@ const projects: Omit<ProjectCard, "showcase" | "productCategories">[] = [
     location: "Mount Eliza VIC",
     description:
       "A light-filled coastal home by Sky Architect Studio — layered S-fold sheers, motorised blockout blinds, and precision detailing across every window.",
-    image: "/projects/mount-eliza/hero.jpg",
-    alt: "Mount Eliza VIC — coastal residence by Sky Architect Studio with Tiptop Blinds window furnishings",
+    image: "/projects/mount-eliza/me-39.jpg",
+    alt: "Mount Eliza bedroom with S-fold sheer curtains and a motorised blockout roller blind by Tiptop Blinds",
     href: "/projects/mount-eliza",
   },
   {
@@ -156,7 +156,62 @@ const allProjects: ProjectCard[] = [
   })),
 ];
 
+const SITE = "https://tiptopblinds.com.au";
+const PROJECTS_URL = `${SITE}/projects`;
+const absoluteImage = (src: string) => {
+  const url = projectImage(src, "100vw").src;
+  return url.startsWith("http") ? url : SITE + url;
+};
+
 export const PROJECTS_DESC = "Real Melbourne homes and businesses fitted with roller blinds, curtains, sheers and shutters by Tiptop Blinds. See the rooms, the products and why we chose them.";
+
+/** Collection page, the full list of projects and the breadcrumb. The business is referenced by its sitewide id. */
+export const projectsSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${PROJECTS_URL}#webpage`,
+      url: PROJECTS_URL,
+      name: "Window Furnishing Projects Melbourne | Tiptop Blinds",
+      description: PROJECTS_DESC,
+      inLanguage: "en-AU",
+      isPartOf: { "@id": `${SITE}/#website` },
+      about: { "@id": `${SITE}/#business` },
+      breadcrumb: { "@id": `${PROJECTS_URL}#breadcrumb` },
+      mainEntity: { "@id": `${PROJECTS_URL}#projects` },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      url: SITE,
+      name: "Tiptop Blinds",
+      inLanguage: "en-AU",
+      publisher: { "@id": `${SITE}/#business` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PROJECTS_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+        { "@type": "ListItem", position: 2, name: "Projects", item: PROJECTS_URL },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${PROJECTS_URL}#projects`,
+      name: "Tiptop Blinds projects",
+      numberOfItems: allProjects.length,
+      itemListElement: allProjects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: SITE + project.href,
+        name: project.name,
+        ...(project.image ? { image: absoluteImage(project.image) } : {}),
+      })),
+    },
+  ],
+};
 
 const sectionCount = (count: number) => `${count} ${count === 1 ? "project" : "projects"}`;
 
@@ -351,30 +406,7 @@ const ProjectsPage = () => {
         </div>
       </section>
 
-      {/* JSON-LD */}
-      <script suppressHydrationWarning
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            name: "Our Projects - Tiptop Blinds Melbourne",
-            description:
-              "A curated portfolio of premium window furnishing installations across Melbourne.",
-            url: "https://tiptopblinds.com.au/projects",
-            mainEntity: {
-              "@type": "ItemList",
-              numberOfItems: allProjects.length,
-              itemListElement: allProjects.map((p, i) => ({
-                "@type": "ListItem",
-                position: i + 1,
-                url: `https://tiptopblinds.com.au${p.href}`,
-                name: p.name,
-              })),
-            },
-          }),
-        }}
-      />
+      <script suppressHydrationWarning type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsSchema) }} />
     </Layout>
   );
 };

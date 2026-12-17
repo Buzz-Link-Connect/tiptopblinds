@@ -21,6 +21,9 @@ import { getRollerSuburbPage } from "@/data/rollerProjects";
 import { hasMotorisedRollerBlindsTag } from "@/data/motorisedRollerBlindsOffer";
 import { caseStudySchema } from "@/lib/caseStudySchema";
 import { ROLLER_QUOTE_URL } from "@/lib/rollerQuoteLinks";
+import { caseStudyQuestion } from "@/data/caseStudyQuestions";
+import { caseStudyPriceGuide } from "@/lib/caseStudyGuides";
+import { caseStudyHeroLayout, splitCaseStudyMedia } from "@/lib/caseStudyHero";
 
 const CALLBACK_URL = "https://go.tiptopblinds.co/request-a-call-back";
 const HOME_STEPS = ["Tell us about your windows", "Free measure & quote — at your place or our Clayton showroom", "Made to measure in Clayton", "Installed by our own team"];
@@ -36,7 +39,31 @@ const sizeOf = (src: string) => {
   return { width, height };
 };
 
-interface StoryBlock { title: string; paragraphs: string[] }
+interface StoryBlock { title?: string; paragraphs: string[] }
+
+/** A photo or clip that opens in the viewer; clips show their poster with a play mark. */
+function MediaTile({ item, onOpen, className = "" }: { item: LightboxItem; onOpen: () => void; className?: string }) {
+  const still = item.kind === "video" ? item.poster : item.src;
+  const size = still ? sizeOf(still) : { width: 9, height: 16 };
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`${item.kind === "video" ? "Play video" : "View photo"}: ${item.alt}`}
+      className={`group relative block w-full overflow-hidden rounded-sm bg-secondary ${className}`}
+      style={still ? undefined : { aspectRatio: "9 / 16" }}
+    >
+      {still && <img src={still} alt={item.alt} {...size} loading="lazy" decoding="async" className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" />}
+      {item.kind === "video" && (
+        <span className="absolute inset-0 flex items-center justify-center bg-foreground/15" aria-hidden="true">
+          <span className="flex size-14 items-center justify-center rounded-full border border-background/70 bg-foreground/50 text-background">
+            <Play className="ml-0.5 size-5" />
+          </span>
+        </span>
+      )}
+    </button>
+  );
+}
 
 /**
  * Editorial case-study design: full-bleed hero, facts strip, magazine-style story,
@@ -57,21 +84,26 @@ export default function EditorialProjectPage({ project }: { project: CaseStudy }
   const media: LightboxItem[] = project.media ?? [];
   const hero = media.find((item) => item.kind !== "video");
   const rest = media.filter((item) => item !== hero);
+  const heroLayout = caseStudyHeroLayout(hero?.src);
+  const split = heroLayout === "split";
 
+  // The opening block sits straight under the question heading; the client's own section titles follow as sub-headings.
   const story: StoryBlock[] = [
-    ...(project.challenge ? [{ title: "What they needed", paragraphs: project.challenge }] : []),
+    ...(project.challenge ? [{ paragraphs: project.challenge }] : []),
+    ...(project.story ? [{ paragraphs: project.story }] : []),
     ...(project.solution ? [{ title: "What we did", paragraphs: project.solution }] : []),
-    ...(project.story ? [{ title: "What they needed and what we did", paragraphs: project.story }] : []),
     ...(project.sections ?? []),
     ...(project.result ? [{ title: "How it turned out", paragraphs: [project.result] }] : []),
   ];
 
-  // A photo follows every second story section; whatever is left fills the gallery.
-  const restPhotos = rest.filter((item) => item.kind !== "video");
+  // A photo follows every second story block. A gallery needs three or more items; fewer join the story instead.
   const storySlots = Math.max(0, Math.floor((story.length - 1) / 2));
-  const storyPhotos = restPhotos.slice(0, storySlots);
-  const gallery = rest.filter((item) => !storyPhotos.includes(item));
+  const { inline, gallery } = splitCaseStudyMedia(rest, storySlots);
+  const placed = inline.slice(0, storySlots);
+  const afterStory = inline.slice(storySlots);
   const open = (item: LightboxItem) => setViewing(media.indexOf(item));
+  const priceGuide = caseStudyPriceGuide(project);
+  const place = project.suburb === "Melbourne" ? "Melbourne" : project.suburb;
 
   const productLine = categories.map((category) => PRODUCT_CATEGORY_LABELS[category]).join(" & ");
   const heroLine = project.highlight ?? summary.split(/(?<=\.)\s/)[0] ?? summary;
@@ -97,28 +129,33 @@ export default function EditorialProjectPage({ project }: { project: CaseStudy }
   return (
     <Layout>
       <article>
-        {/* Hero: the photo runs edge to edge beneath the site header */}
-        <header className="relative isolate flex h-[75vh] min-h-[520px] items-end overflow-hidden bg-primary md:h-[90vh]">
+        {/* Hero: a wide photo runs edge to edge; a portrait or smaller photo takes half the width on large screens so it stays sharp */}
+        <header className={`relative isolate flex min-h-[max(60vh,30rem)] items-end overflow-hidden bg-foreground md:h-[max(calc(100vh_-_6rem),35rem)] md:min-h-0 ${split ? "lg:grid lg:grid-cols-2 lg:items-stretch" : ""}`}>
           {hero && (
-            <img
-              src={hero.src}
-              alt={hero.alt}
-              {...sizeOf(hero.src)}
-              fetchPriority="high"
-              decoding="async"
-              className="absolute inset-0 -z-20 size-full object-cover object-[50%_45%]"
-            />
+            <div className={`absolute inset-0 -z-20 ${split ? "lg:relative lg:inset-auto lg:z-0 lg:order-2" : ""}`}>
+              <img
+                src={hero.src}
+                alt={hero.alt}
+                {...sizeOf(hero.src)}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="absolute inset-0 size-full object-cover object-[50%_45%]"
+              />
+            </div>
           )}
-          <div className="absolute inset-0 -z-10 bg-linear-to-t from-foreground/85 via-foreground/30 to-transparent" aria-hidden="true" />
-          <div className="container mx-auto px-6 pb-10 text-background md:pb-16 lg:px-8">
-            <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] tracking-wide text-background/75">
-              <Link to="/" className="hover:text-background">Home</Link><span aria-hidden="true">/</span>
-              <Link to="/projects" className="hover:text-background">Projects</Link><span aria-hidden="true">/</span>
-              <span aria-current="page">{project.title}</span>
-            </nav>
-            <p className={`${eyebrow} mb-3 text-background/85`}>{productLine ? `${productLine} · ${project.suburb}` : project.suburb}</p>
-            <h1 className="max-w-4xl text-3xl font-light leading-tight tracking-tight text-background md:text-5xl lg:text-6xl">{project.h1 ?? project.title}</h1>
-            <p className="mt-4 max-w-2xl text-base text-background/85 md:text-lg">{heroLine}</p>
+          {/* Bottom padding lifts the text clear of the site's floating buttons in the bottom-left corner; on desktop the hero ends just above the lowest button so the facts strip starts clear of them too */}
+          <div className={`photo-scrim flex w-full items-end pt-36 pb-[max(2rem,calc(max(60vh,30rem)_-_100vh_+_10rem))] md:pt-28 md:pb-[max(4rem,calc(max(100vh_-_6rem,35rem)_-_100vh_+_19rem))] ${split ? "lg:order-1 lg:bg-none" : ""}`}>
+            <div className={`mx-auto w-full px-6 text-background ${split ? "container lg:mx-0 lg:max-w-none lg:px-12 xl:px-16" : "container lg:px-8"}`}>
+              <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] tracking-wide text-background">
+                <Link to="/" className="underline-offset-4 hover:underline">Home</Link><span aria-hidden="true">/</span>
+                <Link to="/projects" className="underline-offset-4 hover:underline">Projects</Link><span aria-hidden="true">/</span>
+                <span aria-current="page">{project.title}</span>
+              </nav>
+              <p className={`${eyebrow} mb-3 text-background`}>{productLine ? `${productLine} · ${project.suburb}` : project.suburb}</p>
+              <h1 className={`max-w-4xl text-3xl font-light leading-tight tracking-tight text-background md:text-5xl ${split ? "xl:text-[3.25rem]" : "lg:text-6xl"}`}>{project.h1 ?? project.title}</h1>
+              <p className="mt-4 max-w-2xl text-base text-background md:text-lg">{heroLine}</p>
+            </div>
           </div>
         </header>
 
@@ -139,17 +176,18 @@ export default function EditorialProjectPage({ project }: { project: CaseStudy }
 
         {/* Story */}
         <div className="py-16 md:py-24">
-          <div className="mx-auto max-w-[680px] px-6">
+          <section aria-labelledby="project-summary-title" className="mx-auto max-w-[680px] px-6">
+            <h2 id="project-summary-title" className={`${eyebrow} mb-4 text-muted-foreground`}>What did Tiptop Blinds install in {place}?</h2>
             <p className="text-xl font-light leading-relaxed text-foreground md:text-2xl md:leading-relaxed">{summary}</p>
-          </div>
+          </section>
 
           {project.beforeAfter && (
             <section aria-labelledby="before-after-title" className="container mx-auto mt-14 max-w-5xl px-6 md:mt-20 lg:px-8">
-              <h2 id="before-after-title" className={`${blockHeading} mb-6`}>Before &amp; after</h2>
+              <h2 id="before-after-title" className={`${blockHeading} mb-6`}>What did it look like before and after?</h2>
               <div className="grid gap-4 sm:grid-cols-2 md:gap-6">
                 {([["Before", project.beforeAfter.before], ["After", project.beforeAfter.after]] as const).map(([label, image]) => (
                   <figure key={label}>
-                    <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-sm object-cover" />
+                    <img src={image.src} alt={image.alt} width={4} height={3} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-sm object-cover" />
                     <figcaption className={`${eyebrow} mt-3 text-muted-foreground`}>{label}</figcaption>
                   </figure>
                 ))}
@@ -157,27 +195,32 @@ export default function EditorialProjectPage({ project }: { project: CaseStudy }
             </section>
           )}
 
+          {story.length > 0 && (
+            <div className="mx-auto mt-14 max-w-[680px] px-6 md:mt-20">
+              <h2 className={blockHeading}>{caseStudyQuestion(project)}</h2>
+            </div>
+          )}
+
           {story.map((block, index) => {
-            const photo = index % 2 === 1 ? storyPhotos[(index - 1) / 2] : undefined;
-            const size = photo ? sizeOf(photo.src) : null;
-            const portrait = size ? size.height > size.width : false;
+            const photo = index % 2 === 1 ? placed[(index - 1) / 2] : undefined;
+            const still = photo ? (photo.kind === "video" ? photo.poster : photo.src) : undefined;
+            const size = still ? sizeOf(still) : null;
+            const portrait = size ? size.height > size.width : true;
             const shiftLeft = ((index - 1) / 2) % 2 === 0;
             return (
-              <div key={block.title}>
-                <section className="mx-auto mt-14 max-w-[680px] px-6 md:mt-20">
-                  <h2 className={`${blockHeading} mb-5`}>{block.title}</h2>
+              <div key={block.title ?? `opening-${index}`}>
+                <section className={`mx-auto max-w-[680px] px-6 ${index === 0 && !block.title ? "mt-5" : index === 0 ? "mt-8" : "mt-12 md:mt-16"}`}>
+                  {block.title && <h3 className="mb-4 text-xl font-normal leading-snug tracking-tight text-foreground md:text-2xl">{block.title}</h3>}
                   <div className="space-y-5">
                     {block.paragraphs.map((text) => <p key={text} className="text-body leading-8 md:text-[17px]">{text}</p>)}
                   </div>
                 </section>
-                {photo && size && (
-                  <figure className={`mx-auto mt-14 px-6 md:mt-20 ${portrait
+                {photo && (
+                  <figure className={`mx-auto mt-12 px-6 md:mt-16 ${portrait
                     ? `max-w-[480px] ${shiftLeft ? "lg:-translate-x-28" : "lg:translate-x-28"}`
                     : shiftLeft ? "max-w-6xl" : "max-w-4xl lg:translate-x-16"}`}
                   >
-                    <button type="button" onClick={() => open(photo)} className="group block w-full overflow-hidden rounded-sm bg-secondary" aria-label={`View photo: ${photo.alt}`}>
-                      <img src={photo.src} alt={photo.alt} {...size} loading="lazy" decoding="async" className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" />
-                    </button>
+                    <MediaTile item={photo} onOpen={() => open(photo)} />
                     <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">{photo.alt}</figcaption>
                   </figure>
                 )}
@@ -185,9 +228,20 @@ export default function EditorialProjectPage({ project }: { project: CaseStudy }
             );
           })}
 
+          {afterStory.length > 0 && (
+            <div className={`mx-auto mt-12 grid gap-6 px-6 md:mt-16 ${afterStory.length > 1 ? "max-w-4xl sm:grid-cols-2" : "max-w-[480px]"}`}>
+              {afterStory.map((item) => (
+                <figure key={item.src}>
+                  <MediaTile item={item} onOpen={() => open(item)} />
+                  <figcaption className="mt-3 text-xs leading-relaxed text-muted-foreground">{item.alt}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+
           {project.price && (
             <section className="mx-auto mt-14 max-w-[680px] px-6 md:mt-20">
-              <h2 className={`${blockHeading} mb-5`}>Project investment</h2>
+              <h2 className={`${blockHeading} mb-5`}>What did this {place} project cost?</h2>
               <p className="text-2xl font-light text-foreground">{project.price}</p>
               {project.priceNote && <p className="mt-4 text-body leading-8">{project.priceNote}</p>}
               <p className="mt-4 text-sm text-muted-foreground">Every project is different. Book a free measure and quote for exact pricing.</p>
@@ -202,36 +256,17 @@ export default function EditorialProjectPage({ project }: { project: CaseStudy }
           )}
         </div>
 
-        {/* Gallery */}
+        {/* Gallery: only with three or more photos or clips left over */}
         {gallery.length > 0 && (
           <section aria-labelledby="project-gallery-title" className="bg-secondary/30 py-16 md:py-24">
             <div className="container mx-auto max-w-6xl px-6 lg:px-8">
-              <h2 id="project-gallery-title" className={`${blockHeading} mb-8`}>Photos and video</h2>
-              <ul className={`gap-4 [column-fill:balance] ${gallery.length === 1 ? "mx-auto max-w-xl" : gallery.length === 2 ? "columns-2" : "columns-2 lg:columns-3"}`}>
-                {gallery.map((item) => {
-                  const still = item.kind === "video" ? item.poster : item.src;
-                  const size = still ? sizeOf(still) : { width: 9, height: 16 };
-                  return (
-                    <li key={item.src} className="mb-4 break-inside-avoid">
-                      <button
-                        type="button"
-                        onClick={() => open(item)}
-                        aria-label={`${item.kind === "video" ? "Play video" : "View photo"}: ${item.alt}`}
-                        className="group relative block w-full overflow-hidden rounded-sm bg-secondary"
-                        style={still ? undefined : { aspectRatio: "9 / 16" }}
-                      >
-                        {still && <img src={still} alt={item.alt} {...size} loading="lazy" decoding="async" className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />}
-                        {item.kind === "video" && (
-                          <span className="absolute inset-0 flex items-center justify-center bg-foreground/15" aria-hidden="true">
-                            <span className="flex size-14 items-center justify-center rounded-full border border-background/70 bg-foreground/40 text-background">
-                              <Play className="ml-0.5 size-5" />
-                            </span>
-                          </span>
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
+              <h2 id="project-gallery-title" className={`${blockHeading} mb-8`}>What does the finished {place} project look like?</h2>
+              <ul className="columns-2 gap-4 [column-fill:balance] lg:columns-3">
+                {gallery.map((item) => (
+                  <li key={item.src} className="mb-4 break-inside-avoid">
+                    <MediaTile item={item} onOpen={() => open(item)} />
+                  </li>
+                ))}
               </ul>
             </div>
           </section>
@@ -241,7 +276,7 @@ export default function EditorialProjectPage({ project }: { project: CaseStudy }
         <section aria-labelledby="products-used-title" className="py-16 md:py-24">
           <div className="container mx-auto max-w-5xl px-6 lg:px-8">
             <p className={`${eyebrow} mb-3 text-muted-foreground`}>Installed</p>
-            <h2 id="products-used-title" className={`${blockHeading} mb-8`}>Products we used</h2>
+            <h2 id="products-used-title" className={`${blockHeading} mb-8`}>Which products did we use in {place}?</h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {project.products.map((product) => {
                 const body = (
@@ -281,7 +316,7 @@ export default function EditorialProjectPage({ project }: { project: CaseStudy }
                       {project.costFactors.map((item) => <li key={item} className="py-3 text-body">{item}</li>)}
                     </ul>
                     <p className="mt-5 text-sm leading-relaxed text-muted-foreground">Every project is measured and quoted individually — there's no obligation and the measure is free.</p>
-                    <p className="mt-3 text-sm"><Link to="/blog/roller-blinds-cost-melbourne" className={quietLink}>Read our roller blind price guide →</Link></p>
+                    {priceGuide && <p className="mt-3 text-sm"><Link to={priceGuide.href} className={quietLink}>{priceGuide.label} →</Link></p>}
                   </section>
                 ) : null}
               </div>
@@ -345,6 +380,7 @@ export default function EditorialProjectPage({ project }: { project: CaseStudy }
                   return (
                     <ProjectImageCard
                       key={item.id}
+                      shape="portrait"
                       project={{
                         href: `/projects/case-studies/${item.id}`,
                         title: item.title,

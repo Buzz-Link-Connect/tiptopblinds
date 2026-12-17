@@ -9,7 +9,8 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import RollerQuoteCTA from "@/components/roller/RollerQuoteCTA";
 
 const IMG = "/projects/mount-eliza";
-const HERO = `${IMG}/hero.jpg`;
+// A room photo with nobody in it; the earlier hero showed a person's face.
+const HERO = `${IMG}/me-39-1600w.webp`;
 
 const introImage: CollageImage[] = [
   { src: `${IMG}/me-45.jpg`, alt: "Mount Eliza — view through the home to garden and pool", orientation: "landscape" },
@@ -119,7 +120,8 @@ const MountElizaProjectPage = () => {
       <section className="relative w-full overflow-hidden h-[60vh] md:h-[85vh]">
         <img loading="eager" fetchPriority="high" decoding="async"
           src={HERO}
-          alt="Mount Eliza Project — coastal residence by Sky Architect Studio"
+          alt="Mount Eliza bedroom with S-fold sheer curtains and a motorised blockout roller blind"
+          width={1600} height={1067}
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/30" />

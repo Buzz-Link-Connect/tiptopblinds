@@ -12,12 +12,19 @@ export interface ProjectImageCardData {
 
 interface ProjectImageCardProps {
   project: ProjectImageCardData;
-  /** "lead" is the wide opening card; "tall" is the portrait grid card. */
-  shape?: "lead" | "tall";
+  /** "lead" is the wide opening card, "tall" the two-across grid card and "portrait" the narrower three-across card. */
+  shape?: "lead" | "tall" | "portrait";
   /** Only for the first image a visitor sees. */
   priority?: boolean;
   headingLevel?: "h2" | "h3";
 }
+
+// Heights are kept well under the viewport so two rows of work show at once.
+const SHAPES = {
+  lead: "aspect-[5/4] sm:aspect-[2/1] lg:aspect-[11/4]",
+  tall: "aspect-[5/4] sm:aspect-[4/5] lg:aspect-[5/4]",
+  portrait: "aspect-[5/4] sm:aspect-[4/5]",
+} as const;
 
 /** Editorial project card: the photo fills the card and the details sit over it. */
 export default function ProjectImageCard({ project, shape = "tall", priority = false, headingLevel: Heading = "h3" }: ProjectImageCardProps) {
@@ -29,7 +36,7 @@ export default function ProjectImageCard({ project, shape = "tall", priority = f
     <article className="min-w-0">
       <Link
         to={project.href}
-        className={`group relative isolate block overflow-hidden rounded-sm bg-primary ${lead ? "aspect-[4/5] sm:aspect-[16/9]" : "aspect-[4/5]"}`}
+        className={`group relative isolate block overflow-hidden rounded-sm bg-foreground ${SHAPES[shape]}`}
       >
         {image && (
           <img
@@ -41,16 +48,15 @@ export default function ProjectImageCard({ project, shape = "tall", priority = f
             className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none"
           />
         )}
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-foreground/85 via-foreground/25 to-transparent" aria-hidden="true" />
-        <div className={`absolute inset-x-0 bottom-0 text-background ${lead ? "p-6 md:p-10" : "p-5 md:p-7"}`}>
-          <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-background/80">{project.location}</span>
-          <Heading className={`font-light tracking-tight text-background ${lead ? "max-w-3xl text-2xl md:text-4xl" : "text-xl md:text-2xl"}`}>
+        <div className={`photo-scrim absolute inset-x-0 bottom-0 text-background ${lead ? "px-6 pb-6 pt-28 md:px-10 md:pb-8" : "px-5 pb-5 pt-28 md:px-7 md:pb-6"}`}>
+          <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-background">{project.location}</span>
+          <Heading className={`font-light tracking-tight text-background ${lead ? "max-w-3xl text-2xl md:text-3xl" : "text-xl md:text-2xl"}`}>
             {project.title}
           </Heading>
           {project.chips && project.chips.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Products used">
+            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Products used">
               {project.chips.map((chip) => (
-                <li key={chip} className="rounded-sm border border-background/40 px-2 py-1 text-[10px] leading-tight tracking-wide text-background/90">{chip}</li>
+                <li key={chip} className="rounded-sm border border-background/50 px-2 py-1 text-[10px] leading-tight tracking-wide text-background">{chip}</li>
               ))}
             </ul>
           )}

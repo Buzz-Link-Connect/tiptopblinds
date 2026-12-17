@@ -34,6 +34,7 @@ const OG_IMAGE =
 const LOCAL_BUSINESS_JSONLD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+  "@id": "https://tiptopblinds.com.au/#business",
   name: "Tiptop Blinds",
   description:
     "Premium window furnishings for Melbourne homes. Quality blinds, curtains, shutters and awnings with free measure and quote.",
