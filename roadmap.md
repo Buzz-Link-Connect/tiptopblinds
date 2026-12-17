@@ -3,6 +3,7 @@
 ## Current
 
 ## Blocked / waiting on user
+- After the next publish: delete the two superseded CDN photos with `lovable-assets delete` (old Marmont install photo `marmont-bar-southbank-extra-high-roller-blinds.webp` and the Eynesbury playground photo `Eynesbury-PSELC-Window-Furnishings-By-Tiptop-Blinds-Melbourne.webp`); their pointer files are kept, unreferenced, until then so the live site does not show broken images.
 - `seo_playbook.md` is unavailable, so requested pre-publish checklists cannot be run.
 - SEO batch 3: final production entry-bundle byte count and new PageSpeed score require the next hosted preview build; this sandbox exposes build status, not bundle artifacts. No publication performed.
 - Bathroom article: add related reading for post 34 when its plantation-shutter lifespan article exists or its URL is supplied.

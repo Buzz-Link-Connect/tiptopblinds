@@ -7,7 +7,7 @@ import { clientProjects } from "./learningCentre";
 // Cropped to the signage and skyline so nobody at the bar is identifiable.
 import mbHero from "@/assets/projects/marmont-bar/marmont-bar-crown-southbank-signage.webp.asset.json";
 import mb0 from "@/assets/projects/marmont-bar/marmont-bar-crown-motorised-roller-blinds.webp.asset.json";
-import mb1 from "@/assets/projects/marmont-bar/marmont-bar-southbank-extra-high-roller-blinds.webp.asset.json";
+import mb1 from "@/assets/projects/marmont-bar/marmont-bar-southbank-extra-high-blinds.webp.asset.json";
 import mb2 from "@/assets/projects/marmont-bar/marmont-bar-crown-casino-window-blinds.webp.asset.json";
 import mb3 from "@/assets/projects/marmont-bar/marmont-bar-roller-blind-installation.webp.asset.json";
 import mb4 from "@/assets/projects/marmont-bar/marmont-bar-motorised-blinds-floor-to-ceiling.webp.asset.json";

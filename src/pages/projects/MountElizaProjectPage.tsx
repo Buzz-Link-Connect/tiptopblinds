@@ -24,7 +24,6 @@ const livingGrid1: CollageImage[] = [
   { src: `${IMG}/me-1.jpg`, alt: "Mount Eliza — living zone with sheer curtains and highlight windows", orientation: "landscape" },
   { src: `${IMG}/me-4.jpg`, alt: "Mount Eliza — sheer curtains framing dining and meals area", orientation: "landscape" },
   { src: `${IMG}/me-11.jpg`, alt: "Mount Eliza — open-plan living with sheers across glazing", orientation: "landscape" },
-  { src: `${IMG}/me-14.jpg`, alt: "Mount Eliza — diffused natural light through linen sheers", orientation: "landscape" },
 ];
 
 const highlightWindowImage: CollageImage[] = [
@@ -32,7 +31,6 @@ const highlightWindowImage: CollageImage[] = [
 ];
 
 const livingGrid2: CollageImage[] = [
-  { src: `${IMG}/me-16.jpg`, alt: "Mount Eliza — soft cocooned atmosphere within highly glazed living", orientation: "landscape" },
   { src: `${IMG}/me-18.jpg`, alt: "Mount Eliza — sheer curtains layered against architectural glazing", orientation: "landscape" },
 ];
 
